@@ -80,6 +80,21 @@ export default {
     verifiedAt: "2026-10-14",
     status: "verified",
   },
+  features: {
+    value: [
+      "Krea Motion is live, per Krea's changelog entry dated 27 November 2026: templates, a zoomable canvas, MP4 and keyframe exports, and Edit in Claude for templates. Through the Krea MCP server you can run up to 5 Motion exports at once. The changelog does not say which plans can export.",
+      "Kling 4.0 on Krea now outputs native 4K and 10-bit HDR video (same changelog entry).",
+      "Claude Opus 4.5 is removed from the Krea Agent (same changelog entry, under Retired).",
+    ],
+    note: "Read 2026-11-30 on Krea's changelog. A press claim that Motion exports need a paid plan was not found on Krea's changelog, pricing page, or docs index, so it is not recorded.",
+    sourceUrl: "https://www.krea.ai/docs/changelog",
+    sourceKind: "announcement",
+    checkedAt: "2026-11-30",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-11-30",
+    status: "verified",
+  },
   usageLimits: {
     value: {
       creditsExpire:
@@ -98,6 +113,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-11-30",
+      field: "features",
+      summary:
+        "X-watch: changelog dated 2026-11-27 read. Krea Motion live (templates, MP4 and keyframe export, Edit in Claude, up to 5 MCP exports at once). Kling 4.0 on Krea outputs native 4K and 10-bit HDR. Claude Opus 4.5 removed from the Agent. Paid-plan export claim not confirmed, not recorded.",
+    },
     {
       date: "2026-11-20",
       field: "plans",

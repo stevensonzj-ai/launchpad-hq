@@ -179,6 +179,13 @@ describe("deal records", () => {
         assert.ok(blob.includes("Free for 14 days. Then, starts at $20/month"), "mailchimp standard");
         continue;
       }
+      // 2026-11-30: the Manus discount fact no longer copies the deals
+      // details string. It stays true before and after the offer end.
+      if (offer.platformSlug === "manus" && offer.offerType === "discount") {
+        assert.match(blob, /available until 30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
+        assert.match(blob, /After that time it is no longer available/);
+        continue;
+      }
       assert.equal(blob.includes(offer.details), true, `${offer.platformSlug} ${offer.offerType}`);
     }
   });
