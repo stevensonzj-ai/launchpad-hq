@@ -79,6 +79,20 @@ describe("catalog batch 2026-10-26: one source for every surface", () => {
       // The free-tier fact was the batch's only 2026-10-26 fact, and the
       // gatherer had left it unverified. A later re-read on 2026-11-20
       // confirmed it, so it no longer carries the batch date.
+      // X-watch 2026-11-30 moved Claude Code's features fact onto the Claude
+      // Ship docs. The auto-mode article stays cited in the note, and the
+      // batch changelog entry stays.
+      if (slug === "claude-code") {
+        const features = facts(slug).features;
+        assert.equal(features?.checkedAt, "2026-11-30");
+        assert.equal(features?.sourceUrl, "https://code.claude.com/docs/en/claude-ship");
+        assert.match(features?.note ?? "", /auto-mode-default-in-claude-code/);
+        assert.match(features?.note ?? "", /checked 2026-10-26, and were not re-read/);
+        assert.equal(features?.verifiedBy, "cursor-recheck");
+        assert.equal(features?.verifiedAt, "2026-11-30");
+        assert.ok(facts(slug).changelog?.some((c) => c.date === BATCH_DATE), slug);
+        continue;
+      }
       if (slug === "anthropic-api") {
         const free = facts(slug).freeTier;
         assert.equal(free?.checkedAt, "2026-11-20");

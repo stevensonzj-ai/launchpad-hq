@@ -24,7 +24,26 @@ export default {
     verifiedAt: "2026-11-20",
     status: "verified",
   },
+  features: {
+    value: [
+      "Zapier MCP runs on your existing Zapier plan's task allowance, with no separate MCP billing. From 23 November 2026 at 12 pm ET until 5 January 2027 at 12 pm ET, successful MCP tool calls use 0 tasks. Failed tool calls never use tasks. After 5 January 2027 at 12 pm ET, successful tool calls use tasks from the plan allowance again.",
+    ],
+    note: "Read 2026-11-30 on Zapier's MCP usage and billing doc. Time-limited: ends 5 January 2027 at 12 pm ET.",
+    sourceUrl: "https://docs.zapier.com/mcp/overview/usage",
+    sourceKind: "announcement",
+    checkedAt: "2026-11-30",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-11-30",
+    status: "verified",
+  },
   changelog: [
+    {
+      date: "2026-11-30",
+      field: "features",
+      summary:
+        "X-watch: Zapier MCP free period recorded. Successful tool calls use 0 tasks from 23 November 2026 12 pm ET until 5 January 2027 12 pm ET, then count against the plan allowance again.",
+    },
     { date: "2026-10-30", field: "plans", summary: "Source-verification batch (audit 25): plans read on https://zapier.com/pricing and price facts added with source and date." },
   ],
 } satisfies ToolFacts;

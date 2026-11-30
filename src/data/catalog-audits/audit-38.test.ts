@@ -81,7 +81,31 @@ describe("catalog audit 38 fact overlays", () => {
     const offer = DEALS.find((row) => row.platformSlug === "manus" && row.offerType === "discount");
     assert.ok(offer);
     assert.equal(offer.expiresAt, "2026-11-30");
-    assert.equal(JSON.stringify(getToolFacts("manus")).includes(offer.details), true);
+    // 2026-11-30: deals details are no longer copied verbatim. The fact says
+    // the offer is available until 30 November 2026 at 23:59:59 Eastern Time
+    // (UTC-5). After that time it is no longer available.
+    const manusFacts = JSON.stringify(getToolFacts("manus"));
+    assert.match(manusFacts, /available until 30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
+    assert.match(manusFacts, /After that time it is no longer available/);
+    assert.doesNotMatch(manusFacts, /Ends 30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)\. The discount/);
+    assert.doesNotMatch(manusFacts, /has ended/i);
+  });
+
+  it("keeps the Manus SQL true both before and after the offer end time", () => {
+    const manusSql = readFileSync("scripts/sql/catalog-manus-bf-ended-20261130.sql", "utf8");
+    const manusStatements = splitSql(manusSql);
+    assert.equal(manusStatements.length, 1);
+    assert.deepEqual(findTransactionControl(manusStatements), []);
+    const guarded = guardCatalogSql(manusSql);
+    assert.equal(guarded.ok, true);
+    if (guarded.ok) assert.deepEqual(guarded.tables, ["platforms"]);
+    assert.ok(manusStatements.every((statement) => /^UPDATE\s+platforms\b/i.test(statement)));
+    assert.doesNotMatch(manusSql, /\b(DELETE|DROP|TRUNCATE|ALTER|CREATE\s+TABLE|INSERT)\b/i);
+    assert.match(manusSql, /slug = \$xw\$manus\$xw\$/);
+    assert.match(manusSql, /available until 30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
+    assert.match(manusSql, /After that time it is no longer available/);
+    assert.doesNotMatch(manusSql, /has ended/i);
+    assert.match(manusSql, /"updatedAt"\s*=\s*now\(\)/);
   });
 
   it("lists Sand AI and Decart as confirmed and not written", () => {
