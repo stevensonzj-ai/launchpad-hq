@@ -147,7 +147,7 @@ describe("deal records", () => {
     const offer = DEALS.find((row) => row.platformSlug === "manus" && row.offerType === "discount");
     assert.ok(offer);
     assert.equal(offer.expiresAt, "2026-11-30");
-    assert.equal(offer.lastChecked, "2026-11-26");
+    assert.equal(offer.lastChecked, "2026-11-30");
     assert.equal(offer.noEndDateStated, undefined);
     assert.match(offer.details, /not the regular price/);
     assert.match(offer.details, /30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
