@@ -16,11 +16,11 @@ export const googleGemini: PlatformModelFamily = {
   lastVerifiedAt: "2026-11-16",
   whichToUse: [
     "Gemini 4 Hydrogen, checked 2026-11-16, is the everyday model. Its Standard paid price is flat across a 1 million-token context. Batch and Flex are half the Standard rate. The Standard free tier lists it as free of charge.",
-    "Argon's Standard introductory price on the Gemini API pricing page, re-read 2026-11-16, still ends 2026-11-30, then the higher list price. That was already on the Argon row, so the numbers were not changed.",
+    "Argon's Standard price on the Gemini API pricing page, re-read 2026-12-01, is $4 per 1M input tokens and $20 per 1M output tokens from 2026-12-01. The introductory $2 / $10 ended 2026-11-30.",
     "Exact Gemini-app picker for 3.8 Flash is unverified on Google's plan pages.",
     "Google's 2026-11-10 post says Argon remains the usual choice for most software engineering and knowledge work, and Carbon is for tasks that test the limits of the model.",
     "Carbon is available via the Gemini API to all paying developers and enterprises, and is rolling out to Google AI Ultra subscribers in the Gemini app, Google Antigravity, and AI Mode in Search.",
-    "For the Gemini API, use 3.8 Flash for most production work (it is on the API free tier). Argon and Flash prices below were not re-read on 2026-11-12.",
+    "For the Gemini API, use 3.8 Flash for most production work (it is on the API free tier). Argon's list price was re-read on 2026-12-01. Flash paid Standard prices on that same pricing page still match the rows below.",
     "3.6 Flash is the previous Flash generation at the same listed paid price as 3.8 Flash through 2026 — Google still documents it as previous-generation.",
   ],
   sources: [
@@ -89,14 +89,14 @@ export const googleGemini: PlatformModelFamily = {
       contextWindow: { tokens: null, verified: false, note: "The 2026-11-10 availability post does not state a context window." },
       maxOutput: { tokens: null, verified: false, note: "The 2026-11-10 availability post does not state a max output." },
       apiPriceInput: {
-        usdPerMillion: 2,
+        usdPerMillion: 4,
         verified: true,
-        note: "$4 per 1M input tokens regular from 2026-12-01; introductory $2 per 1M through 2026-11-30. The post says the later price applies to the Carbon model intended for public access only.",
+        note: "Regular price $4 per 1M input tokens from 2026-12-01; the introductory $2 ended 2026-11-30. The availability post says this price applies to the Carbon model intended for public access only. The Gemini API pricing page lists the same $4.00 starting December 1, 2026.",
       },
       apiPriceOutput: {
-        usdPerMillion: 10,
+        usdPerMillion: 20,
         verified: true,
-        note: "$20 per 1M output tokens regular from 2026-12-01; introductory $10 per 1M through 2026-11-30. The post says the later price applies to the Carbon model intended for public access only.",
+        note: "Regular price $20 per 1M output tokens from 2026-12-01; the introductory $10 ended 2026-11-30. The availability post says this price applies to the Carbon model intended for public access only. The Gemini API pricing page lists the same $20.00 starting December 1, 2026.",
       },
       consumerAccess: {
         summary:
@@ -109,11 +109,14 @@ export const googleGemini: PlatformModelFamily = {
       ],
       bestFor: "Paid API work and Google AI Ultra subscribers who need the strongest Gemini the post describes.",
       caveats: [
-        "Introductory API price ends 2026-11-30.",
+        "Regular price $4 / $20 per 1M tokens from 2026-12-01; the introductory $2 / $10 ended 2026-11-30.",
         "The post does not state a context window, and it does not use the words generally available.",
         "The later list price is limited, on the post, to the Carbon model intended for public access.",
       ],
-      sourceUrls: [{ label: "Gemini 4 Carbon availability", url: CARBON }],
+      sourceUrls: [
+        { label: "Gemini 4 Carbon availability", url: CARBON },
+        { label: "API pricing", url: PRICING },
+      ],
       verified: { specs: false, apiPricing: true, consumerAccess: true },
     },
     {
@@ -131,14 +134,14 @@ export const googleGemini: PlatformModelFamily = {
         note: "Default synchronous max output is 65,536. Long decode can go up to 1,048,576.",
       },
       apiPriceInput: {
-        usdPerMillion: 2,
+        usdPerMillion: 4,
         verified: true,
-        note: "Introductory paid price through 30 Nov 2026; $4.00 per 1M from 1 Dec 2026.",
+        note: "Regular price $4.00 per 1M input tokens from 2026-12-01; the introductory $2.00 ended 2026-11-30.",
       },
       apiPriceOutput: {
-        usdPerMillion: 10,
+        usdPerMillion: 20,
         verified: true,
-        note: "Introductory paid price through 30 Nov 2026; $20.00 per 1M from 1 Dec 2026.",
+        note: "Regular price $20.00 per 1M output tokens from 2026-12-01; the introductory $10.00 ended 2026-11-30. Includes thinking tokens.",
       },
       consumerAccess: {
         summary: "Gemini app: needs Google AI Pro or Ultra; Ultra gets the highest access (Google's plans page, checked 2026-10-24).",
