@@ -160,6 +160,11 @@ export type ToolFacts = {
   usageLimits?: Fact<ToolUsageLimits>;
   pros?: string[];
   cons?: string[];
+  /**
+   * Short chips for the redesign free-tier card. Each one only restates the
+   * free-tier fact. The full summary stays on the info icon. 2–3 items.
+   */
+  freeTierChips?: string[];
   changelog?: ToolChangelogEntry[];
 };
 

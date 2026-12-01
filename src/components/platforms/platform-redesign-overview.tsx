@@ -1,13 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Scale } from "lucide-react";
+import { ArrowRight, BookOpen, Coins, Gift, Scale, Target } from "lucide-react";
 import { FactCite } from "@/components/platforms/fact-cite";
 import { PlatformMobileSection } from "@/components/platforms/platform-mobile-section";
-import {
-  PlatformOpenLink,
-  platformCtaHref,
-  type PlatformOpenCta,
-} from "@/components/platforms/platform-detail-header";
 import { PlatformOverviewSections } from "@/components/platforms/platform-overview-sections";
 import { PlatformPlanCards } from "@/components/platforms/platform-plan-cards";
 import { PlatformQuickFacts } from "@/components/platforms/platform-quick-facts";
@@ -39,7 +34,6 @@ type PlatformRedesignOverviewProps = {
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
-  openCta?: PlatformOpenCta;
   /** Alternatives and Compare, rendered after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -49,6 +43,17 @@ export function bestForLine(idealUserTypes: string[], primaryUse: string | null)
   const types = idealUserTypes.map((item) => item.trim()).filter(Boolean);
   if (types.length > 0) return types.join(", ");
   return primaryUse?.trim() ?? "";
+}
+
+/** Same starting-price string as the classic page, with the period split out for the card. */
+export function splitStartingPrice(label: string): { amount: string; period: string | null } {
+  const seat = label.match(/^(.*)\/seat\/month$/);
+  if (seat) return { amount: seat[1], period: "per seat / month" };
+  const month = label.match(/^(.*)\/month$/);
+  if (month) return { amount: month[1], period: "per month" };
+  const year = label.match(/^(.*)\/year$/);
+  if (year) return { amount: year[1], period: "per year" };
+  return { amount: label, period: null };
 }
 
 function CollapsedBlock({
@@ -90,7 +95,6 @@ export function PlatformRedesignOverview({
   hasModelFamily,
   modelsSection,
   gettingStartedHref,
-  openCta,
   afterPlanCards,
 }: PlatformRedesignOverviewProps) {
   const plans = applyUsageLimitsToFreePlan(
@@ -113,7 +117,8 @@ export function PlatformRedesignOverview({
   const showModelsInTechnical = Boolean(facts.models) && !hasModelFamily;
   const usageLimitsFact = publishedUsageLimits(facts);
   const retired = facts.lifecycle === "discontinued";
-  const ctaHref = openCta ? platformCtaHref(openCta) : undefined;
+  const priceParts = splitStartingPrice(startingPriceLabel(plans));
+  const freeChips = (facts.freeTierChips ?? []).map((chip) => chip.trim()).filter(Boolean);
   const pros = facts.pros ?? [];
   const cons = facts.cons ?? [];
   const changelog = facts.changelog ?? [];
@@ -178,41 +183,53 @@ export function PlatformRedesignOverview({
 
       {retired ? null : (
         <>
-          <section aria-label="Decide" className="rounded-2xl border border-gray-800 bg-gray-900/50 p-4 sm:p-5">
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_auto] lg:items-center">
-              <div className="min-w-0">
-                <p className="text-[10px] font-medium uppercase tracking-widest text-gray-300">
+          <section aria-label="Decide" className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Gift className="h-5 w-5 shrink-0 text-amber-300" aria-hidden />
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
                   Free tier
                   <UpdatedAsterisk show={factMarkedUpdated(facts, "freeTier")} />
-                  <FactCite fact={facts.freeTier} />
+                  <FactCite fact={facts.freeTier} detail={freeSummary} />
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-gray-100">{freeSummary}</p>
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] font-medium uppercase tracking-widest text-gray-300">
+              {freeChips.length > 0 ? (
+                <ul className="flex flex-wrap gap-2">
+                  {freeChips.map((chip) => (
+                    <li
+                      key={chip}
+                      className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm font-medium text-white"
+                    >
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xl font-semibold leading-snug text-white sm:text-2xl">{freeSummary}</p>
+              )}
+              <p className="sr-only">{freeSummary}</p>
+            </article>
+            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Coins className="h-5 w-5 shrink-0 text-orange-300" aria-hidden />
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
                   Starting price
                   <UpdatedAsterisk show={factMarkedUpdated(facts, "plans")} />
                   <FactCite fact={facts.plans} />
                 </p>
-                <p className="mt-1 text-sm font-medium text-gray-100">{startingPriceLabel(plans)}</p>
               </div>
-              {bestFor ? (
-                <div className="min-w-0">
-                  <p className="text-[10px] font-medium uppercase tracking-widest text-gray-300">Best for</p>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-100">{bestFor}</p>
-                </div>
-              ) : null}
-              {openCta && ctaHref ? (
-                <div className="lg:justify-self-end">
-                  <PlatformOpenLink
-                    slug={openCta.slug}
-                    name={openCta.name}
-                    href={ctaHref}
-                    affiliate={openCta.affiliate}
-                  />
-                </div>
-              ) : null}
-            </div>
+              <p className="text-2xl font-semibold text-white">{priceParts.amount}</p>
+              {priceParts.period ? <p className="mt-1 text-sm text-gray-400">{priceParts.period}</p> : null}
+            </article>
+            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Target className="h-5 w-5 shrink-0 text-amber-200" aria-hidden />
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">Best for</p>
+              </div>
+              <p className="line-clamp-2 text-xl font-semibold leading-snug text-white sm:text-2xl">
+                {bestFor || "Not listed"}
+              </p>
+            </article>
           </section>
 
           <PlatformPlanCards

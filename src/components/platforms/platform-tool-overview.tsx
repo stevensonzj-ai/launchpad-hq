@@ -14,7 +14,6 @@ import { PlatformVerdictCard } from "@/components/platforms/platform-verdict-car
 import {
   PlatformRedesignOverview,
 } from "@/components/platforms/platform-redesign-overview";
-import type { PlatformOpenCta } from "@/components/platforms/platform-detail-header";
 import type { OverlayPlatform, PlatformFactFields } from "@/data/facts/overlay";
 import { publishedUsageLimits } from "@/data/facts/walk";
 import { usesRedesignV1, type ToolFacts } from "@/data/facts/types";
@@ -58,8 +57,6 @@ type PlatformToolOverviewProps = {
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
-  /** Redesign only. Same Open button as the header. */
-  openCta?: PlatformOpenCta;
   /** Redesign only. Alternatives and Compare, after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -70,7 +67,6 @@ export function PlatformToolOverview({
   hasModelFamily,
   modelsSection,
   gettingStartedHref,
-  openCta,
   afterPlanCards,
 }: PlatformToolOverviewProps) {
   if (usesRedesignV1(facts)) {
@@ -81,7 +77,6 @@ export function PlatformToolOverview({
         hasModelFamily={hasModelFamily}
         modelsSection={modelsSection}
         gettingStartedHref={gettingStartedHref}
-        openCta={openCta}
         afterPlanCards={afterPlanCards}
       />
     );

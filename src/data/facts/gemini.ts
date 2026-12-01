@@ -31,6 +31,8 @@ export default {
     "Anything you need fully deleted",
     "Picking an assistant mainly to write code",
   ],
+  // Restates the free-tier summary only: a Google account, image generation, 15 GB storage.
+  freeTierChips: ["Google account", "Image generation", "15 GB storage"],
   freeTier: {
     value: {
       available: true,

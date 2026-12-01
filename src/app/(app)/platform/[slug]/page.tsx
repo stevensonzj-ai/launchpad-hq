@@ -118,7 +118,6 @@ export default async function PlatformPage({
   });
   const displayName = view.name ?? platform.name;
   const officialHref = officialSiteHref(view.website);
-  const affiliate = getAffiliateLink(platform.slug);
   const redesign = usesRedesignV1(facts);
   const onOverview = resolvePlatformTab(tab) === "overview";
   const compareItems = compareLinksForSlug(platform.slug);
@@ -185,7 +184,6 @@ export default async function PlatformPage({
         affiliate={getAffiliateLink(platform.slug)}
         isFavorited={isFavorited}
         isSignedIn={isSignedIn}
-        showOpenButton={!(redesign && onOverview)}
       />
 
       <PlatformDetailTabs
@@ -225,11 +223,6 @@ export default async function PlatformPage({
           facts={facts}
           hasModelFamily={Boolean(modelFamily)}
           modelsSection={modelFamily ? <PlatformModelsSection family={modelFamily} /> : null}
-          openCta={
-            redesign
-              ? { slug: platform.slug, name: displayName, officialHref, affiliate }
-              : undefined
-          }
           afterPlanCards={
             redesign ? (
               <>

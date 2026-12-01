@@ -419,6 +419,7 @@ describe("gemini overview redesign opt-in", () => {
     changelog: [
       { date: "2026-10-26", field: "plans", summary: "Listed the paid rows from the subscriptions page." },
     ],
+    freeTierChips: ["Free plan", "Daily messages"],
   };
 
   it("keeps the classic frame class for every other fact file", () => {
@@ -438,11 +439,6 @@ describe("gemini overview redesign opt-in", () => {
         hasModelFamily: true,
         modelsSection: h("section", null, h("p", null, "model family body")),
         afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
-        openCta: {
-          slug: "fixture-tool",
-          name: "Fixture Tool",
-          officialHref: "https://example.com/fixture-valid",
-        },
       }),
     );
     const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
@@ -456,7 +452,14 @@ describe("gemini overview redesign opt-in", () => {
     assert.ok(html.includes("Starting price"));
     assert.ok(html.includes("Best for"));
     assert.ok(html.includes("students"));
-    assert.ok(html.includes("Open Fixture Tool"));
+    assert.ok(html.includes("line-clamp-2"));
+    assert.ok(html.includes("md:grid-cols-3"));
+    assert.ok(html.includes("Free plan"));
+    assert.ok(html.includes("Daily messages"));
+    assert.ok(html.includes("Limited daily messages on the Free plan."));
+    assert.ok(html.includes("Free, from $20"));
+    assert.ok(html.includes("per month"));
+    assert.equal(html.includes("Open Fixture Tool"), false);
     assert.ok(html.includes("$0/month"));
     assert.ok(html.includes("$20/month"));
     assert.ok(html.includes("ALT-AND-COMPARE"));

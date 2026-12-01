@@ -14,6 +14,7 @@ export function wordCount(text: string): number {
 const VERDICT_CAP = 60;
 const BULLET_CAP = 12;
 const UPDATES_SUMMARY_CAP = 20;
+const CHIP_CAP = 4;
 
 describe("gemini overview redesign caps", () => {
   it("opts in only the gemini fact file", () => {
@@ -46,6 +47,15 @@ describe("gemini overview redesign caps", () => {
     for (const item of [...pros, ...cons]) {
       const count = wordCount(item);
       assert.ok(count > 0 && count <= BULLET_CAP, `${count} words: ${item}`);
+    }
+  });
+
+  it("uses 2 or 3 free-tier chips, each at most 4 words", () => {
+    const chips = geminiFacts.freeTierChips ?? [];
+    assert.ok(chips.length >= 2 && chips.length <= 3, `${chips.length} chips`);
+    for (const chip of chips) {
+      const count = wordCount(chip);
+      assert.ok(count > 0 && count <= CHIP_CAP, `${count} words: ${chip}`);
     }
   });
 

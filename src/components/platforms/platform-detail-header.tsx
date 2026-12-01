@@ -5,21 +5,9 @@ import { PlatformLogo } from "@/components/platforms/platform-logo";
 import { AffiliateDisclosure } from "@/components/sponsors/affiliate-disclosure";
 import type { AffiliateLink } from "@/data/affiliates";
 
-export type PlatformOpenCta = {
-  slug: string;
-  name: string;
-  officialHref?: string;
-  affiliate?: AffiliateLink;
-};
-
-/** Affiliate href wins, same rule as the header button. */
-export function platformCtaHref(cta: PlatformOpenCta): string | undefined {
-  return cta.affiliate?.href ?? cta.officialHref;
-}
-
 /**
- * The header "Open {name}" control. The redesign strip uses this same
- * component so affiliate rel, analytics surface, and label cannot drift.
+ * The header "Open {name}" control. Affiliate href wins over the official
+ * site, with the same rel and analytics surface as before.
  */
 export function PlatformOpenLink({
   slug,
@@ -64,11 +52,6 @@ type PlatformDetailHeaderProps = {
    * "p" so its <h1> can be the tutorial title instead.
    */
   nameAs?: "h1" | "p";
-  /**
-   * The redesign moves this button into the top strip and hides the header
-   * copy. Defaults to showing it.
-   */
-  showOpenButton?: boolean;
 };
 
 export function PlatformDetailHeader({
@@ -81,7 +64,6 @@ export function PlatformDetailHeader({
   isFavorited,
   isSignedIn,
   nameAs: NameTag = "h1",
-  showOpenButton = true,
 }: PlatformDetailHeaderProps) {
   const ctaHref = affiliate?.href ?? officialHref;
   return (
@@ -101,7 +83,7 @@ export function PlatformDetailHeader({
             isSignedIn={isSignedIn}
             variant="labeled"
           />
-          {showOpenButton && ctaHref && (
+          {ctaHref && (
             <PlatformOpenLink slug={slug} name={name} href={ctaHref} affiliate={affiliate} />
           )}
         </div>
