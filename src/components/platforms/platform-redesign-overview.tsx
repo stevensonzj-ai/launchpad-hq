@@ -38,11 +38,18 @@ type PlatformRedesignOverviewProps = {
   afterPlanCards?: ReactNode;
 };
 
-/** One short line from the catalog's ideal users, else the primary use. */
-export function bestForLine(idealUserTypes: string[], primaryUse: string | null): string {
+/**
+ * Audiences for the Best for card. A comma-separated list becomes one chip
+ * each. A single phrase is returned whole so nothing is cut off.
+ */
+export function bestForAudiences(idealUserTypes: string[], primaryUse: string | null): string[] {
   const types = idealUserTypes.map((item) => item.trim()).filter(Boolean);
-  if (types.length > 0) return types.join(", ");
-  return primaryUse?.trim() ?? "";
+  const source = types.length > 0 ? types.join(", ") : (primaryUse?.trim() ?? "");
+  if (!source) return [];
+  if (source.includes(",")) {
+    return source.split(",").map((part) => part.trim()).filter(Boolean);
+  }
+  return [source];
 }
 
 /** Same starting-price string as the classic page, with the period split out for the card. */
@@ -113,7 +120,8 @@ export function PlatformRedesignOverview({
   const verdict =
     summary ||
     `We're still expanding this ${platform.name} profile—check the official site for the latest capabilities.`;
-  const bestFor = bestForLine(platform.idealUserTypes, platform.primaryUse);
+  const bestForAudiencesList = bestForAudiences(platform.idealUserTypes, platform.primaryUse);
+  const bestForChips = bestForAudiencesList.length > 1;
   const showModelsInTechnical = Boolean(facts.models) && !hasModelFamily;
   const usageLimitsFact = publishedUsageLimits(facts);
   const retired = facts.lifecycle === "discontinued";
@@ -183,7 +191,7 @@ export function PlatformRedesignOverview({
 
       {retired ? null : (
         <>
-          <section aria-label="Decide" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <section aria-label="Decide" className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
             <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6 md:col-span-2 lg:row-span-2">
               <div className="mb-4 flex items-center gap-2">
                 <Gift className="h-5 w-5 shrink-0 text-amber-300" aria-hidden />
@@ -207,7 +215,8 @@ export function PlatformRedesignOverview({
               )}
               <p className="sr-only">{freeSummary}</p>
             </article>
-            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+            <div className="grid grid-cols-1 items-stretch gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:row-span-2 lg:grid-cols-1 lg:grid-rows-2">
+            <article className="flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
               <div className="mb-4 flex items-center gap-2">
                 <Coins className="h-5 w-5 shrink-0 text-orange-300" aria-hidden />
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
@@ -219,15 +228,29 @@ export function PlatformRedesignOverview({
               <p className="text-2xl font-semibold text-white">{priceParts.amount}</p>
               {priceParts.period ? <p className="mt-1 text-sm text-gray-400">{priceParts.period}</p> : null}
             </article>
-            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+            <article className="flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
               <div className="mb-4 flex items-center gap-2">
                 <Target className="h-5 w-5 shrink-0 text-amber-200" aria-hidden />
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">Best for</p>
               </div>
-              <p className="line-clamp-2 text-xl font-semibold leading-snug text-white sm:text-2xl">
-                {bestFor || "Not listed"}
-              </p>
+              {bestForChips ? (
+                <ul className="flex flex-wrap gap-2">
+                  {bestForAudiencesList.map((audience) => (
+                    <li
+                      key={audience}
+                      className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm font-medium text-white"
+                    >
+                      {audience}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xl font-semibold leading-snug text-white sm:text-2xl">
+                  {bestForAudiencesList[0] || "Not listed"}
+                </p>
+              )}
             </article>
+            </div>
           </section>
 
           <PlatformPlanCards

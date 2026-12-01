@@ -455,7 +455,7 @@ describe("gemini overview redesign opt-in", () => {
     assert.ok(html.includes("Starting price"));
     assert.ok(html.includes("Best for"));
     assert.ok(html.includes("students"));
-    assert.ok(html.includes("line-clamp-2"));
+    assert.equal(html.includes("line-clamp"), false);
     assert.ok(html.includes("md:grid-cols-2"));
     assert.ok(html.includes("lg:grid-cols-3"));
     assert.ok(html.includes("md:col-span-2"));
@@ -495,5 +495,30 @@ describe("gemini overview redesign opt-in", () => {
     assert.match(updates, /^<details(?![^>]*\bopen\b)/);
     assert.ok(updates.includes("Listed the paid rows from the subscriptions page."));
     assert.ok(html.includes("(updated)"));
+  });
+
+  it("renders every Gemini Best for audience with no clamp", () => {
+    const audiences = [
+      "Google Workspace users",
+      "students",
+      "researchers",
+      "general consumers",
+      "Android users",
+    ];
+    const view = overlayPlatformWithFacts(
+      { ...basePlatform, idealUserTypes: audiences },
+      redesignFacts,
+    );
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...view, name: "Gemini", idealUserTypes: audiences },
+        facts: redesignFacts,
+        hasModelFamily: false,
+      }),
+    );
+    for (const audience of audiences) {
+      assert.ok(html.includes(audience), audience);
+    }
+    assert.equal(html.includes("line-clamp"), false);
   });
 });
