@@ -4,11 +4,15 @@ import type { Fact } from "@/data/facts/types";
 
 export function FactCite({
   fact,
+  detail,
 }: {
   fact?: Pick<Fact<unknown>, "sourceUrl" | "checkedAt" | "status"> | null;
+  /** Extra tooltip text. Callers that omit it keep the source and date only. */
+  detail?: string;
 }) {
   if (!fact?.sourceUrl && !fact?.checkedAt) return null;
-  const title = factCiteTitle(fact);
+  const extra = detail?.trim();
+  const title = extra ? `${factCiteTitle(fact)}\n${extra}` : factCiteTitle(fact);
   return (
     <span
       title={title}

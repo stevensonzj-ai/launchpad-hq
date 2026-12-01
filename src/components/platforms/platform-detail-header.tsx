@@ -5,6 +5,35 @@ import { PlatformLogo } from "@/components/platforms/platform-logo";
 import { AffiliateDisclosure } from "@/components/sponsors/affiliate-disclosure";
 import type { AffiliateLink } from "@/data/affiliates";
 
+/**
+ * The header "Open {name}" control. Affiliate href wins over the official
+ * site, with the same rel and analytics surface as before.
+ */
+export function PlatformOpenLink({
+  slug,
+  name,
+  href,
+  affiliate,
+}: {
+  slug: string;
+  name: string;
+  href: string;
+  affiliate?: AffiliateLink;
+}) {
+  return (
+    <OutboundLink
+      href={href}
+      platform={slug}
+      surface="platform_cta"
+      target="_blank"
+      rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+      className="lp-button"
+    >
+      Open {name} <ExternalLink className="h-4 w-4 shrink-0" />
+    </OutboundLink>
+  );
+}
+
 type PlatformDetailHeaderProps = {
   slug: string;
   name: string;
@@ -55,16 +84,7 @@ export function PlatformDetailHeader({
             variant="labeled"
           />
           {ctaHref && (
-            <OutboundLink
-              href={ctaHref}
-              platform={slug}
-              surface="platform_cta"
-              target="_blank"
-              rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-              className="lp-button"
-            >
-              Open {name} <ExternalLink className="h-4 w-4 shrink-0" />
-            </OutboundLink>
+            <PlatformOpenLink slug={slug} name={name} href={ctaHref} affiliate={affiliate} />
           )}
         </div>
       </div>

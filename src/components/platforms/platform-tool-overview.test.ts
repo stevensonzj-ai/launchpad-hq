@@ -5,6 +5,11 @@ import { describe, it } from "node:test";
 import { overlayPlatformWithFacts } from "@/data/facts/overlay";
 import { validExampleFacts } from "@/data/facts/fixtures/valid-example";
 import type { Fact, ToolUsageLimits } from "@/data/facts/types";
+import {
+  CLASSIC_PLATFORM_PAGE_CLASS,
+  platformPageFrameClass,
+  REDESIGN_PLATFORM_PAGE_CLASS,
+} from "./platform-page-frame";
 import { PlatformPricingTable } from "./platform-pricing-table";
 import { buildTechnicalDetailRows } from "./platform-technical-details";
 import { PlatformToolOverview } from "./platform-tool-overview";
@@ -210,6 +215,12 @@ describe("platform overview field uniqueness", () => {
     assert.ok(html.includes("API pricing"));
     assert.ok(html.includes("Flash $0.30 / 1M input"));
     assert.ok(html.includes("Plus"));
+    assert.ok(html.includes("<table"));
+    // Classic layout keeps the API pricing heading outside any disclosure,
+    // so the label is on screen without expanding a section.
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("API pricing"));
+    assert.ok(visible.includes("<table"));
   });
 
   it("renders a verified usageLimits fact as stored", () => {
@@ -374,5 +385,140 @@ describe("pricing table and ramp-up labels", () => {
     assert.equal(labels.includes("Learning curve"), false);
     assert.equal(rows.some((row) => row.value === "Instant"), false);
     assert.equal(rows.find((row) => row.label === "Difficulty")?.value, "Intermediate");
+  });
+});
+
+function detailsBlocks(html: string): string[] {
+  return html.match(/<details\b[^>]*>[\s\S]*?<\/details>/g) ?? [];
+}
+
+describe("gemini overview redesign opt-in", () => {
+  const redesignFacts = {
+    ...validExampleFacts,
+    overviewLayout: "redesign-v1" as const,
+    pros: [
+      "Everyday questions, writing, and research",
+      "Making and editing images in the chat",
+      "People who already use Google apps",
+    ],
+    cons: [
+      "Confidential work on a personal account",
+      "Anything you need fully deleted",
+      "Picking an assistant mainly to write code",
+    ],
+    plans: { ...validExampleFacts.plans, updatedAt: "2026-10-26" },
+    apiPricing: {
+      value: "Flash $0.30 / 1M input",
+      sourceUrl: "https://example.com/fixture-valid/api",
+      checkedAt: "2026-10-14",
+      gatheredBy: "research-analyst",
+      verifiedBy: "pending",
+      status: "unverified" as const,
+      updatedAt: "2026-10-14",
+    },
+    changelog: [
+      { date: "2026-10-26", field: "plans", summary: "Listed the paid rows from the subscriptions page." },
+    ],
+    freeTierItems: [
+      "Works with a Google account. The free plan is $0 a month.",
+      "Create and edit pictures in the chat.",
+    ],
+  };
+
+  it("keeps the classic frame class for every other fact file", () => {
+    assert.equal(platformPageFrameClass(validExampleFacts), CLASSIC_PLATFORM_PAGE_CLASS);
+    assert.equal(CLASSIC_PLATFORM_PAGE_CLASS, "mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10");
+    assert.equal(platformPageFrameClass(undefined), CLASSIC_PLATFORM_PAGE_CLASS);
+    assert.equal(platformPageFrameClass(redesignFacts), REDESIGN_PLATFORM_PAGE_CLASS);
+    assert.match(REDESIGN_PLATFORM_PAGE_CLASS, /max-w-screen-2xl/);
+  });
+
+  it("renders plan cards, a narrow verdict, and collapsed long sections", () => {
+    const view = overlayPlatformWithFacts(basePlatform, redesignFacts);
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...view, name: "Fixture Tool" },
+        facts: redesignFacts,
+        hasModelFamily: true,
+        modelsSection: h("section", null, h("p", null, "model family body")),
+        afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
+      }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+
+    assert.equal(html.includes("<table"), false);
+    assert.ok(html.includes("max-w-[70ch]"));
+    assert.ok(html.includes("Good for"));
+    assert.ok(html.includes("Not ideal for"));
+    assert.ok(html.includes("Everyday questions, writing, and research"));
+    assert.ok(html.includes("Free tier"));
+    assert.ok(html.includes("Starting price"));
+    assert.ok(html.includes("Best for"));
+    assert.ok(html.includes("students"));
+    assert.equal(html.includes("line-clamp"), false);
+    assert.ok(html.includes("md:grid-cols-2"));
+    assert.ok(html.includes("lg:grid-cols-3"));
+    assert.ok(html.includes("md:col-span-2"));
+    assert.ok(html.includes("lg:row-span-2"));
+    assert.ok(html.includes("Works with a Google account. The free plan is $0 a month."));
+    assert.ok(html.includes("Create and edit pictures in the chat."));
+    assert.ok(html.includes("Limited daily messages on the Free plan."));
+    assert.ok(html.includes("Free, from $20"));
+    assert.ok(html.includes("per month"));
+    assert.equal(html.includes("Open Fixture Tool"), false);
+    assert.ok(html.includes("$0/month"));
+    assert.ok(html.includes("$20/month"));
+    assert.ok(html.includes("ALT-AND-COMPARE"));
+    assert.ok(html.indexOf("ALT-AND-COMPARE") < html.indexOf("API pricing"));
+    assert.ok(html.indexOf("Pricing") < html.indexOf("ALT-AND-COMPARE"));
+
+    assert.ok(visible.includes("API pricing"));
+    assert.ok(visible.includes("What changed"));
+    assert.ok(visible.includes("Models"));
+    assert.equal(visible.includes("Flash $0.30 / 1M input"), false);
+    assert.equal(visible.includes("Listed the paid rows"), false);
+    assert.equal(visible.includes("model family body"), false);
+    assert.equal(visible.includes("Updates"), false);
+
+    const api = detailsBlocks(html).find((block) => block.includes("Flash $0.30 / 1M input"));
+    assert.ok(api);
+    assert.match(api, /^<details(?![^>]*\bopen\b)/);
+    assert.ok(api.includes("Show API pricing"));
+    const changed = detailsBlocks(html).find((block) => block.includes("What changed") || block.includes("Listed the paid rows"));
+    assert.ok(changed);
+    assert.match(changed, /^<details(?![^>]*\bopen\b)/);
+    const models = detailsBlocks(html).find((block) => block.includes("model family body"));
+    assert.ok(models);
+    assert.match(models, /^<details(?![^>]*\bopen\b)/);
+    const updates = detailsBlocks(html).find((block) => block.includes(">Updates<"));
+    assert.ok(updates);
+    assert.match(updates, /^<details(?![^>]*\bopen\b)/);
+    assert.ok(updates.includes("Listed the paid rows from the subscriptions page."));
+    assert.ok(html.includes("(updated)"));
+  });
+
+  it("renders every Gemini Best for audience with no clamp", () => {
+    const audiences = [
+      "Google Workspace users",
+      "students",
+      "researchers",
+      "general consumers",
+      "Android users",
+    ];
+    const view = overlayPlatformWithFacts(
+      { ...basePlatform, idealUserTypes: audiences },
+      redesignFacts,
+    );
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...view, name: "Gemini", idealUserTypes: audiences },
+        facts: redesignFacts,
+        hasModelFamily: false,
+      }),
+    );
+    for (const audience of audiences) {
+      assert.ok(html.includes(audience), audience);
+    }
+    assert.equal(html.includes("line-clamp"), false);
   });
 });

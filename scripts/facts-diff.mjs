@@ -27,6 +27,7 @@ const SKIP = new Set([
   "diff.ts",
   "retired-terms.ts",
   "facts.test.ts",
+  "gemini-redesign-caps.test.ts",
   "filenames.ts",
   "_template.ts",
 ]);

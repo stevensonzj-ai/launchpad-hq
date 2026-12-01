@@ -9,6 +9,7 @@ export const FACT_PAGE_SKIP_FILES = [
   "diff.ts",
   "retired-terms.ts",
   "facts.test.ts",
+  "gemini-redesign-caps.test.ts",
   "filenames.ts",
   "_template.ts",
 ] as const;
