@@ -179,7 +179,12 @@ describe("search-relevance fact pass (2026-10-26)", () => {
       for (const fact of gathered(f)) {
         assert.ok(
           out.sources.some(
-            (s) => s.url === fact.sourceUrl && (s.checked_at === DATE || s.checked_at === "2026-11-20") && s.status === "verified",
+            (s) =>
+              s.url === fact.sourceUrl &&
+              // 2026-12-01: Gemini's free-tier re-read shares the subscriptions
+              // URL, and the feed keeps the first citation's date.
+              (s.checked_at === DATE || s.checked_at === "2026-11-20" || s.checked_at === "2026-12-01") &&
+              s.status === "verified",
           ),
           `${slug} cites ${fact.sourceUrl}`,
         );

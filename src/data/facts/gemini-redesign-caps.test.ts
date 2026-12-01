@@ -14,7 +14,7 @@ export function wordCount(text: string): number {
 const VERDICT_CAP = 60;
 const BULLET_CAP = 12;
 const UPDATES_SUMMARY_CAP = 20;
-const CHIP_CAP = 4;
+const FREE_TIER_ITEM_CAP = 20;
 
 describe("gemini overview redesign caps", () => {
   it("opts in only the gemini fact file", () => {
@@ -50,13 +50,16 @@ describe("gemini overview redesign caps", () => {
     }
   });
 
-  it("uses 2 or 3 free-tier chips, each at most 4 words", () => {
-    const chips = geminiFacts.freeTierChips ?? [];
-    assert.ok(chips.length >= 2 && chips.length <= 3, `${chips.length} chips`);
-    for (const chip of chips) {
-      const count = wordCount(chip);
-      assert.ok(count > 0 && count <= CHIP_CAP, `${count} words: ${chip}`);
+  it("uses 6 to 8 free-tier lines, each at most 20 words", () => {
+    const items = geminiFacts.freeTierItems ?? [];
+    assert.ok(items.length >= 6 && items.length <= 8, `${items.length} items`);
+    for (const item of items) {
+      const count = wordCount(item);
+      assert.ok(count > 0 && count <= FREE_TIER_ITEM_CAP, `${count} words: ${item}`);
     }
+    const joined = items.join(" ");
+    assert.doesNotMatch(joined, /credit card/i);
+    assert.doesNotMatch(joined, /per day|daily image/i);
   });
 
   it("caps a new Updates summary at 20 words and shows stored changelog text otherwise", () => {

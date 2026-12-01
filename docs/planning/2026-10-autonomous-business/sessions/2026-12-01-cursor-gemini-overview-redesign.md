@@ -6,7 +6,7 @@ Gemini overview only, behind `overviewLayout: "redesign-v1"`. Other platforms st
 
 ## Changed
 
-Draft PR #206 (`cursor/gemini-overview-redesign-70dd`). Short verdict (32 words, was the 568-word database description), 3 pros and 3 cons, wider column, plan cards, collapsed API pricing / Models / What changed, asterisks from changelog `field` plus optional `updatedAt`, Updates list at the bottom. `facts.verdict` replaces the description on the page and in `/data/v1`. Follow-up: Open stays in the header next to Save; the info strip is three cards, with free-tier chips.
+Draft PR #206 (`cursor/gemini-overview-redesign-70dd`). Short verdict (32 words, was the 568-word database description), 3 pros and 3 cons, wider column, plan cards, collapsed API pricing / Models / What changed, asterisks from changelog `field` plus optional `updatedAt`, Updates list at the bottom. `facts.verdict` replaces the description on the page and in `/data/v1`. Follow-up: Open stays in the header. The free card is a plain-language list. The free-tier fact was re-read on 2026-12-01; Flash-Lite and Gems are no longer what the page says.
 
 ## Open
 

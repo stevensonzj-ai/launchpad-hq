@@ -118,7 +118,7 @@ export function PlatformRedesignOverview({
   const usageLimitsFact = publishedUsageLimits(facts);
   const retired = facts.lifecycle === "discontinued";
   const priceParts = splitStartingPrice(startingPriceLabel(plans));
-  const freeChips = (facts.freeTierChips ?? []).map((chip) => chip.trim()).filter(Boolean);
+  const freeItems = (facts.freeTierItems ?? []).map((item) => item.trim()).filter(Boolean);
   const pros = facts.pros ?? [];
   const cons = facts.cons ?? [];
   const changelog = facts.changelog ?? [];
@@ -183,8 +183,8 @@ export function PlatformRedesignOverview({
 
       {retired ? null : (
         <>
-          <section aria-label="Decide" className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
+          <section aria-label="Decide" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <article className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6 md:col-span-2 lg:row-span-2">
               <div className="mb-4 flex items-center gap-2">
                 <Gift className="h-5 w-5 shrink-0 text-amber-300" aria-hidden />
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
@@ -193,14 +193,12 @@ export function PlatformRedesignOverview({
                   <FactCite fact={facts.freeTier} detail={freeSummary} />
                 </p>
               </div>
-              {freeChips.length > 0 ? (
-                <ul className="flex flex-wrap gap-2">
-                  {freeChips.map((chip) => (
-                    <li
-                      key={chip}
-                      className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm font-medium text-white"
-                    >
-                      {chip}
+              {freeItems.length > 0 ? (
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-3 lg:grid-cols-2">
+                  {freeItems.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-base font-medium leading-relaxed text-white">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>

@@ -161,10 +161,10 @@ export type ToolFacts = {
   pros?: string[];
   cons?: string[];
   /**
-   * Short chips for the redesign free-tier card. Each one only restates the
-   * free-tier fact. The full summary stays on the info icon. 2–3 items.
+   * Plain-language lines for the redesign free-tier card. Each one restates
+   * the free-tier fact. The full summary stays on the info icon. 6–8 items.
    */
-  freeTierChips?: string[];
+  freeTierItems?: string[];
   changelog?: ToolChangelogEntry[];
 };
 

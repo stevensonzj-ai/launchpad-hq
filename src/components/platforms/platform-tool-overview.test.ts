@@ -419,7 +419,10 @@ describe("gemini overview redesign opt-in", () => {
     changelog: [
       { date: "2026-10-26", field: "plans", summary: "Listed the paid rows from the subscriptions page." },
     ],
-    freeTierChips: ["Free plan", "Daily messages"],
+    freeTierItems: [
+      "Works with a Google account. The free plan is $0 a month.",
+      "Create and edit pictures in the chat.",
+    ],
   };
 
   it("keeps the classic frame class for every other fact file", () => {
@@ -453,9 +456,12 @@ describe("gemini overview redesign opt-in", () => {
     assert.ok(html.includes("Best for"));
     assert.ok(html.includes("students"));
     assert.ok(html.includes("line-clamp-2"));
-    assert.ok(html.includes("md:grid-cols-3"));
-    assert.ok(html.includes("Free plan"));
-    assert.ok(html.includes("Daily messages"));
+    assert.ok(html.includes("md:grid-cols-2"));
+    assert.ok(html.includes("lg:grid-cols-3"));
+    assert.ok(html.includes("md:col-span-2"));
+    assert.ok(html.includes("lg:row-span-2"));
+    assert.ok(html.includes("Works with a Google account. The free plan is $0 a month."));
+    assert.ok(html.includes("Create and edit pictures in the chat."));
     assert.ok(html.includes("Limited daily messages on the Free plan."));
     assert.ok(html.includes("Free, from $20"));
     assert.ok(html.includes("per month"));

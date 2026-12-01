@@ -54,8 +54,8 @@ export function flattenFactValues(facts: ToolFacts): { field: string; text: stri
   for (const [index, item] of (facts.cons ?? []).entries()) {
     rows.push({ field: `cons[${index}]`, text: item });
   }
-  for (const [index, item] of (facts.freeTierChips ?? []).entries()) {
-    rows.push({ field: `freeTierChips[${index}]`, text: item });
+  for (const [index, item] of (facts.freeTierItems ?? []).entries()) {
+    rows.push({ field: `freeTierItems[${index}]`, text: item });
   }
   for (const [index, item] of (facts.changelog ?? []).entries()) {
     rows.push({

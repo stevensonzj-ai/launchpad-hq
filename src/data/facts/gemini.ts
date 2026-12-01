@@ -31,21 +31,32 @@ export default {
     "Anything you need fully deleted",
     "Picking an assistant mainly to write code",
   ],
-  // Restates the free-tier summary only: a Google account, image generation, 15 GB storage.
-  freeTierChips: ["Google account", "Image generation", "15 GB storage"],
+  // Beginner lines for the overview card. Each one restates the free-tier fact.
+  // Canvas, Skills, and the Hydrogen label stay in the summary, not this list.
+  freeTierItems: [
+    "Works with a Google account. The free plan is $0 a month.",
+    "Chat for everyday questions, writing, and schoolwork. Gemini picks the model for you.",
+    "Create and edit pictures in the chat.",
+    "Deep Research: Gemini reads many sources and writes you a report.",
+    "Gemini Live: talk with Gemini out loud, then switch back to typing.",
+    "Google Flow: limited access to a studio for cinematic scenes and stories.",
+    "Gemini Notebook helps with research and writing, and you get 15 GB for Gmail, Drive, and Photos.",
+    "Limits depend on how long and complex your request is. They reset every 5 hours, up to a weekly cap.",
+  ],
   freeTier: {
     value: {
       available: true,
       summary:
-        "Free with a Google Account: Gemini app with the Flash-Lite model, image generation and editing, Deep Research, Gemini Live, Canvas and Gems; 15 GB of cloud storage",
+        "Free with a Google Account at $0 a month: Gemini app with automatic model selection, image generation and editing, Deep Research, Gemini Live, Canvas, and Skills; Google Flow with limited access to the AI creative studio for cinematic scenes and stories; Gemini Notebook as a research and writing assistant; 15 GB of cloud storage across Gmail, Drive, and Photos. The plan page labels this card as including Gemini 4 Hydrogen. Usage limits are compute-based: they factor in prompt complexity, the features used, and chat length, refresh every 5 hours until a weekly limit, and can be extended by buying AI credits. The page does not give a daily image-generation number.",
     },
-    note: "US view of the Personal tab, as of 2026-10-26.",
+    note: "US Personal tab, re-read 2026-12-01. Replaces the 2026-11-20 summary, which said Flash-Lite and Gems. Live (talk or type): https://gemini.google/about/. Canvas (documents, slides, or code in a side panel): https://support.google.com/gemini/answer/16047321. Skills (saved custom instructions): https://support.google.com/gemini/answer/17094296. Deep Research, Flow, Notebook, storage, and the 5-hour limit are on this subscriptions page. The Free card says it includes Gemini 4 Hydrogen, and the Plus card also lists Hydrogen access under Everything in Free. The page states no daily image count and does not say the free plan needs no credit card.",
     sourceUrl: GEMINI_SUBSCRIPTIONS_URL,
-    checkedAt: "2026-11-20",
-    gatheredBy: "claude",
+    checkedAt: "2026-12-01",
+    gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-20",
+    verifiedAt: "2026-12-01",
     status: "verified",
+    updatedAt: "2026-12-01",
   },
   plans: {
     value: [
@@ -101,6 +112,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-01",
+      field: "freeTier",
+      summary:
+        "Free-tier list re-read on the subscriptions page. Flash-Lite and Gems are gone. The page now lists automatic model selection, Skills, Notebook, Flow, and a Hydrogen label.",
+    },
     {
       date: "2026-12-01",
       field: "apiPricing",
