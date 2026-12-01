@@ -8,6 +8,12 @@ export type Fact<T> = {
   verifiedBy?: string;
   verifiedAt?: string;
   status: FactStatus;
+  /**
+   * Calendar date (YYYY-MM-DD) this fact's displayed value last changed.
+   * The overview redesign shows an asterisk when this is set. A changelog
+   * entry whose `field` matches the fact does the same.
+   */
+  updatedAt?: string;
   /** Display heading for this field (for example "GPT-6 family"). */
   label?: string;
   /** Source or scope note shown with the fact. */
@@ -65,7 +71,15 @@ export type ToolChangelogEntry = {
   date: string;
   field: string;
   summary: string;
+  /**
+   * Short line for the redesign Updates section. At most 20 words.
+   * When omitted, Updates shows `summary` unchanged.
+   */
+  updatesSummary?: string;
 };
+
+/** Opt-in overview layout. Absent means the classic layout. */
+export type ToolOverviewLayout = "redesign-v1";
 
 /**
  * Catalog status of the product itself. `acquired` and `renamed` products are
@@ -114,6 +128,11 @@ export type ToolStatus = {
 export type ToolFacts = {
   slug: string;
   lifecycle: ToolLifecycle;
+  /**
+   * Opt-in overview layout. Absent means the classic page. `redesign-v1` is
+   * the Gemini trial; other slugs stay on the classic layout.
+   */
+  overviewLayout?: ToolOverviewLayout;
   /** Defaults to `listed`. */
   visibility?: ToolVisibility;
   /** What happened to the product (shutdown, acquisition, rename, pending sale). */
@@ -164,3 +183,35 @@ export const FACT_VALUE_KEYS = [
 export type FactValueKey = (typeof FACT_VALUE_KEYS)[number];
 
 export const PRICE_FACT_KEYS = ["plans", "freeTier", "apiPricing"] as const satisfies readonly FactValueKey[];
+
+/** True only for fact files that opt into the Gemini overview trial. */
+export function usesRedesignV1<T extends { overviewLayout?: ToolOverviewLayout }>(
+  facts: T | undefined,
+): facts is T & { overviewLayout: "redesign-v1" } {
+  return facts?.overviewLayout === "redesign-v1";
+}
+
+/**
+ * The redesign shows an asterisk when a fact sets `updatedAt`, or when a
+ * changelog entry names that fact's field.
+ */
+export function factMarkedUpdated(facts: ToolFacts | undefined, field: string): boolean {
+  if (!facts) return false;
+  const entry = (facts as Record<string, unknown>)[field];
+  if (
+    entry &&
+    typeof entry === "object" &&
+    "updatedAt" in entry &&
+    typeof (entry as { updatedAt?: unknown }).updatedAt === "string" &&
+    (entry as { updatedAt: string }).updatedAt.trim()
+  ) {
+    return true;
+  }
+  return (facts.changelog ?? []).some((row) => row.field === field);
+}
+
+/** Updates section line. A new short summary wins; otherwise the stored summary. */
+export function updatesLine(entry: ToolChangelogEntry): string {
+  const short = entry.updatesSummary?.trim();
+  return short ? short : entry.summary;
+}

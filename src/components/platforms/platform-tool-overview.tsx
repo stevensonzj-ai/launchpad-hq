@@ -11,9 +11,13 @@ import { PlatformStatusNotice } from "@/components/platforms/platform-status-not
 import { PlatformTechnicalDetails } from "@/components/platforms/platform-technical-details";
 import { PlatformUsageLimits } from "@/components/platforms/platform-usage-limits";
 import { PlatformVerdictCard } from "@/components/platforms/platform-verdict-card";
+import {
+  PlatformRedesignOverview,
+} from "@/components/platforms/platform-redesign-overview";
+import type { PlatformOpenCta } from "@/components/platforms/platform-detail-header";
 import type { OverlayPlatform, PlatformFactFields } from "@/data/facts/overlay";
 import { publishedUsageLimits } from "@/data/facts/walk";
-import type { ToolFacts } from "@/data/facts/types";
+import { usesRedesignV1, type ToolFacts } from "@/data/facts/types";
 import {
   applyUsageLimitsToFreePlan,
   collectDisplaySources,
@@ -54,6 +58,10 @@ type PlatformToolOverviewProps = {
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
+  /** Redesign only. Same Open button as the header. */
+  openCta?: PlatformOpenCta;
+  /** Redesign only. Alternatives and Compare, after the plan cards. */
+  afterPlanCards?: ReactNode;
 };
 
 export function PlatformToolOverview({
@@ -62,7 +70,23 @@ export function PlatformToolOverview({
   hasModelFamily,
   modelsSection,
   gettingStartedHref,
+  openCta,
+  afterPlanCards,
 }: PlatformToolOverviewProps) {
+  if (usesRedesignV1(facts)) {
+    return (
+      <PlatformRedesignOverview
+        platform={platform}
+        facts={facts}
+        hasModelFamily={hasModelFamily}
+        modelsSection={modelsSection}
+        gettingStartedHref={gettingStartedHref}
+        openCta={openCta}
+        afterPlanCards={afterPlanCards}
+      />
+    );
+  }
+
   const plans = applyUsageLimitsToFreePlan(
     plansFromFactsOrProse(facts, platform.currentPricing, platform.costTier),
     platform.usageLimits,

@@ -5,6 +5,47 @@ import { PlatformLogo } from "@/components/platforms/platform-logo";
 import { AffiliateDisclosure } from "@/components/sponsors/affiliate-disclosure";
 import type { AffiliateLink } from "@/data/affiliates";
 
+export type PlatformOpenCta = {
+  slug: string;
+  name: string;
+  officialHref?: string;
+  affiliate?: AffiliateLink;
+};
+
+/** Affiliate href wins, same rule as the header button. */
+export function platformCtaHref(cta: PlatformOpenCta): string | undefined {
+  return cta.affiliate?.href ?? cta.officialHref;
+}
+
+/**
+ * The header "Open {name}" control. The redesign strip uses this same
+ * component so affiliate rel, analytics surface, and label cannot drift.
+ */
+export function PlatformOpenLink({
+  slug,
+  name,
+  href,
+  affiliate,
+}: {
+  slug: string;
+  name: string;
+  href: string;
+  affiliate?: AffiliateLink;
+}) {
+  return (
+    <OutboundLink
+      href={href}
+      platform={slug}
+      surface="platform_cta"
+      target="_blank"
+      rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+      className="lp-button"
+    >
+      Open {name} <ExternalLink className="h-4 w-4 shrink-0" />
+    </OutboundLink>
+  );
+}
+
 type PlatformDetailHeaderProps = {
   slug: string;
   name: string;
@@ -23,6 +64,11 @@ type PlatformDetailHeaderProps = {
    * "p" so its <h1> can be the tutorial title instead.
    */
   nameAs?: "h1" | "p";
+  /**
+   * The redesign moves this button into the top strip and hides the header
+   * copy. Defaults to showing it.
+   */
+  showOpenButton?: boolean;
 };
 
 export function PlatformDetailHeader({
@@ -35,6 +81,7 @@ export function PlatformDetailHeader({
   isFavorited,
   isSignedIn,
   nameAs: NameTag = "h1",
+  showOpenButton = true,
 }: PlatformDetailHeaderProps) {
   const ctaHref = affiliate?.href ?? officialHref;
   return (
@@ -54,17 +101,8 @@ export function PlatformDetailHeader({
             isSignedIn={isSignedIn}
             variant="labeled"
           />
-          {ctaHref && (
-            <OutboundLink
-              href={ctaHref}
-              platform={slug}
-              surface="platform_cta"
-              target="_blank"
-              rel={affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-              className="lp-button"
-            >
-              Open {name} <ExternalLink className="h-4 w-4 shrink-0" />
-            </OutboundLink>
+          {showOpenButton && ctaHref && (
+            <PlatformOpenLink slug={slug} name={name} href={ctaHref} affiliate={affiliate} />
           )}
         </div>
       </div>

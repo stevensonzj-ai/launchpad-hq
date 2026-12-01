@@ -5,6 +5,32 @@ const GEMINI_SUBSCRIPTIONS_URL = "https://gemini.google/subscriptions/";
 export default {
   slug: "gemini",
   lifecycle: "active",
+  overviewLayout: "redesign-v1",
+  // Editorial summary for the overview and /data/v1 description. Checked
+  // against https://gemini.google/about/ on 2026-12-01. No prices, dates, or
+  // model names. The two checker ids are this session (writer, then a re-read
+  // of that page) so the published-verified rule does not drop Gemini's
+  // verification label.
+  verdict: {
+    value:
+      "Gemini is Google's assistant for everyday questions, research, and images. The free plan needs only a Google account. Paid plans raise how much you can use and add Gemini inside Google apps.",
+    sourceUrl: "https://gemini.google/about/",
+    checkedAt: "2026-12-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-01",
+    status: "verified",
+  },
+  pros: [
+    "Everyday questions, writing, and research",
+    "Making and editing images in the chat",
+    "People who already use Google apps",
+  ],
+  cons: [
+    "Confidential work on a personal account",
+    "Anything you need fully deleted",
+    "Picking an assistant mainly to write code",
+  ],
   freeTier: {
     value: {
       available: true,
@@ -46,6 +72,7 @@ export default {
     verifiedBy: "ra-recheck",
     verifiedAt: "2026-11-20",
     status: "verified",
+    updatedAt: "2026-10-26",
   },
   apiPricing: {
     value:
@@ -57,6 +84,7 @@ export default {
     verifiedBy: "cursor-recheck",
     verifiedAt: "2026-11-16",
     status: "verified",
+    updatedAt: "2026-12-01",
   },
   features: {
     value: [

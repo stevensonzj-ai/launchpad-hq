@@ -7,12 +7,14 @@ import { PlatformCard } from "@/components/platforms/platform-card";
 import { PlatformDetailHeader } from "@/components/platforms/platform-detail-header";
 import { PlatformDetailTabs } from "@/components/platforms/platform-detail-tabs";
 import { PlatformModelsSection } from "@/components/models/platform-models-section";
+import { platformPageFrameClass } from "@/components/platforms/platform-page-frame";
 import { PlatformToolOverview } from "@/components/platforms/platform-tool-overview";
 import { getOrCreateDbUser } from "@/lib/auth-db";
 import { getModelFamilyForPlatform } from "@/data/models";
 import { getToolFacts, overlayPlatformWithFacts } from "@/data/facts";
+import { usesRedesignV1 } from "@/data/facts/types";
 import { getStaticTutorialForPlatform, tutorialGuidePath } from "@/data/tutorials";
-import { staticTutorialCount } from "@/lib/platform-display";
+import { resolvePlatformTab, staticTutorialCount } from "@/lib/platform-display";
 import { buildPlatformMetadata, NOT_FOUND_METADATA } from "@/lib/seo-metadata";
 import { getAffiliateLink } from "@/data/affiliates";
 import { buildPlatformStructuredData, officialSiteHref } from "@/lib/seo-jsonld";
@@ -116,11 +118,42 @@ export default async function PlatformPage({
   });
   const displayName = view.name ?? platform.name;
   const officialHref = officialSiteHref(view.website);
+  const affiliate = getAffiliateLink(platform.slug);
+  const redesign = usesRedesignV1(facts);
+  const onOverview = resolvePlatformTab(tab) === "overview";
+  const compareItems = compareLinksForSlug(platform.slug);
+  const alternativeCards =
+    alternatives.length > 0 ? (
+      <section className="mt-10">
+        <h2 className="mb-4 text-xl font-semibold text-white">Alternatives</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {alternatives.map((p) => (
+            <PlatformCard
+              key={p.id}
+              facts={getToolFacts(p.slug)}
+              logoUrl={p.logoUrl}
+              slug={p.slug}
+              name={p.name}
+              company={p.company}
+              primaryUse={p.primaryUse}
+              costTier={p.costTier}
+              difficultyLevel={p.difficultyLevel}
+              category={p.category}
+              freeTierFeatures={overlayPlatformWithFacts(p, getToolFacts(p.slug)).freeTierFeatures}
+              hasMobileApp={p.hasMobileApp}
+              mobileWebFriendly={p.mobileWebFriendly}
+              isFavorited={favoriteIds.has(p.id)}
+              isSignedIn={isSignedIn}
+            />
+          ))}
+        </div>
+      </section>
+    ) : null;
   // Same values as /data/v1/tools/{slug}.json, so JSON-LD prices match the feed.
   const feedCore = publicToolCore(platform, facts);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+    <div className={platformPageFrameClass(facts)}>
       <JsonLd
         data={buildPlatformStructuredData({
           name: displayName,
@@ -152,6 +185,7 @@ export default async function PlatformPage({
         affiliate={getAffiliateLink(platform.slug)}
         isFavorited={isFavorited}
         isSignedIn={isSignedIn}
+        showOpenButton={!(redesign && onOverview)}
       />
 
       <PlatformDetailTabs
@@ -191,36 +225,22 @@ export default async function PlatformPage({
           facts={facts}
           hasModelFamily={Boolean(modelFamily)}
           modelsSection={modelFamily ? <PlatformModelsSection family={modelFamily} /> : null}
+          openCta={
+            redesign
+              ? { slug: platform.slug, name: displayName, officialHref, affiliate }
+              : undefined
+          }
+          afterPlanCards={
+            redesign ? (
+              <>
+                {alternativeCards}
+                <CatalogLinkList title="Compare" items={compareItems} />
+              </>
+            ) : undefined
+          }
         />
 
-      {alternatives.length > 0 && (
-        <section className="mt-10">
-          <h2 className="mb-4 text-xl font-semibold text-white">Alternatives</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {alternatives.map((p) => (
-              <PlatformCard
-                key={p.id}
-                facts={getToolFacts(p.slug)}
-                logoUrl={p.logoUrl}
-                slug={p.slug}
-                name={p.name}
-                company={p.company}
-                primaryUse={p.primaryUse}
-                costTier={p.costTier}
-                difficultyLevel={p.difficultyLevel}
-                category={p.category}
-                freeTierFeatures={
-                  overlayPlatformWithFacts(p, getToolFacts(p.slug)).freeTierFeatures
-                }
-                hasMobileApp={p.hasMobileApp}
-                mobileWebFriendly={p.mobileWebFriendly}
-                isFavorited={favoriteIds.has(p.id)}
-                isSignedIn={isSignedIn}
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      {redesign ? null : alternativeCards}
 
       {complementary.length > 0 && (
         <section className="mt-10">
@@ -251,7 +271,7 @@ export default async function PlatformPage({
         </section>
       )}
       </PlatformDetailTabs>
-      <CatalogLinkList title="Compare" items={compareLinksForSlug(platform.slug)} />
+      {redesign && onOverview ? null : <CatalogLinkList title="Compare" items={compareItems} />}
       <GroupedCatalogLinks items={catalogLinks} />
     </div>
   );
