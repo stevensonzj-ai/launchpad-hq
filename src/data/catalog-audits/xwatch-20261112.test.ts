@@ -59,17 +59,18 @@ describe("xwatch 2026-11-12 fact overlays", () => {
     assert.equal(prior?.apiPriceInput.verified, false);
   });
 
-  it("records Gemini 4 Carbon's introductory price through 2026-11-30", () => {
+  it("records Gemini 4 Carbon's regular price from 2026-12-01", () => {
     const api = getToolFacts("gemini")!.apiPricing!;
-    assert.match(api.value, /\$4 input and \$20 output regular/);
-    assert.match(api.value, /introductory \$2 input and \$10 output through 2026-11-30/);
-    assert.match(api.note ?? "", /through 2026-11-30/);
+    assert.match(api.value, /regular price \$4 input and \$20 output from 2026-12-01/);
+    assert.match(api.value, /introductory \$2 input and \$10 output ended 2026-11-30/);
+    assert.match(api.note ?? "", /ended 2026-11-30/);
     assert.match(api.sourceUrl, /\/pricing$/);
     const carbon = googleGemini.versions.find((v) => v.id === "gemini-4-carbon");
-    assert.equal(carbon?.apiPriceInput.usdPerMillion, 2);
-    assert.equal(carbon?.apiPriceOutput.usdPerMillion, 10);
-    assert.match(carbon?.apiPriceInput.note ?? "", /2026-11-30/);
-    assert.match(carbon?.apiPriceInput.note ?? "", /\$4 per 1M input tokens regular/);
+    assert.equal(carbon?.apiPriceInput.usdPerMillion, 4);
+    assert.equal(carbon?.apiPriceOutput.usdPerMillion, 20);
+    assert.match(carbon?.apiPriceInput.note ?? "", /ended 2026-11-30/);
+    assert.match(carbon?.apiPriceInput.note ?? "", /Regular price \$4 per 1M input tokens from 2026-12-01/);
+    assert.match(carbon?.apiPriceInput.note ?? "", /public access only/);
     assert.doesNotMatch(carbon?.consumerAccess.summary ?? "", /generally available/i);
   });
 

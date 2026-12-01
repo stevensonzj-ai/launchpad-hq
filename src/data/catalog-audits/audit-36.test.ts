@@ -62,8 +62,8 @@ describe("catalog audit 36 fact overlays", () => {
   it("prices Gemini 4 Hydrogen from the API pricing page and keeps Carbon's intro date", () => {
     const api = getToolFacts("gemini")!.apiPricing!;
     assert.equal(api.checkedAt, CHECKED_AT);
-    assert.match(api.value, /\$4 input and \$20 output regular/);
-    assert.match(api.value, /introductory \$2 input and \$10 output through 2026-11-30/);
+    assert.match(api.value, /regular price \$4 input and \$20 output from 2026-12-01/);
+    assert.match(api.value, /introductory \$2 input and \$10 output ended 2026-11-30/);
     assert.match(api.value, /Gemini 4 Hydrogen/);
     assert.match(api.value, /\$1\.50 input and \$7\.50 output/);
     assert.match(api.value, /\$0\.075 per 1M tokens/);
@@ -76,8 +76,10 @@ describe("catalog audit 36 fact overlays", () => {
     assert.equal(hydrogen?.apiPriceInput.verified, true);
     assert.match(hydrogen?.consumerAccess.summary ?? "", /Google AI Pro and Ultra subscribers in Google Antigravity/);
     const argon = googleGemini.versions.find((version) => version.id === "gemini-4-argon");
-    assert.equal(argon?.apiPriceInput.usdPerMillion, 2);
-    assert.match(argon?.apiPriceInput.note ?? "", /\$4\.00 per 1M from 1 Dec 2026/);
+    assert.equal(argon?.apiPriceInput.usdPerMillion, 4);
+    assert.equal(argon?.apiPriceOutput.usdPerMillion, 20);
+    assert.match(argon?.apiPriceInput.note ?? "", /Regular price \$4\.00 per 1M input tokens from 2026-12-01/);
+    assert.match(argon?.apiPriceInput.note ?? "", /introductory \$2\.00 ended 2026-11-30/);
   });
 
   it("records Qwen4-Max prices and keeps the preview end date", () => {
