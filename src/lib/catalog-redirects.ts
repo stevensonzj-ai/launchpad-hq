@@ -43,6 +43,10 @@ export const PLATFORM_REDIRECTS: Readonly<Record<string, string>> = {
   // salesforce.com/einstein now redirects to its AI page.
   "shopify-magic-sidekick": "shopify-sidekick",
   "salesforce-einstein": "salesforce-agentforce",
+  // Precautionary slug, Amazon Ergo (2026-12-01). There is no `ergo` row.
+  // ErgoAI (joinergo.com) is a different product, so /platform/ergo should
+  // not be a second catalog name for Amazon Ergo.
+  ergo: "amazon-ergo",
 };
 
 export const RETIRED_GUIDE_SLUGS: readonly string[] = [

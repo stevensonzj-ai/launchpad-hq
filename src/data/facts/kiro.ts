@@ -26,7 +26,24 @@ export default {
     verifiedAt: "2026-11-20",
     status: "verified",
   },
+  features: {
+    value: [
+      "The Amazon Bedrock coding-tools guide lists Kiro as a coding tool that can call Amazon Ergo-1.0 (checked 2026-12-01). This file does not say how Kiro credits or Auto multipliers apply to Ergo.",
+    ],
+    sourceUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html",
+    checkedAt: "2026-12-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-01",
+    status: "verified",
+  },
   changelog: [
+    {
+      date: "2026-12-01",
+      field: "features",
+      summary: "Bedrock's coding-tools guide lists Kiro as a way to call Amazon Ergo-1.0. Kiro credit rules for Ergo were not on that page.",
+      updatesSummary: "Kiro is listed as a coding tool for Amazon Ergo-1.0.",
+    },
     { date: "2026-10-30", field: "plans", summary: "Source-verification batch (audit 25): plans read on https://kiro.dev/pricing and price facts added with source and date." },
   ],
 } satisfies ToolFacts;
