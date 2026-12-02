@@ -78,6 +78,31 @@ export default {
     verifiedAt: "2026-11-20",
     status: "verified"
   },
+  models: {
+    value: [
+      "Amazon Ergo-1.0 (foundation model ID amazon.ergo-1.0; inference profiles global.amazon.ergo-1.0 and us.amazon.ergo-1.0). Text in, text out. The model card says in-region inference is not supported."
+    ],
+    note: "Added 2026-12-01 from the Ergo model card. This does not re-check the rest of the Bedrock model list.",
+    sourceUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    checkedAt: "2026-12-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-01",
+    status: "verified"
+  },
+  features: {
+    value: [
+      "Amazon Ergo-1.0 is on Bedrock as of 2026-12-01. The Ergo pricing page lists Global cross-region inference at $1.00 input, $3.00 output, $0.03 cache read, and $1.25 cache write (30-minute TTL) per 1M tokens, and US cross-region inference at $1.10, $3.30, $0.033, and $1.375. For this model, Standard, Flex, and Batch are the same rate. That does not change the service-wide Flex discount already recorded on the On-Demand plan."
+    ],
+    note: "Ergo-specific rates from the Ergo pricing page and the Ergo model card. The general Bedrock pricing page was not re-read on 2026-12-01. Do not apply the On-Demand Flex 50% discount to Amazon Ergo-1.0.",
+    sourceUrl: "https://aws.amazon.com/products/ergo/pricing/",
+    sourceKind: "plans-page",
+    checkedAt: "2026-12-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-01",
+    status: "verified"
+  },
   privacy: {
     value: {
       policyUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
@@ -91,6 +116,12 @@ export default {
     status: "verified"
   },
   changelog: [
+    {
+      date: "2026-12-01",
+      field: "features",
+      summary: "Amazon Ergo-1.0 added, with Global and US token rates from the Ergo pricing page. For Ergo, Flex and Batch match Standard.",
+      updatesSummary: "Amazon Ergo-1.0 rates added. Flex matches Standard for Ergo."
+    },
     {
       date: "2026-10-29",
       field: "freeTier",

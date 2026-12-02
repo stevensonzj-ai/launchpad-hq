@@ -60,6 +60,14 @@
     "source": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-iphone-114-smile.png"
   },
   {
+    "slug": "amazon-ergo",
+    "name": "Amazon Ergo",
+    "file": "amazon-ergo.png",
+    "website": "https://aws.amazon.com/products/ergo/",
+    "source": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-iphone-114-smile.png",
+    "note": "Apple-touch icon linked from the Amazon Ergo product page, fetched 2026-12-01. It is the AWS smile, the same mark already used for Amazon Bedrock and Amazon Q Developer. No Ergo-specific wordmark was on the product page, the model card, or the announcement."
+  },
+  {
     "slug": "amazon-q-developer",
     "name": "Amazon Q Developer",
     "file": "amazon-q-developer.png",

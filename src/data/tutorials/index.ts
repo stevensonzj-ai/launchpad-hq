@@ -206,6 +206,8 @@ import { antigravityCliTutorial } from "./antigravity-cli-getting-started";
 // New guides, 2026-11-26
 import { magi2Tutorial } from "./magi-2-getting-started";
 import { minimaxTutorial } from "./minimax-getting-started";
+// Amazon Ergo catalog row, 2026-12-01
+import { amazonErgoTutorial } from "./amazon-ergo-getting-started";
 
 const byPlatformSlug: Record<string, PlatformTutorialData> = {
   [openrouterTutorial.platformSlug]: openrouterTutorial,
@@ -410,6 +412,7 @@ const byPlatformSlug: Record<string, PlatformTutorialData> = {
   [antigravityCliTutorial.platformSlug]: antigravityCliTutorial,
   [magi2Tutorial.platformSlug]: magi2Tutorial,
   [minimaxTutorial.platformSlug]: minimaxTutorial,
+  [amazonErgoTutorial.platformSlug]: amazonErgoTutorial,
 };
 
 export function getStaticTutorialForPlatform(platformSlug: string): PlatformTutorialData | undefined {
