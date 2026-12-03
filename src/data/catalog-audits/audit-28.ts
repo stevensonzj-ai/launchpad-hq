@@ -5,8 +5,10 @@
  * (the audit-27 value where audit 27 changed it), so a re-run reports 0
  * changes. Never creates or deletes rows.
  *
- * Outcomes (7): verified 2, corrected 2, hidden 3 (naver-hyperclova-x-cue and
- * genspark hidden in this audit with 301s and their guides retired; clarifai
+ * Outcomes (7): verified 2, corrected 2, hidden 3 (naver-hyperclova-x-cue
+ * hidden in this audit with a 301 and its guide retired; genspark was hidden
+ * here the same day and unhidden 2026-12-03, because the Router pages are
+ * public while consumer pricing still requires sign-in; clarifai
  * was already hidden). Poe was also hidden here and unhidden the same day
  * (audit 29, Zach), so it is no longer listed. Hiding is a fact-file `visibility: "hidden"`
  * plus HIDDEN_PAGE_REDIRECTS, not a database write. Rows with nothing to write
@@ -78,10 +80,13 @@ export const AUDIT_28_NO_CHANGE: { slug: string; outcome: Audit28Outcome; source
   { slug: "clarifai", outcome: "hidden", source: "https://www.clarifai.com/pricing" },
 ];
 
-/** Where each newly hidden page 301s (single hop to a listed page). */
+/**
+ * Where each page this audit hid still 301s (single hop to a listed page).
+ * genspark left this map on 2026-12-03. The 2026-11-01 outcome stays in
+ * AUDIT_28_NO_CHANGE.
+ */
 export const AUDIT_28_HIDDEN: Record<string, string> = {
   "naver-hyperclova-x-cue": "/platform/perplexity-ai",
-  genspark: "/platform/manus",
 };
 
 export type Audit28Row = Partial<Record<Audit28Field, string | null>>;

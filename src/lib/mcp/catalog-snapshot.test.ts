@@ -127,7 +127,16 @@ describe("catalog snapshot", () => {
       const row = bySlug.get(moved ?? (o.slug as string));
       if (!row) {
         // Audit 28 (2026-11-01) hid genspark and audit 30 hid hedra; they left the snapshot rows.
-        if (o.slug as string in AUDIT_28_HIDDEN || o.slug as string in AUDIT_30_HIDDEN) continue;
+        // Genspark was unhidden in facts on 2026-12-03. catalog-snapshot.json is
+        // not regenerated here, so the observed genspark tool is still absent
+        // from snap.rows.
+        if (
+          o.slug as string in AUDIT_28_HIDDEN ||
+          o.slug as string in AUDIT_30_HIDDEN ||
+          o.slug === "genspark"
+        ) {
+          continue;
+        }
         diffs.push(`${o.slug}: missing`);
         continue;
       }

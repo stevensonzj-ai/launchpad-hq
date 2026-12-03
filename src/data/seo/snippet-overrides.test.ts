@@ -47,11 +47,11 @@ describe("snippet overrides", () => {
 
     const untouched = buildTutorialMetadata({
       platformSlug: "cursor",
-      name: "Cursor",
+      name: "Grok Build (Cursor)",
       tagline: "An AI-first code editor.",
-      lastReviewedAt: "2026-10-29",
+      lastReviewedAt: "2026-12-03",
     });
-    assert.equal(untouched.title, composeTutorialTitle("Cursor"));
+    assert.equal(untouched.title, composeTutorialTitle("Grok Build (Cursor)"));
   });
 
   it("only overrides pages that have a registered guide or a fact file", () => {

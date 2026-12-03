@@ -450,16 +450,16 @@ export const WORKFLOWS: WorkflowTemplate[] = [
         tagline: "Ship fast",
         tools: [
           {
-            name: "Cursor",
+            name: "Grok Build (Cursor)",
             slug: "cursor",
             rationale:
-              "Agentic edits inside your repo. Optimal when you want AI to reason across files like an IDE teammate.",
+              "Agentic edits inside your repo. This is the desktop editor formerly called Cursor. Optimal when you want AI to reason across files like an IDE teammate.",
           },
           {
             name: "GitHub Copilot",
             slug: "github-copilot",
             rationale:
-              "Inline completions and chat in VS Code–style workflows. Best paired with Cursor for speed and safety.",
+              "Inline completions and chat in VS Code–style workflows. Best paired with Grok Build (Cursor) for speed and safety.",
           },
         ],
         note: "IDE-native agents plus inline completion; keep human review.",

@@ -53,7 +53,7 @@ describe("catalog audit 28: rows audit 27 left open", () => {
     assert.match(mem.usageLimits ?? "", /Free 3 hours, Plus 10 hours/);
   });
 
-  it("hides naver and genspark with single-hop 301s to listed pages and keeps their facts", () => {
+  it("hides naver with a single-hop 301 and keeps genspark listed", () => {
     const moves = catalogRedirects();
     for (const [slug, to] of Object.entries(AUDIT_28_HIDDEN)) {
       assert.equal(isHiddenPlatform(slug), true, slug);
@@ -77,6 +77,11 @@ describe("catalog audit 28: rows audit 27 left open", () => {
       assert.equal(getStaticTutorialForPlatform(slug), undefined, slug);
       assert.match(read(`src/data/tutorials/retired/${slug}-getting-started.ts`), new RegExp(`platformSlug: "${slug}"`));
     }
+    assert.equal(isHiddenPlatform("genspark"), false);
+    assert.equal(getToolFacts("genspark")?.visibility, undefined);
+    assert.equal("genspark" in HIDDEN_PAGE_REDIRECTS, false);
+    assert.equal(getStaticTutorialForPlatform("genspark"), undefined);
+    assert.ok(snapshot.hidden_rows.includes("genspark"));
   });
 
   it("naver is discontinued with a dated what-happened notice; genspark stays active", () => {

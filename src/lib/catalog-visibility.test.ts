@@ -8,11 +8,12 @@ import { buildPlatformMetadata, buildTutorialMetadata } from "@/lib/seo-metadata
 
 describe("catalog visibility", () => {
   it("hides the dead-and-obscure pages and the duplicate rows", () => {
-    for (const slug of ["relay-app", "kakao-brain-karlo", "play-ht", "canva-magic-studio", "adobe-sensei-firefly-in-cc", "clarifai", "sora-2", "naver-hyperclova-x-cue", "genspark"]) {
+    for (const slug of ["relay-app", "kakao-brain-karlo", "play-ht", "canva-magic-studio", "adobe-sensei-firefly-in-cc", "clarifai", "sora-2", "naver-hyperclova-x-cue"]) {
       assert.equal(isHiddenPlatform(slug), true, slug);
     }
     // beatoven-ai stays listed. play-ht was hidden by audit 34 (2026-11-06).
-    for (const slug of ["beatoven-ai"]) {
+    // genspark was unhidden 2026-12-03.
+    for (const slug of ["beatoven-ai", "genspark"]) {
       assert.equal(isHiddenPlatform(slug), false, slug);
     }
     assert.deepEqual(listedPlatformWhere(), { slug: { notIn: hiddenPlatformSlugs() } });

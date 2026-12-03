@@ -1,18 +1,15 @@
 import type { ToolFacts } from "./types";
 
 /**
- * Genspark: hidden, catalog audit 28 (2026-11-01). Lifecycle stays "active":
- * nothing says the product is gone. genspark.ai/pricing redirected to a login
- * page, so no plan or free-tier fact could be verified after a real attempt
- * (the audit 27 re-check had the same result). Reversible: delete
- * `visibility`, remove "genspark" from HIDDEN_PAGE_REDIRECTS and restore the
- * guide from src/data/tutorials/retired/ once the plans can be read. No
- * database change hides it.
+ * Genspark: hidden in catalog audit 28 (2026-11-01) because
+ * genspark.ai/pricing redirected to a login page. Unhidden 2026-12-03.
+ * The pricing page still showed a sign-in form that day, so consumer plan
+ * prices stay omitted. The Router facts below are from the public Router
+ * pages only. No database flag hides this row.
  */
 export default {
   slug: "genspark",
   lifecycle: "active",
-  visibility: "hidden",
   company: {
     value: "Genspark Inc.",
     note: 'Browser-verified 2026-10-14: "© 2026 Genspark Inc." Pricing page requires sign-in, so prices and free tier are omitted.',
@@ -51,7 +48,25 @@ export default {
     verifiedAt: "2026-10-14",
     status: "verified",
   },
+  apiPricing: {
+    value:
+      "Genspark Router is one API key. Text uses an OpenAI-compatible endpoint. Image, video, audio, and 3D use a queue API. Charges come from a separate prepaid API wallet. Membership credits cannot pay for API calls. The Router homepage says OpenAI, Anthropic, and Google models, and most media models, are Enterprise-only, and that other organizations get open models only. Until Feb 28, 2027, 11:59 PM PT, the same page says every API call on every model is billed at 50% off list price on each organization's first 1,000,000 credits of list-price usage ($2,000 at list).",
+    note: "Read 2026-12-03 on https://www.gensparkrouter.ai/ and https://www.genspark.ai/helpcenter/genspark-router. Both pages say the wallet is separate from membership credits. The homepage states the Feb 28, 2027 promo. The help center page does not. It says charges are at list price and that promotions in other Genspark products do not apply. Neither page says 100+ models. https://www.genspark.ai/pricing still showed a sign-in page, so consumer plan prices stay omitted. The help center describes Enterprise-only models as three providers on Explore plus most media models, and it does not name OpenAI, Anthropic, and Google in the text fetched that day.",
+    sourceUrl: "https://www.gensparkrouter.ai/",
+    sourceKind: "product-page",
+    checkedAt: "2026-12-03",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-03",
+    status: "verified",
+  },
   changelog: [
+    {
+      date: "2026-12-03",
+      field: "visibility",
+      summary:
+        "Unhidden. Router pages are public. Consumer pricing at genspark.ai/pricing still required sign-in, so those plan prices stay omitted. The guide stays retired.",
+    },
     {
       date: "2026-11-01",
       field: "visibility",

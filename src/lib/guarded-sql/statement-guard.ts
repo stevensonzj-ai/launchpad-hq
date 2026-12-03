@@ -45,6 +45,7 @@ export const ALLOWED_FUNCTIONS = new Set([
   "array_append",
   "array_cat",
   "array_remove",
+  "array_replace",
   "btrim",
   "coalesce",
   "concat",

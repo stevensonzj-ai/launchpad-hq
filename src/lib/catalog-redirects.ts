@@ -77,12 +77,12 @@ export const HIDDEN_PAGE_REDIRECTS: Readonly<Record<string, string>> = {
   // Audit 28 (2026-11-01). Each 301 goes to a listed page of the same kind:
   // - naver-hyperclova-x-cue: Naver's Cue: page says Cue: and CLOVA X ended
   //   service on April 9, 2026 (an AI-search assistant, so Perplexity).
-  // - genspark: genspark.ai/pricing redirects to a login page, so no plan can
-  //   be verified (an AI agent workspace, so Manus). Lifecycle stays active.
-  // Their guides moved to src/data/tutorials/retired/ so none chains.
-  // (poe was hidden here by audit 28 and unhidden 2026-11-01.)
+  // genspark was hidden here on 2026-11-01 and unhidden 2026-12-03. The
+  // consumer pricing page still required sign-in. The Router pages are
+  // public, so the row is listed again. Its guide stays in
+  // src/data/tutorials/retired/. (poe was hidden here by audit 28 and
+  // unhidden 2026-11-01.)
   "naver-hyperclova-x-cue": "/platform/perplexity-ai",
-  genspark: "/platform/manus",
   // Audit 30 (2026-11-01): hedra is hidden at the vendor's request. The 301 goes
   // to its category page (there is no avatar category). The guide moved to
   // src/data/tutorials/retired/ so /platform/hedra/guide does not chain.

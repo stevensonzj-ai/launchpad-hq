@@ -84,7 +84,9 @@ describe("catalog xwatch 2026-12-03 fact overlays", () => {
   it("moves Cursor's plan source to grok.com/pricing and lists Teams seats", () => {
     const facts = getToolFacts("cursor");
     assert.ok(facts);
-    assert.equal(facts.displayName, undefined);
+    assert.equal(facts.displayName?.value, "Grok Build (Cursor)");
+    assert.equal(facts.lifecycle, "renamed");
+    assert.equal(facts.status?.value.formerName, "Cursor");
     assert.equal(facts.company, undefined);
     assert.equal(facts.overviewLayout, undefined);
     const plans = facts.plans!;

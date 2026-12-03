@@ -70,6 +70,10 @@ export const NAME_ALIASES: Readonly<Record<string, string | readonly string[]>> 
   canva: "canva-ai-magic-studio",
   perplexity: "perplexity-ai",
   comet: "perplexity-comet",
+  // Grok's news post dated 2026-11-30: the desktop app formerly Cursor is Grok Build.
+  // The visible name is "Grok Build (Cursor)". "Cursor" and "Cursor AI" already
+  // match the slug. "Grok Build" matches once parentheses are stripped.
+  anysphere: "cursor",
 };
 
 /** Optimal-string-alignment Damerau-Levenshtein (adjacent swaps count 1). */

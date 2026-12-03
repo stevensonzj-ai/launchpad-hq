@@ -25,6 +25,7 @@ export type RefField = (typeof REF_FIELDS)[number];
  * from the same fact-file displayName the audit-3 rename writes.
  */
 export const AUDIT_3_OLD_NAMES: ReadonlyArray<{ oldName: string; slug: string }> = [
+  { oldName: "Cursor", slug: "cursor" },
   { oldName: "Windsurf", slug: "windsurf" },
   { oldName: "Unriddle", slug: "unriddle" },
   { oldName: "NotebookLM", slug: "notebooklm" },
