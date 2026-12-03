@@ -48,7 +48,7 @@ describe("catalog xwatch 2026-12-03 guarded SQL", () => {
     for (const statement of statements) {
       const marker = /NOT LIKE \$xw\$%(.*?)%\$xw\$/.exec(statement);
       assert.ok(marker?.[1], statement.slice(0, 120));
-      const setPart = statement.split(/\bWHERE\b/i)[0] ?? "";
+      const setPart = statement.split(/\bWHERE\s+slug\b/i)[0] ?? "";
       assert.equal(setPart.includes(marker[1]), true, marker[1]);
       const [emptyNote, appendNote] = noteBodies(statement);
       assert.equal(appendNote, ` ${emptyNote}`);
