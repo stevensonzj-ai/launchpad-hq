@@ -27,7 +27,7 @@ export default {
         "If you already pay for Tabnine, contact Tabnine or Tricentis support about your plan. If you're choosing a coding assistant now, pick one that is still sold on its own.",
       alternatives: [
         { slug: "github-copilot", name: "GitHub Copilot" },
-        { slug: "cursor", name: "Cursor" },
+        { slug: "cursor", name: "Grok Build (Cursor)" },
         { slug: "amazon-q-developer", name: "Amazon Q Developer" },
       ],
       additionalSources: ["https://www.tabnine.com/blog/a-new-chapter-for-tabnine/"],

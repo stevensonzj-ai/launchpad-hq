@@ -122,6 +122,9 @@ import geminiDecisionsApiFacts from "./gemini-decisions-api";
 import magi2Facts from "./magi-2";
 // Amazon Ergo catalog row, 2026-12-01.
 import amazonErgoFacts from "./amazon-ergo";
+import stepfunFacts from "./stepfun";
+import zAiFacts from "./z-ai";
+import fishAudioFacts from "./fish-audio";
 // Stale facts batch 1, 2026-10-29 (catalog audit 17).
 import ai21LabsJambaFacts from "./ai21-labs-jamba";
 import connectedPapersFacts from "./connected-papers";
@@ -370,6 +373,10 @@ export const REGISTERED_TOOL_FACTS: Record<string, ToolFacts> = {
   [magi2Facts.slug]: magi2Facts,
   // Amazon Ergo catalog row, 2026-12-01.
   [amazonErgoFacts.slug]: amazonErgoFacts,
+  // Catalog rows 2026-12-03: StepFun, Z.ai, Fish Audio.
+  [stepfunFacts.slug]: stepfunFacts,
+  [zAiFacts.slug]: zAiFacts,
+  [fishAudioFacts.slug]: fishAudioFacts,
   // Stale facts batch 1, 2026-10-29 (catalog audit 17).
   [ai21LabsJambaFacts.slug]: ai21LabsJambaFacts,
   [connectedPapersFacts.slug]: connectedPapersFacts,

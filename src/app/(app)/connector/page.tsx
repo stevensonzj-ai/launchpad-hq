@@ -197,8 +197,9 @@ export default function ConnectorPage() {
             </div>
           ))}
 
-          <h3 className="mt-6 font-semibold text-gray-200">Cursor</h3>
+          <h3 className="mt-6 font-semibold text-gray-200">Grok Build (Cursor)</h3>
           <p className="mt-2 text-sm text-gray-400">
+            This is the desktop editor formerly called Cursor. The config file name is unchanged.
             Add this to <code className="text-xs text-gray-300">~/.cursor/mcp.json</code> (all
             projects) or <code className="text-xs text-gray-300">.cursor/mcp.json</code> (one
             project):
@@ -208,7 +209,7 @@ export default function ConnectorPage() {
           </pre>
           <p className="mt-2 text-sm text-gray-400">
             <a href="https://cursor.com/docs/context/mcp" className="text-orange-400 hover:underline">
-              Cursor&apos;s MCP guide
+              Grok Build (Cursor) MCP guide
             </a>
           </p>
         </li>

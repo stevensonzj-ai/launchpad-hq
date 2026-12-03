@@ -3,19 +3,19 @@ import type { PlatformTutorialData } from "./types";
 export const cursorTutorial: PlatformTutorialData = {
   slug: "cursor-getting-started",
   platformSlug: "cursor",
-  title: "Getting Started with Cursor",
+  title: "Getting Started with Grok Build (Cursor)",
   tagline:
-    "An AI-first code editor that understands your whole project and edits across files as you describe what you want.",
+    "The desktop code editor formerly called Cursor. It understands your whole project and edits across files as you describe what you want.",
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-10-29",
+  lastReviewedAt: "2026-12-03",
   changelogUrl: "https://cursor.com/changelog",
   accessTier: "FREE",
 
   howItWorks:
-    "You install Cursor as a desktop app, open a project, and work as you would in VS Code. Alongside the editor you can chat with the codebase, accept suggestions as you type, or describe a change and let the agent edit the files for you — then read what it changed and accept or reject it.",
+    "You install Grok Build (Cursor) as a desktop app, open a project, and work as you would in VS Code. Alongside the editor you can chat with the codebase, accept suggestions as you type, or describe a change and let the agent edit the files for you — then read what it changed and accept or reject it.",
 
   whatItIs: [
-    "Cursor is a **code editor built around AI** — it's a fork of VS Code, so it looks and works like the editor many developers already know, with AI woven through it. Beyond autocomplete, you can describe a change in plain English and its agent edits across multiple files, and it can reason about your **whole codebase**, not just the file you're in. It's aimed at people who write code regularly; a total beginner can use it, but it assumes you're working in a real project.",
+    "**Grok Build (Cursor)** is a **code editor built around AI**. Grok's news post dated 2026-11-30 says Cursor was renamed Grok Build that day (`grok.com/news/cursor-is-now-grok-build`). It is a fork of VS Code, so it looks and works like the editor many developers already know, with AI woven through it. Beyond autocomplete, you can describe a change in plain English and its agent edits across multiple files, and it can reason about your **whole codebase**, not just the file you're in. It's aimed at people who write code regularly; a total beginner can use it, but it assumes you're working in a real project.",
   ],
 
   beforeYouStart: [

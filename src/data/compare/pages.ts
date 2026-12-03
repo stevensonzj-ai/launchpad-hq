@@ -271,32 +271,32 @@ export const COMPARE_PAGES: readonly ComparePage[] = [
   {
     kind: "head-to-head",
     slug: "cursor-vs-github-copilot",
-    title: "Cursor vs GitHub Copilot: which AI coding assistant for a beginner?",
+    title: "Grok Build (Cursor) vs GitHub Copilot: which AI coding assistant?",
     description:
-      "Cursor and GitHub Copilot side by side for new coders: free plans, limits and current pricing pulled from our catalog and dated, plus who should pick which.",
+      "Grok Build (Cursor) and GitHub Copilot side by side for new coders: free plans, limits and current pricing pulled from our catalog and dated, plus who should pick which.",
     a: "cursor",
     b: "github-copilot",
     intro: [
       "To be upfront: both of these are for people ready to work in a code editor. If you want an app without touching code, an app builder that works from a chat, like Bolt.new or Lovable, is a gentler first step.",
-      "Cursor is a code editor with AI built in. GitHub Copilot is an assistant that plugs into editors you may already use, such as VS Code or JetBrains IDEs.",
+      "Grok Build (Cursor) is a code editor with AI built in. Grok's news post says this app was renamed from Cursor. GitHub Copilot is an assistant that plugs into editors you may already use, such as VS Code or JetBrains IDEs.",
     ],
     picks: [
-      { slug: "cursor", text: "Pick this if you are happy to switch to a new editor in exchange for AI agents that can change several files at once." },
+      { slug: "cursor", text: "Pick Grok Build (Cursor) if you are happy to switch to a new editor in exchange for AI agents that can change several files at once." },
       { slug: "github-copilot", text: "Pick this if you already use VS Code or another supported editor and want to add AI without changing tools." },
     ],
     hitFirst: [
-      "Both free plans are limited. Copilot Free caps completions and chat and agent use each month, and Cursor's usage pool refreshes weekly.",
-      "Copilot Free comes with entry-level models, and on Cursor third-party models are billed separately by usage.",
+      "Both free plans are limited. Copilot Free caps completions and chat and agent use each month, and the Grok Build (Cursor) usage pool refreshes weekly.",
+      "Copilot Free comes with entry-level models, and on Grok Build (Cursor) third-party models are billed separately by usage.",
       "GitHub's own guidance is to review and test the code Copilot writes before you rely on it. The same habit applies to any AI coding tool.",
     ],
     faq: [
       {
         question: "Which is easier for a complete beginner",
-        answer: "If you already use VS Code or another supported editor, Copilot adds AI to the editor you know. Cursor is a separate desktop app you download, with the AI built in.",
+        answer: "If you already use VS Code or another supported editor, Copilot adds AI to the editor you know. Grok Build (Cursor) is a separate desktop app you download, with the AI built in. People who knew it as Cursor are looking at the same app.",
       },
       {
         question: "Are students eligible for anything extra",
-        answer: "GitHub gives free Copilot access to verified students and teachers through GitHub Education. Cursor points students to promotions at its campus and online events.",
+        answer: "GitHub gives free Copilot access to verified students and teachers through GitHub Education. Grok Build (Cursor) points students to promotions at its campus and online events.",
       },
     ],
     related: [{ href: "/compare/bolt-new-vs-lovable", label: "Bolt.new vs Lovable" }],

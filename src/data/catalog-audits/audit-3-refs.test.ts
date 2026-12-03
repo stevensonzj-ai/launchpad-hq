@@ -17,6 +17,7 @@ describe("audit 3 name renames", () => {
     const renames = audit3NameRenames();
     assert.equal(renames.length, AUDIT_3_OLD_NAMES.length);
     const byFrom = Object.fromEntries(renames.map((r) => [r.from, r.to]));
+    assert.equal(byFrom["Cursor"], "Grok Build (Cursor)");
     assert.equal(byFrom["Windsurf"], "Devin Desktop");
     assert.equal(byFrom["Unriddle"], "Anara");
     assert.equal(byFrom["NotebookLM"], "Gemini Notebook");

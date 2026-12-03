@@ -219,7 +219,8 @@ describe("what stays on the page", () => {
     assert.equal(counts.trial, 17);
     assert.equal(counts.student, 5);
     assert.equal(counts.codes, 5);
-    assert.equal(counts.free, 111);
+    // 111 until 2026-12-03, when Z.ai and Fish Audio added verified free tiers.
+    assert.equal(counts.free, 113);
     assert.equal(page.indexable, true);
     assert.equal(dealsPageIndexable(LAUNCH), true);
     assert.equal(page.curatedCount, 27);

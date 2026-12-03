@@ -50,6 +50,8 @@ describe("compact key and aliases", () => {
       assert.equal(resolve(q).resolution, "alias", q);
     }
     assert.equal(resolve("gpt").row?.slug, "chatgpt");
+    assert.equal(resolve("Anysphere").row?.slug, "cursor");
+    assert.equal(resolve("Anysphere").resolution, "alias");
   });
 
   it("ambiguous 'copilot' is never resolved; both tools are suggested", () => {

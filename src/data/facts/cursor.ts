@@ -7,7 +7,35 @@ import type { ToolFacts } from "./types";
  */
 export default {
   slug: "cursor",
-  lifecycle: "active",
+  lifecycle: "renamed",
+  status: {
+    value: {
+      headline:
+        "Grok's news post dated 2026-11-30 says the desktop app formerly called Cursor is now Grok Build.",
+      formerName: "Cursor",
+      whatToDo:
+        "Nothing to move. The same app is listed here as Grok Build (Cursor). The getting-started guide still says Cursor where that name is the one people remember.",
+    },
+    note: "The post also says that in August SpaceX completed its acquisition of Cursor, and that from December 7 @Build replaces @Cursor for Slack, GitHub, Linear, and Jira mentions. The company field on the catalog row is unchanged: the post does not give a single contracting-party name to replace Anysphere.",
+    sourceUrl: "https://grok.com/news/cursor-is-now-grok-build",
+    sourceKind: "announcement",
+    checkedAt: "2026-12-03",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-03",
+    status: "verified",
+  },
+  displayName: {
+    value: "Grok Build (Cursor)",
+    note: "Visible name keeps Cursor in parentheses so a search for the old name still lands here. The slug stays cursor.",
+    sourceUrl: "https://grok.com/news/cursor-is-now-grok-build",
+    sourceKind: "announcement",
+    checkedAt: "2026-12-03",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-03",
+    status: "verified",
+  },
   plans: {
     value: [
       { name: "Free", price: "$0", period: "month", limits: "Limited AI usage" },
@@ -31,6 +59,12 @@ export default {
     updatedAt: "2026-12-03",
   },
   changelog: [
+    {
+      date: "2026-12-03",
+      field: "displayName",
+      summary:
+        "Grok's news post dated 2026-11-30 says Cursor is now Grok Build. The catalog name is Grok Build (Cursor). The slug stays cursor. The company field is unchanged.",
+    },
     {
       date: "2026-12-03",
       field: "plans",
