@@ -67,6 +67,15 @@ describe("catalog xwatch 2026-12-03b guarded SQL", () => {
     assert.match(inserts[2] ?? "", /\$gb\$voice-speech\$gb\$/);
     assert.match(inserts[2] ?? "", /SELECT id FROM categories WHERE slug = \$gb\$voice-speech\$gb\$/);
     assert.match(inserts[2] ?? "", /AND EXISTS \(SELECT 1 FROM categories WHERE slug = \$gb\$voice-speech\$gb\$\)/);
+    assert.match(inserts[2] ?? "", /\$132/);
+    assert.match(inserts[2] ?? "", /\$900/);
+    assert.match(inserts[2] ?? "", /2,000,000/);
+    assert.match(inserts[2] ?? "", /Dec 4, 2026, 11:59 PM PT/);
+    assert.match(inserts[2] ?? "", /non-commercial/);
+    assert.match(inserts[2] ?? "", /about 60 ms/);
+    assert.match(inserts[2] ?? "", /Hanabi AI Inc/);
+    assert.doesNotMatch(inserts[2] ?? "", /no calendar end date/i);
+    assert.doesNotMatch(inserts[2] ?? "", /did not render a monthly credit count/i);
     assert.doesNotMatch(sql, /Pika|Dec 31/i);
     assert.doesNotMatch(sql, /100\+ models/);
     assert.match(sql, /Limited-time Free/);
@@ -176,7 +185,15 @@ describe("new catalog rows and Genspark", () => {
     assert.match(getToolFacts("fish-audio")?.apiPricing?.value ?? "", /\$15\.00/);
     assert.match(getToolFacts("fish-audio")?.apiPricing?.value ?? "", /fair-use/);
     assert.match(getToolFacts("fish-audio")?.models?.value.join(" ") ?? "", /open-weight/);
-    assert.match(JSON.stringify(getToolFacts("fish-audio")?.plans), /no calendar end date/i);
+    const fishPlans = JSON.stringify(getToolFacts("fish-audio")?.plans);
+    assert.match(fishPlans, /\$132/);
+    assert.match(fishPlans, /\$900/);
+    assert.match(fishPlans, /2,000,000 credits monthly/);
+    assert.match(fishPlans, /Dec 4, 2026, 11:59 PM PT/);
+    assert.doesNotMatch(fishPlans, /no calendar end date/i);
+    assert.match(getToolFacts("fish-audio")?.usageLimits?.value.commercialUse ?? "", /non-commercial/);
+    assert.match(getToolFacts("fish-audio")?.models?.value.join(" ") ?? "", /about 60 ms/);
+    assert.match(getToolFacts("fish-audio")?.company?.note ?? "", /Hanabi AI Inc/);
     assert.doesNotMatch(JSON.stringify(getToolFacts("fish-audio")), /Pika|Dec 31/i);
   });
 

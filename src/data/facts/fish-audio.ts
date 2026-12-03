@@ -18,8 +18,9 @@ const provenance = {
 /**
  * Fish Audio. New catalog row, Voice & Speech (the category that holds
  * ElevenLabs and Speechify). Pages re-read 2026-12-03.
- * Consumer prices are the English plan page only. The first-year annual
- * discount has no calendar end date on that page.
+ * Consumer prices are the English plan page only. Regular annual prices are
+ * Plus $132/yr and Pro $900/yr. The Black Friday first-year annual discount
+ * ends Dec 4, 2026, 11:59 PM PT.
  */
 export default {
   slug: "fish-audio",
@@ -38,7 +39,7 @@ export default {
   },
   company: {
     value: "Fish Audio",
-    note: "The privacy policy (effective August 28, 2024) does not print a registered company name. Its contact block lists 1111B S Governors Ave STE 48109, Dover, DE 19904, United States, and support@fish.audio.",
+    note: "The plan page footer says © 2026 Hanabi AI Inc. The privacy policy (effective August 28, 2024) does not print that name. Its contact block lists 1111B S Governors Ave STE 48109, Dover, DE 19904, United States, and support@fish.audio.",
     sourceUrl: PRIVACY_URL,
     ...provenance,
   },
@@ -67,21 +68,21 @@ export default {
         price: "$0",
         period: "month",
         limits:
-          "8,000 credits monthly, up to 7 minutes of generation, up to 500 characters per generation, and 3 public voice slots. The English page's bullet list includes Commercial use.",
+          "8,000 credits monthly, up to 7 minutes of generation, up to 500 characters per generation, and 3 public voice slots. The free card strikes through Commercial use. The FAQ says free-plan output is personal and non-commercial only.",
       },
       {
         name: "Plus",
         price: "$15",
         period: "month",
         limits:
-          "250,000 credits monthly and up to 15,000 characters per generation. The page also shows a first-year annual price of $66 ($5.50 a month), labelled First year 50% off. It does not publish a calendar end date for that discount.",
+          "250,000 credits monthly and up to 15,000 characters per generation. Regular annual price is $132 a year. Black Friday is 50% off the first year of annual plans, $66, and ends Dec 4, 2026, 11:59 PM PT.",
       },
       {
         name: "Pro",
         price: "$100",
         period: "month",
         limits:
-          "The English page lists up to 1,620 minutes, 3 team seats, up to 30,000 characters per generation, and a 7-day money-back line. It also shows a first-year annual price of $450 ($37.50 a month), labelled First year 50% off, with no calendar end date. A monthly credit count for this tier did not render on the English page.",
+          "2,000,000 credits monthly, up to 1,620 minutes, 3 team seats, up to 30,000 characters per generation, and a 7-day money-back line. Regular annual price is $900 a year. Black Friday is 50% off the first year of annual plans, $450, and ends Dec 4, 2026, 11:59 PM PT.",
       },
       {
         name: "API pay as you go",
@@ -108,7 +109,7 @@ export default {
         limits: "50 concurrent requests.",
       },
     ],
-    note: "Consumer rows are https://fish.audio/plan/ as it rendered in English on 2026-12-03. API concurrency rows are the docs pricing page the same day. The plan FAQ says the API is billed separately and does not require a subscription.",
+    note: "Consumer rows are https://fish.audio/plan/ re-read on 2026-12-03. Regular annual prices are Plus $132 and Pro $900. The page copy is \"Get 50% off your first year on annual plans\" and \"Black Friday: 50% off your first year on annual plans,\" with ends_at 2026-12-05T07:59:00Z (Dec 4, 2026, 11:59 PM PT). That sale is Plus $66 and Pro $450 for the first year. API concurrency rows are the docs pricing page the same day. The plan FAQ says the API is billed separately and does not require a subscription.",
     sourceUrl: PLAN_URL,
     sourceKind: "plans-page",
     ...provenance,
@@ -122,9 +123,9 @@ export default {
   },
   models: {
     value: [
-      "s3-pro. The model card says 68 languages, and that the question Is S3 Pro open-weight? is answered No. The Dec 2, 2026 post says server-side time to first audio is about 40 ms.",
+      "s3-pro. The model card says 68 languages, and that the question Is S3 Pro open-weight? is answered No. The Dec 2, 2026 post says server-side time to first audio is about 40 ms with latency set to low, and about 60 ms on the default balanced setting.",
     ],
-    note: "The 40 ms figure is Fish Audio's own measurement at its inference service, excluding network time, with latency set to low. The post also gives about 60 ms for the default balanced setting.",
+    note: "Both latency figures are Fish Audio's own measurement at its inference service, one request at a time, excluding network time.",
     sourceUrl: DOCS_URL,
     ...provenance,
   },
@@ -149,7 +150,7 @@ export default {
   usageLimits: {
     value: {
       commercialUse:
-        "The English plan page lists Commercial use under the free tier and Commercial use allowed under Plus. The FAQ question about commercial use did not return an answer in the page text read on 2026-12-03.",
+        "The free card lists Commercial use and strikes it through. The FAQ on the same page says premium subscribers can use verified voices they own for commercial purposes, and that free-plan users can only use generated content for personal, non-commercial projects. Those two lines conflict if the struck-through bullet is read as a feature. This file does not treat the free tier as commercial use.",
       other: [
         "s3-pro is $15.00 per million UTF-8 bytes. s3-pro-free is $0 under fair-use limits, with no end date published.",
         "Low latency is not available on s3-pro-free.",
