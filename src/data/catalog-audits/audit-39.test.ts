@@ -42,8 +42,11 @@ describe("catalog audit 39 guarded SQL", () => {
 describe("catalog audit 39 fact overlays", () => {
   it("records Qwen-Audio-3.1-Live on the Qwen row and leaves the API rates dated 2026-11-20", () => {
     const features = getToolFacts("qwen")!.features!;
-    assert.equal(features.checkedAt, CHECKED_AT);
-    assert.equal(features.sourceUrl, "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live");
+    // 2026-12-04 moved this fact onto the Qwen4-35B-A3B model card.
+    // The audio page stays in the note, and the audio sentences stay in the value.
+    assert.equal(features.checkedAt, "2026-12-04");
+    assert.equal(features.sourceUrl, "https://huggingface.co/Qwen/Qwen4-35B-A3B");
+    assert.match(features.note ?? "", /qwen-audio-3-1-live/);
     const text = features.value.join(" ");
     assert.match(text, /Qwen-Audio-3\.1-Live \(model id qwen-audio-3\.1-live\)/);
     assert.match(text, /\$0\.000710 per second in Singapore/);

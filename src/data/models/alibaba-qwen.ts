@@ -5,20 +5,35 @@ const QWEN4 = "https://www.alibabacloud.com/help/en/model-studio/qwen4-max";
 const QWEN4_PRICE = "https://docs.qwencloud.com/developer-guides/getting-started/pricing";
 const MAX = "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max";
 const FLASH = "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash";
+const QWEN4_35B = "https://huggingface.co/Qwen/Qwen4-35B-A3B";
+const QWEN4_35B_LICENSE = "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE";
+const QWEN4_BLOG = "https://huggingface.co/blog/qwen4";
+const QWEN4_35B_FP8 = "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8";
+const QWEN4_35B_GGUF = "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF";
+const OLLAMA_QWEN4 = "https://ollama.com/library/qwen4/tags";
+const UNSLOTH_QWEN4 = "https://unsloth.ai/docs/models/qwen4";
 
 export const alibabaQwen: PlatformModelFamily = {
   familySlug: "qwen",
   displayName: "Qwen",
   vendor: "Alibaba (Qwen / Tongyi)",
   platformSlugs: ["qwen"],
-  lastVerifiedAt: "2026-11-16",
+  lastVerifiedAt: "2026-12-04",
   whichToUse: [
+    "Qwen4-35B-A3B is the open-weights download read on 2026-12-04. The model card and the Hugging Face blog do not share one parameter total; this file quotes the card. Hosted prices below were not re-read that day.",
     "Qwen4-Max (qwen4-max) is the production flagship as of 2026-11-16. Singapore and the other listed regions do not share one rate. qwen3.8-max prices below were not re-read that day.",
     "qwen3.8-flash is the cheap current multimodal model at $0.15 / $0.47 per 1M (International).",
     "qwen3.7-max is the previous Max, still listed at $2.50 / $7.50 (International).",
     "Qwen Chat being free with no subscription is stated in our catalog seed; exact chat limits remain unverified on Model Studio docs.",
   ],
   sources: [
+    { label: "Qwen4-35B-A3B model card", url: QWEN4_35B },
+    { label: "Qwen4-35B-A3B LICENSE", url: QWEN4_35B_LICENSE },
+    { label: "Hugging Face Qwen4 blog", url: QWEN4_BLOG },
+    { label: "Qwen4-35B-A3B-FP8", url: QWEN4_35B_FP8 },
+    { label: "ggml-org GGUF", url: QWEN4_35B_GGUF },
+    { label: "Ollama qwen4 tags", url: OLLAMA_QWEN4 },
+    { label: "Unsloth Qwen4 docs", url: UNSLOTH_QWEN4 },
     { label: "Qwen4-Max", url: QWEN4 },
     { label: "QwenCloud pricing", url: QWEN4_PRICE },
     { label: "Model Studio pricing", url: PRICING },
@@ -70,6 +85,62 @@ export const alibabaQwen: PlatformModelFamily = {
         { label: "Pricing", url: QWEN4_PRICE },
       ],
       verified: { specs: true, apiPricing: true, consumerAccess: false },
+    },
+    {
+      id: "qwen4-35b-a3b",
+      name: "Qwen4-35B-A3B",
+      releaseDate: null,
+      releaseDateVerified: false,
+      status: "current",
+      role: "balanced",
+      contextWindow: {
+        tokens: 1_048_576,
+        verified: true,
+        note: "Model card: context length 1,048,576 natively.",
+      },
+      maxOutput: {
+        tokens: null,
+        verified: false,
+        note: "No single maximum output was copied from the model card on 2026-12-04.",
+      },
+      apiPriceInput: {
+        usdPerMillion: null,
+        verified: false,
+        note: "These are downloadable weights. No API list price was read for them on 2026-12-04.",
+      },
+      apiPriceOutput: {
+        usdPerMillion: null,
+        verified: false,
+        note: "These are downloadable weights. No API list price was read for them on 2026-12-04.",
+      },
+      consumerAccess: {
+        summary:
+          "Open weights on Hugging Face under the repo LICENSE file (Apache 2.0). Ollama tag qwen4:35b-a3b is the same as qwen4 and qwen4:latest, listed as 36 GB to 37 GB. Qwen Chat limits were not re-read.",
+        verified: false,
+      },
+      strengths: [
+        'Model card: "35B with 3B activated, plus 20B n-gram embedding and 2B MTP". Native context 1,048,576 tokens.',
+        "Apache 2.0 weights. The Qwen Research License on this family's Qwen-Image-2.1 note does not apply to this repo.",
+      ],
+      bestFor: "Downloading the open weights and running them locally, including with Ollama.",
+      caveats: [
+        "Released in December 2026. The Hugging Face blog is dated December 4, 2026. This row does not assign a single calendar day.",
+        "The blog gives different totals: about 35B main parameters, about 3.8B active per token, about 20.5B per-layer n-gram embedding, and about 56B total. Those figures are not averaged with the model card.",
+        "Official Qwen checkpoints are BF16 (about 114 GB) and FP8 (about 60 GB) only. No official AWQ and no Qwen-org GGUF were on the Qwen author listing read 2026-12-04.",
+        "Community GGUF ggml-org/Qwen4-35B-A3B-GGUF: Q2_K about 28 GB, Q4_K_M about 33 GB, Q8_0 about 49 GB.",
+        "Unsloth: start with UD-IQ4_XS on a 24 GB setup. 3-bit GGUFs run on 18 GB of RAM with about 20 GB of engram kept on SSD. For 18 GB of total memory, try UD-IQ3_XXS with a short context.",
+        "Ollama also lists qwen4:35b-a3b-q4_K_M at 37 GB and BF16 tags at 114 GB.",
+      ],
+      sourceUrls: [
+        { label: "Model card", url: QWEN4_35B },
+        { label: "LICENSE", url: QWEN4_35B_LICENSE },
+        { label: "Hugging Face blog", url: QWEN4_BLOG },
+        { label: "FP8 repo", url: QWEN4_35B_FP8 },
+        { label: "ggml-org GGUF", url: QWEN4_35B_GGUF },
+        { label: "Ollama tags", url: OLLAMA_QWEN4 },
+        { label: "Unsloth docs", url: UNSLOTH_QWEN4 },
+      ],
+      verified: { specs: true, apiPricing: false, consumerAccess: false },
     },
     {
       id: "qwen3.8-max",
