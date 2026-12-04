@@ -51,17 +51,24 @@ export default {
       "Qwen4-Max-Preview (model id qwen4-max-preview) ran from 10:00 on 2026-11-11 and ends at 24:00 on 2026-11-25 (UTC+8). It is Token Plan only. Pay-as-you-go is not supported. The preview page says the model is retired after that window. Context length is 1M tokens. Maximum output is 393,216 tokens, shared by thinking and the final answer. Recorded here, not as a new row, because the preview ends. Use production Qwen4-Max.",
       "Qwen-Image-2.1 weights were released on 2026-09-20, on Hugging Face and ModelScope, per the Qwen-Image-2.1 repository read on 2026-11-23. The Qwen Research License Agreement, release date 2026-09-20, says non-commercial means research or evaluation, grants those rights for non-commercial purposes, and says commercial use needs a separate license. This is not a 2026-11-23 release. Recorded on this row, not as a new row.",
       "Qwen-Audio-3.1-Live (model id qwen-audio-3.1-live) is a real-time, full-duplex voice model on Alibaba Cloud Model Studio, per its model page (last updated 2026-11-23, read 2026-11-30). Input and output are text and audio. It supports function calling. In Client mode your application handles tasks; in Responses mode Model Studio calls a backend model you specify, which is billed separately on its own token usage. Billing is per second of session time, with a 3-second minimum per session: $0.000710 per second in Singapore and $0.000471 per second in China (Beijing). Up to 5 WebSocket connections at once. System instructions plus function configuration are limited to 65,536 tokens. The page does not state an end date for these rates. Recorded on this row, not as a new row.",
+      "Qwen4-35B-A3B (Hugging Face repo Qwen/Qwen4-35B-A3B) was released in December 2026; the Hugging Face blog is dated December 4, 2026. The repo LICENSE file is Apache 2.0, unlike the Qwen Research License noted on this row for Qwen-Image-2.1. The model card says \"35B with 3B activated, plus 20B n-gram embedding and 2B MTP\" and a native context of 1,048,576 tokens; that blog gives different totals (about 35B main parameters, about 3.8B active per token, about 20.5B per-layer n-gram embedding, about 56B total). Official Qwen checkpoints are BF16 (about 114 GB) and FP8 (about 60 GB, repo Qwen/Qwen4-35B-A3B-FP8) only, with no official AWQ and no Qwen-org GGUF; community GGUF ggml-org/Qwen4-35B-A3B-GGUF has Q2_K (about 28 GB), Q4_K_M (about 33 GB), and Q8_0 (about 49 GB). Unsloth's Qwen4 docs say to start with UD-IQ4_XS on a 24 GB setup, and that 3-bit GGUFs run on 18 GB of RAM with about 20 GB of engram kept on SSD (try 3-bit UD-IQ3_XXS with a short context when total memory is 18 GB); on Ollama, ollama run qwen4:35b-a3b is the same as qwen4 and qwen4:latest (listed as 36 GB to 37 GB), qwen4:35b-a3b-q4_K_M is 37 GB, and the BF16 tags are 114 GB. Recorded on this row, not as a new row.",
     ],
-    note: "The preview page was re-read 2026-11-23 at https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview. It still says the preview ends at 24:00 on 2026-11-25 (UTC+8) and that the model is retired after that window. It does not publish a post-preview price. Production Qwen4-Max rates were not re-read, and they stay on apiPricing with checkedAt 2026-11-20. Qwen-Image-2.1 was read at https://github.com/QwenLM/Qwen-Image-2.1 and https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE. Qwen-Audio-3.1-Live was read 2026-11-30 at https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live; the Qwen4-Max and Qwen-Image-2.1 bullets were not re-read on 2026-11-30.",
-    sourceUrl: "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live",
+    note: "The preview page was re-read 2026-11-23 at https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview. It still says the preview ends at 24:00 on 2026-11-25 (UTC+8) and that the model is retired after that window. It does not publish a post-preview price. Production Qwen4-Max rates were not re-read, and they stay on apiPricing with checkedAt 2026-11-20. Qwen-Image-2.1 was read at https://github.com/QwenLM/Qwen-Image-2.1 and https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE. Qwen-Audio-3.1-Live was read 2026-11-30 at https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live. Qwen4-35B-A3B was read 2026-12-04 at https://huggingface.co/Qwen/Qwen4-35B-A3B, https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE, https://huggingface.co/blog/qwen4, https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8, https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF, https://ollama.com/library/qwen4/tags, and https://unsloth.ai/docs/models/qwen4. The Qwen4-Max, Qwen-Image-2.1, and Qwen-Audio-3.1-Live bullets were not re-read on 2026-12-04.",
+    sourceUrl: "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     sourceKind: "announcement",
-    checkedAt: "2026-11-30",
+    checkedAt: "2026-12-04",
     gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-30",
+    verifiedAt: "2026-12-04",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-04",
+      field: "features",
+      summary:
+        "Qwen4-35B-A3B open weights noted on this row. Model card says 35B with 3B activated, plus 20B n-gram embedding and 2B MTP. Apache 2.0. Released in December 2026. Not a new row.",
+    },
     {
       date: "2026-11-30",
       field: "features",
