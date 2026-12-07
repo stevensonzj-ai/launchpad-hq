@@ -51,18 +51,6 @@ const SQUARESPACE_COUPONS = "https://www.squarespace.com/coupons";
 
 export const DEALS: readonly DealOffer[] = [
   {
-    platformSlug: "tray-ai",
-    offerType: "trial",
-    title: "30-day free trial",
-    details:
-      "No free plan. A 30-day free trial includes 1 million Tasks on Tray iPaaS, with no card and no sales call.",
-    eligibility: "No credit card and no sales call.",
-    url: "https://tray.ai/pricing",
-    sourceUrl: "https://tray.ai/pricing",
-    lastChecked: "2026-11-20",
-    verified: true,
-  },
-  {
     platformSlug: "ramp-intelligence",
     offerType: "trial",
     title: "30-day free trial",
@@ -71,7 +59,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "The 30-day free trial is on the Plus plan.",
     url: "https://ramp.com/pricing",
     sourceUrl: "https://ramp.com/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -83,7 +71,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "No credit card. Cancel anytime.",
     url: SQUARESPACE_PRICING,
     sourceUrl: SQUARESPACE_PRICING,
-    lastChecked: "2026-11-23",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -95,7 +83,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Up to 1,000 pages and 10 user licences.",
     url: "https://www.docsumo.com/pricing",
     sourceUrl: "https://www.docsumo.com/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -107,7 +95,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Needs a card. Converts to the paid Pro plan unless cancelled.",
     url: "https://docs.gumloop.com/core-concepts/credits",
     sourceUrl: "https://docs.gumloop.com/core-concepts/credits",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -119,7 +107,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Essentials and Standard. Generative AI features are not included on Essentials.",
     url: "https://mailchimp.com/pricing/marketing/",
     sourceUrl: "https://mailchimp.com/pricing/marketing/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -130,7 +118,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "The trial ends when the subscription begins.",
     url: "https://www.speak.com/",
     sourceUrl: "https://www.speak.com/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -141,7 +129,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "No credit card required.",
     url: "https://krisp.ai/pricing/",
     sourceUrl: "https://krisp.ai/pricing/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -152,7 +140,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "No credit card required.",
     url: "https://www.clio.com/pricing/",
     sourceUrl: "https://www.clio.com/pricing/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -164,7 +152,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Basic and Pro. The trial's MCP credits are not stated.",
     url: "https://scite.ai/pricing",
     sourceUrl: "https://scite.ai/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -175,7 +163,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "A trial of the paid plan, not a free plan.",
     url: "https://www.jasper.ai/pricing",
     sourceUrl: "https://www.jasper.ai/pricing",
-    lastChecked: "2026-11-14",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -186,7 +174,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Paid plans. A separate free account is listed under free plans.",
     url: "https://www.semrush.com/prices/",
     sourceUrl: "https://www.semrush.com/prices/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -208,7 +196,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "No card. Free credits last 7 days.",
     url: "https://www.lindy.ai/pricing",
     sourceUrl: "https://www.lindy.ai/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -220,7 +208,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Scholarcy Plus.",
     url: "https://www.scholarcy.com/pricing",
     sourceUrl: "https://www.scholarcy.com/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -232,7 +220,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "New hosted-API accounts. No card.",
     url: "https://www.ai21.com/pricing/",
     sourceUrl: "https://www.ai21.com/pricing/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -244,7 +232,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "No card for the 3-day trial.",
     url: "https://www.shopify.com/pricing",
     sourceUrl: "https://www.shopify.com/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -256,7 +244,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Verified through SheerID. Classroom licenses need a school-issued email for each account.",
     url: "https://runway.com/educators",
     sourceUrl: "https://runway.com/educators",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -267,7 +255,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Verified students, for up to 12 months.",
     url: "https://mistral.ai/pricing",
     sourceUrl: "https://mistral.ai/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -276,9 +264,9 @@ export const DEALS: readonly DealOffer[] = [
     title: "Up to 40% off",
     details: "students, faculty and clinicians get up to 40% off.",
     eligibility: "Students, faculty and clinicians.",
-    url: "https://intercom.help/consensus-d118a252369c/en/articles/10087865-subscription-plans",
-    sourceUrl: "https://intercom.help/consensus-d118a252369c/en/articles/10087865-subscription-plans",
-    lastChecked: "2026-11-20",
+    url: "https://help.consensus.app/en/articles/10064359-how-to-get-a-student-or-clinician-discount",
+    sourceUrl: "https://help.consensus.app/en/articles/10064359-how-to-get-a-student-or-clinician-discount",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -289,7 +277,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Students verified through ISIC, ITIC or UNiDAYS.",
     url: "https://www.kickresume.com/en/pricing/sale/",
     sourceUrl: "https://www.kickresume.com/en/pricing/sale/",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -300,7 +288,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "Students.",
     url: "https://glasp.co/pricing",
     sourceUrl: "https://glasp.co/pricing",
-    lastChecked: "2026-11-20",
+    lastChecked: "2026-12-07",
     verified: true,
   },
   {
@@ -312,7 +300,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "First annual website purchase.",
     url: SQUARESPACE_COUPONS,
     sourceUrl: SQUARESPACE_COUPONS,
-    lastChecked: "2026-11-30",
+    lastChecked: "2026-12-07",
     noEndDateStated: true,
     verified: true,
     code: "GIMME10",
