@@ -58,15 +58,24 @@ export default {
   features: {
     value: [
       "Ideogram Vector makes scalable, editable SVG files, either from a text prompt or by converting an existing image (as of 2026-10-26).",
+      "Ideogram's Illustrator page and its Adobe Exchange listing (version 0.0.1, published 2026-11-30) say the free plugin works in Adobe Illustrator 2022 (version 26.0) or later on macOS and Windows, needs an Ideogram account but no API key, and offers image generation (Ideogram 4.5, 4.0, or 3.0), Generate Vector, Vectorizer (image to SVG paths), and Precise Edit, each of which uses credits from the Ideogram workspace chosen at sign-in, and Ideogram says it builds and supports the plugin and that it is not an Adobe product.",
     ],
-    sourceUrl: IDEOGRAM_VECTOR_URL,
-    checkedAt: "2026-10-26",
-    gatheredBy: "claude",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    note: "Illustrator plugin checked 2026-12-07 at https://ideogram.ai/features/adobe-illustrator/ and https://exchange.adobe.com/apps/cc/206258/ideogram-plugin-for-adobe-illustrator. The Vector line was checked 2026-10-26 and was not re-read on 2026-12-07.",
+    sourceUrl: "https://ideogram.ai/features/adobe-illustrator/",
+    checkedAt: "2026-12-07",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-07",
     status: "verified",
+    updatedAt: "2026-12-07",
   },
   changelog: [
+    {
+      date: "2026-12-07",
+      field: "features",
+      summary:
+        "Ideogram's free Illustrator plugin (Adobe Exchange listing version 0.0.1, published 2026-11-30) uses workspace credits and is not an Adobe product.",
+    },
     {
       date: "2026-11-23",
       field: "freeTier",

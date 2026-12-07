@@ -106,7 +106,13 @@ describe("catalog audit 36 fact overlays", () => {
     const claude = getToolFacts("claude")!.features!.value.join(" ");
     assert.match(claude, /Claude Meetings is in beta on Team and Enterprise/);
     assert.match(claude, /through 2027-02-10/);
-    assert.equal(getToolFacts("claude")!.features!.checkedAt, CHECKED_AT);
+    // X-watch 2026-12-07: Personal Finance moved the features fact onto the help-center article.
+    // Meetings stays in the value. CHECKED_AT still dates the other audit-36 overlays.
+    assert.equal(getToolFacts("claude")!.features!.checkedAt, "2026-12-07");
+    assert.equal(
+      getToolFacts("claude")!.features!.sourceUrl,
+      "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
+    );
     assert.match(getToolFacts("chatgpt")!.features!.value.join(" "), /ChatGPT Wallet/);
     assert.match(getToolFacts("chatgpt")!.features!.value.join(" "), /aged 18 and older in the US/);
     const deepseekFeatures = getToolFacts("deepseek")!.features!.value.join(" ");
