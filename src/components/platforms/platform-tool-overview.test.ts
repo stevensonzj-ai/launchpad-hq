@@ -10,6 +10,7 @@ import {
   platformPageFrameClass,
   REDESIGN_PLATFORM_PAGE_CLASS,
 } from "./platform-page-frame";
+import { PlatformPlanCards } from "./platform-plan-cards";
 import { PlatformPricingTable } from "./platform-pricing-table";
 import { buildTechnicalDetailRows } from "./platform-technical-details";
 import { PlatformToolOverview } from "./platform-tool-overview";
@@ -472,21 +473,21 @@ describe("gemini overview redesign opt-in", () => {
     assert.ok(html.indexOf("ALT-AND-COMPARE") < html.indexOf("API pricing"));
     assert.ok(html.indexOf("Pricing") < html.indexOf("ALT-AND-COMPARE"));
 
-    assert.ok(visible.includes("API pricing"));
-    assert.ok(visible.includes("What changed"));
-    assert.ok(visible.includes("Models"));
+    // Guide link first, then alternatives, then the one-row disclosures.
+    assert.equal(visible.includes("Quick facts"), false);
+    assert.equal(html.includes("What changed"), false);
+    assert.equal(html.includes("Show API pricing"), false);
     assert.equal(visible.includes("Flash $0.30 / 1M input"), false);
     assert.equal(visible.includes("Listed the paid rows"), false);
     assert.equal(visible.includes("model family body"), false);
     assert.equal(visible.includes("Updates"), false);
 
+    // The heading sits inside the summary, so the row itself is the control.
     const api = detailsBlocks(html).find((block) => block.includes("Flash $0.30 / 1M input"));
     assert.ok(api);
     assert.match(api, /^<details(?![^>]*\bopen\b)/);
-    assert.ok(api.includes("Show API pricing"));
-    const changed = detailsBlocks(html).find((block) => block.includes("What changed") || block.includes("Listed the paid rows"));
-    assert.ok(changed);
-    assert.match(changed, /^<details(?![^>]*\bopen\b)/);
+    assert.match(api, /<summary[\s\S]*API pricing[\s\S]*<\/summary>/);
+    assert.equal(countOccurrences(html, "Listed the paid rows from the subscriptions page."), 1);
     const models = detailsBlocks(html).find((block) => block.includes("model family body"));
     assert.ok(models);
     assert.match(models, /^<details(?![^>]*\bopen\b)/);
@@ -495,6 +496,30 @@ describe("gemini overview redesign opt-in", () => {
     assert.match(updates, /^<details(?![^>]*\bopen\b)/);
     assert.ok(updates.includes("Listed the paid rows from the subscriptions page."));
     assert.ok(html.includes("(updated)"));
+  });
+
+  it("shows three plan cards and tucks the rest, with the plans note, behind a disclosure", () => {
+    const plans = ["Free", "Plus", "Pro", "Ultra", "Enterprise"].map((name, i) => ({
+      name,
+      price: "$" + i * 10,
+      period: "month",
+      limits: "",
+    }));
+    const plansFact = { ...validExampleFacts.plans, note: "Research note about Enterprise." };
+    const html = renderToStaticMarkup(h(PlatformPlanCards, { plans, plansFact }));
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    for (const name of ["Free", "Plus", "Pro"]) assert.ok(visible.includes(">" + name + "<"), name);
+    for (const name of ["Ultra", "Enterprise"]) {
+      assert.equal(visible.includes(">" + name + "<"), false, name);
+      assert.ok(html.includes(">" + name + "<"), name);
+    }
+    assert.ok(html.includes("more"));
+    assert.equal(visible.includes("Research note about Enterprise."), false);
+    assert.ok(html.includes("Research note about Enterprise."));
+
+    const few = renderToStaticMarkup(h(PlatformPlanCards, { plans: plans.slice(0, 3), plansFact }));
+    assert.equal(few.includes("<details"), false);
+    assert.ok(few.includes("Research note about Enterprise."));
   });
 
   it("renders every Gemini Best for audience with no clamp", () => {

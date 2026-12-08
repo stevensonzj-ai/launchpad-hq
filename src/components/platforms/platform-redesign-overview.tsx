@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Coins, Gift, Scale, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Scale, Target } from "lucide-react";
 import { FactCite } from "@/components/platforms/fact-cite";
 import { PlatformMobileSection } from "@/components/platforms/platform-mobile-section";
 import { PlatformOverviewSections } from "@/components/platforms/platform-overview-sections";
 import { PlatformPlanCards } from "@/components/platforms/platform-plan-cards";
-import { PlatformQuickFacts } from "@/components/platforms/platform-quick-facts";
 import { PlatformSources } from "@/components/platforms/platform-sources";
 import { PlatformStatusNotice } from "@/components/platforms/platform-status-notice";
 import { PlatformTechnicalDetails } from "@/components/platforms/platform-technical-details";
@@ -71,30 +70,35 @@ function CollapsedBlock({
 }: {
   title: string;
   children: ReactNode;
-  cite?: ToolFacts["apiPricing"];
+  cite?: Parameters<typeof FactCite>[0]["fact"];
   updated?: boolean;
 }) {
+  // One clickable row per section: the heading is the control.
   return (
-    <section className="lp-overview-panel">
-      <div className="flex items-center gap-1">
-        <h2 className="text-lg font-semibold text-white">
-          {title}
-          <UpdatedAsterisk show={Boolean(updated)} />
-        </h2>
-        <FactCite fact={cite} />
-      </div>
-      <details className="mt-2">
-        <summary className="cursor-pointer text-sm font-medium text-orange-300">Show {title}</summary>
-        <div className="mt-3">{children}</div>
-      </details>
-    </section>
+    <details className="group border-t border-amber-100/15 py-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-1">
+          <h2 className="text-lg font-semibold tracking-tight text-white">
+            {title}
+            <UpdatedAsterisk show={Boolean(updated)} />
+          </h2>
+          <FactCite fact={cite} />
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 text-orange-300 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <div className="mt-3">{children}</div>
+    </details>
   );
 }
 
 /**
  * Gemini trial layout. Classic pages never render this. Order: short verdict,
- * full-width decision strip, plan cards, then alternatives/compare, then the
- * long sections collapsed.
+ * full-width decision strip, plan cards, the guide link, alternatives/compare,
+ * then the long sections as one-row disclosures. The changelog shows once, as
+ * Updates at the bottom.
  */
 export function PlatformRedesignOverview({
   platform,
@@ -260,8 +264,6 @@ export function PlatformRedesignOverview({
             updated={factMarkedUpdated(facts, "plans")}
           />
 
-          {afterPlanCards}
-
           {gettingStartedHref ? (
             <Link
               href={gettingStartedHref}
@@ -281,6 +283,9 @@ export function PlatformRedesignOverview({
             </Link>
           ) : null}
 
+          {afterPlanCards}
+
+          <div>
           {facts.apiPricing ? (
             <CollapsedBlock
               title="API pricing"
@@ -298,53 +303,18 @@ export function PlatformRedesignOverview({
             <CollapsedBlock title="Models">{modelsSection}</CollapsedBlock>
           ) : null}
 
-          {changelog.length > 0 ? (
-            <CollapsedBlock title="What changed">
-              <ul className="space-y-2 text-sm text-gray-300">
-                {changelog.map((entry) => (
-                  <li key={`${entry.date}-${entry.field}-${entry.summary}`}>
-                    <span className="text-gray-500">{entry.date}</span>
-                    {" · "}
-                    <span className="text-gray-400">{entry.field}</span>
-                    {" — "}
-                    {entry.summary}
-                  </li>
-                ))}
-              </ul>
-            </CollapsedBlock>
-          ) : null}
-
-          <PlatformQuickFacts
-            items={[
-              {
-                label: "Platforms",
-                value: platform.platformType.join(", "),
-                fact: facts.platforms,
-                note: facts.platforms?.note,
-              },
-              {
-                label: "Company",
-                value: platform.company ?? "",
-                fact: facts.company,
-              },
-            ]}
-          />
-
-          <PlatformOverviewSections platform={platform} />
-
           {facts.features?.value.length ? (
-            <section className="lp-overview-panel">
-              <div className="mb-2 flex items-center gap-1">
-                <h2 className="text-lg font-semibold text-white">{facts.features.label ?? "Features"}</h2>
-                <FactCite fact={facts.features} />
-              </div>
+            <CollapsedBlock title={facts.features.label ?? "Features"} cite={facts.features}>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-200">
                 {facts.features.value.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </section>
+            </CollapsedBlock>
           ) : null}
+          </div>
+
+          <PlatformOverviewSections platform={platform} />
 
           <PlatformUsageLimits fact={usageLimitsFact} />
 
