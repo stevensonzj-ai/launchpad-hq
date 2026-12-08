@@ -57,6 +57,10 @@ type PlatformToolOverviewProps = {
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
+  /** Redesign only. The guide's plain "how it works" paragraph. */
+  howItWorks?: string;
+  /** Redesign only. The guide's short privacy summary. */
+  privacySummary?: string;
   /** Redesign only. Alternatives and Compare, after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -67,6 +71,8 @@ export function PlatformToolOverview({
   hasModelFamily,
   modelsSection,
   gettingStartedHref,
+  howItWorks,
+  privacySummary,
   afterPlanCards,
 }: PlatformToolOverviewProps) {
   if (usesRedesignV1(facts)) {
@@ -77,6 +83,8 @@ export function PlatformToolOverview({
         hasModelFamily={hasModelFamily}
         modelsSection={modelsSection}
         gettingStartedHref={gettingStartedHref}
+        howItWorks={howItWorks}
+        privacySummary={privacySummary}
         afterPlanCards={afterPlanCards}
       />
     );

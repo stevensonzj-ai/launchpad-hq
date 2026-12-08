@@ -25,8 +25,19 @@ export type PlatformTutorialData = {
   howItWorks: string;
   whatItIs: string[];
   beforeYouStart: string[];
+  /**
+   * Optional numbered first-run steps ("Your first five minutes"): where to
+   * go, how to sign in, where to type. Web-check them against the vendor's
+   * own help page (`sourceUrl`) when written. Guide page only for now.
+   */
+  firstSteps?: { steps: string[]; sourceUrl?: string };
   gettingSetUpSafely?: SetupGuidance;
   security: SecurityBlock[];
+  /**
+   * Optional one-paragraph plain summary of the security section, shown near
+   * the top of the platform overview with a link to this guide.
+   */
+  privacySummary?: string;
   triad: CapabilityTriad;
   starterActions: StarterAction[];
   pitfalls: string[];
