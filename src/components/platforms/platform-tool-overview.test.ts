@@ -700,3 +700,19 @@ describe("overview fallbacks from the PR 214 review", () => {
     assert.equal(live.split("ALT-AND-COMPARE").length, 2);
   });
 });
+
+describe("shared layout finish", () => {
+  it("shows the plan advice under the plan cards and friendly dates", () => {
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, baseExampleFacts), name: "Fixture Tool" },
+        facts: baseExampleFacts,
+        hasModelFamily: false,
+        planAdvice: "Start on the **free** plan.",
+      }),
+    );
+    assert.ok(html.includes("Which plan?"));
+    assert.ok(html.includes("Start on the free plan."));
+    assert.match(html, /Prices checked <time dateTime="\d{4}-\d{2}-\d{2}">[A-Z][a-z]{2} \d{1,2}, \d{4}<\/time>/);
+  });
+});

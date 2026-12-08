@@ -69,6 +69,10 @@ export const geminiTutorial: PlatformTutorialData = {
   privacySummary:
     `Some chats are read by human reviewers, whatever your settings. Reviewed chats are kept for up to three years, even if you delete your history. You can turn off AI training on your chats in Gemini History. Google says not to enter confidential information you would not want a reviewer to see.`,
 
+  // Follows the verified verdict and plan list on the overview (2026-12-01).
+  planAdvice:
+    `Start on the free plan. It is enough to find out whether Gemini suits you. Look at a paid plan only if you keep running into the usage limit, or you want Gemini inside Gmail and Docs.`,
+
   triad: {
     bestAt: [
       `Very large document sets, where its context capacity outclasses most assistants`,

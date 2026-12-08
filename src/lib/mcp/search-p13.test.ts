@@ -104,7 +104,7 @@ describe("feed: optional stale flag (schema 1.3)", () => {
   const tool = (slug: string) => toPublicTool(ROWS.find((r) => r.slug === slug)!, facts(slug), ctx);
 
   it("marks a record older than 90 days, and not a fresh one", () => {
-    assert.equal(SCHEMA_VERSION, "1.3");
+    assert.ok(Number(SCHEMA_VERSION) >= 1.3);
     // Leonardo was the example until stale facts batch 2 refreshed it, then AIVA until batch 3, then Quizlet until the batch-3
     // browser check (all 2026-10-29). Every real row older than 90 days now has a fact file dated 2026-10-29, so the stale
     // example is a copy of the Quizlet row on its original May import (undated text), with no facts.

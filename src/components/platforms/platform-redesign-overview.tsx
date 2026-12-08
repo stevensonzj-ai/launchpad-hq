@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from "@/lib/model-facts";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Info, Scale, Shield, Target } from "lucide-react";
@@ -38,6 +39,8 @@ type PlatformRedesignOverviewProps = {
   howItWorks?: string;
   /** The guide's short privacy summary, shown above pricing. */
   privacySummary?: string;
+  /** The guide's line on which plan to start with. */
+  planAdvice?: string;
   /** Alternatives and Compare, rendered after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -159,6 +162,7 @@ export function PlatformRedesignOverview({
   gettingStartedHref,
   howItWorks,
   privacySummary,
+  planAdvice,
   afterPlanCards,
 }: PlatformRedesignOverviewProps) {
   const plans = applyUsageLimitsToFreePlan(
@@ -391,6 +395,7 @@ export function PlatformRedesignOverview({
             plansFact={facts?.plans}
             checkedAt={pricesCheckedAt(facts, [platform.currentPricing, platform.usageLimits])}
             updated={factMarkedUpdated(facts, "plans")}
+            advice={planAdvice?.replace(/\*\*/g, "").trim() || undefined}
           />
 
           {gettingStartedHref ? (
@@ -498,7 +503,7 @@ export function PlatformRedesignOverview({
           <ul className="mt-2 space-y-1">
             {changelog.map((entry) => (
               <li key={`updates-${entry.date}-${entry.field}-${entry.summary}`}>
-                <span className="text-gray-500">{entry.date}</span>
+                <time dateTime={entry.date} className="text-gray-500">{formatVerifiedDate(entry.date)}</time>
                 {" — "}
                 {updatesLine(entry)}
               </li>

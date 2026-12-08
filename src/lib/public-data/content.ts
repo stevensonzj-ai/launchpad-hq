@@ -124,6 +124,7 @@ export function toPublicGuide(tutorial: PlatformTutorialData, feed: FeedTools): 
   if (!tool || !feed.ctx.hasGuide(tutorial.platformSlug)) return null;
   const prose = feedProse(feed);
   const setup = tutorial.gettingSetUpSafely;
+  const firstSteps = prose.list(tutorial.firstSteps?.steps ?? []);
   const guide: Omit<PublicGuideT, "prices_removed" | "pricing_note" | "generated_at" | "sponsored" | "attribution"> = {
     schema_version: SCHEMA_VERSION,
     slug: tutorial.platformSlug,
@@ -135,6 +136,11 @@ export function toPublicGuide(tutorial: PlatformTutorialData, feed: FeedTools): 
     last_reviewed_at: tutorial.lastReviewedAt,
     changelog_url: tutorial.changelogUrl ?? null,
     how_it_works: prose.text(tutorial.howItWorks),
+    first_steps: firstSteps.length
+      ? { steps: firstSteps, source_url: tutorial.firstSteps?.sourceUrl ?? null }
+      : null,
+    privacy_summary: prose.text(tutorial.privacySummary),
+    plan_advice: prose.text(tutorial.planAdvice),
     what_it_is: prose.list(tutorial.whatItIs),
     before_you_start: prose.list(tutorial.beforeYouStart),
     getting_set_up_safely: setup
