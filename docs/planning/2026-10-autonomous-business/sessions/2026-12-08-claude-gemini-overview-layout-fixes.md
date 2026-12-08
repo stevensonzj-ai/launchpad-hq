@@ -21,9 +21,12 @@ Later the same day, after Zach asked whether the overview plus the guide are eno
 - The guide has a new optional `firstSteps` section, "Your first five minutes", filled in for Gemini from Google's help page.
 - Guide correction: with History off, chats are saved for around two months (was "72 hours"), read on the Gemini Apps Privacy Hub on 2026-12-08. `lastReviewedAt` was not bumped because the rest of the guide was not re-checked.
 
+- Guide privacy section rewritten after a re-read of the Gemini Apps Privacy Hub on 2026-12-08 (Zach's go-ahead): there is now a training setting in Gemini History, human review continues whatever the settings, History auto-deletes after 18 months by default, and the "no card" claim is gone because Google's page does not state it. `lastReviewedAt` stays 2026-10-14 because only the privacy facts were re-checked.
+
 ## Open
 
-The Privacy Hub now mentions a control over whether your data trains Google's models. The guide still says there is no training switch, so its security section needs a full re-check. `firstSteps` and `privacySummary` are on the guide page and overview only, not yet in the JSON feed, Markdown, or llms-full.
+The rest of the Gemini guide (large-input claims, the free-versus-paid model pitfall) still needs its own web check before `lastReviewedAt` can move. 
+`firstSteps` and `privacySummary` are on the guide page and overview only, not yet in the JSON feed, Markdown, or llms-full.
 
 
 Review findings not done here: short verdicts for other tools (ChatGPT's is 503 words, Midjourney's 8), trimming Gemini's free-tier list, a plain privacy sentence near the top, the stale "Upgrade when" text, the "upscaling available)" chip on Midjourney, friendlier date format, and the duplicate Models heading inside the Models row. Mobile was not checked.
