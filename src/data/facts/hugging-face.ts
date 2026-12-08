@@ -64,6 +64,19 @@ export default {
     verifiedAt: "2026-11-20",
     status: "verified",
   },
+  features: {
+    value: [
+      "Hugging Face's changelog dated 2026-12-04 says Container Repos host Docker and other OCI images on the Hub next to models, datasets, and Spaces, served from the cr.hf.co registry, and that an account or organization turns them on in its settings. The docs say images count toward the owner's Hub storage with no separate registry bill, that private storage is included at 100 GB for a free organization and 1 TB per seat for Team and Enterprise, and that beyond that Team and Enterprise organizations pay $18 per TB per month.",
+    ],
+    note: "Container Repos checked 2026-12-07 at https://huggingface.co/docs/hub/containers and https://huggingface.co/changelog/enable-container-repos. Plan prices on this file were not re-read.",
+    sourceUrl: "https://huggingface.co/docs/hub/containers",
+    checkedAt: "2026-12-07",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-07",
+    status: "verified",
+    updatedAt: "2026-12-07",
+  },
   privacy: {
     value: {
       trainsOnData: false,
@@ -79,6 +92,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-07",
+      field: "features",
+      summary:
+        "Container Repos host Docker and other OCI images on the Hub from cr.hf.co, counting toward Hub storage, with $18 per TB per month past the included private storage.",
+    },
     {
       date: "2026-10-29",
       field: "plans",

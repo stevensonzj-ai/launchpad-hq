@@ -139,6 +139,15 @@ describe("catalog audit 9: row fixes from the official pages", () => {
       const factUrls = (["freeTier", "plans", "apiPricing", "models", "features", "usageLimits", "company", "officialUrl"] as const)
         .map((k) => facts[k]?.sourceUrl)
         .filter(Boolean);
+      // X-watch 2026-12-07 moved MiniMax's API, model, and features sources onto
+      // the M4 pricing page and blog. This patch keeps the 2026-10-26 M3.1 blog.
+      if (patch.slug === "minimax") {
+        assert.ok(patch.sources.includes("https://www.minimax.io/blog/minimax-m31f"));
+        assert.equal(facts.apiPricing?.sourceUrl, "https://platform.minimax.io/docs/pricing/overview");
+        assert.equal(facts.models?.sourceUrl, "https://www.minimax.io/blog/m4");
+        assert.match(facts.models?.note ?? "", /minimax-m31f/);
+        continue;
+      }
       assert.ok(patch.sources.some((u) => factUrls.includes(u)), `${patch.slug} cites its fact source`);
       const plans = facts.plans?.value ?? [];
       // The 2026-11-20 re-check replaced Perplexity's hub prices. This patch is the Oct 26 row.

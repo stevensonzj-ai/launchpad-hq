@@ -30,6 +30,13 @@ describe("catalog audit 25: source verification", () => {
         assert.equal(plans.sourceUrl, "https://grok.com/pricing", slug);
         continue;
       }
+      // X-watch 2026-12-07: FLUX 3.1 Image list prices. The audit-25 patch keeps
+      // the 2026-10-30 calculator source. The live fact follows the release notes.
+      if (slug === "flux") {
+        assert.equal(plans.checkedAt, "2026-12-07", slug);
+        assert.equal(plans.sourceUrl, "https://docs.bfl.ai/release-notes", slug);
+        continue;
+      }
       assert.ok(plans.checkedAt === "2026-10-30" || plans.checkedAt === "2026-11-20", slug);
       const patch = AUDIT_25_PATCHES.find((p) => p.slug === slug);
       assert.equal(patch?.source, plans.sourceUrl, slug);

@@ -79,6 +79,11 @@ describe("catalog audit 17: stale facts batch 1", () => {
         if ((key === "freeTier" || key === "plans" || key === "apiPricing") && fact.checkedAt === "2026-11-20") continue;
         // Price re-verification 2026-11-23 moved these checkedAt dates.
         if ((key === "freeTier" || key === "plans" || key === "apiPricing") && fact.checkedAt === "2026-11-23") continue;
+        // X-watch 2026-12-07 added Container Repos. Plan prices stay on their earlier dates.
+        if (slug === "hugging-face" && key === "features" && fact.checkedAt === "2026-12-07") {
+          assert.equal(fact.sourceUrl, "https://huggingface.co/docs/hub/containers");
+          continue;
+        }
         assert.equal(fact.checkedAt, CHECKED_AT, `${slug}.${key}`);
         assert.match(fact.sourceUrl, /^https:\/\//, `${slug}.${key}`);
         assert.doesNotMatch(fact.sourceUrl, /via=|ref=|affiliate|utm_|x\.com|twitter\.com/i, `${slug}.${key}`);

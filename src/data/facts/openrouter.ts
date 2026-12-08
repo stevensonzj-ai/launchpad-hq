@@ -82,20 +82,27 @@ export default {
   },
   features: {
     value: [
-      "Stealth model stealth/crouton-alpha: free, multimodal, 1M-token context, from an anonymous provider, released 2026-11-03 (as of 2026-11-05). Stealth models can be renamed or withdrawn without notice. It is a listing on OpenRouter, not a separate catalog row. https://openrouter.ai/stealth/crouton-alpha",
+      "OpenRouter's model page lists stealth/tinsel-alpha, a free anonymous stealth model with a 1,048,576-token context for high-volume coding and tool-use tasks, released 2026-12-04 per that page. The page says OpenRouter is not the model's developer or provider and that prompts and completions may be retained by the provider but are not used for training. Stealth/crouton-alpha, noted on this row on 2026-11-05, no longer appears in OpenRouter's public models list as of 2026-12-07. Stealth models can be renamed or removed without notice, so this is not a separate catalog row. https://openrouter.ai/stealth/tinsel-alpha",
       "OpenRouter's 2026-08-19 post says it is joining Stripe. That post says the name, product, mission, roadmap, and existing integrations stay the same, and that the transaction was still subject to customary closing conditions. Checked 2026-11-12: the post does not say the deal has closed. https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/",
       "The Extractions API is in alpha (announced 2026-11-10). It pulls typed fields out of text, images, and PDFs, and launched with models from Cloudflare, Inception, and ScaleDown. It is a feature of OpenRouter, not a separate catalog row. https://openrouter.ai/blog/announcements/extractions-api/",
     ],
-    note: "Crouton line from the model page (2026-11-05). Stripe and Extractions lines from OpenRouter's posts, checked 2026-11-12. The Stripe post still describes an unclosed transaction.",
-    sourceUrl: "https://openrouter.ai/blog/announcements/extractions-api/",
+    note: "Tinsel line from https://openrouter.ai/stealth/tinsel-alpha, checked 2026-12-07. The public models list at https://openrouter.ai/api/v1/models no longer includes stealth/crouton-alpha as of that date. Stripe and Extractions lines from OpenRouter's posts, checked 2026-11-12, and were not re-read on 2026-12-07. The Stripe post still describes an unclosed transaction.",
+    sourceUrl: "https://openrouter.ai/stealth/tinsel-alpha",
     sourceKind: "announcement",
-    checkedAt: "2026-11-12",
+    checkedAt: "2026-12-07",
     gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-12",
+    verifiedAt: "2026-12-07",
     status: "verified",
+    updatedAt: "2026-12-07",
   },
   changelog: [
+    {
+      date: "2026-12-07",
+      field: "features",
+      summary:
+        "OpenRouter lists stealth/tinsel-alpha, a free anonymous stealth model released 2026-12-04, and stealth/crouton-alpha no longer appears in the public models list.",
+    },
     {
       date: "2026-11-14",
       field: "freeTier",
