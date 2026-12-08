@@ -74,7 +74,8 @@ export default async function PlatformPage({
   const modelFamily = getModelFamilyForPlatform(platform.slug);
   const facts = getToolFacts(platform.slug);
   const view = overlayPlatformWithFacts(platform, facts);
-  const hasTutorial = Boolean(getStaticTutorialForPlatform(platform.slug));
+  const tutorial = getStaticTutorialForPlatform(platform.slug);
+  const hasTutorial = Boolean(tutorial);
   const tutorialCount = staticTutorialCount(hasTutorial);
 
   const user = await getOrCreateDbUser();
@@ -221,6 +222,8 @@ export default async function PlatformPage({
             mobileWebFriendly: platform.mobileWebFriendly,
           }}
           facts={facts}
+          howItWorks={tutorial?.howItWorks}
+          privacySummary={tutorial?.privacySummary}
           hasModelFamily={Boolean(modelFamily)}
           modelsSection={modelFamily ? <PlatformModelsSection family={modelFamily} /> : null}
           afterPlanCards={

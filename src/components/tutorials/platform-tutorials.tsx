@@ -206,6 +206,28 @@ export function PlatformTutorials({
         </div>
       </section>
 
+      {/* Your first five minutes — only when present */}
+      {tutorial.firstSteps && tutorial.firstSteps.steps.length > 0 && (
+        <section className={CARD}>
+          <SectionHeading icon={ListChecks}>Your first five minutes</SectionHeading>
+          <ol className={`mt-4 list-decimal space-y-2 pl-5 ${BODY}`}>
+            {tutorial.firstSteps.steps.map((step) => (
+              <li key={step}>{richText(step)}</li>
+            ))}
+          </ol>
+          {tutorial.firstSteps.sourceUrl && (
+            <a
+              href={tutorial.firstSteps.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
+            >
+              Official help page ↗
+            </a>
+          )}
+        </section>
+      )}
+
       {/* Getting set up safely — only when present */}
       {tutorial.gettingSetUpSafely && (
         <section className={CARD}>

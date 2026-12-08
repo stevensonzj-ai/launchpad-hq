@@ -14,7 +14,17 @@ Zach asked for a review of the overview pages with Gemini as the reference, then
 - The changelog shows once, as Updates at the bottom. The collapsed "What changed" block is gone.
 - The leftover Quick facts row (Platforms, Company) is gone. Company is in the header and platforms are under Get it.
 
+Later the same day, after Zach asked whether the overview plus the guide are enough for a beginner:
+
+- Free-tier list trimmed from eight lines to six (`src/data/facts/gemini.ts`, with Zach's OK).
+- The overview shows the guide's "How it works" paragraph under the verdict, and a short privacy summary above pricing that links to the guide. Both come from the guide file (`howItWorks`, new optional `privacySummary`), not the fact file.
+- The guide has a new optional `firstSteps` section, "Your first five minutes", filled in for Gemini from Google's help page.
+- Guide correction: with History off, chats are saved for around two months (was "72 hours"), read on the Gemini Apps Privacy Hub on 2026-12-08. `lastReviewedAt` was not bumped because the rest of the guide was not re-checked.
+
 ## Open
+
+The Privacy Hub now mentions a control over whether your data trains Google's models. The guide still says there is no training switch, so its security section needs a full re-check. `firstSteps` and `privacySummary` are on the guide page and overview only, not yet in the JSON feed, Markdown, or llms-full.
+
 
 Review findings not done here: short verdicts for other tools (ChatGPT's is 503 words, Midjourney's 8), trimming Gemini's free-tier list, a plain privacy sentence near the top, the stale "Upgrade when" text, the "upscaling available)" chip on Midjourney, friendlier date format, and the duplicate Models heading inside the Models row. Mobile was not checked.
 

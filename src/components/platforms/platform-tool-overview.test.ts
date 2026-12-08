@@ -522,6 +522,32 @@ describe("gemini overview redesign opt-in", () => {
     assert.ok(few.includes("Research note about Enterprise."));
   });
 
+  it("shows the guide's how-it-works and privacy summary above pricing, as plain text", () => {
+    const view = overlayPlatformWithFacts(basePlatform, redesignFacts);
+    const props = {
+      platform: { ...view, name: "Fixture Tool" },
+      facts: redesignFacts,
+      hasModelFamily: false,
+      gettingStartedHref: "/platform/fixture-tool/guide",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        ...props,
+        howItWorks: "You open it and **ask** in plain language.",
+        privacySummary: "Some chats are read by human reviewers.",
+      }),
+    );
+    assert.ok(html.includes("How it works"));
+    assert.ok(html.includes("You open it and ask in plain language."));
+    assert.ok(html.includes("Privacy: Medium"));
+    assert.ok(html.includes("Some chats are read by human reviewers."));
+    assert.ok(html.indexOf("Privacy: Medium") < html.indexOf("$20/month"));
+
+    const without = renderToStaticMarkup(h(PlatformToolOverview, props));
+    assert.equal(without.includes("How it works"), false);
+    assert.equal(without.includes("Privacy: Medium"), false);
+  });
+
   it("renders every Gemini Best for audience with no clamp", () => {
     const audiences = [
       "Google Workspace users",

@@ -27,6 +27,17 @@ export const geminiTutorial: PlatformTutorialData = {
     `**Decide what you are willing to have a human read before you start typing.** See the security section — this is the part that differs most from its competitors.`,
   ],
 
+  firstSteps: {
+    steps: [
+      `Go to **gemini.google.com** in your browser, or install the Gemini app on your phone. Sign in with a Google account. The one you use for Gmail works.`,
+      `Type a question in the text box at the bottom, the way you would ask a person, then send it. A good first one: "What can you help me with? Give me five everyday examples."`,
+      `Read the answer, then reply in the same chat to ask a follow-up or say what to change. You do not need to start over.`,
+      `For anything private, click **Temporary chat** next to **New chat** before you type. Google says temporary chats are not used to train its AI. They are still kept for around two months. This needs a personal Google account.`,
+      `Click **New chat** when you move to a different topic, so each conversation stays about one thing.`,
+    ],
+    sourceUrl: "https://support.google.com/gemini/answer/13275745",
+  },
+
   security: [
     {
       kind: "text",
@@ -38,8 +49,8 @@ export const geminiTutorial: PlatformTutorialData = {
       items: [
         `Conversations selected for human review are kept separately from your account and retained for up to three years.`,
         `Deleting your activity does not remove them. Deletion clears your history; it does not reach into the review pipeline.`,
-        `Turning the activity setting off still leaves a floor — conversations are held for roughly 72 hours to operate the service.`,
-        `Temporary conversations are excluded from being used to improve Google's AI.`,
+        `Turning the History setting off still leaves a floor — future chats are saved for around two months.`,
+        `Temporary chats are not used to train Google's AI models, and are kept for around two months.`,
         `Custom assistants you configure carry the same exposure as ordinary conversations, including any files you attach to them.`,
       ],
     },
@@ -48,6 +59,10 @@ export const geminiTutorial: PlatformTutorialData = {
       text: `Set against a tool where one switch turns training off, this is a different shape of risk rather than a larger or smaller one. There is **no configuration that gets you to zero retention**, and the meaningful control is not a setting — it is what you choose to type. Use temporary conversations for anything sensitive, and treat the sensitive material itself as the thing to withhold.`,
     },
   ],
+
+  // Read on https://support.google.com/gemini/answer/13594961 on 2026-12-08.
+  privacySummary:
+    `Some chats are read by human reviewers. Reviewed chats are kept for up to three years, even if you delete your history. Google says not to enter confidential information you would not want a reviewer to see.`,
 
   triad: {
     bestAt: [
@@ -97,7 +112,7 @@ export const geminiTutorial: PlatformTutorialData = {
 
   pitfalls: [
     `**Deleting your activity does not delete everything.** Conversations that went to human review are kept separately for up to three years and survive your deletion. Deletion manages your history, not Google's review pipeline.`,
-    `**There is no zero-retention setting.** Even with activity off, conversations persist for around 72 hours. The real control is what you type, not what you toggle.`,
+    `**There is no zero-retention setting.** Even with History off, chats are saved for around two months. The real control is what you type, not what you toggle.`,
     `**The free tier's model is not the paid tier's model.** Free access to the top model is described as varying rather than guaranteed, so a result you got yesterday may not reproduce today.`,
     `**Third-party pricing articles are frequently wrong.** Plan prices were restructured in 2026 and stale figures are widespread online. Check the official subscriptions page rather than a comparison post.`,
     `**Interface details move faster than any guide.** Setting names and menu locations change often. If a setting is not where you expect, it was probably renamed rather than removed.`,

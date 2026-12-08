@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Scale, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Scale, Shield, Target } from "lucide-react";
 import { FactCite } from "@/components/platforms/fact-cite";
 import { PlatformMobileSection } from "@/components/platforms/platform-mobile-section";
 import { PlatformOverviewSections } from "@/components/platforms/platform-overview-sections";
@@ -33,6 +33,10 @@ type PlatformRedesignOverviewProps = {
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
+  /** The guide's plain "how it works" paragraph, shown under the verdict. */
+  howItWorks?: string;
+  /** The guide's short privacy summary, shown above pricing. */
+  privacySummary?: string;
   /** Alternatives and Compare, rendered after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -106,6 +110,8 @@ export function PlatformRedesignOverview({
   hasModelFamily,
   modelsSection,
   gettingStartedHref,
+  howItWorks,
+  privacySummary,
   afterPlanCards,
 }: PlatformRedesignOverviewProps) {
   const plans = applyUsageLimitsToFreePlan(
@@ -134,6 +140,11 @@ export function PlatformRedesignOverview({
   const pros = facts.pros ?? [];
   const cons = facts.cons ?? [];
   const changelog = facts.changelog ?? [];
+  // Guide prose marks emphasis with **; the overview shows it as plain text.
+  const howItWorksText = howItWorks?.replace(/\*\*/g, "").trim() ?? "";
+  const privacyNote = privacySummary?.replace(/\*\*/g, "").trim() ?? "";
+  const privacyLabel =
+    { HIGH: "High", MEDIUM: "Medium", LOW: "Low" }[platform.privacyLevel] ?? platform.privacyLevel;
 
   return (
     <div className="space-y-7">
@@ -165,6 +176,12 @@ export function PlatformRedesignOverview({
           <FactCite fact={facts.verdict} />
         </div>
         <p className="max-w-[70ch] text-base leading-relaxed text-gray-100 sm:text-lg">{verdict}</p>
+        {howItWorksText ? (
+          <div className="mt-5 max-w-[70ch]">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-200">How it works</h3>
+            <p className="mt-2 text-sm leading-relaxed text-gray-200">{howItWorksText}</p>
+          </div>
+        ) : null}
         {pros.length > 0 || cons.length > 0 ? (
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {pros.length > 0 ? (
@@ -256,6 +273,29 @@ export function PlatformRedesignOverview({
             </article>
             </div>
           </section>
+
+          {privacyNote ? (
+            <section
+              aria-label="Privacy"
+              className="flex gap-3 rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6"
+            >
+              <Shield className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
+                  Privacy: {privacyLabel}
+                </p>
+                <p className="mt-2 max-w-[80ch] text-sm leading-relaxed text-gray-100">{privacyNote}</p>
+                {gettingStartedHref ? (
+                  <Link
+                    href={gettingStartedHref}
+                    className="mt-2 inline-block text-sm font-medium text-orange-300 hover:text-orange-200"
+                  >
+                    More on privacy in the getting-started guide
+                  </Link>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
           <PlatformPlanCards
             plans={plans}
