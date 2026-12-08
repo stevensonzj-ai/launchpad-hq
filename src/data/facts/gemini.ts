@@ -32,15 +32,14 @@ export default {
     "Picking an assistant mainly to write code",
   ],
   // Beginner lines for the overview card. Each one restates the free-tier fact.
-  // Canvas, Skills, and the Hydrogen label stay in the summary, not this list.
+  // Canvas, Skills, Flow, Notebook, storage, and the Hydrogen label stay in the
+  // summary, not this list: six lines on what it is, how it works, and limits.
   freeTierItems: [
     "Works with a Google account. The free plan is $0 a month.",
     "Chat for everyday questions, writing, and schoolwork. Gemini picks the model for you.",
     "Create and edit pictures in the chat.",
     "Deep Research: Gemini reads many sources and writes you a report.",
     "Gemini Live: talk with Gemini out loud, then switch back to typing.",
-    "Google Flow: limited access to a studio for cinematic scenes and stories.",
-    "Gemini Notebook helps with research and writing, and you get 15 GB for Gmail, Drive, and Photos.",
     "Limits depend on how long and complex your request is. They reset every 5 hours, up to a weekly cap.",
   ],
   freeTier: {
