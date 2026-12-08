@@ -202,7 +202,7 @@ export function PlatformRedesignOverview({
         <div className="mb-4 flex items-center gap-2 text-amber-300">
           {hasVerdict ? <Scale className="h-5 w-5" aria-hidden /> : <Info className="h-5 w-5" aria-hidden />}
           <h2 className="text-2xl font-semibold tracking-tight text-amber-50">
-            {hasVerdict ? "Verdict" : "What it is"}
+            {hasVerdict ? "Verdict" : retired ? "What it was" : "What it is"}
           </h2>
           <FactCite fact={facts?.verdict} />
         </div>
@@ -288,7 +288,7 @@ export function PlatformRedesignOverview({
               ) : (
                 <p className="text-xl font-semibold leading-snug text-white sm:text-2xl">{freeSummary}</p>
               )}
-              <p className="sr-only">{freeSummary}</p>
+              {freeItems.length > 0 ? <p className="sr-only">{freeSummary}</p> : null}
             </article>
             <div className="grid grid-cols-1 items-stretch gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:row-span-2 lg:grid-cols-1 lg:grid-rows-2">
             <article className="flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
