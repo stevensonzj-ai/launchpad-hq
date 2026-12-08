@@ -216,14 +216,16 @@ describe("what stays on the page", () => {
   it("on the launch date keeps the curated sections and the gate open", () => {
     const page = buildDealsPage({ now: LAUNCH, names: directory() });
     const counts = Object.fromEntries(page.sections.map((section) => [section.id, section.offers.length]));
-    assert.equal(counts.trial, 17);
+    // 17 until 2026-12-07, when the Tray.ai trial offer was removed.
+    assert.equal(counts.trial, 16);
     assert.equal(counts.student, 5);
     assert.equal(counts.codes, 5);
     // 111 until 2026-12-03, when Z.ai and Fish Audio added verified free tiers.
     assert.equal(counts.free, 113);
     assert.equal(page.indexable, true);
     assert.equal(dealsPageIndexable(LAUNCH), true);
-    assert.equal(page.curatedCount, 27);
+    // 27 until 2026-12-07, when the Tray.ai trial offer was removed.
+    assert.equal(page.curatedCount, 26);
     assert.equal(page.affiliateCuratedCount, 1);
     const affiliateCards = page.sections.reduce(
       (sum, section) => sum + section.offers.filter((offer) => offer.affiliate).length,
