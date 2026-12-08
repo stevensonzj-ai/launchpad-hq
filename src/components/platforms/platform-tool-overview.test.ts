@@ -13,6 +13,7 @@ import {
 import { PlatformPlanCards } from "./platform-plan-cards";
 import { PlatformPricingTable } from "./platform-pricing-table";
 import { buildTechnicalDetailRows } from "./platform-technical-details";
+import { descriptionLead } from "./platform-redesign-overview";
 import { PlatformToolOverview } from "./platform-tool-overview";
 
 // The classic page is now an opt-out, so the classic tests below opt out.
@@ -621,5 +622,81 @@ describe("gemini overview redesign opt-in", () => {
       assert.ok(html.includes(audience), audience);
     }
     assert.equal(html.includes("line-clamp"), false);
+  });
+});
+
+describe("overview fallbacks from the PR 214 review", () => {
+  it("leads with the description's opening sentences and stops before dated notes", () => {
+    assert.equal(
+      descriptionLead("Multi-provider LLM router. Official pricing: $5 a month. Note (2026-11-05): changed."),
+      "Multi-provider LLM router.",
+    );
+    assert.equal(
+      descriptionLead("A design tool for teams. It runs in the browser. It also has apps."),
+      "A design tool for teams. It runs in the browser.",
+    );
+    assert.equal(descriptionLead("Note (2026-12-04): a model was released."), "");
+    assert.equal(descriptionLead(null), "");
+  });
+
+  it("never makes a dated note the headline and keeps it in the folded description", () => {
+    const platform = {
+      ...overlayPlatformWithFacts(
+        { ...basePlatform, description: "Note (2026-12-04): a model was released in December." },
+        undefined,
+      ),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("db primary use"));
+    assert.equal(visible.includes("a model was released"), false);
+    assert.ok(html.includes("a model was released"));
+  });
+
+  it("shows a long description's first sentences rather than the label line", () => {
+    const filler = Array.from({ length: 70 }, (_, i) => `word${i}`).join(" ");
+    const platform = {
+      ...overlayPlatformWithFacts(
+        { ...basePlatform, description: `Fixture Tool is a writing assistant. More ${filler}.` },
+        undefined,
+      ),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("Fixture Tool is a writing assistant."));
+    assert.equal(visible.includes("word69"), false);
+    assert.ok(html.includes("word69"));
+  });
+
+  it("keeps Alternatives and Compare on a shut-down tool and Common uses beside a verdict", () => {
+    const retiredFacts = { ...baseExampleFacts, lifecycle: "discontinued" as const };
+    const retired = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, retiredFacts), name: "Fixture Tool" },
+        facts: retiredFacts,
+        hasModelFamily: false,
+        afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
+      }),
+    );
+    assert.ok(retired.includes("ALT-AND-COMPARE"));
+    assert.equal(retired.includes("Starting price"), false);
+
+    const live = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, baseExampleFacts), name: "Fixture Tool" },
+        facts: baseExampleFacts,
+        hasModelFamily: false,
+        afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
+      }),
+    );
+    assert.ok(live.includes(">Verdict<"));
+    assert.ok(live.includes("Common uses"));
+    assert.equal(live.split("ALT-AND-COMPARE").length, 2);
   });
 });

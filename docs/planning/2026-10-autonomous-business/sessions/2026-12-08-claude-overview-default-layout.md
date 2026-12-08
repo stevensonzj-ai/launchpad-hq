@@ -18,3 +18,9 @@
 ## For Zach
 - Review the preview on a few tools before merging.
 - `npm run lint` reports one error in `src/components/prompts/platform-prompts.tsx` that predates this work.
+
+## Review round (CTO bot, same day)
+- Shut-down tools keep Alternatives and Compare.
+- "What it is" leads with the description's first sentence or two instead of the label-style primary-use line; dated "Note (date):" entries never lead.
+- Common uses shows for every tool, including tools with a verdict.
+- Left for later, by catalog SQL: "Best for" values that start "Everyone:" (ChatGPT, Grammarly, Canva).

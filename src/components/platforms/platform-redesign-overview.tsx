@@ -75,6 +75,35 @@ function wordCount(text: string): number {
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
+/** Most words the lead of a long description may run to. */
+export const LEAD_WORD_CAP = 45;
+
+/** Start of a dated research note appended to a catalog description. */
+const DATED_NOTE_RE = /\bNote\s*\((?:as of\s*)?\d{4}-\d{2}-\d{2}\)\s*[:.]?/;
+
+/**
+ * The opening sentence or two of a catalog description, for the "What it is"
+ * box. Dated "Note (date):" entries are research notes, so the lead stops
+ * before the first one. A second sentence is added only when it is prose (no
+ * pricing) and the pair stays short. Returns "" when there is no prose lead.
+ */
+export function descriptionLead(rawDescription: string | null): string {
+  const beforeNotes = (rawDescription ?? "").split(DATED_NOTE_RE)[0] ?? "";
+  const text = stripInlineCitations(beforeNotes).replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
+  const first = sentences[0];
+  const second = sentences[1];
+  if (
+    second &&
+    !/[$€£]|\bpricing\b/i.test(second) &&
+    wordCount(first) + wordCount(second) <= LEAD_WORD_CAP
+  ) {
+    return `${first} ${second}`;
+  }
+  return first;
+}
+
 /** The catalog's semicolon-separated use cases, one entry each. */
 export function splitUses(primaryUseCases: string | null): string[] {
   return stripInlineCitations(primaryUseCases ?? "")
@@ -145,18 +174,24 @@ export function PlatformRedesignOverview({
     platform.primaryUse,
   ]);
   // A written verdict is an editorial fact. Without one the box says what the
-  // tool is, in the catalog's short line, with any long description folded.
+  // tool is: a short description whole, otherwise its opening sentences with
+  // the rest folded. Dated notes never lead.
   const verdictText = stripInlineCitations(facts?.verdict?.value ?? "").trim();
   const hasVerdict = verdictText.length > 0;
   const description = stripInlineCitations(platform.description ?? "").trim();
   const shortLine = stripInlineCitations(platform.primaryUse ?? "").trim();
-  const descriptionIsLong = wordCount(description) > WHAT_IT_IS_WORD_CAP;
-  const whatItIs = descriptionIsLong ? shortLine || description : description || shortLine;
-  const foldedDescription = !hasVerdict && descriptionIsLong && shortLine ? description : "";
+  const lead = descriptionLead(platform.description);
+  const leadFits = lead.length > 0 && wordCount(lead) <= WHAT_IT_IS_WORD_CAP;
+  const descriptionFits =
+    description.length > 0 &&
+    !DATED_NOTE_RE.test(platform.description ?? "") &&
+    wordCount(description) <= WHAT_IT_IS_WORD_CAP;
+  const whatItIs = descriptionFits ? description : leadFits ? lead : shortLine || lead || description;
+  const foldedDescription = !hasVerdict && description && whatItIs !== description ? description : "";
   const verdict =
     (hasVerdict ? verdictText : whatItIs) ||
     `We're still expanding this ${platform.name} profile—check the official site for the latest capabilities.`;
-  const commonUses = hasVerdict ? [] : splitUses(platform.primaryUseCases);
+  const commonUses = splitUses(platform.primaryUseCases);
   const bestForAudiencesList = bestForAudiences(platform.idealUserTypes, platform.primaryUse);
   const bestForChips = bestForAudiencesList.length > 1;
   const showModelsInTechnical = Boolean(facts?.models) && !hasModelFamily;
@@ -221,21 +256,6 @@ export function PlatformRedesignOverview({
             <p className="mt-2 text-sm leading-relaxed text-gray-200">{howItWorksText}</p>
           </div>
         ) : null}
-        {pros.length === 0 && cons.length === 0 && commonUses.length > 0 ? (
-          <div className="mt-6">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-200">Common uses</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {commonUses.map((use) => (
-                <li
-                  key={use}
-                  className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm text-gray-100"
-                >
-                  {use}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
         {pros.length > 0 || cons.length > 0 ? (
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {pros.length > 0 ? (
@@ -260,6 +280,21 @@ export function PlatformRedesignOverview({
                 </ul>
               </div>
             ) : null}
+          </div>
+        ) : null}
+        {commonUses.length > 0 ? (
+          <div className="mt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-200">Common uses</h3>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {commonUses.map((use) => (
+                <li
+                  key={use}
+                  className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm text-gray-100"
+                >
+                  {use}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
       </section>
@@ -449,6 +484,9 @@ export function PlatformRedesignOverview({
           />
         </>
       )}
+
+      {/* A shut-down tool's page is mostly useful for where to go next. */}
+      {retired ? afterPlanCards : null}
 
       <PlatformSources sources={sources} notes={notes} />
 
