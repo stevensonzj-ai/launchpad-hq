@@ -3,7 +3,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, it } from "node:test";
 import { overlayPlatformWithFacts } from "@/data/facts/overlay";
-import { validExampleFacts } from "@/data/facts/fixtures/valid-example";
+import { validExampleFacts as baseExampleFacts } from "@/data/facts/fixtures/valid-example";
 import type { Fact, ToolUsageLimits } from "@/data/facts/types";
 import {
   CLASSIC_PLATFORM_PAGE_CLASS,
@@ -14,6 +14,9 @@ import { PlatformPlanCards } from "./platform-plan-cards";
 import { PlatformPricingTable } from "./platform-pricing-table";
 import { buildTechnicalDetailRows } from "./platform-technical-details";
 import { PlatformToolOverview } from "./platform-tool-overview";
+
+// The classic page is now an opt-out, so the classic tests below opt out.
+const validExampleFacts = { ...baseExampleFacts, overviewLayout: "classic" as const };
 
 const verifiedUsageLimits: Fact<ToolUsageLimits> = {
   value: {
@@ -426,10 +429,11 @@ describe("gemini overview redesign opt-in", () => {
     ],
   };
 
-  it("keeps the classic frame class for every other fact file", () => {
+  it("uses the classic frame only for fact files that opt out", () => {
     assert.equal(platformPageFrameClass(validExampleFacts), CLASSIC_PLATFORM_PAGE_CLASS);
     assert.equal(CLASSIC_PLATFORM_PAGE_CLASS, "mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10");
-    assert.equal(platformPageFrameClass(undefined), CLASSIC_PLATFORM_PAGE_CLASS);
+    assert.equal(platformPageFrameClass(undefined), REDESIGN_PLATFORM_PAGE_CLASS);
+    assert.equal(platformPageFrameClass(baseExampleFacts), REDESIGN_PLATFORM_PAGE_CLASS);
     assert.equal(platformPageFrameClass(redesignFacts), REDESIGN_PLATFORM_PAGE_CLASS);
     assert.match(REDESIGN_PLATFORM_PAGE_CLASS, /max-w-screen-2xl/);
   });
@@ -546,6 +550,52 @@ describe("gemini overview redesign opt-in", () => {
     const without = renderToStaticMarkup(h(PlatformToolOverview, props));
     assert.equal(without.includes("How it works"), false);
     assert.equal(without.includes("Privacy: Medium"), false);
+  });
+
+  it("gives every tool the new overview by default, with or without a fact file", () => {
+    const view = overlayPlatformWithFacts(basePlatform, baseExampleFacts);
+    const withFacts = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...view, name: "Fixture Tool" },
+        facts: baseExampleFacts,
+        hasModelFamily: false,
+      }),
+    );
+    assert.equal(withFacts.includes("<table"), false);
+    assert.ok(withFacts.includes("Starting price"));
+    assert.ok(withFacts.includes(">Verdict<"));
+    assert.ok(withFacts.includes("The Launchpad take"));
+
+    const noFacts = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, undefined), name: "Fixture Tool" },
+        facts: undefined,
+        hasModelFamily: false,
+      }),
+    );
+    assert.equal(noFacts.includes("<table"), false);
+    assert.ok(noFacts.includes(">What it is<"));
+    assert.equal(noFacts.includes(">Verdict<"), false);
+    assert.equal(noFacts.includes("The Launchpad take"), false);
+    assert.ok(noFacts.includes("db description leftover"));
+    assert.ok(noFacts.includes("Common uses"));
+    assert.ok(noFacts.includes("Research notes") || noFacts.includes("research notes"));
+  });
+
+  it("folds a long catalog description behind the short line when there is no verdict", () => {
+    const long = Array.from({ length: 80 }, (_, i) => `word${i}`).join(" ");
+    const platform = {
+      ...overlayPlatformWithFacts({ ...basePlatform, description: long }, undefined),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("db primary use"));
+    assert.equal(visible.includes("word79"), false);
+    assert.ok(html.includes("Read the full description"));
+    assert.ok(html.includes("word79"));
   });
 
   it("renders every Gemini Best for audience with no clamp", () => {

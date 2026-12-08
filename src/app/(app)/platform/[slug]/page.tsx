@@ -12,7 +12,7 @@ import { PlatformToolOverview } from "@/components/platforms/platform-tool-overv
 import { getOrCreateDbUser } from "@/lib/auth-db";
 import { getModelFamilyForPlatform } from "@/data/models";
 import { getToolFacts, overlayPlatformWithFacts } from "@/data/facts";
-import { usesRedesignV1 } from "@/data/facts/types";
+import { usesClassicOverview } from "@/data/facts/types";
 import { getStaticTutorialForPlatform, tutorialGuidePath } from "@/data/tutorials";
 import { resolvePlatformTab, staticTutorialCount } from "@/lib/platform-display";
 import { buildPlatformMetadata, NOT_FOUND_METADATA } from "@/lib/seo-metadata";
@@ -119,7 +119,7 @@ export default async function PlatformPage({
   });
   const displayName = view.name ?? platform.name;
   const officialHref = officialSiteHref(view.website);
-  const redesign = usesRedesignV1(facts);
+  const redesign = !usesClassicOverview(facts);
   const onOverview = resolvePlatformTab(tab) === "overview";
   const compareItems = compareLinksForSlug(platform.slug);
   const alternativeCards =
