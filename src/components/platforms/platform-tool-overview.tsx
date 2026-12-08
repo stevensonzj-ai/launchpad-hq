@@ -16,7 +16,7 @@ import {
 } from "@/components/platforms/platform-redesign-overview";
 import type { OverlayPlatform, PlatformFactFields } from "@/data/facts/overlay";
 import { publishedUsageLimits } from "@/data/facts/walk";
-import { usesRedesignV1, type ToolFacts } from "@/data/facts/types";
+import { usesClassicOverview, type ToolFacts } from "@/data/facts/types";
 import {
   applyUsageLimitsToFreePlan,
   collectDisplaySources,
@@ -75,7 +75,7 @@ export function PlatformToolOverview({
   privacySummary,
   afterPlanCards,
 }: PlatformToolOverviewProps) {
-  if (usesRedesignV1(facts)) {
+  if (!usesClassicOverview(facts)) {
     return (
       <PlatformRedesignOverview
         platform={platform}

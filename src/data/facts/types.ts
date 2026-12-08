@@ -79,7 +79,7 @@ export type ToolChangelogEntry = {
 };
 
 /** Opt-in overview layout. Absent means the classic layout. */
-export type ToolOverviewLayout = "redesign-v1";
+export type ToolOverviewLayout = "redesign-v1" | "classic";
 
 /**
  * Catalog status of the product itself. `acquired` and `renamed` products are
@@ -129,8 +129,9 @@ export type ToolFacts = {
   slug: string;
   lifecycle: ToolLifecycle;
   /**
-   * Opt-in overview layout. Absent means the classic page. `redesign-v1` is
-   * the Gemini trial; other slugs stay on the classic layout.
+   * Overview layout. Every tool gets the new overview (first built for
+   * Gemini as `redesign-v1`) unless its fact file sets `classic`, which keeps
+   * the old page as a per-tool fallback during the rollout.
    */
   overviewLayout?: ToolOverviewLayout;
   /** Defaults to `listed`. */
@@ -190,6 +191,13 @@ export type FactValueKey = (typeof FACT_VALUE_KEYS)[number];
 export const PRICE_FACT_KEYS = ["plans", "freeTier", "apiPricing"] as const satisfies readonly FactValueKey[];
 
 /** True only for fact files that opt into the Gemini overview trial. */
+/** True only when a fact file opts out of the new overview with `classic`. */
+export function usesClassicOverview(
+  facts: { overviewLayout?: ToolOverviewLayout } | undefined,
+): boolean {
+  return facts?.overviewLayout === "classic";
+}
+
 export function usesRedesignV1<T extends { overviewLayout?: ToolOverviewLayout }>(
   facts: T | undefined,
 ): facts is T & { overviewLayout: "redesign-v1" } {

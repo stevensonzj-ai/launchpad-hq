@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Scale, Shield, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Coins, Gift, Info, Scale, Shield, Target } from "lucide-react";
 import { FactCite } from "@/components/platforms/fact-cite";
 import { PlatformMobileSection } from "@/components/platforms/platform-mobile-section";
 import { PlatformOverviewSections } from "@/components/platforms/platform-overview-sections";
@@ -29,7 +29,8 @@ import type { ToolOverviewPlatform } from "@/components/platforms/platform-tool-
 
 type PlatformRedesignOverviewProps = {
   platform: ToolOverviewPlatform;
-  facts: ToolFacts;
+  /** Absent for a tool with no fact file yet. */
+  facts: ToolFacts | undefined;
   hasModelFamily: boolean;
   modelsSection?: ReactNode;
   gettingStartedHref?: string;
@@ -66,6 +67,51 @@ export function splitStartingPrice(label: string): { amount: string; period: str
   return { amount: label, period: null };
 }
 
+/** Longest catalog description shown whole in the "What it is" box. */
+export const WHAT_IT_IS_WORD_CAP = 60;
+
+function wordCount(text: string): number {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+/** Most words the lead of a long description may run to. */
+export const LEAD_WORD_CAP = 45;
+
+/** Start of a dated research note appended to a catalog description. */
+const DATED_NOTE_RE = /\bNote\s*\((?:as of\s*)?\d{4}-\d{2}-\d{2}\)\s*[:.]?/;
+
+/**
+ * The opening sentence or two of a catalog description, for the "What it is"
+ * box. Dated "Note (date):" entries are research notes, so the lead stops
+ * before the first one. A second sentence is added only when it is prose (no
+ * pricing) and the pair stays short. Returns "" when there is no prose lead.
+ */
+export function descriptionLead(rawDescription: string | null): string {
+  const beforeNotes = (rawDescription ?? "").split(DATED_NOTE_RE)[0] ?? "";
+  const text = stripInlineCitations(beforeNotes).replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
+  const first = sentences[0];
+  const second = sentences[1];
+  if (
+    second &&
+    !/[$€£]|\bpricing\b/i.test(second) &&
+    wordCount(first) + wordCount(second) <= LEAD_WORD_CAP
+  ) {
+    return `${first} ${second}`;
+  }
+  return first;
+}
+
+/** The catalog's semicolon-separated use cases, one entry each. */
+export function splitUses(primaryUseCases: string | null): string[] {
+  return stripInlineCitations(primaryUseCases ?? "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 function CollapsedBlock({
   title,
   children,
@@ -99,7 +145,8 @@ function CollapsedBlock({
 }
 
 /**
- * Gemini trial layout. Classic pages never render this. Order: short verdict,
+ * The overview for every tool (first built for Gemini). Only fact files
+ * that set `overviewLayout: "classic"` skip it. Order: short verdict,
  * full-width decision strip, plan cards, the guide link, alternatives/compare,
  * then the long sections as one-row disclosures. The changelog shows once, as
  * Updates at the bottom.
@@ -126,20 +173,35 @@ export function PlatformRedesignOverview({
     platform.usageLimits,
     platform.primaryUse,
   ]);
-  const summary = stripInlineCitations(facts.verdict?.value ?? platform.description ?? "");
+  // A written verdict is an editorial fact. Without one the box says what the
+  // tool is: a short description whole, otherwise its opening sentences with
+  // the rest folded. Dated notes never lead.
+  const verdictText = stripInlineCitations(facts?.verdict?.value ?? "").trim();
+  const hasVerdict = verdictText.length > 0;
+  const description = stripInlineCitations(platform.description ?? "").trim();
+  const shortLine = stripInlineCitations(platform.primaryUse ?? "").trim();
+  const lead = descriptionLead(platform.description);
+  const leadFits = lead.length > 0 && wordCount(lead) <= WHAT_IT_IS_WORD_CAP;
+  const descriptionFits =
+    description.length > 0 &&
+    !DATED_NOTE_RE.test(platform.description ?? "") &&
+    wordCount(description) <= WHAT_IT_IS_WORD_CAP;
+  const whatItIs = descriptionFits ? description : leadFits ? lead : shortLine || lead || description;
+  const foldedDescription = !hasVerdict && description && whatItIs !== description ? description : "";
   const verdict =
-    summary ||
+    (hasVerdict ? verdictText : whatItIs) ||
     `We're still expanding this ${platform.name} profile—check the official site for the latest capabilities.`;
+  const commonUses = splitUses(platform.primaryUseCases);
   const bestForAudiencesList = bestForAudiences(platform.idealUserTypes, platform.primaryUse);
   const bestForChips = bestForAudiencesList.length > 1;
-  const showModelsInTechnical = Boolean(facts.models) && !hasModelFamily;
+  const showModelsInTechnical = Boolean(facts?.models) && !hasModelFamily;
   const usageLimitsFact = publishedUsageLimits(facts);
-  const retired = facts.lifecycle === "discontinued";
+  const retired = facts?.lifecycle === "discontinued";
   const priceParts = splitStartingPrice(startingPriceLabel(plans));
-  const freeItems = (facts.freeTierItems ?? []).map((item) => item.trim()).filter(Boolean);
-  const pros = facts.pros ?? [];
-  const cons = facts.cons ?? [];
-  const changelog = facts.changelog ?? [];
+  const freeItems = (facts?.freeTierItems ?? []).map((item) => item.trim()).filter(Boolean);
+  const pros = facts?.pros ?? [];
+  const cons = facts?.cons ?? [];
+  const changelog = facts?.changelog ?? [];
   // Guide prose marks emphasis with **; the overview shows it as plain text.
   const howItWorksText = howItWorks?.replace(/\*\*/g, "").trim() ?? "";
   const privacyNote = privacySummary?.replace(/\*\*/g, "").trim() ?? "";
@@ -148,34 +210,46 @@ export function PlatformRedesignOverview({
 
   return (
     <div className="space-y-7">
-      {facts.status ? (
+      {facts?.status ? (
         <PlatformStatusNotice
           platformName={platform.name}
-          lifecycle={facts.lifecycle}
-          status={facts.status}
+          lifecycle={facts?.lifecycle}
+          status={facts?.status}
         />
       ) : null}
-      {facts.lifecycle === "discontinued" && !facts.status && (
+      {facts?.lifecycle === "discontinued" && !facts?.status && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
           This tool is marked discontinued. Confirm current availability on the official site before signing up.
         </div>
       )}
-      {facts.lifecycle === "beta" && (
+      {facts?.lifecycle === "beta" && (
         <div className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm text-sky-100">
           This tool is in beta. Features and pricing may change.
         </div>
       )}
 
       <section className="relative isolate overflow-hidden rounded-2xl border border-amber-200/25 bg-gradient-to-br from-amber-100/10 via-gray-900/70 to-gray-950 p-6 sm:p-8">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-200">
-          The Launchpad take
-        </p>
+        {hasVerdict ? (
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-200">
+            The Launchpad take
+          </p>
+        ) : null}
         <div className="mb-4 flex items-center gap-2 text-amber-300">
-          <Scale className="h-5 w-5" aria-hidden />
-          <h2 className="text-2xl font-semibold tracking-tight text-amber-50">Verdict</h2>
-          <FactCite fact={facts.verdict} />
+          {hasVerdict ? <Scale className="h-5 w-5" aria-hidden /> : <Info className="h-5 w-5" aria-hidden />}
+          <h2 className="text-2xl font-semibold tracking-tight text-amber-50">
+            {hasVerdict ? "Verdict" : retired ? "What it was" : "What it is"}
+          </h2>
+          <FactCite fact={facts?.verdict} />
         </div>
         <p className="max-w-[70ch] text-base leading-relaxed text-gray-100 sm:text-lg">{verdict}</p>
+        {foldedDescription ? (
+          <details className="mt-3 max-w-[70ch]">
+            <summary className="cursor-pointer text-sm font-medium text-orange-300">
+              Read the full description
+            </summary>
+            <p className="mt-2 text-sm leading-relaxed text-gray-300">{foldedDescription}</p>
+          </details>
+        ) : null}
         {howItWorksText ? (
           <div className="mt-5 max-w-[70ch]">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-200">How it works</h3>
@@ -208,6 +282,21 @@ export function PlatformRedesignOverview({
             ) : null}
           </div>
         ) : null}
+        {commonUses.length > 0 ? (
+          <div className="mt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-200">Common uses</h3>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {commonUses.map((use) => (
+                <li
+                  key={use}
+                  className="rounded-full border border-amber-200/25 bg-gray-950/70 px-3 py-1.5 text-sm text-gray-100"
+                >
+                  {use}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </section>
 
       {retired ? null : (
@@ -219,7 +308,7 @@ export function PlatformRedesignOverview({
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
                   Free tier
                   <UpdatedAsterisk show={factMarkedUpdated(facts, "freeTier")} />
-                  <FactCite fact={facts.freeTier} detail={freeSummary} />
+                  <FactCite fact={facts?.freeTier} detail={freeSummary} />
                 </p>
               </div>
               {freeItems.length > 0 ? (
@@ -234,7 +323,7 @@ export function PlatformRedesignOverview({
               ) : (
                 <p className="text-xl font-semibold leading-snug text-white sm:text-2xl">{freeSummary}</p>
               )}
-              <p className="sr-only">{freeSummary}</p>
+              {freeItems.length > 0 ? <p className="sr-only">{freeSummary}</p> : null}
             </article>
             <div className="grid grid-cols-1 items-stretch gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:row-span-2 lg:grid-cols-1 lg:grid-rows-2">
             <article className="flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/60 p-5 sm:p-6">
@@ -243,7 +332,7 @@ export function PlatformRedesignOverview({
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
                   Starting price
                   <UpdatedAsterisk show={factMarkedUpdated(facts, "plans")} />
-                  <FactCite fact={facts.plans} />
+                  <FactCite fact={facts?.plans} />
                 </p>
               </div>
               <p className="text-2xl font-semibold text-white">{priceParts.amount}</p>
@@ -299,7 +388,7 @@ export function PlatformRedesignOverview({
 
           <PlatformPlanCards
             plans={plans}
-            plansFact={facts.plans}
+            plansFact={facts?.plans}
             checkedAt={pricesCheckedAt(facts, [platform.currentPricing, platform.usageLimits])}
             updated={factMarkedUpdated(facts, "plans")}
           />
@@ -326,10 +415,10 @@ export function PlatformRedesignOverview({
           {afterPlanCards}
 
           <div>
-          {facts.apiPricing ? (
+          {facts?.apiPricing ? (
             <CollapsedBlock
               title="API pricing"
-              cite={facts.apiPricing}
+              cite={facts?.apiPricing}
               updated={factMarkedUpdated(facts, "apiPricing")}
             >
               <p className="text-sm leading-relaxed text-gray-200">{facts.apiPricing.value}</p>
@@ -343,8 +432,8 @@ export function PlatformRedesignOverview({
             <CollapsedBlock title="Models">{modelsSection}</CollapsedBlock>
           ) : null}
 
-          {facts.features?.value.length ? (
-            <CollapsedBlock title={facts.features.label ?? "Features"} cite={facts.features}>
+          {facts?.features?.value.length ? (
+            <CollapsedBlock title={facts.features.label ?? "Features"} cite={facts?.features}>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-200">
                 {facts.features.value.map((item) => (
                   <li key={item}>{item}</li>
@@ -368,7 +457,7 @@ export function PlatformRedesignOverview({
             linuxAppUrl={platform.linuxAppUrl}
             mobileWebFriendly={platform.mobileWebFriendly}
             platformType={platform.platformType}
-            appsFact={facts.apps}
+            appsFact={facts?.apps}
           />
 
           <PlatformTechnicalDetails
@@ -381,20 +470,23 @@ export function PlatformRedesignOverview({
             languageSupport={platform.languageSupport}
             keyIntegrations={platform.keyIntegrations}
             upgradeTriggers={platform.upgradeTriggers}
-            privacyFact={facts.privacy}
+            privacyFact={facts?.privacy}
             modelsRow={
-              showModelsInTechnical && facts.models
+              showModelsInTechnical && facts?.models
                 ? {
-                    label: facts.models.label ?? "Models",
-                    value: facts.models.value.join(", "),
-                    fact: facts.models,
-                    showNote: facts.slug === "meta-ai",
+                    label: facts?.models.label ?? "Models",
+                    value: facts?.models.value.join(", "),
+                    fact: facts?.models,
+                    showNote: facts?.slug === "meta-ai",
                   }
                 : undefined
             }
           />
         </>
       )}
+
+      {/* A shut-down tool's page is mostly useful for where to go next. */}
+      {retired ? afterPlanCards : null}
 
       <PlatformSources sources={sources} notes={notes} />
 

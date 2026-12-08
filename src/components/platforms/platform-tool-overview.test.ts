@@ -3,7 +3,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, it } from "node:test";
 import { overlayPlatformWithFacts } from "@/data/facts/overlay";
-import { validExampleFacts } from "@/data/facts/fixtures/valid-example";
+import { validExampleFacts as baseExampleFacts } from "@/data/facts/fixtures/valid-example";
 import type { Fact, ToolUsageLimits } from "@/data/facts/types";
 import {
   CLASSIC_PLATFORM_PAGE_CLASS,
@@ -13,7 +13,11 @@ import {
 import { PlatformPlanCards } from "./platform-plan-cards";
 import { PlatformPricingTable } from "./platform-pricing-table";
 import { buildTechnicalDetailRows } from "./platform-technical-details";
+import { descriptionLead } from "./platform-redesign-overview";
 import { PlatformToolOverview } from "./platform-tool-overview";
+
+// The classic page is now an opt-out, so the classic tests below opt out.
+const validExampleFacts = { ...baseExampleFacts, overviewLayout: "classic" as const };
 
 const verifiedUsageLimits: Fact<ToolUsageLimits> = {
   value: {
@@ -426,10 +430,11 @@ describe("gemini overview redesign opt-in", () => {
     ],
   };
 
-  it("keeps the classic frame class for every other fact file", () => {
+  it("uses the classic frame only for fact files that opt out", () => {
     assert.equal(platformPageFrameClass(validExampleFacts), CLASSIC_PLATFORM_PAGE_CLASS);
     assert.equal(CLASSIC_PLATFORM_PAGE_CLASS, "mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10");
-    assert.equal(platformPageFrameClass(undefined), CLASSIC_PLATFORM_PAGE_CLASS);
+    assert.equal(platformPageFrameClass(undefined), REDESIGN_PLATFORM_PAGE_CLASS);
+    assert.equal(platformPageFrameClass(baseExampleFacts), REDESIGN_PLATFORM_PAGE_CLASS);
     assert.equal(platformPageFrameClass(redesignFacts), REDESIGN_PLATFORM_PAGE_CLASS);
     assert.match(REDESIGN_PLATFORM_PAGE_CLASS, /max-w-screen-2xl/);
   });
@@ -548,6 +553,52 @@ describe("gemini overview redesign opt-in", () => {
     assert.equal(without.includes("Privacy: Medium"), false);
   });
 
+  it("gives every tool the new overview by default, with or without a fact file", () => {
+    const view = overlayPlatformWithFacts(basePlatform, baseExampleFacts);
+    const withFacts = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...view, name: "Fixture Tool" },
+        facts: baseExampleFacts,
+        hasModelFamily: false,
+      }),
+    );
+    assert.equal(withFacts.includes("<table"), false);
+    assert.ok(withFacts.includes("Starting price"));
+    assert.ok(withFacts.includes(">Verdict<"));
+    assert.ok(withFacts.includes("The Launchpad take"));
+
+    const noFacts = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, undefined), name: "Fixture Tool" },
+        facts: undefined,
+        hasModelFamily: false,
+      }),
+    );
+    assert.equal(noFacts.includes("<table"), false);
+    assert.ok(noFacts.includes(">What it is<"));
+    assert.equal(noFacts.includes(">Verdict<"), false);
+    assert.equal(noFacts.includes("The Launchpad take"), false);
+    assert.ok(noFacts.includes("db description leftover"));
+    assert.ok(noFacts.includes("Common uses"));
+    assert.ok(noFacts.includes("Research notes") || noFacts.includes("research notes"));
+  });
+
+  it("folds a long catalog description behind the short line when there is no verdict", () => {
+    const long = Array.from({ length: 80 }, (_, i) => `word${i}`).join(" ");
+    const platform = {
+      ...overlayPlatformWithFacts({ ...basePlatform, description: long }, undefined),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("db primary use"));
+    assert.equal(visible.includes("word79"), false);
+    assert.ok(html.includes("Read the full description"));
+    assert.ok(html.includes("word79"));
+  });
+
   it("renders every Gemini Best for audience with no clamp", () => {
     const audiences = [
       "Google Workspace users",
@@ -571,5 +622,81 @@ describe("gemini overview redesign opt-in", () => {
       assert.ok(html.includes(audience), audience);
     }
     assert.equal(html.includes("line-clamp"), false);
+  });
+});
+
+describe("overview fallbacks from the PR 214 review", () => {
+  it("leads with the description's opening sentences and stops before dated notes", () => {
+    assert.equal(
+      descriptionLead("Multi-provider LLM router. Official pricing: $5 a month. Note (2026-11-05): changed."),
+      "Multi-provider LLM router.",
+    );
+    assert.equal(
+      descriptionLead("A design tool for teams. It runs in the browser. It also has apps."),
+      "A design tool for teams. It runs in the browser.",
+    );
+    assert.equal(descriptionLead("Note (2026-12-04): a model was released."), "");
+    assert.equal(descriptionLead(null), "");
+  });
+
+  it("never makes a dated note the headline and keeps it in the folded description", () => {
+    const platform = {
+      ...overlayPlatformWithFacts(
+        { ...basePlatform, description: "Note (2026-12-04): a model was released in December." },
+        undefined,
+      ),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("db primary use"));
+    assert.equal(visible.includes("a model was released"), false);
+    assert.ok(html.includes("a model was released"));
+  });
+
+  it("shows a long description's first sentences rather than the label line", () => {
+    const filler = Array.from({ length: 70 }, (_, i) => `word${i}`).join(" ");
+    const platform = {
+      ...overlayPlatformWithFacts(
+        { ...basePlatform, description: `Fixture Tool is a writing assistant. More ${filler}.` },
+        undefined,
+      ),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    assert.ok(visible.includes("Fixture Tool is a writing assistant."));
+    assert.equal(visible.includes("word69"), false);
+    assert.ok(html.includes("word69"));
+  });
+
+  it("keeps Alternatives and Compare on a shut-down tool and Common uses beside a verdict", () => {
+    const retiredFacts = { ...baseExampleFacts, lifecycle: "discontinued" as const };
+    const retired = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, retiredFacts), name: "Fixture Tool" },
+        facts: retiredFacts,
+        hasModelFamily: false,
+        afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
+      }),
+    );
+    assert.ok(retired.includes("ALT-AND-COMPARE"));
+    assert.equal(retired.includes("Starting price"), false);
+
+    const live = renderToStaticMarkup(
+      h(PlatformToolOverview, {
+        platform: { ...overlayPlatformWithFacts(basePlatform, baseExampleFacts), name: "Fixture Tool" },
+        facts: baseExampleFacts,
+        hasModelFamily: false,
+        afterPlanCards: h("p", null, "ALT-AND-COMPARE"),
+      }),
+    );
+    assert.ok(live.includes(">Verdict<"));
+    assert.ok(live.includes("Common uses"));
+    assert.equal(live.split("ALT-AND-COMPARE").length, 2);
   });
 });
