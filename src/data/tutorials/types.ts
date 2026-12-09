@@ -38,6 +38,12 @@ export type PlatformTutorialData = {
    * the top of the platform overview with a link to this guide.
    */
   privacySummary?: string;
+  /**
+   * Optional one or two sentences on which plan a beginner should start with
+   * and what would justify paying. Plan names only: never a price or a limit.
+   * Shown under the plan cards on the platform overview.
+   */
+  planAdvice?: string;
   triad: CapabilityTriad;
   starterActions: StarterAction[];
   pitfalls: string[];

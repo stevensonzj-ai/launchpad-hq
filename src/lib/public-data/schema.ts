@@ -6,7 +6,7 @@ import { FEED_CHANGELOG } from "./changelog";
  * Public JSON feed contract (/data/v1). Bump SCHEMA_VERSION whenever the
  * shape changes; schema.test.ts compares against a committed snapshot.
  */
-export const SCHEMA_VERSION = "1.3";
+export const SCHEMA_VERSION = "1.4";
 
 const date = z.string().describe("YYYY-MM-DD");
 const ref = z.object({ slug: z.string(), name: z.string() });
@@ -265,6 +265,18 @@ export const PublicGuide = z.object({
   last_reviewed_at: date,
   changelog_url: z.string().nullable(),
   how_it_works: z.string().nullable(),
+  first_steps: z
+    .object({ steps: z.array(z.string()), source_url: z.string().nullable() })
+    .nullable()
+    .describe("Since 1.4: the first few actions for a new user, in order, or null when the guide has none."),
+  privacy_summary: z
+    .string()
+    .nullable()
+    .describe("Since 1.4: one or two plain sentences on what the tool does with what you type, or null."),
+  plan_advice: z
+    .string()
+    .nullable()
+    .describe("Since 1.4: which plan a beginner should start with and what would justify paying, or null. Names plans; never states a price."),
   what_it_is: z.array(z.string()),
   before_you_start: z.array(z.string()),
   getting_set_up_safely: z

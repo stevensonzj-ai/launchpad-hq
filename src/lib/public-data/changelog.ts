@@ -7,6 +7,11 @@ export type FeedChange = { date: string; summary: string };
 
 export const FEED_CHANGELOG: readonly FeedChange[] = [
   {
+    date: "2026-12-08",
+    summary:
+      "Guides (schema_version 1.4): three new nullable fields: first_steps (the first few actions for a new user, with the official help page they came from), privacy_summary (what the tool does with what you type, in a sentence or two) and plan_advice (which plan a beginner should start with; it names plans and never states a price). Each is null on guides that do not have them yet. The Markdown and llms-full versions carry the same text.",
+  },
+  {
     date: "2026-10-26",
     summary:
       "Tools (schema_version 1.3): new optional stale flag, true when a record's data_as_of (or, without one, record_updated_at) is more than 90 days old; the MCP connector uses the same rule. Corrected from vendor pages on 2026-10-26: Otter.ai (Business $19.99/user/month billed annually; the $24 figure was a monthly promo), Canva AI (Free, Pro $18/month, Business $25/person/month or $250/year), Midjourney (no free plan; web and Discord only; annual prices), Perplexity (plans cite the pricing page; Pro $17/month billed annually), QuillBot (free paraphrasing 125 words, summarizing 1,200; Premium price unverified), Gemini (Google AI Ultra 5x and Ultra 20x as separate plans), Microsoft Copilot (AI credits), Read AI (plans verified), new verified records for Julius AI, Elicit, Opus Clip and Suno, and Zoom AI Companion (now ZoomMate) with a verified free tier and unverified plan prices. Once the catalog rows are updated, Midjourney's cost tier becomes PAID (not ENTERPRISE), GitHub Copilot lists desktop, and catalog-only pricing text no longer calls itself official.",

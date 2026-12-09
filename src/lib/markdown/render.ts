@@ -287,6 +287,12 @@ export function renderGuideMarkdown(guide: PublicGuideT): string {
   const out = [...header(guide.title, guide.url, guide.tagline)];
   out.push(`Tool: ${summaryItem(guide.tool)}`, `Last reviewed: ${guide.last_reviewed_at} · JSON: ${guide.data_url}`, "");
   if (guide.how_it_works) out.push("## How it works", "", guide.how_it_works, "");
+  if (guide.first_steps) {
+    out.push("## Your first five minutes", "", ...guide.first_steps.steps.map((step, i) => `${i + 1}. ${step}`), "");
+    if (guide.first_steps.source_url) out.push(`Official help page: ${guide.first_steps.source_url}`, "");
+  }
+  if (guide.privacy_summary) out.push("## Privacy in brief", "", guide.privacy_summary, "");
+  if (guide.plan_advice) out.push("## Which plan", "", guide.plan_advice, "");
   const list = (title: string, items: string[]) => {
     if (items.length) out.push(`## ${title}`, "", ...bullets(items), "");
   };

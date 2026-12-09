@@ -100,6 +100,9 @@ function compareBlock(page: PublicComparePageT): string[] {
 function guideBlock(guide: PublicGuideT): string[] {
   const lines = [`### ${guide.title}`, "", `Canonical: ${guide.url}`, `Data: ${guide.data_url}`, `Last reviewed: ${guide.last_reviewed_at}`, `Tool: ${summaryLine(guide.tool)}`, "", guide.tagline];
   if (guide.how_it_works) lines.push("", guide.how_it_works);
+  if (guide.first_steps) lines.push("", "Your first five minutes:", ...guide.first_steps.steps.map((step, i) => `${i + 1}. ${step}`));
+  if (guide.privacy_summary) lines.push("", `Privacy in brief: ${guide.privacy_summary}`);
+  if (guide.plan_advice) lines.push("", `Which plan: ${guide.plan_advice}`);
   const list = (title: string, items: string[]) => {
     if (items.length) lines.push("", `${title}:`, ...bullets(items));
   };

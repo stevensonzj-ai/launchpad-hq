@@ -25,16 +25,19 @@ function UnverifiedMark({ show }: { show: boolean }) {
 export function PlatformModelsSection({
   family,
   heading = "Models",
+  embedded = false,
 }: {
   family: PlatformModelFamily;
   heading?: string;
+  /** Inside a row that already carries the heading: no second heading, no top gap. */
+  embedded?: boolean;
 }) {
   return (
-    <section className="mt-10">
+    <section className={embedded ? undefined : "mt-10"}>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold text-white">{heading}</h2>
-          <p className="mt-1 text-sm text-gray-500">
+          {embedded ? null : <h2 className="text-xl font-semibold text-white">{heading}</h2>}
+          <p className={embedded ? "text-sm text-gray-500" : "mt-1 text-sm text-gray-500"}>
             Last verified {formatVerifiedDate(family.lastVerifiedAt)}. Figures that could not be
             confirmed on an official vendor page are marked unverified — we do not guess.
           </p>

@@ -224,8 +224,9 @@ export default async function PlatformPage({
           facts={facts}
           howItWorks={tutorial?.howItWorks}
           privacySummary={tutorial?.privacySummary}
+          planAdvice={tutorial?.planAdvice}
           hasModelFamily={Boolean(modelFamily)}
-          modelsSection={modelFamily ? <PlatformModelsSection family={modelFamily} /> : null}
+          modelsSection={modelFamily ? <PlatformModelsSection family={modelFamily} embedded={redesign} /> : null}
           afterPlanCards={
             redesign ? (
               <>

@@ -61,6 +61,7 @@ type PlatformToolOverviewProps = {
   howItWorks?: string;
   /** Redesign only. The guide's short privacy summary. */
   privacySummary?: string;
+  planAdvice?: string;
   /** Redesign only. Alternatives and Compare, after the plan cards. */
   afterPlanCards?: ReactNode;
 };
@@ -73,6 +74,7 @@ export function PlatformToolOverview({
   gettingStartedHref,
   howItWorks,
   privacySummary,
+  planAdvice,
   afterPlanCards,
 }: PlatformToolOverviewProps) {
   if (!usesClassicOverview(facts)) {
@@ -85,6 +87,7 @@ export function PlatformToolOverview({
         gettingStartedHref={gettingStartedHref}
         howItWorks={howItWorks}
         privacySummary={privacySummary}
+        planAdvice={planAdvice}
         afterPlanCards={afterPlanCards}
       />
     );

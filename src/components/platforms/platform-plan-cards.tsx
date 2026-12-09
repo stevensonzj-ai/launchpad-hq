@@ -9,6 +9,8 @@ type PlatformPlanCardsProps = {
   plansFact?: Fact<ToolPlan[]>;
   /** From `pricesCheckedAt`; omitted when unknown. */
   checkedAt?: string | null;
+  /** Editorial line on which plan to start with. */
+  advice?: string;
   updated?: boolean;
 };
 
@@ -38,7 +40,7 @@ function PlanGrid({ plans }: { plans: DisplayPlan[] }) {
 }
 
 /** Side-by-side plan cards. Stacks to one column on a narrow screen. */
-export function PlatformPlanCards({ plans, plansFact, checkedAt, updated }: PlatformPlanCardsProps) {
+export function PlatformPlanCards({ plans, plansFact, checkedAt, updated, advice }: PlatformPlanCardsProps) {
   if (plans.length === 0) return null;
   // The first cards are the plans a beginner chooses between. Higher and
   // business tiers, and the research note about them, open on request.
@@ -69,6 +71,12 @@ export function PlatformPlanCards({ plans, plansFact, checkedAt, updated }: Plat
       ) : (
         note
       )}
+      {advice ? (
+        <p className="mt-4 max-w-[80ch] text-sm leading-relaxed text-gray-100">
+          <span className="font-semibold text-amber-200">Which plan? </span>
+          {advice}
+        </p>
+      ) : null}
       <PricesChecked date={checkedAt} />
     </section>
   );

@@ -69,6 +69,12 @@ export const geminiTutorial: PlatformTutorialData = {
   privacySummary:
     `Some chats are read by human reviewers, whatever your settings. Reviewed chats are kept for up to three years, even if you delete your history. You can turn off AI training on your chats in Gemini History. Google says not to enter confidential information you would not want a reviewer to see.`,
 
+  // Checked on 2026-12-08 against gemini.google/subscriptions (Plus names Gmail,
+  // Pro adds Docs), support.google.com/docs/answer/13952129 (Docs, Sheets and
+  // Drive list Pro and Ultra, not Plus) and support.google.com/mail/answer/16831098.
+  planAdvice:
+    `Start on the free plan. It is enough to find out whether Gemini suits you. Move to a paid plan if you keep hitting the usage limit. Google AI Plus adds more Gemini in Gmail; Gemini inside Google Docs, Sheets and Drive needs Google AI Pro or higher.`,
+
   triad: {
     bestAt: [
       `Very large document sets, where its context capacity outclasses most assistants`,
