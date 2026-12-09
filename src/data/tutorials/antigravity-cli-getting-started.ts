@@ -14,6 +14,18 @@ export const antigravityCliTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a text window on your computer, start it inside a project folder, and type what you want in plain English. It reads your files, proposes changes, runs commands to check its work, and reports back. You read what it did and say what to fix next.",
 
+  // Steps follow antigravity.google/docs/getting-started, read on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Open Google's Antigravity CLI getting-started page and copy the install command for your computer. Paste it into a terminal and run it.",
+      "Type `agy --version` to check the install worked.",
+      "Move into one project folder, type `agy`, and press Enter. Choose a colour scheme, then confirm you trust that folder.",
+      "Sign in with your Google account when it asks.",
+      "Type a small request in plain English. When it wants to create or change a file, read what it proposes and press Y to approve. Type `/exit` when you are done.",
+    ],
+    sourceUrl: "https://antigravity.google/docs/getting-started",
+  },
+
   whatItIs: [
     "Antigravity CLI is Google's coding **agent** — AI that takes actions on its own rather than only answering — driven from a **terminal**, the text window where you type instructions instead of clicking. The command you type to start it is `agy`. Google describes it as the terminal surface for the same agent that runs inside its Antigravity desktop app.",
     "It is the successor to Gemini CLI for individuals. On 18 June 2026 Gemini CLI stopped answering free personal Google accounts and Google AI Pro and Ultra subscribers, and Google moved all of them here. Google says plainly that there is no one-to-one feature match, so an old Gemini CLI habit may not have an exact equivalent.",
@@ -21,10 +33,10 @@ export const antigravityCliTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "A personal Google account is enough to start, and the individual plan costs nothing. You must be 18 or over and in a country Google supports. The catch is the allowance: Google describes it only as \"a meaningful quota, refreshed weekly\", publishes no numbers, and says its limits can change. A heavy weekend can use up the week.",
-    "If the weekly allowance runs out too often, Google's paid AI subscriptions raise it. Google AI Pro ({{price:antigravity-cli:Google AI Pro}}) refreshes a higher allowance every five hours until a weekly limit is reached; Google AI Ultra (from {{price:antigravity-cli:Google AI Ultra}}) gives the highest allowance and adds models from other companies. Pro and Ultra can also buy extra AI credits for use past the allowance.",
+    "A personal Google account is enough to start, and the individual plan costs nothing. You must be 18 or over and in a country Google supports. The catch is the allowance: Google's pricing page describes it only as a \"baseline agent quota refreshed weekly\", publishes no numbers, and says its limits can change. A heavy weekend can use up the week.",
+    "If the weekly allowance runs out too often, Google's paid AI subscriptions raise it. Google AI Pro ({{price:antigravity-cli:Google AI Pro}}) refreshes a higher allowance every five hours until a weekly limit is reached; Google AI Ultra (from {{price:antigravity-cli:Google AI Ultra}}) gives the highest allowance. Pro and Ultra can also buy extra AI credits for use past the allowance.",
     "You cannot plug in your own API key — a password that bills your own AI account — because Google says it does not support that here. If paying per use with a key is what you want, that is the route Gemini CLI still offers.",
-    "Which AI **model** — the \"brain\" doing the thinking — you get depends on the plan. Every plan has a fast Gemini model as its main agent. Paid plans add Google's newest Gemini model and Anthropic's latest Claude models. Google's model page says some older models on the individual plan are due to be removed on 2 November 2026, so check that page if a model you rely on disappears.",
+    "Which AI **model** — the \"brain\" doing the thinking — you get depends on the plan. Every plan has a fast Gemini model as its main agent. Paid plans add Google's stronger Gemini models and Anthropic's Claude models; Google's pricing page says the Claude models are not included while a Pro subscription is still on a free trial. The line-up changes often, so check Google's model page if a model you rely on disappears.",
   ],
 
   gettingSetUpSafely: {
@@ -56,6 +68,14 @@ export const antigravityCliTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Read on antigravity.google/terms (section 5) on 2026-12-09.
+  privacySummary:
+    `On a personal account, Google uses what you send and receive to improve its products, and its terms say employees and contractors may read it. You can opt out in the CLI's settings, but Google still uses your data to run the service and keep it safe. Its terms ask you not to submit confidential information. Work accounts follow their organisation's terms.`,
+
+  // Read on antigravity.google/pricing on 2026-12-09.
+  planAdvice:
+    `Start on the free individual plan: a personal Google account is enough, and the allowance refreshes weekly. Move to Google AI Pro if you keep running out, since its allowance refreshes every five hours and it adds stronger models. Google AI Ultra has the highest allowance and is only worth it for daily heavy use.`,
 
   triad: {
     bestAt: [

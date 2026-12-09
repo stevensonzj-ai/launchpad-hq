@@ -30,10 +30,12 @@ export const cursorTutorial: PlatformTutorialData = {
     "**Grok Build (Cursor)** is a **code editor built around AI**. Grok's news post dated 2026-11-30 says Cursor was renamed Grok Build that day (`grok.com/news/cursor-is-now-grok-build`). It is a fork of VS Code, so it looks and works like the editor many developers already know, with AI woven through it. Beyond autocomplete, you can describe a change in plain English and its agent edits across multiple files, and it can reason about your **whole codebase**, not just the file you're in. It's aimed at people who write code regularly; a total beginner can use it, but it assumes you're working in a real project.",
   ],
 
+  // Plans, shared pool, third-party billing, spending caps and resellers re-read
+  // on grok.com/pricing (cards and FAQ) on 2026-12-09.
   beforeYouStart: [
-    "The **Free** plan costs nothing and gives limited agent and chat requests — enough to decide whether an AI-first editor fits how you work. Paid plans start with **Plus** and step up through **Premium**, **Super** and **Ultra**, each with a bigger usage pool that refreshes weekly; current prices are on its Launchpad page. Read the small print on Plus: Cursor's pricing page says only Grok models are available on it. Models from Anthropic, OpenAI and Google start at Premium.",
-    "**Download and buy Cursor only from `cursor.com`.** Its pricing FAQ says subscriptions are \"only sold directly through X Subscription Corp\", so a \"Cursor subscription\" sold anywhere else is not the real thing.",
-    "**The plans bundle more than an editor.** Every paid tier also includes Grok features (xAI's chatbot — chat, voice, images) and X perks such as a Premium checkmark, and Cursor's pricing FAQ says the usage pool is \"shared across Cursor and Grok.\" Heavy Grok use and heavy coding draw on the same allowance.",
+    "The **Free** plan costs nothing and gives limited agent and chat requests — enough to decide whether an AI-first editor fits how you work. Paid plans start with **Plus** and step up through **Premium**, **Super** and **Ultra**, each with a bigger usage pool that refreshes weekly; current prices are on its Launchpad page. Read the small print on Plus: the pricing page, which now lives at `grok.com/pricing`, lists third-party models only from Premium up, so Plus runs on Grok models. Models from Anthropic, OpenAI and Google start at Premium.",
+    "**Download only from `cursor.com`, and buy only through the official pricing page.** That page is now `grok.com/pricing`; `cursor.com/pricing` sends you there. Its FAQ says subscriptions are \"only sold directly through X Subscription Corp\", so a subscription sold anywhere else is not the real thing.",
+    "**The plans bundle more than an editor.** Every paid tier also includes Grok features (xAI's chatbot — chat, voice, images) and X perks such as a Premium checkmark, and the pricing FAQ says every tier has \"one pool of AI usage shared across Grok\": chat, images and video, voice, Build and Bot. Heavy Grok use and heavy coding draw on the same allowance.",
     "**Ownership note:** Cursor is now owned by SpaceX. Cursor's blog announced on 14 August 2026 that \"Cursor has officially been acquired by SpaceX\", completing a process that began in April with a partnership with SpaceXAI. The plans above are the result — paid tiers sold through X Subscription Corp under SpaceXSI subscription terms, with Grok built in. Cursor's own terms of service (last updated 3 September 2026) still name its maker, Anysphere, as the company you contract with.",
   ],
 
@@ -117,9 +119,9 @@ export const cursorTutorial: PlatformTutorialData = {
   ],
 
   pitfalls: [
-    "**Third-party models bill from the first request.** On Premium and up, Anthropic, OpenAI and Google models are charged at API list price from your prepaid credit, not the weekly pool. Cursor's FAQ says you can set spending caps — set one before you pick those models.",
-    "**The pool refreshes weekly, and unused usage doesn't roll over.** One heavy day won't wipe your month, but a quiet week isn't banked for later.",
-    "**Buy only from cursor.com.** There are no authorized resellers; anywhere else may be fraudulent.",
+    "**Third-party models bill from the first request.** On Premium and up, Anthropic, OpenAI and Google models are charged at API list price from your prepaid credit, not the weekly pool. The pricing FAQ says you can set spending caps — set one before you pick those models.",
+    "**The pool refreshes weekly.** The pricing FAQ says one heavy day never wipes out your whole month. If you run out, you can buy a top-up or wait for the refresh.",
+    "**Buy only through the official pricing page.** The FAQ says there are no authorized resellers, and that subscriptions bought elsewhere may be fraudulent.",
   ],
 
   whereToNext: [
