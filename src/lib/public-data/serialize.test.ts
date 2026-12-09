@@ -154,14 +154,27 @@ describe("visibility", () => {
     const hidden = new Set(hiddenPlatformSlugs());
     const pageCards = (names: string[], self: string) => {
       const wanted = new Set(names.map((n) => n.toLowerCase()));
-      const rows = FEED_ROWS.filter((r) => wanted.has(r.name.toLowerCase()) && !hidden.has(r.slug));
-      return listedRelatedRows(rows, self, feedFacts).map((r) => r.slug).sort();
+      // The database returns matches in no fixed order: emulate the worst case.
+      const rows = FEED_ROWS.filter((r) => wanted.has(r.name.toLowerCase()) && !hidden.has(r.slug)).reverse();
+      return listedRelatedRows(rows, self, feedFacts, names).map((r) => r.slug);
     };
-    const slugs = (refs: { slug: string }[]) => refs.map((r) => r.slug).sort();
+    // Order matters: the page must show the same four, in the same order, as the feed.
+    const slugs = (refs: { slug: string }[]) => refs.map((r) => r.slug);
     assert.deepEqual(pageCards(FEED_ROWS.find((r) => r.slug === "pricey")!.directAlternatives, "pricey"), [
-      "freenote",
       "notey",
+      "freenote",
     ]);
+    const ordered = [
+      { slug: "c", name: "Gamma" },
+      { slug: "a", name: "Alpha" },
+      { slug: "e", name: "Epsilon" },
+      { slug: "b", name: "Beta" },
+      { slug: "d", name: "Delta" },
+    ];
+    assert.deepEqual(
+      listedRelatedRows(ordered, "self", () => undefined, ["alpha", "Beta", "Gamma", "Delta", "Epsilon"]).map((r) => r.slug),
+      ["a", "b", "c", "d"],
+    );
     for (const row of FEED_ROWS) {
       const t = tool(row.slug);
       assert.deepEqual(pageCards(row.directAlternatives, row.slug), slugs(t.alternatives), row.slug);

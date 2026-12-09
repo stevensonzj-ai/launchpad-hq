@@ -82,7 +82,8 @@ export default async function PlatformPage({
   const isSignedIn = user !== null;
 
   // Same rule as the JSON feed's alternatives: hidden tools are dropped in
-  // the query, discontinued ones and self by listedRelatedRows (max four).
+  // the query, discontinued ones and self by listedRelatedRows (max four),
+  // which also puts the rows back into the catalog's order.
   const [alternativeRows, complementaryRows, favoriteRows, sameCategory] = await Promise.all([
     platform.directAlternatives.length
       ? getListedPlatformsByName(platform.directAlternatives)
@@ -98,8 +99,8 @@ export default async function PlatformPage({
       : Promise.resolve([]),
     getSameCategoryPlatforms(platform.categoryId, platform.slug),
   ]);
-  const alternatives = listedRelatedRows(alternativeRows, platform.slug, getToolFacts);
-  const complementary = listedRelatedRows(complementaryRows, platform.slug, getToolFacts);
+  const alternatives = listedRelatedRows(alternativeRows, platform.slug, getToolFacts, platform.directAlternatives);
+  const complementary = listedRelatedRows(complementaryRows, platform.slug, getToolFacts, platform.complementaryTools);
   const favoriteIds = new Set(favoriteRows.map((f) => f.platformId));
   const isFavorited = favoriteIds.has(platform.id);
   const relatedCandidates = sameCategory.map((row) => ({
