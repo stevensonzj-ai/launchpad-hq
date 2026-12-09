@@ -6,7 +6,7 @@ export const geminiTutorial: PlatformTutorialData = {
   title: "Getting Started with Gemini",
   tagline: `Google's assistant, free and genuinely capable — with a training switch you can turn off and human review you cannot.`,
   archetype: "prompts",
-  lastReviewedAt: "2026-10-14",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://gemini.google/release-notes/",
   accessTier: "FREE",
 
@@ -21,9 +21,9 @@ export const geminiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    `The free tier needs only a Google account. It includes chat, image generation and editing, deep research, live voice, and the notebook research tool.`,
+    `The free tier needs only a Google account. It includes chat, image generation and editing, deep research, live voice in the mobile app, and the notebook research tool.`,
     `Paid tiers are now named Google AI Plus (2× Free usage), Google AI Pro (4×), and Google AI Ultra, the top tier; current prices are on its Launchpad page. Do not use the retired “Gemini Advanced” name.`,
-    `Limits are compute-based rather than message-counted, refresh on a five-hour cycle against a weekly ceiling, and can be extended by buying credits.`,
+    `Limits are compute-based rather than message-counted, and refresh on a five-hour cycle against a weekly ceiling. On Google AI Pro and Ultra you can extend them by buying credits.`,
     `**Decide what you are willing to have a human read before you start typing.** See the security section — this is the part that differs most from its competitors.`,
   ],
 
@@ -104,7 +104,7 @@ export const geminiTutorial: PlatformTutorialData = {
     {
       title: "Run a deep research report before you commit to a direction",
       whatItDoes: `Searches across many sources and returns a structured report rather than a chat answer.`,
-      whyHere: `Available on the free tier, and it is a different tool from ordinary chat — worth learning as its own thing.`,
+      whyHere: `Available on the free tier when demand allows, and it is a different tool from ordinary chat — worth learning as its own thing.`,
       tweak: `Give it the decision you are trying to make, not the topic. "Should I do X or Y, and what would change my mind" beats "tell me about X".`,
     },
     {
@@ -124,7 +124,7 @@ export const geminiTutorial: PlatformTutorialData = {
   pitfalls: [
     `**Deleting your history does not delete everything.** Conversations that went to human review are kept separately for up to three years and survive your deletion. Deletion manages your history, not Google's review pipeline.`,
     `**There is no zero-retention setting.** Even with History off, chats are saved for around two months. The real control is what you type, not what you toggle.`,
-    `**The free tier's model is not the paid tier's model.** Free access to the top model is described as varying rather than guaranteed, so a result you got yesterday may not reproduce today.`,
+    `**The free plan is first to be cut back at busy times.** Google says people without a paid plan can lose heavier features such as deep research when demand is high, and have their limits reduced before subscribers do. Something that worked yesterday may not be available today.`,
     `**Third-party pricing articles are frequently wrong.** Plan prices were restructured in 2026 and stale figures are widespread online. Check the official subscriptions page rather than a comparison post.`,
     `**Interface details move faster than any guide.** Setting names and menu locations change often. If a setting is not where you expect, it was probably renamed rather than removed.`,
   ],

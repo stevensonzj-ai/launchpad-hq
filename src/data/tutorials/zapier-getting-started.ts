@@ -7,7 +7,7 @@ export const zapierTutorial: PlatformTutorialData = {
   tagline:
     "Connect the apps you already use and let them talk to each other — no code.",
   archetype: "recipes",
-  lastReviewedAt: "2026-06-25",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://help.zapier.com/hc/en-us/categories/13951101412877-Product-updates",
   accessTier: "FREE",
 
@@ -17,7 +17,7 @@ export const zapierTutorial: PlatformTutorialData = {
   // Read on Zapier's help article "What is a Classic Zap?" (8496309697421) on 2026-12-09.
   firstSteps: {
     steps: [
-      "Sign up at zapier.com and start a new Zap. It opens in the Zap editor.",
+      "Sign up at zapier.com and start a new Zap. If you are offered a choice of kinds, pick a Classic Zap. It opens in the Zap editor.",
       "Pick the app and event that should start it. This is the trigger, such as a new form response.",
       "Connect your account for that app when Zapier asks.",
       "Pick the app and event that should follow. This is the action, such as adding a spreadsheet row. Match up the fields.",
@@ -29,7 +29,9 @@ export const zapierTutorial: PlatformTutorialData = {
   whatItIs: [
     "Zapier is the duct tape of the internet. It links apps that don't naturally work together — Gmail, Slack, Google Sheets, your calendar, thousands more — so when something happens in one, something automatically happens in another.",
     "It's the go-to first step for anyone who keeps repeating the same copy-paste between two apps.",
-    "It's also leaned into AI lately: a built-in **Copilot** can draft an automation from a plain-English description of what you want, and Zapier now offers AI chatbots and \"agents\" (free versions included) — though you don't need any of that for your first automation.",
+    "It's also leaned into AI lately: a built-in **Copilot** can draft an automation from a plain-English description of what you want, and Zapier also offers AI \"agents\" — though you don't need any of that for your first automation.",
+    // Read on zapier.com/pricing and docs.zapier.com/zaps/get-started-with-zaps on 2026-12-09.
+    "There are now two kinds of Zap. This guide covers **Classic Zaps**, the kind you build by clicking through menus. **Next Gen Zaps** are written for you from a plain-English description given to an AI assistant, and existing Classic Zaps keep running as before.",
   ],
 
   beforeYouStart: [

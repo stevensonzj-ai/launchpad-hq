@@ -6,7 +6,7 @@ export const midjourneyTutorial: PlatformTutorialData = {
   title: "Getting Started with Midjourney",
   tagline: "Turn a sentence into striking AI art — no design skills required.",
   archetype: "prompts",
-  lastReviewedAt: "2026-06-25",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://www.midjourney.com/updates",
   accessTier: "FREE",
 
@@ -28,6 +28,8 @@ export const midjourneyTutorial: PlatformTutorialData = {
   whatItIs: [
     "Midjourney is widely regarded as the best AI image generator for sheer visual quality — it turns a plain sentence into striking, often genuinely beautiful art. It's the tool most people mean when they talk about \"AI art.\"",
     "A beginner reaches for it when the goal is how the image looks — mood, style, atmosphere — more than precise control or a rock-bottom price. It used to live entirely inside Discord, which scared a lot of people off; there's now a normal website, so it's far friendlier than its old reputation.",
+    // Plans and video read on docs.midjourney.com "Comparing Midjourney Plans" on 2026-12-09.
+    "It also generates short videos now. This guide sticks to images, which is where a beginner should start.",
   ],
 
   beforeYouStart: [

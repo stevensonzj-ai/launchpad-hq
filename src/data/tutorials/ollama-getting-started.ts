@@ -7,14 +7,14 @@ export const ollamaTutorial: PlatformTutorialData = {
   tagline:
     "Run AI models privately on your own computer — free, offline, and nothing you type leaves your machine.",
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-06-25",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://ollama.com/blog",
   accessTier: "FREE",
 
   howItWorks:
     "You install the Ollama app, pick an AI **model** to download onto your own computer, and chat with it in a window much like ChatGPT — except everything runs locally, with nothing sent online.",
 
-  // From docs.ollama.com/quickstart, read on 2026-12-09 from a copy stored on 2026-10-26.
+  // From docs.ollama.com/quickstart, read live on 2026-12-09.
   firstSteps: {
     steps: [
       "Check how much memory (RAM) your computer has. That decides which models will run well.",
@@ -64,7 +64,7 @@ export const ollamaTutorial: PlatformTutorialData = {
     },
   ],
 
-  // From docs.ollama.com/faq, read on 2026-12-09 from a copy stored on 2026-10-27.
+  // From docs.ollama.com/faq and ollama.com/pricing, read on 2026-12-09.
   privacySummary:
     `When a model runs on your own computer, Ollama says it does not see your prompts or data. The optional cloud models and web search are different: they send what you type to Ollama's servers, though Ollama says it does not store it or train on it. Choose a local model if privacy is the reason you are here.`,
 

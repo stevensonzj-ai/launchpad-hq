@@ -6,7 +6,7 @@ export const chatgptTutorial: PlatformTutorialData = {
   title: "Getting Started with ChatGPT",
   tagline: "A beginner's first 20 minutes with the most popular AI chatbot.",
   archetype: "prompts",
-  lastReviewedAt: "2026-10-29",
+  lastReviewedAt: "2026-12-09",
   accessTier: "FREE",
 
   howItWorks:
@@ -48,6 +48,7 @@ export const chatgptTutorial: PlatformTutorialData = {
     { kind: 'list', label: 'Two settings worth knowing day one', items: [
       'Turn off training under Settings → Data Controls → "Improve the model for everyone" — paying for Plus does not do this for you',
       'Use Temporary Chat for one-off sensitive questions. It is not saved to your history or used for training, but "temporary" is not instant: OpenAI may keep it for up to 30 days for safety',
+      'Memory can carry personal details you share into later chats. See and delete what it has kept under Settings → Personalization → Memory',
       'Rating an answer with thumbs up or down can send that whole conversation to training, even with training turned off',
     ] },
     { kind: 'text', text: "None of this makes normal use unsafe — the box just isn't a vault." },
@@ -123,7 +124,8 @@ export const chatgptTutorial: PlatformTutorialData = {
     "It sounds confident even when wrong — a made-up answer reads as smoothly as a correct one. Verify anything factual.",
     "It invents sources, quotes, and citations — search for the real thing yourself.",
     "Hitting a tool limit isn't running out of ChatGPT. On free, uploads, images and voice each have their own allowance; text chat keeps working when one runs out, and ChatGPT shows when that allowance resets.",
-    "It doesn't truly remember — within one chat it follows along, but a new chat is a blank slate, and very long threads \"forget\" the top. One task, one conversation.",
+    // Memory read on help.openai.com article 8590148 on 2026-12-09.
+    "Its memory is partial — with Memory switched on it can carry some preferences and details into new chats, but OpenAI says it does not keep every detail, and very long threads still \"forget\" the top. One task, one conversation.",
     "Taking the first answer — the whole point is the follow-up: \"shorter,\" \"more casual,\" \"you missed X.\" Tries two and three are where it gets good.",
   ],
 

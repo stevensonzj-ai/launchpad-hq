@@ -15,3 +15,17 @@ Corrections found while checking vendor pages:
 
 ## For Zach
 - Decide how the Grok bot's second read is recorded (checker name) so verdicts can ship.
+
+## Content pass, later on 2026-12-09
+Each pilot guide was re-read against the vendor's own pages and `lastReviewedAt` moved to 2026-12-09 where that held.
+- Gemini: buying credits is for Google AI Pro and Ultra only; the free plan can lose heavier features at busy times; live voice is in the mobile app.
+- ChatGPT: the "new chat is a blank slate" pitfall was out of date. Memory can carry details between chats.
+- Midjourney: plans re-read; it now also makes video (one line added).
+- Zapier: there are now Classic and Next Gen Zaps; the guide says it covers Classic. Dropped the unconfirmed "chatbots, free versions included".
+- Ollama: quickstart, FAQ and pricing re-read live. Open point: Ollama's docs no longer describe the desktop app's chat window, so that claim is not confirmed today.
+- Cursor: date NOT moved (still 2026-12-03). Its pricing page now lives on grok.com and the Privacy Mode and spending-cap quotes could not be re-read there. Needs its own rewrite.
+
+## Catalog wording to fix by SQL file (needs Zach's approval)
+- "Everyone:" at the start of Best-for lists (ChatGPT, Grammarly, Canva).
+- Grok Bot chip "not the Grok chatbot".
+- Cursor's description is only a dated news note, so it has no plain "what it is" sentence.
