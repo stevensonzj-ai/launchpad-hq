@@ -7,7 +7,7 @@ export const antigravityCliTutorial: PlatformTutorialData = {
   tagline:
     "Google's terminal coding agent, and since June 2026 the place Google sends anyone who used Gemini CLI for free.",
   archetype: "prompts",
-  lastReviewedAt: "2026-12-09",
+  lastReviewedAt: "2026-10-29",
   changelogUrl: "https://github.com/google-antigravity/antigravity-cli",
   accessTier: "FREE",
 

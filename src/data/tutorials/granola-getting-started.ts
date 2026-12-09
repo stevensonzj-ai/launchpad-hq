@@ -14,6 +14,18 @@ export const granolaTutorial: PlatformTutorialData = {
   howItWorks:
     "Granola runs on your computer or phone and transcribes the meeting from your microphone and speakers — no bot joins the call. You jot a few words as you go. When the meeting ends, it combines the transcript, your jottings and the calendar invite into tidy notes, and you can ask it questions about any meeting afterwards.",
 
+  // Steps follow Granola's setup guide, as read for this guide on 2026-11-26.
+  firstSteps: {
+    steps: [
+      "Download Granola from granola.ai and install it on your Mac or Windows computer.",
+      "Sign in with Google or Microsoft. Use the account that holds your work calendar, and allow calendar access when it asks.",
+      "On a Mac, allow both the microphone and system audio. Without system audio it hears only you.",
+      "Watch the short demo meeting that is ready the first time you sign in.",
+      "Join a real meeting, open its note, and jot a few words while people talk. Tell the others it is transcribing. Read the summary after you hang up.",
+    ],
+    sourceUrl: "https://docs.granola.ai/help-center/getting-started/setting-up-granola-for-the-first-time",
+  },
+
   whatItIs: [
     "Granola is a notes app for people who spend their day in meetings. You open a note for a meeting, type whatever short reminders you like while people talk, and Granola listens in the background. Afterwards it writes **enhanced notes** — a structured summary built from the transcript, your own notes and the calendar event. Your own words stay in black, and Granola's help centre says a magnifying glass next to each point shows whether it came from the transcript or from you.",
     "The difference from most AI note-takers is that nothing visible joins the call. Granola captures your computer's audio directly, so it works with Zoom, Google Meet, Microsoft Teams, Slack huddles and in-person conversations. Its help centre says it does not record or save audio or video; audio is held only long enough to transcribe and then deleted.",
@@ -58,6 +70,15 @@ export const granolaTutorial: PlatformTutorialData = {
       text: "Granola states it holds a SOC 2 Type II report and stores data on AWS in the US. If you discuss something you would not want on paper, you can pause transcription during that part of the meeting.",
     },
   ],
+
+  // Training default and setting name from Granola's "Models & training" help
+  // page (stored copy of 2026-10-27, as cited in the security section above).
+  privacySummary:
+    `No bot joins the call, so tell people you are transcribing. Granola's help centre says audio is deleted once it is transcribed, and transcripts are kept until you delete them or set auto-deletion. On free and Business accounts it may use anonymised data to improve its services unless you turn that off in Settings, Preferences.`,
+
+  // Read on granola.ai/pricing on 2026-12-09.
+  planAdvice:
+    `Start on the free Basic plan. It does the core job, but you only see your last 30 days of notes. Move to Business when you need older meetings or want notes sent to tools like Notion or HubSpot. Enterprise is for companies that need admin controls and training switched off by default.`,
 
   triad: {
     bestAt: [
