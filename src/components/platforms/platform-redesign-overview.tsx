@@ -88,12 +88,13 @@ const DATED_NOTE_RE = /\bNote\s*\((?:as of\s*)?\d{4}-\d{2}-\d{2}\)\s*[:.]?/;
  * The opening sentence or two of a catalog description, for the "What it is"
  * box. Dated "Note (date):" entries are research notes, so the lead stops
  * before the first one. A second sentence is added only when it is prose (no
- * pricing) and the pair stays short. Returns "" when there is no prose lead.
+ * pricing) and the pair stays short. A description made only of notes leads
+ * with the first note's opening sentence instead (see noteLead).
  */
 export function descriptionLead(rawDescription: string | null): string {
   const beforeNotes = (rawDescription ?? "").split(DATED_NOTE_RE)[0] ?? "";
   const text = stripInlineCitations(beforeNotes).replace(/\s+/g, " ").trim();
-  if (!text) return "";
+  if (!text) return noteLead(rawDescription ?? "");
   const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
   const first = sentences[0];
   const second = sentences[1];
@@ -105,6 +106,21 @@ export function descriptionLead(rawDescription: string | null): string {
     return `${first} ${second}`;
   }
   return first;
+}
+
+/**
+ * For a description that is nothing but dated notes: the first sentence of the
+ * first note, without its "Note (date):" label and with dates written out.
+ * Returns "" when that sentence carries a price or runs past the box's cap, so
+ * the caller falls back to the short label.
+ */
+function noteLead(rawDescription: string): string {
+  const firstNote = rawDescription.split(new RegExp(DATED_NOTE_RE.source, "g"))[1] ?? "";
+  const text = stripInlineCitations(firstNote).replace(/\s+/g, " ").trim();
+  const first = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)[0] ?? "";
+  if (!first || /[$€£]|\bpricing\b/i.test(first) || wordCount(first) > WHAT_IT_IS_WORD_CAP) return "";
+  const sentence = first.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (date) => formatVerifiedDate(date));
+  return sentence.charAt(0).toUpperCase() + sentence.slice(1);
 }
 
 /** The catalog's semicolon-separated use cases, one entry each. */
@@ -241,7 +257,7 @@ export function PlatformRedesignOverview({
         <div className="mb-4 flex items-center gap-2 text-amber-300">
           {hasVerdict ? <Scale className="h-5 w-5" aria-hidden /> : <Info className="h-5 w-5" aria-hidden />}
           <h2 className="text-2xl font-semibold tracking-tight text-amber-50">
-            {hasVerdict ? "Verdict" : retired ? "What it was" : "What it is"}
+            {hasVerdict ? "Verdict" : retired ? "What it did" : "What it is"}
           </h2>
           <FactCite fact={facts?.verdict} />
         </div>
