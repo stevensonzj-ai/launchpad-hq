@@ -6,12 +6,25 @@ export const grammarlyTutorial: PlatformTutorialData = {
   title: "Getting Started with Grammarly",
   tagline: `A writing assistant that follows you across every app — which is both the point and the thing to think about.`,
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-07-27",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://www.grammarly.com/blog/product/",
   accessTier: "FREE",
 
   howItWorks:
     `Grammarly installs as a browser extension or desktop app and watches what you type wherever you type it — email, documents, forms, chat. It underlines what it would change as you go; you click a suggestion to accept it, or dismiss it and keep writing.`,
+
+  // The privacy step follows Grammarly's "Product Improvement and Training
+  // Control" help article, read on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Go to grammarly.com and create a free account.",
+      "Install the browser extension or the desktop app when it offers them.",
+      "In your Grammarly account, open the privacy settings and decide whether to leave Product Improvement and Training Control switched on.",
+      "Write something where Grammarly is enabled, such as an email. Click an underlined word to see the suggestion, then accept or dismiss it.",
+      "Turn Grammarly off on banking, medical and work sites you would rather it did not read.",
+    ],
+    sourceUrl: "https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control",
+  },
 
   whatItIs: [
     `A writing assistant that works inside the applications you already use rather than in its own window.`,
@@ -23,7 +36,7 @@ export const grammarlyTutorial: PlatformTutorialData = {
   beforeYouStart: [
     `**The company is now called Superhuman.** It renamed itself on 2025-10-29, uniting the writing tool with an email client and a workspace product. You will see Superhuman branding and prompts for other products. The writing assistant you came for is still Grammarly.`,
     `The free plan covers spelling, grammar, and tone signals plus a limited monthly allowance of AI prompts — roughly a hundred.`,
-    `The main paid tier is priced per person, cheaper if you pay annually, and raises the AI prompt allowance many times over. There is no published top-up if you exhaust it.`,
+    `The paid tier for individuals is called **Pro**. It is priced per person and raises the AI prompt allowance many times over, and it adds full-sentence rewrites, tone adjustment, and plagiarism and AI-text detection. The plans page lists no top-up if you exhaust the allowance.`,
     `**Decide where it runs before you install it.** The extension can see what you type on the sites it is enabled for, and that choice is more consequential than any setting inside the product.`,
   ],
 
@@ -40,6 +53,7 @@ export const grammarlyTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Worth doing at install time",
       items: [
+        `Decide about training. Grammarly's help centre says its **Product Improvement and Training Control** is on by default for individual accounts, which lets Grammarly use your content to train its own models. You can switch it off in your account's privacy settings at any time.`,
         `Disable it on financial, medical, and government sites explicitly rather than assuming it is off there.`,
         `Check with your employer before installing it on a work machine. Many organisations have a position on this, and some have a policy.`,
         `Review what the newer assistant features connect to — email, calendar, files — and enable only what you need.`,
@@ -47,6 +61,14 @@ export const grammarlyTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Read on support.grammarly.com article 25555503115277 on 2026-12-09.
+  privacySummary:
+    `Grammarly can read what you type on the sites and apps where it is switched on. On individual accounts, free or paid, it may use your content to train its own models unless you turn off Product Improvement and Training Control in your account's privacy settings. Turn it off on banking, medical and work sites.`,
+
+  // Read on grammarly.com/plans on 2026-12-09.
+  planAdvice:
+    `Start on Free. It covers spelling, grammar and tone signals, with a small monthly allowance of AI prompts. Move to Pro if you want one-click rewrites, tone adjustment or plagiarism checks, or if you keep running out of prompts. Enterprise is for organisations.`,
 
   triad: {
     bestAt: [
