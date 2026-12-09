@@ -12,29 +12,29 @@ export const ollamaTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You install the Ollama app, pick an AI **model** to download onto your own computer, and chat with it in a window much like ChatGPT — except everything runs locally, with nothing sent online.",
+    "You install the Ollama app, pick an AI **model** to download onto your own computer, and chat with it by typing — except everything runs locally, with nothing sent online. By default the chat happens in a **terminal**, a text window where you type instead of clicking.",
 
   // From docs.ollama.com/quickstart, read live on 2026-12-09.
   firstSteps: {
     steps: [
       "Check how much memory (RAM) your computer has. That decides which models will run well.",
       "Download Ollama from ollama.com/download, for macOS, Windows or Linux, and install it.",
-      "Open the app and follow the setup prompts.",
+      "Open the app, or open a terminal and type `ollama`, and follow the setup prompts.",
       "When it asks, choose a local model, not a sign-in for cloud models. Start with a small one.",
-      "Wait for the model to download, then type a question. The reply is made on your own computer.",
+      "Wait for the model to download, then type a question. Ollama's quickstart does this in the terminal: `ollama run` followed by the model name downloads it and starts a chat, and `/bye` ends it. The reply is made on your own computer.",
     ],
     sourceUrl: "https://docs.ollama.com/quickstart",
   },
 
   whatItIs: [
-    "Ollama lets you run AI models directly on your own machine. Nothing you type leaves your computer, there's no monthly bill, and it works offline. It's the most popular on-ramp to 'local AI,' and the opposite trade-off from ChatGPT: you give up some quality and do a little setup, and in return get complete privacy and unlimited free use. It used to be a command-line-only tool, but there's now a proper app — so it's friendlier than its reputation. The real question isn't whether you're technical; it's whether your computer is powerful enough.",
+    "Ollama lets you run AI models directly on your own machine. Nothing you type leaves your computer, there's no monthly bill, and it works offline. It's the most popular on-ramp to 'local AI,' and the opposite trade-off from ChatGPT: you give up some quality and do a little setup, and in return get complete privacy and unlimited free use. Setup is a download and a short set of prompts, so it's friendlier than its reputation. The real question isn't whether you're technical; it's whether your computer is powerful enough.",
   ],
 
   beforeYouStart: [
     "The local app is free and open-source (the code is public and free to use) — no account, no card, no usage limits. Running models on your own computer is genuinely unlimited and private, forever.",
     "One thing that'll confuse you the moment you Google it: Ollama now also sells a paid Cloud option for running big models you can't fit on your own machine. That's a separate, optional service — it requires an account and sends your data to their servers. This guide is about the free, private, local path. If you run into 'Ollama Cloud,' that's the paid thing, and you can ignore it to get started.",
     "Your computer does the work, so hardware matters most. Rough floor: about **8 GB of RAM** (your computer's short-term working memory — on Windows, check Task Manager; on Mac, 'About This Mac') to run a small-to-mid model smoothly. Underpowered means slow or won't run at all. This — not any setup step — is the main thing deciding whether Ollama feels pleasant or painful.",
-    "Friendlier than it used to be. There's now a proper desktop app: install it, open it, pick a model from a menu, and chat — no typing commands required. A **command line** (a text window where you type instructions instead of clicking) is still handy for housekeeping like listing or removing models, but you don't need it to get going.",
+    "Expect a little typing. Ollama's own quickstart has you chat in a **command line** (a text window where you type instructions instead of clicking): one short command downloads a model and starts the chat. The same window handles housekeeping like listing or removing models. If you would rather click than type, Ollama's docs also describe connecting other desktop chat apps to it.",
   ],
 
   gettingSetUpSafely: {
