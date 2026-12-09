@@ -14,12 +14,25 @@ export const elevenlabsTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste text, choose a voice — a stock one, a community one, or one you've cloned from a sample — and it generates the audio. You listen, adjust the text or pick a different voice, and generate again until it sounds right, then keep the take you like.",
 
+  // The privacy step follows ElevenLabs' help article "Is my data used to improve
+  // ElevenLabs' AI models?", read on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Go to elevenlabs.io and create a free account.",
+      "Open Text to Speech and paste a sentence or two.",
+      "Pick one of the built-in voices and generate the audio, then listen.",
+      "Change the text or try a different voice, and generate again until it sounds right.",
+      "Click your profile icon, open **Terms and privacy**, then **Data use**, and decide whether to leave **Improve the models for everyone** switched on.",
+    ],
+    sourceUrl: "https://elevenlabs.io/docs/help-center/legal/is-my-data-used-to-improve-eleven-labs-ai-models",
+  },
+
   whatItIs: [
     "ElevenLabs is an **AI voice platform**. Its core is text-to-speech that sounds convincingly human; it also does voice **cloning** (making a synthetic version of a specific voice from a sample), dubbing, and sound effects. It's used for audiobooks, video narration, podcasts, and voice agents. You mostly drive it by typing the text you want spoken and picking a voice.",
   ],
 
   beforeYouStart: [
-    "The **free tier** gives a monthly credit allowance and lets you try text-to-speech and cloning — but its output is **non-commercial and must credit ElevenLabs**. Commercial use starts on the cheapest paid plan, **Starter** (official pricing page, 2026-10-30); Creator, Pro, Scale and Business add more credits and features.",
+    "The **free tier** gives a monthly credit allowance and lets you try text-to-speech — but its output is **non-commercial and must credit ElevenLabs**. Commercial use and instant voice cloning both start on the cheapest paid plan, **Starter** (official pricing page, 2026-12-09); Creator, Pro, Scale and Business add more credits and features.",
     "**If you're going to clone a voice, sort out consent first** — this is the single most important thing about the platform (below).",
     "Credits are metered by characters of text and reset each billing cycle. On paid plans unused credits roll over for up to two months; on Free they don't.",
   ],
@@ -36,13 +49,21 @@ export const elevenlabsTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "When you upload a voice sample or generate audio, ElevenLabs keeps a broad, long-running license to **use your voice data and content to improve its models.** It commits not to commercialize your voice on its own without permission, but the training use is part of the deal — factor that in before uploading a sensitive or valuable voice.",
+      text: "When you upload a voice sample or generate audio, ElevenLabs keeps a broad, long-running license to **use your voice data and content to improve its models.** It commits not to commercialize your voice on its own without permission, but the training use is the default — factor that in before uploading a sensitive or valuable voice. You can opt out for new data: click your profile icon, open **Terms and privacy**, then **Data use**, and switch off **Improve the models for everyone**. Enterprise data is not used for training by default.",
     },
     {
       kind: "text",
       text: "On the **free tier**, output is **non-commercial and must attribute ElevenLabs**; commercial rights begin on the paid plans (and persist for audio you already generated, even if you later cancel). Don't build a paid project on free-tier audio.",
     },
   ],
+
+  // Read on the same help article and on elevenlabs.io/pricing on 2026-12-09.
+  privacySummary:
+    `ElevenLabs uses what you upload and generate to improve its models unless you opt out. Switch off "Improve the models for everyone" under your profile, Terms and privacy, Data use. That only covers new data. Only clone a voice that is yours, or one you have written permission to use.`,
+
+  // Read on elevenlabs.io/pricing on 2026-12-09.
+  planAdvice:
+    `Start on Free to hear the voices. Move to Starter as soon as you want to clone your own voice or use the audio in anything commercial, because both start there. Creator adds professional voice cloning and more credits. The plans above that are for teams and heavy production.`,
 
   triad: {
     bestAt: [
@@ -72,7 +93,7 @@ export const elevenlabsTutorial: PlatformTutorialData = {
       tweak: "Try the same line in two different voices to hear how much the voice choice matters.",
     },
     {
-      title: "Clone your OWN voice",
+      title: "Clone your OWN voice (needs a paid plan)",
       prompt:
         "[Record or upload a clean sample of your own voice reading a paragraph, then generate this line in your cloned voice:] Thanks for listening - I recorded this without touching a microphone twice.",
       whyHere:
