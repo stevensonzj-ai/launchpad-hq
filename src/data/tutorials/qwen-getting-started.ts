@@ -6,11 +6,25 @@ export const qwenTutorial: PlatformTutorialData = {
   title: "Getting Started with Qwen",
   tagline: "Alibaba's free AI chat — and a first look at a model family you can later download and run yourself.",
   archetype: "prompts",
-  lastReviewedAt: "2026-10-15",
+  lastReviewedAt: "2026-12-09",
   accessTier: "FREE",
 
   howItWorks:
     "You go to chat.qwen.ai, sign in, and type a message — your **prompt** (the message you type) — into the box. Qwen types an answer back, sometimes after searching the web and listing the pages it used underneath. You reply to steer it: shorter, simpler, more detail, try again.",
+
+  // Sign-in methods and search behaviour follow Qwen's privacy policy and service
+  // agreement, re-read on qwen.ai on 2026-12-09 (effective dates unchanged:
+  // 7 and 10 September 2026). Qwen publishes no step-by-step help page.
+  firstSteps: {
+    steps: [
+      "Go to chat.qwen.ai. Type the address yourself; do not follow a search result, because lookalike sites exist.",
+      "Create an account with an email address, or sign in with a Google, Apple or GitHub account.",
+      "Type a question in the box in a full sentence, the way you would ask a person, and send it.",
+      "Reply in the same chat to steer the answer: shorter, simpler, more detail, or try again.",
+      "For anything recent, add \"search the web\" to your question, then open the pages listed under the answer to check them.",
+    ],
+    sourceUrl: "https://qwen.ai/termsservice",
+  },
 
   whatItIs: [
     "Qwen is Alibaba's family of AI **models** (the AI \"brain\" that does the actual thinking), and Qwen Chat is the free website and app where you talk to them. Qwen's site credits the service as \"Powered by Alibaba Cloud.\"",
@@ -39,6 +53,13 @@ export const qwenTutorial: PlatformTutorialData = {
     ] },
     { kind: 'text', text: "You can delete your account yourself from Qwen's settings, per the privacy policy. The same policy says some data may be kept after deletion where the law or a pending dispute requires it, and it publishes no fixed retention periods." },
   ],
+
+  // Read on qwen.ai/privacypolicy and qwen.ai/termsservice on 2026-12-09.
+  privacySummary:
+    `Your chats are stored in Singapore, on Alibaba Cloud servers. Qwen's agreement says it may use your content to train its models. The only way out it gives is to email privacy@qwen.com; there is no switch in settings. Rating an answer with thumbs up or down still shares that chat. The service is licensed for personal use, not work.`,
+
+  planAdvice:
+    `There is no plan to choose: Qwen describes the chat as free to use. If you see a per-use price for "Qwen", it is almost always for the developer platform or the downloadable models, not this chat. Remember the licence covers personal use only.`,
 
   triad: {
     bestAt: [
