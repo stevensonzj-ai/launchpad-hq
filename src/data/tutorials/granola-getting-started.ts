@@ -7,7 +7,7 @@ export const granolaTutorial: PlatformTutorialData = {
   tagline:
     "An AI notepad for meetings: it listens through your computer instead of sending a bot to the call, then turns your rough notes into a clean write-up.",
   archetype: "prompts",
-  lastReviewedAt: "2026-11-26",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://www.granola.ai/updates",
   accessTier: "FREE",
 
@@ -19,7 +19,7 @@ export const granolaTutorial: PlatformTutorialData = {
     steps: [
       "Download Granola from granola.ai and install it on your Mac or Windows computer.",
       "Sign in with Google or Microsoft. Use the account that holds your work calendar, and allow calendar access when it asks.",
-      "On a Mac, allow both the microphone and system audio. Without system audio it hears only you.",
+      "On a Mac, allow both the microphone and system audio.",
       "Watch the short demo meeting that is ready the first time you sign in.",
       "Join a real meeting, open its note, and jot a few words while people talk. Tell the others it is transcribing. Read the summary after you hang up.",
     ],

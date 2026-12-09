@@ -7,7 +7,7 @@ export const cursorTutorial: PlatformTutorialData = {
   tagline:
     "The desktop code editor formerly called Cursor. It understands your whole project and edits across files as you describe what you want.",
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-12-03",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://cursor.com/changelog",
   accessTier: "FREE",
 
