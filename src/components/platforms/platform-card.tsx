@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from "@/lib/model-facts";
 import Link from "next/link";
 import { ArrowRight, Globe, Smartphone } from "lucide-react";
 import { OutboundLink } from "@/components/analytics/outbound-link";
@@ -146,7 +147,7 @@ export function PlatformCard({
           <span className={cn(pillClass, diffPillColors[difficultyLevel] || "border-gray-600 bg-gray-800/60 text-gray-300")}>
             {DIFFICULTY_LABEL[difficultyLevel] ?? difficultyLevel}
           </span>
-          {checked && <span className="ml-auto text-xs text-gray-400">checked {checked}</span>}
+          {checked && <span className="ml-auto text-xs text-gray-400">checked <time dateTime={checked}>{formatVerifiedDate(checked)}</time></span>}
         </div>
       </article>
     );
@@ -247,8 +248,8 @@ export function PlatformCard({
           <p className="text-sm leading-relaxed text-gray-300">{freeDetails.replace(/^\s*free\s*:\s*/i, "")}</p>
         </>}
         {price && <p className="mt-2 text-xs text-gray-300">Paid options: {price}</p>}
-        {source && <OutboundLink href={source.sourceUrl} platform={slug} surface="discover_card_source" eventName="source_clickout" target="_blank" rel="noopener noreferrer" className="relative z-10 mt-2 inline-flex min-h-8 items-center text-xs text-gray-400 underline decoration-gray-600 underline-offset-4 hover:text-white">Source · checked {source.checkedAt}{source.status !== "verified" ? ` · ${source.status}` : ""} ↗</OutboundLink>}
-        {pricingSource && <OutboundLink href={pricingSource.sourceUrl} platform={slug} surface="discover_card_pricing_source" eventName="source_clickout" target="_blank" rel="noopener noreferrer" className="relative z-10 mt-2 flex min-h-8 items-center text-xs text-gray-400 underline decoration-gray-600 underline-offset-4 hover:text-white">Pricing source · checked {pricingSource.checkedAt}{pricingSource.status !== "verified" ? ` · ${pricingSource.status}` : ""} ↗</OutboundLink>}
+        {source && <OutboundLink href={source.sourceUrl} platform={slug} surface="discover_card_source" eventName="source_clickout" target="_blank" rel="noopener noreferrer" className="relative z-10 mt-2 inline-flex min-h-8 items-center text-xs text-gray-400 underline decoration-gray-600 underline-offset-4 hover:text-white">Source · checked {formatVerifiedDate(source.checkedAt)}{source.status !== "verified" ? ` · ${source.status}` : ""} ↗</OutboundLink>}
+        {pricingSource && <OutboundLink href={pricingSource.sourceUrl} platform={slug} surface="discover_card_pricing_source" eventName="source_clickout" target="_blank" rel="noopener noreferrer" className="relative z-10 mt-2 flex min-h-8 items-center text-xs text-gray-400 underline decoration-gray-600 underline-offset-4 hover:text-white">Pricing source · checked {formatVerifiedDate(pricingSource.checkedAt)}{pricingSource.status !== "verified" ? ` · ${pricingSource.status}` : ""} ↗</OutboundLink>}
         {shownReasons.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {shownReasons.map((reason) => (

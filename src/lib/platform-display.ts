@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from "@/lib/model-facts";
 import { isPublishedVerified } from "@/data/facts/walk";
 import {
   FACT_VALUE_KEYS,
@@ -77,7 +78,7 @@ export function freeTierSummary(
 export function factCiteTitle(fact: Pick<Fact<unknown>, "sourceUrl" | "checkedAt" | "status">): string {
   const parts = [
     fact.sourceUrl ? `Source: ${fact.sourceUrl}` : null,
-    fact.checkedAt ? `Checked: ${fact.checkedAt}` : null,
+    fact.checkedAt ? `Checked: ${formatVerifiedDate(fact.checkedAt)}` : null,
     fact.status === "unverified" ? "Status: unverified" : null,
     fact.status === "disputed" ? "Status: disputed" : null,
   ].filter(Boolean);
