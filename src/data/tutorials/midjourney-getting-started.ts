@@ -13,6 +13,18 @@ export const midjourneyTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of an image — this is your **prompt** — and Midjourney generates four versions of it. You pick the one you like best, then refine it: upscale it for more detail, make variations, or adjust the wording and try again. It all happens on Midjourney's website, and you don't need any design skill — just words.",
 
+  // Read on Midjourney's Getting Started Guide (docs.midjourney.com, article 33329261836941) on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Go to midjourney.com and log in.",
+      "Choose a plan and subscribe. There is no free plan, so this comes before your first image.",
+      "Open the Create page and type a short description in the Imagine bar at the top, such as \"vibrant California poppies\".",
+      "Press Enter. Midjourney makes a set of four images.",
+      "Pick the one you like and refine it with an upscale or a variation, or change the wording and try again.",
+    ],
+    sourceUrl: "https://docs.midjourney.com/hc/en-us/articles/33329261836941-Getting-Started-Guide",
+  },
+
   whatItIs: [
     "Midjourney is widely regarded as the best AI image generator for sheer visual quality — it turns a plain sentence into striking, often genuinely beautiful art. It's the tool most people mean when they talk about \"AI art.\"",
     "A beginner reaches for it when the goal is how the image looks — mood, style, atmosphere — more than precise control or a rock-bottom price. It used to live entirely inside Discord, which scared a lot of people off; there's now a normal website, so it's far friendlier than its old reputation.",
@@ -27,17 +39,26 @@ export const midjourneyTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Midjourney's privacy is unusual, and it's the main reason to use it deliberately. Two things are true by default: what you make is **public**, and the prompts and images you create can be **used to train Midjourney's models**. Privacy (\"Stealth Mode\") is a paid feature — Pro plan and up — and even then it doesn't make images you already generated private.",
+      text: "Midjourney's privacy is unusual, and it's the main reason to use it deliberately. Two things are true by default: what you make is **public**, where other people can view and remix it, and Midjourney's terms give it a **permanent licence** to reuse the prompts you type and the images you make. Privacy (\"Stealth Mode\") is a paid feature — Pro plan and up. Turning it on does not hide images you already made; you have to mark those private yourself.",
     },
     {
       kind: "list",
       label: "So keep these in mind:",
       items: [
         "Treat a prompt like a public post, not a private sketchbook. Don't put anything sensitive or identifying into a prompt or a reference image on the lower plans — it's visible to others and it's retained.",
-        "You own what you create and can use it commercially on any paid plan, even after you cancel — but Midjourney won't defend you in a dispute. Generating a real person's face, a copyrighted character, or a living artist's signature style is a legal risk that's on you.",
+        "You own what you create, and that continues after you cancel — but Midjourney won't defend you in a dispute. One exception in the terms: a company with more than a million US dollars a year in revenue must be on Pro or Mega to own what it makes. Generating a real person's face, a copyrighted character, or a living artist's signature style is a legal risk that's on you.",
       ],
     },
   ],
+
+  // Read on Midjourney's Stealth Mode article and Terms of Service
+  // (effective May 27, 2026) on 2026-12-09.
+  privacySummary:
+    `Everything you make is public by default: other people can see and remix it. Midjourney's terms also give it a permanent licence to reuse your prompts and images. Only the Pro and Mega plans include Stealth mode, which keeps your work off the public site. Images made in a public Discord channel stay visible either way.`,
+
+  // Follows the verified plan list on the overview.
+  planAdvice:
+    `Basic is the cheapest way to find out whether you like it, but its monthly allowance of fast generations can run out. Standard adds Relax mode, which is slower and does not count against the allowance, so most regular users settle there. Choose Pro only if you need your images kept private.`,
 
   triad: {
     bestAt: [
