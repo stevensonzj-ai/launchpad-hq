@@ -7,23 +7,37 @@ export const zapierTutorial: PlatformTutorialData = {
   tagline:
     "Connect the apps you already use and let them talk to each other — no code.",
   archetype: "recipes",
-  lastReviewedAt: "2026-06-25",
+  lastReviewedAt: "2026-12-09",
   changelogUrl: "https://help.zapier.com/hc/en-us/categories/13951101412877-Product-updates",
   accessTier: "FREE",
 
   howItWorks:
     "You build little automations called **Zaps**. Each one has a **trigger** (the \"when\" — something that happens in one app) and an **action** (the \"then\" — what should happen in another). You set them up by clicking through menus, not by writing code.",
 
+  // Read on Zapier's help article "What is a Classic Zap?" (8496309697421) on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Sign up at zapier.com and start a new Zap. If you are offered a choice of kinds, pick a Classic Zap. It opens in the Zap editor.",
+      "Pick the app and event that should start it. This is the trigger, such as a new form response.",
+      "Connect your account for that app when Zapier asks.",
+      "Pick the app and event that should follow. This is the action, such as adding a spreadsheet row. Match up the fields.",
+      "Test each step, then publish the Zap to turn it on. It only acts on things that happen after you publish.",
+    ],
+    sourceUrl: "https://help.zapier.com/hc/en-us/articles/8496309697421-What-is-a-Zap",
+  },
+
   whatItIs: [
     "Zapier is the duct tape of the internet. It links apps that don't naturally work together — Gmail, Slack, Google Sheets, your calendar, thousands more — so when something happens in one, something automatically happens in another.",
     "It's the go-to first step for anyone who keeps repeating the same copy-paste between two apps.",
-    "It's also leaned into AI lately: a built-in **Copilot** can draft an automation from a plain-English description of what you want, and Zapier now offers AI chatbots and \"agents\" (free versions included) — though you don't need any of that for your first automation.",
+    "It's also leaned into AI lately: a built-in **Copilot** can draft an automation from a plain-English description of what you want, and Zapier also offers AI \"agents\" — though you don't need any of that for your first automation.",
+    // Read on zapier.com/pricing and docs.zapier.com/zaps/get-started-with-zaps on 2026-12-09.
+    "There are now two kinds of Zap. This guide covers **Classic Zaps**, the kind you build by clicking through menus. **Next Gen Zaps** are written for you from a plain-English description given to an AI assistant, and existing Classic Zaps keep running as before.",
   ],
 
   beforeYouStart: [
-    "**Free to start**, no card. You connect your existing accounts — your real Gmail, your real Slack — so Zapier acts on your behalf inside them. Keep that in mind from the very first click. First step: sign up at zapier.com, connect one app you already use, and try a starter automation below.",
+    "**Free to start.** You connect your existing accounts — your real Gmail, your real Slack — so Zapier acts on your behalf inside them. Keep that in mind from the very first click. First step: sign up at zapier.com, connect one app you already use, and try a starter automation below.",
     "**Will you need to pay?** Free is fine for a couple of simple automations. The free plan gives you a small monthly allowance of **\"tasks\"** (one task = one automated action that runs) and limits you to **two-step Zaps** (one trigger plus one action — it's called \"two steps\" because the trigger counts as the other step). A busy automation can burn through the free allowance fast, sometimes in a week. You'd move to a paid plan for multi-step flows or more volume.",
-    "Run out of tasks and your automations pause rather than vanish — they're held and re-run after the monthly reset.",
+    "Run out of tasks and your automations pause rather than vanish. Zapier emails you as you get close, and they start again at the next usage period.",
   ],
 
   security: [
@@ -41,6 +55,15 @@ export const zapierTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Read on zapier.com/security-compliance and
+  // zapier.com/legal/automation-platform-information on 2026-12-09.
+  privacySummary:
+    `Zapier says it does not train AI on the data that runs through your workflows, on any plan. It may learn from how workflows are built; you can opt out of that with a form. The bigger risk is access: Zapier holds a login to every app you connect, so protect the account with two-factor authentication, which every plan includes.`,
+
+  // Read on zapier.com/pricing on 2026-12-09.
+  planAdvice:
+    `Start on Free. It covers a couple of simple automations with one trigger and one action. Move to Professional when you need more than one action in a Zap, a premium app, or more tasks than the free allowance gives you.`,
 
   triad: {
     bestAt: [
