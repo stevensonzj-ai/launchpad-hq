@@ -55,7 +55,7 @@ test("Paid options keep their own citation when no free-tier fact is available",
   }));
   assert.ok(html.includes("Paid options:"));
   assert.ok(html.includes('href="https://example.com/pricing"'));
-  assert.ok(html.includes("Pricing source · checked 2026-10-15"));
+  assert.ok(html.includes("Pricing source · checked Oct 15, 2026"));
 });
 
 test("Discontinued cards never show a free or Freemium badge, free-plan copy or prices", () => {
@@ -99,7 +99,7 @@ test("Compact cards omit the free-plan paragraph, prices, source links, App/Web 
   assert.ok(html.includes("line-clamp-2"));
   assert.ok(html.includes("Free plan"));
   assert.ok(html.includes("Beginner-friendly"));
-  assert.ok(html.includes("checked 2026-10-01"));
+  assert.ok(html.includes("Oct 1, 2026"));
 });
 
 test("Compact difficulty is a pill matching the cost badge, and the row is centred", () => {

@@ -245,7 +245,7 @@ describe("platform overview field uniqueness", () => {
     assert.equal(visible.includes("Both official sources, same date (2026-10-17)."), false);
     assert.equal(html.includes("Both official sources, same date (2026-10-17)."), false);
     assert.ok(html.includes("https://example.com/fixture-valid/usage"));
-    assert.ok(html.includes("2026-10-17"));
+    assert.ok(html.includes("Checked: Oct 17, 2026"));
   });
 
   it("never renders a usageLimits editorial note containing FLAG:", () => {
@@ -635,11 +635,17 @@ describe("overview fallbacks from the PR 214 review", () => {
       descriptionLead("A design tool for teams. It runs in the browser. It also has apps."),
       "A design tool for teams. It runs in the browser.",
     );
-    assert.equal(descriptionLead("Note (2026-12-04): a model was released."), "");
+    // Nothing but notes: lead with the first note's opening sentence.
+    assert.equal(
+      descriptionLead("Note (2026-12-04): a post dated 2026-11-30 says a model was released. More detail here. Note (2026-12-07): later news."),
+      "A post dated Nov 30, 2026 says a model was released.",
+    );
+    assert.equal(descriptionLead("Note (2026-12-04): The plan now costs $8 a month. It has more."), "");
+    assert.equal(descriptionLead(`Note (2026-12-04): ${"Word ".repeat(61).trim()}.`), "");
     assert.equal(descriptionLead(null), "");
   });
 
-  it("never makes a dated note the headline and keeps it in the folded description", () => {
+  it("leads a note-only description with the first sentence of the note and keeps the note folded", () => {
     const platform = {
       ...overlayPlatformWithFacts(
         { ...basePlatform, description: "Note (2026-12-04): a model was released in December." },
@@ -651,9 +657,27 @@ describe("overview fallbacks from the PR 214 review", () => {
       h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
     );
     const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
+    // The note's own sentence leads, without its "Note (date):" label.
+    assert.ok(visible.includes("A model was released in December."));
+    assert.equal(visible.includes("Note (2026-12-04)"), false);
+    assert.equal(visible.includes("db primary use"), false);
+    assert.ok(html.includes("Note (2026-12-04): a model was released"));
+  });
+
+  it("falls back to the label when a note-only description opens on a price", () => {
+    const platform = {
+      ...overlayPlatformWithFacts(
+        { ...basePlatform, description: "Note (2026-12-04): The plan now costs $8 a month." },
+        undefined,
+      ),
+      name: "Fixture Tool",
+    };
+    const html = renderToStaticMarkup(
+      h(PlatformToolOverview, { platform, facts: undefined, hasModelFamily: false }),
+    );
+    const visible = html.replace(/<details[\s\S]*?<\/details>/g, "");
     assert.ok(visible.includes("db primary use"));
-    assert.equal(visible.includes("a model was released"), false);
-    assert.ok(html.includes("a model was released"));
+    assert.equal(visible.includes("costs $8"), false);
   });
 
   it("shows a long description's first sentences rather than the label line", () => {

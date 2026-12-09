@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from "@/lib/model-facts";
 import Link from "next/link";
 import type { Fact, ToolLifecycle, ToolStatus } from "@/data/facts/types";
 
@@ -107,7 +108,8 @@ export function PlatformStatusNotice({
             </a>
           </span>
         ))}
-        {` · checked ${status.checkedAt}`}
+        {" · checked "}
+        <time dateTime={status.checkedAt}>{formatVerifiedDate(status.checkedAt)}</time>
       </p>
     </section>
   );
