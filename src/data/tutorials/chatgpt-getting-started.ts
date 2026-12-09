@@ -12,6 +12,18 @@ export const chatgptTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a message (this is called a **prompt** — the instruction you give the AI), it types back in plain language, and you can keep the conversation going, including telling it to redo or improve an answer.",
 
+  // Read on https://help.openai.com/en/articles/9125172-the-chatgpt-home-page on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Go to chatgpt.com. In many countries you can type in the text box straight away, before you make an account.",
+      "Ask one real question in a full sentence, the way you would ask a person, and read the answer.",
+      "Reply in the same chat to improve it: \"shorter\", \"simpler\", or \"give me an example\".",
+      "Create a free account so your chats are saved. Signed-out chats are gone when you close the session. Use an email address you own, not a work one.",
+      "Open Settings, then Data controls, and decide whether to leave \"Improve the model for everyone\" switched on.",
+    ],
+    sourceUrl: "https://help.openai.com/en/articles/9125172-the-chatgpt-home-page",
+  },
+
   whatItIs: [
     "ChatGPT is OpenAI's general-purpose AI assistant — the one most people mean when they say \"AI.\"",
     "It's the best default starting point for a beginner because it does a little of everything competently — answering questions, writing and editing, making images from a description, and helping with code — before you graduate to specialized tools.",
@@ -26,7 +38,7 @@ export const chatgptTutorial: PlatformTutorialData = {
   ],
 
   security: [
-    { kind: 'text', text: "ChatGPT is mainstream and reasonably well-run, but it's a cloud service — and on the free tier, your conversations are used to train OpenAI's models by default. Good rule for any AI chatbot: treat everything you type as if a stranger might eventually read it." },
+    { kind: 'text', text: "ChatGPT is mainstream and reasonably well-run, but it's a cloud service. On personal accounts, free or paid, OpenAI's help center says sharing your conversations for model training is switched on by default, and that it reviews conversations for safety. Good rule for any AI chatbot: treat everything you type as if a stranger might eventually read it." },
     { kind: 'list', label: 'Never paste in', items: [
       'Passwords, bank or card numbers, Social Security numbers',
       'Medical records tied to your name',
@@ -35,10 +47,21 @@ export const chatgptTutorial: PlatformTutorialData = {
     ] },
     { kind: 'list', label: 'Two settings worth knowing day one', items: [
       'Turn off training under Settings → Data Controls → "Improve the model for everyone" — paying for Plus does not do this for you',
-      'Use Temporary Chat for one-off sensitive questions — though "temporary" and "deleted" still aren\'t instant; OpenAI holds data around 30 days either way',
+      'Use Temporary Chat for one-off sensitive questions. It is not saved to your history or used for training, but "temporary" is not instant: OpenAI may keep it for up to 30 days for safety',
+      'Rating an answer with thumbs up or down can send that whole conversation to training, even with training turned off',
     ] },
     { kind: 'text', text: "None of this makes normal use unsafe — the box just isn't a vault." },
   ],
+
+  // Read on help.openai.com articles 7730893 (data controls) and 5722486
+  // (model improvement) on 2026-12-09.
+  privacySummary:
+    `OpenAI may use chats on personal accounts to train its models, and it reviews conversations for safety. Training is on by default; you can turn it off under Settings, Data controls, "Improve the model for everyone". Paying does not turn it off. Temporary chats are not used for training and may be kept for up to 30 days.`,
+
+  // Read on chatgpt.com/pricing (stored copy of 2026-12-08) and
+  // help.openai.com article 20001047 (ads) on 2026-12-09.
+  planAdvice:
+    `Start on Free: everyday text chat is not capped. Go raises the allowances for uploads, images and voice, but may still show ads. Plus is the first plan with the advanced reasoning models, and it has no ads. Pay only when a limit you keep hitting is the thing in your way.`,
 
   triad: {
     bestAt: [
