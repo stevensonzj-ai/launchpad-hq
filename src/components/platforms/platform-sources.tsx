@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from "@/lib/model-facts";
 import type { DisplaySource } from "@/lib/platform-display";
 
 export function PlatformSources({
@@ -29,7 +30,7 @@ export function PlatformSources({
                   rel="noopener noreferrer"
                   title={
                     source.checkedAt
-                      ? `Source: ${source.url}\nChecked: ${source.checkedAt}`
+                      ? `Source: ${source.url}\nChecked: ${formatVerifiedDate(source.checkedAt)}`
                       : `Source: ${source.url}`
                   }
                   className="break-all text-sky-400 hover:text-sky-300"

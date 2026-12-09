@@ -85,12 +85,26 @@ export function publicCostTier(costTier: string, facts: ToolFacts | undefined): 
  * The page's Alternatives / Works Well With rows, filtered by the same rule
  * as the feed's `alternatives`: no hidden, discontinued or self, up to four.
  */
-export function listedRelatedRows<T extends { slug: string }>(
+export function listedRelatedRows<T extends { slug: string; name: string }>(
   rows: T[],
   self: string,
   facts: FactsLookup,
+  /**
+   * The catalog's own list of names (directAlternatives / complementaryTools).
+   * The database returns matches in no fixed order, so the rows are put back
+   * into this order before the cut to four. The feed keeps the same order.
+   */
+  catalogOrder: string[] = [],
 ): T[] {
+  const position = new Map<string, number>();
+  catalogOrder.forEach((name, index) => {
+    if (!position.has(norm(name))) position.set(norm(name), index);
+  });
+  const rank = (row: T) => position.get(norm(row.name)) ?? Number.MAX_SAFE_INTEGER;
   return rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => rank(a.row) - rank(b.row) || a.index - b.index)
+    .map(({ row }) => row)
     .filter((r) => r.slug !== self && !isHiddenPlatform(r.slug) && !isDiscontinuedTool(facts(r.slug)))
     .slice(0, 4);
 }
