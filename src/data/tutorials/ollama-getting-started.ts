@@ -12,7 +12,7 @@ export const ollamaTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You install the Ollama app, pick an AI **model** to download onto your own computer, and chat with it by typing — except everything runs locally, with nothing sent online. By default the chat happens in a **terminal**, a text window where you type instead of clicking.",
+    "You install the Ollama app, pick an AI **model** to download onto your own computer, and ask it questions — except everything runs locally, with nothing sent online. You chat with it in a **terminal**, a text window where you type instead of clicking.",
 
   // From docs.ollama.com/quickstart, read live on 2026-12-09.
   firstSteps: {
@@ -64,9 +64,10 @@ export const ollamaTutorial: PlatformTutorialData = {
     },
   ],
 
-  // From docs.ollama.com/faq and ollama.com/pricing, read on 2026-12-09.
+  // From docs.ollama.com/faq and ollama.com/pricing, read on 2026-12-09; web search
+  // from docs.ollama.com/capabilities/web-search (stored copy of 2026-10-27).
   privacySummary:
-    `When a model runs on your own computer, Ollama says it does not see your prompts or data. The optional cloud models and web search are different: they send what you type to Ollama's servers, though Ollama says it does not store it or train on it. Choose a local model if privacy is the reason you are here.`,
+    `When a model runs on your own computer, Ollama says it does not see your prompts or data. The optional cloud models are different: they send what you type to Ollama's servers, though Ollama says it does not store or log it and never trains on it. Web search is a separate optional feature that needs a free account and sends your search query to Ollama. Choose a local model if privacy is the reason you are here.`,
 
   // Follows the verified plan list on the overview.
   planAdvice:

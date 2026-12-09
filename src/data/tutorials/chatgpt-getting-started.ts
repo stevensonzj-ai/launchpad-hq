@@ -54,8 +54,9 @@ export const chatgptTutorial: PlatformTutorialData = {
     { kind: 'text', text: "None of this makes normal use unsafe — the box just isn't a vault." },
   ],
 
-  // Read on help.openai.com articles 7730893 (data controls) and 5722486
-  // (model improvement) on 2026-12-09.
+  // Read on help.openai.com articles 6783457 ("What is ChatGPT?": conversation
+  // review and training), 7730893 (data controls) and 5722486 (model
+  // improvement) on 2026-12-09.
   privacySummary:
     `OpenAI may use chats on personal accounts to train its models, and it reviews conversations for safety. Training is on by default; you can turn it off under Settings, Data controls, "Improve the model for everyone". Paying does not turn it off. Temporary chats are not used for training and may be kept for up to 30 days.`,
 

@@ -58,9 +58,10 @@ export const midjourneyTutorial: PlatformTutorialData = {
   privacySummary:
     `Everything you make is public by default: other people can see and remix it. Midjourney's terms also give it a permanent licence to reuse your prompts and images. Only the Pro and Mega plans include Stealth mode, which keeps your work off the public site. Images made in a public Discord channel stay visible either way.`,
 
-  // Follows the verified plan list on the overview.
+  // Follows the verified plan list on the overview; Relax video and the company
+  // rule read on docs.midjourney.com "Comparing Midjourney Plans" on 2026-12-09.
   planAdvice:
-    `Basic is the cheapest way to find out whether you like it, but its monthly allowance of fast generations can run out. Standard adds Relax mode, which is slower and does not count against the allowance, so most regular users settle there. Choose Pro only if you need your images kept private.`,
+    `Basic is the cheapest way to find out whether you like it, but its monthly allowance of fast generations can run out. Standard adds Relax mode, which is slower and does not count against the allowance, so most regular users settle there. Choose Pro if you need your images kept private. Pro also adds unlimited Relax video, and a company earning more than a million US dollars a year has to be on Pro or Mega.`,
 
   triad: {
     bestAt: [

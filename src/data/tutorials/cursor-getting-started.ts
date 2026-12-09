@@ -46,7 +46,7 @@ export const cursorTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Privacy Mode is the control worth setting",
       items: [
-        "Cursor has a **Privacy Mode** (in settings, or set by a team admin). Cursor's pricing FAQ says that with it on, \"code data is not used for training by us or our model providers.\" Its terms also say it won't train on your content unless you have explicitly agreed to that.",
+        "Cursor has a **Privacy Mode** (in settings, or set by a team admin). Cursor's security page (`cursor.com/security`) says of it: \"When enabled, we will not train on your data\", and that it holds its model providers to technical controls and contract terms that protect your data. Its terms also say it won't train on your content unless you have explicitly agreed to that.",
         "If your code is sensitive, turn Privacy Mode on **before** you start, not after.",
         "Never paste production secrets, customer data, or private credentials into any AI coding tool, Privacy Mode or not.",
       ],
@@ -57,13 +57,13 @@ export const cursorTutorial: PlatformTutorialData = {
     },
   ],
 
-  // Follows the security section above, last checked 2026-12-03.
+  // Privacy Mode wording read on cursor.com/security on 2026-12-09.
   privacySummary:
-    `To help you, it sends the code it is working on to its own servers and to the companies whose AI models it uses. Turn on Privacy Mode in settings before you open sensitive code: its pricing FAQ says code is then not used for training. On a work project, check your employer's policy first.`,
+    `To help you, it sends the code it is working on to its own servers and to the companies whose AI models it uses. Turn on Privacy Mode in settings before you open sensitive code: its security page says it will not then train on your data. On a work project, check your employer's policy first.`,
 
   // Follows the verified plan list on the overview and the notes above.
   planAdvice:
-    `Start on Free to see whether an AI-first editor suits how you work. Plus is the cheapest paid plan, but it only includes Grok models. If you want models from Anthropic, OpenAI or Google, that starts at Premium.`,
+    `Start on Free to see whether an AI-first editor suits how you work. Plus is the cheapest paid plan, but it only includes Grok models. If you want models from Anthropic, OpenAI or Google, that starts at Premium. Those models are billed by usage from prepaid credit, on top of the plan.`,
 
   triad: {
     bestAt: [
@@ -95,7 +95,7 @@ export const cursorTutorial: PlatformTutorialData = {
     {
       title: "Turn on Privacy Mode",
       whatItDoes:
-        "In settings, enable Privacy Mode so your code isn't retained or used for training by the model providers.",
+        "In settings, enable Privacy Mode so Cursor does not train on your code.",
       whyHere: "It's the one setting to decide deliberately before you point it at anything real.",
       tweak: "On a team plan, an admin can enforce this for everyone.",
     },
