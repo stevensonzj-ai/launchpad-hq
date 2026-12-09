@@ -14,6 +14,18 @@ export const ollamaTutorial: PlatformTutorialData = {
   howItWorks:
     "You install the Ollama app, pick an AI **model** to download onto your own computer, and chat with it in a window much like ChatGPT — except everything runs locally, with nothing sent online.",
 
+  // From docs.ollama.com/quickstart, read on 2026-12-09 from a copy stored on 2026-10-26.
+  firstSteps: {
+    steps: [
+      "Check how much memory (RAM) your computer has. That decides which models will run well.",
+      "Download Ollama from ollama.com/download, for macOS, Windows or Linux, and install it.",
+      "Open the app and follow the setup prompts.",
+      "When it asks, choose a local model, not a sign-in for cloud models. Start with a small one.",
+      "Wait for the model to download, then type a question. The reply is made on your own computer.",
+    ],
+    sourceUrl: "https://docs.ollama.com/quickstart",
+  },
+
   whatItIs: [
     "Ollama lets you run AI models directly on your own machine. Nothing you type leaves your computer, there's no monthly bill, and it works offline. It's the most popular on-ramp to 'local AI,' and the opposite trade-off from ChatGPT: you give up some quality and do a little setup, and in return get complete privacy and unlimited free use. It used to be a command-line-only tool, but there's now a proper app — so it's friendlier than its reputation. The real question isn't whether you're technical; it's whether your computer is powerful enough.",
   ],
@@ -51,6 +63,14 @@ export const ollamaTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // From docs.ollama.com/faq, read on 2026-12-09 from a copy stored on 2026-10-27.
+  privacySummary:
+    `When a model runs on your own computer, Ollama says it does not see your prompts or data. The optional cloud models and web search are different: they send what you type to Ollama's servers, though Ollama says it does not store it or train on it. Choose a local model if privacy is the reason you are here.`,
+
+  // Follows the verified plan list on the overview.
+  planAdvice:
+    `You do not need a plan. Running models on your own computer is free and has no usage limit. The paid plans only matter if you want to borrow Ollama's servers for models too big for your machine.`,
 
   triad: {
     bestAt: [
