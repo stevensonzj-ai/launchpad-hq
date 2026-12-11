@@ -100,6 +100,17 @@ describe("search-relevance fact pass (2026-10-26)", () => {
         assert.ok(facts(slug).changelog?.some((c) => c.date === DATE), "ideogram changelog");
         continue;
       }
+      if (slug === "gemini") {
+        // X-watch 2026-12-10 moved the features fact onto the Ultra coding-agent
+        // pilot docs. The 2026-10-26 subscriptions bullets stay in that fact.
+        const features = facts(slug).features;
+        assert.equal(features?.checkedAt, "2026-12-10");
+        assert.equal(features?.sourceUrl, "https://aistudio.google.com/docs/google-ai-plan-in-other-apps");
+        assert.match(features?.value.join(" ") ?? "", /30-day pilot through January 9, 2027/);
+        assert.match(features?.note ?? "", /were not re-read on 2026-12-10/);
+        assert.ok(facts(slug).changelog?.some((c) => c.date === DATE), "gemini changelog");
+        continue;
+      }
       const list = gathered(facts(slug));
       assert.ok(list.length > 0, slug);
       for (const fact of list) {
