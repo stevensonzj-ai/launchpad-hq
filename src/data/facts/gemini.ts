@@ -102,13 +102,16 @@ export default {
     value: [
       "Gemini app usage limits are compute-based: they factor in prompt complexity, the features used and chat length, refresh every 5 hours until a weekly limit is reached, and can be extended by buying AI credits.",
       "Paid personal plans include Google Flow credits for its AI creative studio: 200 on Google AI Plus, 1,000 on Google AI Pro, and 10,000 or 25,000 on Google AI Ultra.",
+      "A personal Google AI Ultra plan can be used for Gemini 4 models in eligible third-party coding agents (Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi) during a fixed 30-day pilot through January 9, 2027. The pilot adds a monthly allowance separate from Gemini app, Google AI Studio, and Google Antigravity limits, at no extra charge during the pilot. Google AI Pro, Plus, shared family members, Workspace, Education, and Google AI Ultra for Business are not eligible; unlisted apps or proxies may lose access.",
     ],
-    sourceUrl: GEMINI_SUBSCRIPTIONS_URL,
-    checkedAt: "2026-10-26",
-    gatheredBy: "claude",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    note: "Ultra coding-agent pilot was checked 2026-12-10 at https://aistudio.google.com/docs/google-ai-plan-in-other-apps. The first two bullets are from gemini.google/subscriptions/, checked 2026-10-26, and were not re-read on 2026-12-10.",
+    sourceUrl: "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
+    checkedAt: "2026-12-10",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-10",
     status: "verified",
+    updatedAt: "2026-12-10",
   },
   changelog: [
     {
@@ -116,6 +119,14 @@ export default {
       field: "apiPricing",
       summary:
         "X-watch: Gemini 4 Live (gemini-4-live) is in preview for developers. Gemini API rates per 1M tokens are $0.75 text input, $3.00 audio input, $1.00 image or video input, $4.50 text output, and $12.00 audio output, with a free tier and no published end date. Gemini 4 Live Translate audio is $3.50 input and $21.00 output per 1M tokens. Tasks in Gemini is free of charge for users 18 and older in 190 countries and territories, excluding the EEA, Switzerland, the UK, and Nigeria. Carbon, Hydrogen, and Genie 4 were not re-read, so checkedAt stays 2026-11-16.",
+    },
+    {
+      date: "2026-12-10",
+      field: "features",
+      summary:
+        "X-watch: a personal Google AI Ultra plan can be used for Gemini 4 models in eligible third-party coding agents (Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi) during a fixed 30-day pilot through January 9, 2027. Adds a monthly allowance separate from Gemini app, Google AI Studio, and Google Antigravity limits, at no extra charge during the pilot. Google AI Pro, Plus, shared family members, Workspace, Education, and Google AI Ultra for Business are not eligible; unlisted apps or proxies may lose access.",
+      updatesSummary:
+        "Personal Ultra can be used in listed coding agents through January 9, 2027.",
     },
     {
       date: "2026-12-01",
