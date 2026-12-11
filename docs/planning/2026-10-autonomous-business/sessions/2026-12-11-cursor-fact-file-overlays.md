@@ -6,4 +6,4 @@
 
 **Checks:** `npm test` 1789 pass, 0 fail. `npx tsc --noEmit` pass. Catalog-audits pins were not edited.
 
-**Open:** `catalog-xwatch-20261203.test.ts` pins `getToolFacts("gemini")!.changelog[0]` to `/Gemini 4 Live/`. Prepending the 2026-12-10 entry fails that pin. The 12-10 changelog sits after the 12-03 entry so tests pass. CTO can approve moving it to `[0]` and updating that pin. The pilot still shows in Features, which is the visible path (`verdict` overlays DB `description`).
+**Open:** CTO OK: `catalog-xwatch-20261203.test.ts` now matches `/Gemini 4 Live/` across joined changelog summaries (same pattern as the Cursor overlay in that file). Gemini's 2026-12-10 entry is at `changelog[0]`. Nothing else open from this session.

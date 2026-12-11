@@ -115,18 +115,18 @@ export default {
   },
   changelog: [
     {
-      date: "2026-12-03",
-      field: "apiPricing",
-      summary:
-        "X-watch: Gemini 4 Live (gemini-4-live) is in preview for developers. Gemini API rates per 1M tokens are $0.75 text input, $3.00 audio input, $1.00 image or video input, $4.50 text output, and $12.00 audio output, with a free tier and no published end date. Gemini 4 Live Translate audio is $3.50 input and $21.00 output per 1M tokens. Tasks in Gemini is free of charge for users 18 and older in 190 countries and territories, excluding the EEA, Switzerland, the UK, and Nigeria. Carbon, Hydrogen, and Genie 4 were not re-read, so checkedAt stays 2026-11-16.",
-    },
-    {
       date: "2026-12-10",
       field: "features",
       summary:
         "X-watch: a personal Google AI Ultra plan can be used for Gemini 4 models in eligible third-party coding agents (Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi) during a fixed 30-day pilot through January 9, 2027. Adds a monthly allowance separate from Gemini app, Google AI Studio, and Google Antigravity limits, at no extra charge during the pilot. Google AI Pro, Plus, shared family members, Workspace, Education, and Google AI Ultra for Business are not eligible; unlisted apps or proxies may lose access.",
       updatesSummary:
         "Personal Ultra can be used in listed coding agents through January 9, 2027.",
+    },
+    {
+      date: "2026-12-03",
+      field: "apiPricing",
+      summary:
+        "X-watch: Gemini 4 Live (gemini-4-live) is in preview for developers. Gemini API rates per 1M tokens are $0.75 text input, $3.00 audio input, $1.00 image or video input, $4.50 text output, and $12.00 audio output, with a free tier and no published end date. Gemini 4 Live Translate audio is $3.50 input and $21.00 output per 1M tokens. Tasks in Gemini is free of charge for users 18 and older in 190 countries and territories, excluding the EEA, Switzerland, the UK, and Nigeria. Carbon, Hydrogen, and Genie 4 were not re-read, so checkedAt stays 2026-11-16.",
     },
     {
       date: "2026-12-01",
