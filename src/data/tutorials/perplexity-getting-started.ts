@@ -14,6 +14,20 @@ export const perplexityTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a question and Perplexity searches the web, reads the pages it finds, and writes an answer with numbered source links inline. You click a link to check the claim it supports, then ask a follow-up in the same thread and it searches again with that context.",
 
+  // Asking, sources and sessions follow Perplexity's "Practical Tips" help page
+  // (stored copy of 2026-10-24); the privacy step follows help article 11564572,
+  // read on 2026-12-09.
+  firstSteps: {
+    steps: [
+      "Go to perplexity.ai in your browser, or install the Perplexity app.",
+      "Type a real question in a full sentence and send it. Perplexity searches the web and writes one answer.",
+      "Click the numbered source links and check that the page says what the answer claims.",
+      "Ask a follow-up in the same thread to dig into one point. It searches again with that context.",
+      "Open Settings, then Preferences, and decide whether to leave **AI data retention** switched on.",
+    ],
+    sourceUrl: "https://www.perplexity.ai/help-center/en/articles/10352971-practical-tips-for-using-perplexity",
+  },
+
   whatItIs: [
     "Perplexity is an **answer engine** — a cross between a search engine and a chatbot. You ask a question in plain language; it searches the web in real time, reads multiple sources, and gives you one written answer with **numbered citations** you can click to check. Unlike a general chatbot working from training data, it's grounded in current web results; unlike Google, it hands you a synthesized answer instead of a list of links. It's for anyone who does research or fact-finding — students, journalists, the curious.",
   ],
@@ -40,9 +54,17 @@ export const perplexityTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On data: paid plans let you opt out of AI training in settings, and the enterprise tiers add explicit no-training guarantees, so check the setting. As with any web tool, avoid pasting confidential material into your queries.",
+      text: "On data: Perplexity's help centre says some data may be used to train AI models unless you opt out. The switch is called **AI data retention**, under Settings, then Preferences. It is on by default on Free, Pro and Max, and anyone can turn it off, but only for data collected from then on. Enterprise data is never used for training. As with any web tool, avoid pasting confidential material into your queries.",
     },
   ],
+
+  // Read on Perplexity help article 11564572 ("Data Collection at Perplexity") on 2026-12-09.
+  privacySummary:
+    `Perplexity may use your data to train AI models unless you opt out. Turn off AI data retention under Settings, Preferences. It is on by default on Free, Pro and Max, and turning it off only covers data from then on. Enterprise data is never used for training.`,
+
+  // Follows the plan notes above, last checked 2026-10-29.
+  planAdvice:
+    `Start on Free. Everyday cited searches are the core of the product and they are included. Move to Pro if you keep running out of the deeper search mode or want to upload more files. Paying does not switch off AI training; that is a separate setting.`,
 
   triad: {
     bestAt: [
