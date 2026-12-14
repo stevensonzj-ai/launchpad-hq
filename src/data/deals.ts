@@ -300,7 +300,7 @@ export const DEALS: readonly DealOffer[] = [
     eligibility: "First annual website purchase.",
     url: SQUARESPACE_COUPONS,
     sourceUrl: SQUARESPACE_COUPONS,
-    lastChecked: "2026-12-07",
+    lastChecked: "2026-12-14",
     noEndDateStated: true,
     verified: true,
     code: "GIMME10",
