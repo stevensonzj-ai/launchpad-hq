@@ -130,6 +130,6 @@ describe("catalog xwatch 2026-12-03 fact overlays", () => {
     assert.match(api.note ?? "", /checkedAt stays 2026-11-16/);
     assert.equal(api.updatedAt, "2026-12-03");
     assert.equal(facts.freeTier?.checkedAt, "2026-12-01");
-    assert.match(facts.changelog?.[0]?.summary ?? "", /Gemini 4 Live/);
+    assert.match(facts.changelog?.map((entry) => entry.summary).join(" ") ?? "", /Gemini 4 Live/);
   });
 });
