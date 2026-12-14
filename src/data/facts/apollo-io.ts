@@ -6,10 +6,10 @@ export default {
   company: {
     value: "Apollo.io",
     sourceUrl: "https://www.apollo.io/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -62,10 +62,10 @@ export default {
   platforms: {
     value: ["Web", "Chrome extension"],
     sourceUrl: "https://www.apollo.io/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

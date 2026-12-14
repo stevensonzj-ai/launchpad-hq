@@ -7,10 +7,10 @@ export default {
     value: "EvenUp Inc",
     note: 'Footer: "Copyright 2026 @ EvenUp Inc".',
     sourceUrl: "https://www.evenuplaw.com/",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   plans: {

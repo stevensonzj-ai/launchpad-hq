@@ -17,17 +17,23 @@ export default {
   platforms: {
     value: [
       "Flow Dictation: Mac, Windows, iOS, and Android",
-      "Notetaker: Mac and Windows",
+      "Notetaker: Mac, Windows, and iOS",
     ],
-    note: "Mobile Notetaker is on the roadmap. Direct store URLs unpublished (onelink only: wisprflow.onelink.me). wisprflow.ai/download redirects to /get-started.",
+    note: "Notetaker runs on iPhone now; the pricing page says more platforms are coming soon (read 2026-12-14). Direct store URLs unpublished (onelink only: wisprflow.onelink.me). wisprflow.ai/download redirects to /get-started.",
     sourceUrl: "https://wisprflow.ai/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "platforms",
+      summary:
+        "The pricing page now says Notetaker runs on Mac, Windows and iPhone, with more platforms coming. Added iOS to the Notetaker line. Dictation platforms are unchanged.",
+    },
     {
       date: "2026-10-14",
       field: "freeTier",

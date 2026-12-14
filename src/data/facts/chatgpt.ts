@@ -40,13 +40,23 @@ export default {
     status: "verified",
   },
   models: {
-    value: ["GPT-6.1 Sol", "GPT-6 Astra", "GPT-6 Sol", "GPT-6 Luna"],
+    value: [
+      "GPT-6.3 Astra",
+      "GPT-6.2 Astra",
+      "GPT-6.2 Sol",
+      "GPT-6.1 Sol",
+      "GPT-6.1 Terra",
+      "GPT-6 Astra",
+      "GPT-6 Sol",
+      "GPT-6 Luna",
+    ],
+    note: "The GPT-6 rows in the Models table on chatgpt.com/pricing, read 2026-12-14. Which plans get which model is not recorded here.",
     label: "GPT-6 family",
     sourceUrl: "https://chatgpt.com/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   features: {
@@ -63,6 +73,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "models",
+      summary:
+        "The Models table on chatgpt.com/pricing now starts with GPT-6.3 Astra and also lists GPT-6.2 Astra, GPT-6.2 Sol and GPT-6.1 Terra. Updated the GPT-6 family list to match (it had four names).",
+    },
     {
       date: "2026-11-16",
       field: "features",

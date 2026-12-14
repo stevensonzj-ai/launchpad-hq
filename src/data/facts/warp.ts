@@ -6,10 +6,10 @@ export default {
   company: {
     value: "Warp",
     sourceUrl: "https://www.warp.dev/download",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -61,10 +61,10 @@ export default {
   platforms: {
     value: ["macOS 10.14+", "Windows 10/11 (x64, ARM64)", "Linux (deb/rpm/Arch/AppImage)"],
     sourceUrl: "https://www.warp.dev/download",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

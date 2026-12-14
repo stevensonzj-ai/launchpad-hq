@@ -7,10 +7,10 @@ export default {
     value: "Magic School, Inc.",
     note: "Browser-verified 2026-10-14: trademark line “Magic School, Inc.”",
     sourceUrl: "https://www.magicschool.ai/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
