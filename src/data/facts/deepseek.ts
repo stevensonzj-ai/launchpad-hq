@@ -34,14 +34,15 @@ export default {
     status: "verified",
   },
   models: {
-    value: ["DeepSeek-V4.1-Flash-1017", "DeepSeek-V4-Pro-0813"],
-    note: "DeepSeek-V4-Pro-0813 is named on the API pricing page, not on deepseek.com/en.",
+    value: ["DeepSeek-V4.1-Flash-1214", "DeepSeek-V4-Pro-0813"],
+    note: "DeepSeek-V4-Pro-0813 is named on the API pricing page, not on deepseek.com/en. DeepSeek-V4.1-Flash-1214 replaced V4.1-Flash-1017 behind deepseek-flash on 2026-12-14 (API changelog read that day); calling method and pricing unchanged.",
     sourceUrl: "https://api-docs.deepseek.com/updates",
-    checkedAt: "2026-10-17",
-    gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-17",
+    checkedAt: "2026-12-14",
+    gatheredBy: "cto-bot",
+    verifiedBy: "cto-bot-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
+    updatedAt: "2026-12-14",
   },
   features: {
     value: [
@@ -57,6 +58,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "models",
+      summary:
+        "X-watch: V4.1 Flash updated to DeepSeek-V4.1-Flash-1214 (API changelog 2026-12-14, https://api-docs.deepseek.com/updates), live on web, app, and API; API id deepseek-flash, calling method, and pricing unchanged.",
+    },
     {
       date: "2026-11-16",
       field: "features",

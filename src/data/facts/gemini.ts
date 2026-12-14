@@ -103,17 +103,27 @@ export default {
       "Gemini app usage limits are compute-based: they factor in prompt complexity, the features used and chat length, refresh every 5 hours until a weekly limit is reached, and can be extended by buying AI credits.",
       "Paid personal plans include Google Flow credits for its AI creative studio: 200 on Google AI Plus, 1,000 on Google AI Pro, and 10,000 or 25,000 on Google AI Ultra.",
       "A personal Google AI Ultra plan can be used for Gemini 4 models in eligible third-party coding agents (Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi) during a fixed 30-day pilot through January 9, 2027. The pilot adds a monthly allowance separate from Gemini app, Google AI Studio, and Google Antigravity limits, at no extra charge during the pilot. Google AI Pro, Plus, shared family members, Workspace, Education, and Google AI Ultra for Business are not eligible; unlisted apps or proxies may lose access.",
+      "Gemini 4 Argon (gemini-4-argon) is deprecated. Effective December 15, 2026, it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon route automatically to Gemini 4 Carbon (gemini-4-carbon) at Carbon rates, which the pricing page lists at $4 input and $20 output per 1M tokens, the same as Argon's listed rates. Contributor Tier eligibility does not transfer through the redirect.",
+      "Speech to text on the Gemini API: Gemini Transcribe 1 (gemini-transcribe-1) handles pre-recorded audio up to 8 hours in up to 93 languages, at $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (about $0.19 per hour). Gemini Transcribe Live 1 (gemini-transcribe-live-1) streams transcripts over the Live API in 88 languages, at $2.50 and $15.00 per 1M tokens (about $0.38 per hour). Both have a free tier with no published end date.",
     ],
-    note: "Ultra coding-agent pilot was checked 2026-12-10 at https://aistudio.google.com/docs/google-ai-plan-in-other-apps. The first two bullets are from gemini.google/subscriptions/, checked 2026-10-26, and were not re-read on 2026-12-10.",
+    note: "Ultra coding-agent pilot was checked 2026-12-10 at https://aistudio.google.com/docs/google-ai-plan-in-other-apps. The first two bullets are from gemini.google/subscriptions/, checked 2026-10-26, and were not re-read on 2026-12-10. The Argon deprecation was read 2026-12-14 at https://aistudio.google.com/docs/pricing. The Transcribe bullet was read 2026-12-14 at https://aistudio.google.com/docs/models/gemini-transcribe-1, https://aistudio.google.com/docs/models/gemini-transcribe-live-1, and that pricing page; diarization (up to 8 speakers) is limited to recordings up to 15 minutes, and Live sessions run up to 10 minutes.",
     sourceUrl: "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
     checkedAt: "2026-12-10",
     gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
     verifiedAt: "2026-12-10",
     status: "verified",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-14",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "features",
+      summary:
+        "X-watch: Gemini 4 Argon (gemini-4-argon) is deprecated. From December 15, 2026 it can no longer be selected in Google AI Studio, and API requests route to Gemini 4 Carbon at Carbon rates ($4 input, $20 output per 1M tokens). New speech-to-text models: Gemini Transcribe 1 at $1.25 audio input and $7.50 text output per 1M tokens (about $0.19 per hour, files up to 8 hours, 93 languages) and Gemini Transcribe Live 1 at $2.50 and $15.00 (about $0.38 per hour, 88 languages). Both have a free tier with no published end date. Sources: https://aistudio.google.com/docs/pricing and the two model pages.",
+      updatesSummary:
+        "Argon routes to Carbon from December 15, 2026. New Transcribe 1 and Transcribe Live 1 speech-to-text models.",
+    },
     {
       date: "2026-12-10",
       field: "features",
