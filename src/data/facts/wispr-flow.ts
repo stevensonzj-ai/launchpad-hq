@@ -19,7 +19,7 @@ export default {
       "Flow Dictation: Mac, Windows, iOS, and Android",
       "Notetaker: Mac, Windows, and iOS",
     ],
-    note: "Notetaker runs on iPhone now; Android is on the roadmap (pricing page, read 2026-12-14). Direct store URLs unpublished (onelink only: wisprflow.onelink.me). wisprflow.ai/download redirects to /get-started.",
+    note: "Notetaker runs on iPhone now; the pricing page says more platforms are coming soon (read 2026-12-14). Direct store URLs unpublished (onelink only: wisprflow.onelink.me). wisprflow.ai/download redirects to /get-started.",
     sourceUrl: "https://wisprflow.ai/pricing",
     checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",

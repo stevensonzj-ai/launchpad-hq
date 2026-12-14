@@ -15,7 +15,7 @@ export default {
   },
   platforms: {
     value: ["macOS", "Windows", "Linux", "iPhone", "iPad", "Android"],
-    note: 'The desktop app runs on macOS (Apple silicon and Intel), Windows (x64 and Arm64), and Linux (x64 and Arm64), and the mobile app runs on iPhone, iPad, and Android.',
+    note: 'The desktop app runs on macOS (Apple silicon and Intel), Windows (x64 installer), and Linux (x64 and arm64), and the mobile app runs on iPhone, iPad, and Android.',
     sourceUrl: "https://x.ai/bot/download",
     checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",

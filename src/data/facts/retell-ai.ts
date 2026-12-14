@@ -59,11 +59,12 @@ export default {
   },
   models: {
     value: [
+      "Tell-1 (in-house, recommended LLM)",
       "OpenAI GPT, 21 models (third-party)",
       "Anthropic Claude, 8 models (third-party)",
       "Google Gemini, 9 models (third-party)",
     ],
-    note: "The pricing page lists these third-party LLM families with model counts and says the default analysis model is GPT 5.6 Terra, read 2026-12-14. It no longer names version ranges. Whether Retell Platform Voices are in-house is unpublished.",
+    note: "The pricing page lists Retell's own Tell-1 as the recommended LLM (retellai.com/tell-1) and these third-party LLM families with model counts, and says the default analysis model is GPT 5.6 Terra, read 2026-12-14. It no longer names version ranges. Whether Retell Platform Voices are in-house is unpublished.",
     sourceUrl: "https://www.retellai.com/pricing",
     checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
@@ -76,7 +77,7 @@ export default {
       date: "2026-12-14",
       field: "models",
       summary:
-        "The pricing page now lists OpenAI GPT (21 models), Anthropic Claude (8) and Google Gemini (9) and no longer names version ranges. Replaced the version ranges (GPT 5.x/4.1, Claude 4.5/4.6, Gemini 3.x/2.5) with the family counts.",
+        "The pricing page now lists OpenAI GPT (21 models), Anthropic Claude (8) and Google Gemini (9) and no longer names version ranges. Replaced the version ranges (GPT 5.x/4.1, Claude 4.5/4.6, Gemini 3.x/2.5) with the family counts and added Retell's own Tell-1, which the page lists as the recommended LLM.",
     },
     {
       date: "2026-11-14",

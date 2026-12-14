@@ -58,10 +58,10 @@ export default {
   platforms: {
     value: ["Web"],
     sourceUrl: "https://www.napkin.ai/pricing/",
-    checkedAt: "2026-12-14",
+    checkedAt: "2026-10-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "cto-recheck",
-    verifiedAt: "2026-12-14",
+    verifiedBy: "ra",
+    verifiedAt: "2026-10-14",
     status: "verified",
   },
   changelog: [
