@@ -3,8 +3,8 @@
  * freeTier / plans / apiPricing rows last checked on 2026-10-14 were 31 days
  * old (limit 30). Prices below were re-read on the vendor's own page.
  * Rows in AUDIT_35_UNVERIFIED could not be re-read. Their checkedAt stays
- * 2026-10-14 and their status is unverified. The registered-catalog test
- * allows only those stale fields.
+ * 2026-10-14 and their status is unverified. The real-date catalog gate no
+ * longer exempts them. `npm run facts:staleness` lists them with the others.
  *
  * Guarded SQL for the platform rows whose stored price text is now wrong:
  * scripts/sql/catalog-audit-35-20261114.sql. Not run from here.
