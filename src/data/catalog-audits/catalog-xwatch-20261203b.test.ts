@@ -141,7 +141,7 @@ describe("Grok Build (Cursor) name", () => {
     assert.equal(guide.slug, "cursor-getting-started");
     assert.equal(guide.platformSlug, "cursor");
     assert.equal(guide.title, "Getting Started with Grok Build (Cursor)");
-    assert.equal(guide.lastReviewedAt, "2026-12-03");
+    assert.equal(guide.lastReviewedAt, "2026-12-09");
     assert.match(guide.whatItIs.join(" "), /renamed Grok Build/);
     assert.match(guide.whatItIs.join(" "), /2026-11-30/);
     const compare = findHeadToHead("cursor-vs-github-copilot");

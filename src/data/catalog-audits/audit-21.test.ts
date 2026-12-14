@@ -265,7 +265,7 @@ describe("catalog audit 21: the corrections", () => {
       assert.match(g, /Business accounts \(Google Workspace, Gemini Enterprise\)|Business accounts \(Workspace, Gemini Enterprise\)/);
       assert.equal(
         getStaticTutorialForPlatform(slug)?.lastReviewedAt,
-        slug === "google-antigravity" ? "2026-11-26" : CHECKED_AT,
+        slug === "google-antigravity" ? "2026-11-26" : "2026-12-09",
       );
       // The old "could not confirm" wording is gone.
       assert.doesNotMatch(g, /could not confirm that switching it off|do not treat it as a training opt-out/);
