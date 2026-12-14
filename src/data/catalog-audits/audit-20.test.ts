@@ -580,7 +580,7 @@ describe("catalog audit 20: Research Analyst batch-3 browser check (2026-10-29)"
     assert.match(JSON.stringify(ideGuide), /opt out of data collection at any point from the Settings panel/);
     assert.match(JSON.stringify(ideGuide), /Enable Telemetry/);
     assert.match(JSON.stringify(ideGuide), /does not stop everything/);
-    assert.equal(cliGuide.lastReviewedAt, CHECKED_AT);
+    assert.equal(cliGuide.lastReviewedAt, "2026-12-09");
     assert.equal(ideGuide.lastReviewedAt, "2026-11-26");
   });
 
