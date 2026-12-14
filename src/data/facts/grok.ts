@@ -4,12 +4,13 @@ export default {
   slug: "grok",
   lifecycle: "active",
   company: {
-    value: "SpaceXAI",
+    value: "SpaceX Super Intelligence LLC",
+    note: 'Footer on x.ai/grok: "© 2026 SpaceX Super Intelligence LLC". The pages and the App Store listing also call the company SpaceXSI.',
     sourceUrl: "https://x.ai/grok",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   platforms: {
@@ -27,10 +28,10 @@ export default {
       android: "https://play.google.com/store/apps/details?id=ai.x.grok",
     },
     sourceUrl: "https://x.ai/grok",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   models: {
@@ -38,10 +39,10 @@ export default {
     label: "Flagship API model",
     note: "Our flagship model for code and everything else; 500k context.",
     sourceUrl: "https://docs.x.ai/developers/models",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -97,6 +98,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "company",
+      summary:
+        "The x.ai/grok footer now reads © 2026 SpaceX Super Intelligence LLC. Replaced SpaceXAI with that name.",
+    },
     {
       date: "2026-11-14",
       field: "freeTier",

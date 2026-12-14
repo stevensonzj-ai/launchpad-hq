@@ -65,10 +65,10 @@ export default {
     value: ["Chrome extension", "Firefox extension", "Edge extension"],
     note: "FAQ lists browser extensions for Chrome, Firefox and Edge. Desktop and mobile apps unpublished.",
     sourceUrl: "https://www.deepl.com/en/pro",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

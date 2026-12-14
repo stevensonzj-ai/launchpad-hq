@@ -64,10 +64,10 @@ export default {
     },
     note: "Browser-verified 2026-10-14. iOS final URL gamma-ai-slides-design/id6768404578; Play app.gamma.mobile.",
     sourceUrl: "https://gamma.app/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   models: {

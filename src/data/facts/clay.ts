@@ -7,10 +7,10 @@ export default {
     value: "Clay Labs Inc.",
     note: "Footer: © 2026 Clay Labs Inc.",
     sourceUrl: "https://www.clay.com/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -51,10 +51,10 @@ export default {
   platforms: {
     value: ["Web"],
     sourceUrl: "https://www.clay.com/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

@@ -6,10 +6,10 @@ export default {
   company: {
     value: "Vapi",
     sourceUrl: "https://vapi.ai/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -61,12 +61,12 @@ export default {
   },
   platforms: {
     value: ["Web dashboard", "API"],
-    note: "Developer voice-agent platform.",
-    sourceUrl: "https://vapi.ai/pricing",
-    checkedAt: "2026-10-14",
+    note: "Developer voice-agent platform. Dashboard and API confirmed on the official quickstart docs 2026-12-14; the pricing page does not name them.",
+    sourceUrl: "https://docs.vapi.ai/quickstart/dashboard",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

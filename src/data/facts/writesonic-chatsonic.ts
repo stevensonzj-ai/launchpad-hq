@@ -7,10 +7,10 @@ export default {
     value: "Writesonic, Inc.",
     note: "Copyright © 2026 Writesonic, Inc.",
     sourceUrl: "https://writesonic.com/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {

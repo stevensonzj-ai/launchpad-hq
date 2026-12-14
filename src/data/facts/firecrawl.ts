@@ -7,10 +7,10 @@ export default {
     value: "Firecrawl",
     note: "Footer: © 2026 Firecrawl (no legal suffix).",
     sourceUrl: "https://www.firecrawl.dev/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -63,10 +63,10 @@ export default {
   platforms: {
     value: ["API"],
     sourceUrl: "https://www.firecrawl.dev/pricing",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

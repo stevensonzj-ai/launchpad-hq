@@ -7,10 +7,10 @@ export default {
     value: "Napkin AI",
     note: "Footer: © 2026 Napkin AI.",
     sourceUrl: "https://www.napkin.ai/pricing/",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -58,10 +58,10 @@ export default {
   platforms: {
     value: ["Web"],
     sourceUrl: "https://www.napkin.ai/pricing/",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   changelog: [

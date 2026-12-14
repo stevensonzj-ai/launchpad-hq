@@ -5,33 +5,33 @@ export default {
   lifecycle: "active",
   verdict: {
     value:
-      "xAI's Grok Bot, a separate product from the Grok chat app, with desktop and mobile apps.",
+      "SpaceX Super Intelligence's Grok Bot, a separate product from the Grok chat app, with desktop and mobile apps.",
     sourceUrl: "https://x.ai/bot",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   platforms: {
     value: ["macOS", "Windows", "Linux", "iPhone", "iPad", "Android"],
     note: 'The desktop app runs on macOS (Apple silicon and Intel), Windows (x64 and Arm64), and Linux (x64 and Arm64), and the mobile app runs on iPhone, iPad, and Android.',
-    sourceUrl: "https://docs.x.ai/grok-bot",
-    checkedAt: "2026-10-14",
+    sourceUrl: "https://x.ai/bot/download",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   apps: {
     value: {
-      macos: "https://x.ai/bot#download",
+      macos: "https://x.ai/bot/download",
     },
-    sourceUrl: "https://x.ai/bot#download",
-    checkedAt: "2026-10-14",
+    sourceUrl: "https://x.ai/bot/download",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   plans: {
@@ -50,6 +50,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "apps",
+      summary:
+        "The macOS download is now https://x.ai/bot/download. The old #download link on x.ai/bot no longer shows a download list. That page lists macOS, Windows, Linux, iOS (iPhone and iPad) and Android. The verdict names the company as SpaceX Super Intelligence (page footer) instead of xAI.",
+    },
     { date: "2026-10-30", field: "plans", summary: "Source-verification batch (audit 25): plans read on https://docs.x.ai/x-subscription/pricing and price facts added with source and date." },
     {
       date: "2026-10-14",

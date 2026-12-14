@@ -7,15 +7,17 @@ export default {
   lifecycle: "active",
   models: {
     value: [
-      "GPT-6 Astra (gpt-6-astra)",
-      "GPT-6.1 Sol (gpt-6.1-sol)",
+      "GPT-6.3 Astra (gpt-6.3-astra)",
+      "GPT-6.2 Sol (gpt-6.2-sol)",
+      "GPT-6.1 Terra (gpt-6.1-terra)",
       "GPT-6 Luna (gpt-6-luna)",
     ],
+    note: "The four flagship models on the official models page, read 2026-12-14. Specialized models (for example GPT-6 Cyber) are not listed here.",
     sourceUrl: "https://developers.openai.com/api/docs/models",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   apiPricing: {
@@ -44,6 +46,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-14",
+      field: "models",
+      summary:
+        "The models page now lists GPT-6.3 Astra (flagship), GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna as the flagship models. Replaced the older list (GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna).",
+    },
     {
       date: "2026-11-26",
       field: "apiPricing",

@@ -6,10 +6,10 @@ export default {
   company: {
     value: "Powered by Alibaba Cloud",
     sourceUrl: "https://qwen.ai/",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   freeTier: {
@@ -28,10 +28,10 @@ export default {
     value: ["Web", "iOS", "Android", "macOS", "Windows"],
     note: 'From the footer "Try Qwen" list.',
     sourceUrl: "https://qwen.ai/",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   apiPricing: {

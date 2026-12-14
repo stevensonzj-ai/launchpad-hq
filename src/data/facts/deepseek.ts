@@ -7,10 +7,10 @@ export default {
     value: "DeepSeek",
     note: "© 2026 DeepSeek; site lists a Zhejiang, China ICP registration.",
     sourceUrl: "https://www.deepseek.com/en",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   apiPricing: {
@@ -27,10 +27,10 @@ export default {
   platforms: {
     value: ["Web", "Mobile", "Harness Desktop"],
     sourceUrl: "https://www.deepseek.com/en",
-    checkedAt: "2026-10-14",
+    checkedAt: "2026-12-14",
     gatheredBy: "research-analyst",
-    verifiedBy: "ra",
-    verifiedAt: "2026-10-14",
+    verifiedBy: "cto-recheck",
+    verifiedAt: "2026-12-14",
     status: "verified",
   },
   models: {
