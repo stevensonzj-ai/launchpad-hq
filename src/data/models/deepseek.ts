@@ -13,7 +13,7 @@ export const deepseek: PlatformModelFamily = {
   lastVerifiedAt: "2026-11-16",
   whichToUse: [
     "As of the 2026-11-13 API news, deepseek-flash also has built-in web search, file input, URL reading, and safety checks. Search, Fetch, OCR, ASR, and TTS are standalone APIs. That post does not restate the dollar amounts, so the prices below were not changed.",
-    "API: use deepseek-flash (DeepSeek-V4.1-Flash-1017) for most work. It is cheaper, has vision, and is the name DeepSeek currently documents as the Flash model.",
+    "API: use deepseek-flash (DeepSeek-V4.1-Flash-1214 since the 2026-12-14 update) for most work. It is cheaper, has vision, and is the name DeepSeek currently documents as the Flash model.",
     "Use deepseek-v4-pro when you want the Pro checkpoint. DeepSeek says it will keep serving V4 Pro after 14 Sep 2026 with the same billing until further notice.",
     "Consumer chat-app daily limits are unverified on the API docs. Hosted DeepSeek processes data in China — see the catalog privacy note.",
   ],
