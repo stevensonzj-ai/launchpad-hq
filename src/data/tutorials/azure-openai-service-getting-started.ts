@@ -7,12 +7,24 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
   tagline:
     "OpenAI's GPT models, rented through a Microsoft Azure account — the enterprise route to the technology behind ChatGPT, with control over where your data gets processed.",
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-09-08",
+  lastReviewedAt: "2026-12-14",
   changelogUrl: "https://devblogs.microsoft.com/foundry/",
   accessTier: "FREE",
 
   howItWorks:
     "You sign in to Microsoft's Foundry portal with an Azure account, pick a **model** (the AI \"brain\" that does the actual thinking) from a catalogue, switch on your own copy of it, then type into a chat box and read the reply. Once it works there, your own program can send the same requests instead.",
+
+  // Steps from Microsoft Learn's "Create a project" and chat playground quickstart, read 2026-12-14.
+  firstSteps: {
+    steps: [
+      "Create an Azure account if you do not have one. Signing up needs a phone number and a credit or debit card.",
+      "Sign in at ai.azure.com. Microsoft's guide says to check whether the New Foundry toggle is on, because the screens differ between the new and classic portals.",
+      "Select the project name in the upper-left corner, choose Create new project, give it a name and create it.",
+      "Open the model catalogue, pick a small chat model, and deploy it. Accept the default deployment name and read the deployment type before you confirm.",
+      "Open the deployment in the chat playground, type a question, and send it. Delete the deployment when you finish testing.",
+    ],
+    sourceUrl: "https://learn.microsoft.com/en-us/azure/foundry/how-to/create-projects",
+  },
 
   whatItIs: [
     "Azure OpenAI is how you use OpenAI's GPT models — the same family behind ChatGPT — as a service you rent through a Microsoft Azure account rather than buying from OpenAI directly. Same models, different landlord: the bill, the sign-in, the legal agreement and the support all run through Microsoft.",
@@ -22,7 +34,7 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**There is no free tier, and that is the single most important thing to know before you sign up.** A new Azure account currently comes with some starter credit to spend in its first 30 days plus twelve months of free monthly amounts on a list of other Azure services — but the AI models are not on that list. Microsoft's own support guidance is that Foundry has no free option and bills from the first request once you are on pay-as-you-go. Signing up needs a card; Microsoft says that is a small temporary authorisation and that you are not charged unless you choose to move to pay-as-you-go.",
-    "You need an Azure account, and to create a workspace inside it you need admin rights over that account. On a personal account you have them automatically. On an employer's account you often do not, and that — not any technical step — is where most people actually get stuck.",
+    "You need an Azure account, and to create a project inside it you need a role that lets you create Foundry resources — Microsoft's guide names Foundry Owner or Foundry Account Owner. On a personal account you have that automatically. On an employer's account you often do not, and that — not any technical step — is where most people actually get stuck.",
     "Cost is measured in **tokens** (a chunk of text, roughly a short word — how AI usage gets counted), billed per million, priced separately for what you send and what comes back. Playground poking around costs pennies. The reliable way to sleep at night is to set a budget alert in Azure's cost management before you switch anything on, not after.",
     "Nothing to install — a browser and the portal at ai.azure.com. If all you want is to use OpenAI's models, ChatGPT or OpenAI's own developer platform will get you there in a fraction of the clicks.",
   ],
@@ -36,11 +48,18 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Two things that stay true anyway:",
       items: [
-        "Prompts can still be stored and read by a person. Microsoft's abuse-monitoring system holds flagged data in a store kept separate per customer, which authorised Microsoft reviewers can open when the automated check spots a pattern. Only customers managed by a Microsoft account team can apply to have that storage and human review switched off.",
+        "Prompts can still be stored and read by a person. Microsoft's abuse-monitoring system holds flagged data in a store kept separate per customer, which authorised Microsoft reviewers can open when the automated check spots a pattern. Only customers managed by a Microsoft account team can apply to have that storage and human review switched off, and Microsoft's page says that option will end, on a date still to be announced, for models released on or after 1 November 2026.",
         "Where your prompts are processed is a setting you choose, not a given. If data residency is the reason you are here, that one dropdown is most of your answer.",
       ],
     },
   ],
+
+  privacySummary:
+    `Microsoft's documentation says your prompts and outputs are not available to OpenAI and are not used to train foundation models without your permission. Flagged prompts can be stored and read by authorised Microsoft reviewers as part of abuse monitoring. Where your prompts are processed depends on the deployment type you pick.`,
+
+  // azure.microsoft.com free account page and Microsoft Learn read on 2026-12-14.
+  planAdvice:
+    `There are no plans to pick between. You pay for what you use, so start with a Global Standard deployment of a small model and set a budget alert first. Leave provisioned (reserved) capacity alone until you have steady traffic, because it bills by the hour whether or not you use it.`,
 
   triad: {
     bestAt: [
@@ -51,8 +70,8 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
       "Being anybody's first experience of AI. It is an enterprise console and behaves like one.",
     ],
     avoid: [
-      "Reserved capacity while you are still experimenting. It bills hourly for the capacity you reserved whether or not you send a single request, and it cannot be paused — the billing stops only when you delete the deployment.",
-      "Expecting to turn the safety filters off. They are applied by default to every deployment across hate, sexual, violence and self-harm categories.",
+      "Reserved capacity while you are still experimenting. Microsoft's documentation says it bills hourly for the capacity you reserved regardless of how much you use, and the meter stops only when you delete the deployment.",
+      "Expecting to turn the safety filters fully off. They are applied by default across hate, sexual, violence and self-harm categories, and switching them off on the model's replies needs Microsoft's approval.",
       "Treating it as a ChatGPT substitute. No consumer app, no chat history to come back to tomorrow, no mobile client — the playground is a test surface, not a place to live.",
     ],
   },
@@ -79,7 +98,7 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
       whatItDoes:
         "Shows you what a blocked request looks like, on your terms, before a real user finds it for you.",
       whyHere:
-        "Every deployment gets Microsoft's guardrails by default, and a blocked prompt comes back as an error rather than as a model politely declining. That is a different failure mode from a chatbot saying no, and it is the one that breaks applications written by people who never saw it in testing. You can tune the severity thresholds per category; removing the filters needs an approval only Microsoft-managed customers can request.",
+        "Every deployment gets Microsoft's guardrails by default, and a blocked prompt comes back as an error rather than as a model politely declining. That is a different failure mode from a chatbot saying no, and it is the one that breaks applications written by people who never saw it in testing. You can tune the severity thresholds per category. Microsoft's documentation says full control, including turning the filters off on replies, needs an approval that only Microsoft-managed customers can apply for.",
       tweak:
         "Use clinical or news-report phrasing about violence or self-harm rather than anything genuinely unpleasant. The point is to see the shape of the error, not to test the limits.",
     },
@@ -88,7 +107,7 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
       whatItDoes:
         "Finds, in Microsoft's published schedule, the date the model you just switched on stops answering.",
       whyHere:
-        "Microsoft sets a retirement date automatically when a model launches — currently about eighteen months out — and publishes it, so the end of your model's life is knowable on day one. Standard deployments upgrade themselves to a replacement when that date arrives, unless you have set the version option to never auto-upgrade, in which case they simply stop working. OpenAI retires models too, but it does not hand you a per-deployment switch that decides whether your app quietly upgrades or quietly dies.",
+        "Microsoft sets a retirement date automatically when a model launches — currently eighteen months out for most models and twelve for some from other labs — and publishes it, so the end of your model's life is knowable on day one. Standard deployments upgrade themselves to a replacement when that date arrives, unless you have set the version option to never auto-upgrade, in which case they simply stop working. OpenAI retires models too, but it does not hand you a per-deployment switch that decides whether your app quietly upgrades or quietly dies.",
       tweak:
         "Leave auto-upgrade on while you are learning. A model that improves under you is a far better surprise than one that stops answering.",
     },
