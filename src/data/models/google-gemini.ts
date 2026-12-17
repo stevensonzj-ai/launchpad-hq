@@ -18,7 +18,7 @@ export const googleGemini: PlatformModelFamily = {
     "Gemini 4 Hydrogen, checked 2026-11-16, is the everyday model. Its Standard paid price is flat across a 1 million-token context. Batch and Flex are half the Standard rate. The Standard free tier lists it as free of charge.",
     "Argon's Standard price on the Gemini API pricing page, re-read 2026-12-01, is $4 per 1M input tokens and $20 per 1M output tokens from 2026-12-01. The introductory $2 / $10 ended 2026-11-30.",
     "Exact Gemini-app picker for 3.8 Flash is unverified on Google's plan pages.",
-    "Google's 2026-11-10 post says Argon remains the usual choice for most software engineering and knowledge work, and Carbon is for tasks that test the limits of the model.",
+    "Gemini 4 Argon was deprecated on 2026-12-15: it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon route to Gemini 4 Carbon at Carbon rates. The Gemini API pricing page, re-read 2026-12-17, no longer lists Argon and describes Carbon as Google's most capable reasoning model for complex software engineering and multi-step agents, and Hydrogen as the model for everyday coding and agentic workflows.",
     "Carbon is available via the Gemini API to all paying developers and enterprises, and is rolling out to Google AI Ultra subscribers in the Gemini app, Google Antigravity, and AI Mode in Search.",
     "For the Gemini API, use 3.8 Flash for most production work (it is on the API free tier). Argon's list price was re-read on 2026-12-01. Flash paid Standard prices on that same pricing page still match the rows below.",
     "3.6 Flash is the previous Flash generation at the same listed paid price as 3.8 Flash through 2026 — Google still documents it as previous-generation.",
@@ -125,7 +125,7 @@ export const googleGemini: PlatformModelFamily = {
       apiId: "gemini-4-argon",
       releaseDate: null,
       releaseDateVerified: false,
-      status: "current",
+      status: "legacy",
       role: "flagship",
       contextWindow: { tokens: 1_048_576, verified: true, note: "Unified input and output token limit." },
       maxOutput: {
@@ -148,7 +148,7 @@ export const googleGemini: PlatformModelFamily = {
         verified: true,
       },
       strengths: [
-        "Google’s current flagship reasoning model.",
+        "Deprecated 2026-12-15; API requests route to Gemini 4 Carbon.",
         "Unified 1M-token context; long decode up to 1M tokens.",
         "Text, image, video, audio, and PDF in; text out.",
       ],

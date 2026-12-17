@@ -105,17 +105,27 @@ export default {
       "A personal Google AI Ultra plan can be used for Gemini 4 models in eligible third-party coding agents (Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi) during a fixed 30-day pilot through January 9, 2027. The pilot adds a monthly allowance separate from Gemini app, Google AI Studio, and Google Antigravity limits, at no extra charge during the pilot. Google AI Pro, Plus, shared family members, Workspace, Education, and Google AI Ultra for Business are not eligible; unlisted apps or proxies may lose access.",
       "Gemini 4 Argon (gemini-4-argon) is deprecated. Effective December 15, 2026, it can no longer be selected in Google AI Studio, and API requests to gemini-4-argon route automatically to Gemini 4 Carbon (gemini-4-carbon) at Carbon rates, which the pricing page lists at $4 input and $20 output per 1M tokens, the same as Argon's listed rates. Contributor Tier eligibility does not transfer through the redirect.",
       "Speech to text on the Gemini API: Gemini Transcribe 1 (gemini-transcribe-1) handles pre-recorded audio up to 8 hours in up to 93 languages, at $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens (about $0.19 per hour). Gemini Transcribe Live 1 (gemini-transcribe-live-1) streams transcripts over the Live API in 88 languages, at $2.50 and $15.00 per 1M tokens (about $0.38 per hour). Both have a free tier with no published end date.",
+      "Real-time voice on the Gemini API: Gemini Live 1 (gemini-live-1) is the recommended production upgrade from Gemini 4 Live at the same paid prices per 1M tokens ($0.75 text, $3.00 audio, and $1.00 image or video input; $4.50 text and $12.00 audio output), and gemini-4-live stays available with no announced shutdown. Gemini Live Duplex 1 (gemini-live-duplex-1) is $0.09 per minute for audio or $0.105 per minute with video, plus $1.50 / $7.50 per 1M thinking tokens. Both have a free tier with no published end date.",
+      "Free in the Gemini app: computer use in the Gemini app for Mac is rolling out free of charge in English to personal Google accounts (18+) in the U.S., India, Japan, and Korea, and the new Gemini agent is rolling out free of charge to personal accounts (18+) in the United States, Canada, Australia, and South Korea.",
     ],
-    note: "Ultra coding-agent pilot was checked 2026-12-10 at https://aistudio.google.com/docs/google-ai-plan-in-other-apps. The first two bullets are from gemini.google/subscriptions/, checked 2026-10-26, and were not re-read on 2026-12-10. The Argon deprecation was read 2026-12-14 at https://aistudio.google.com/docs/pricing. The Transcribe bullet was read 2026-12-14 at https://aistudio.google.com/docs/models/gemini-transcribe-1, https://aistudio.google.com/docs/models/gemini-transcribe-live-1, and that pricing page; diarization (up to 8 speakers) is limited to recordings up to 15 minutes, and Live sessions run up to 10 minutes.",
+    note: "Ultra coding-agent pilot was checked 2026-12-10 at https://aistudio.google.com/docs/google-ai-plan-in-other-apps. The first two bullets are from gemini.google/subscriptions/, checked 2026-10-26, and were not re-read on 2026-12-10. The Argon deprecation was read 2026-12-14 at https://aistudio.google.com/docs/pricing. The Transcribe bullet was read 2026-12-14 at https://aistudio.google.com/docs/models/gemini-transcribe-1, https://aistudio.google.com/docs/models/gemini-transcribe-live-1, and that pricing page; diarization (up to 8 speakers) is limited to recordings up to 15 minutes, and Live sessions run up to 10 minutes. The Live 1, Live Duplex 1, Mac computer use, and Gemini agent bullets were read 2026-12-17 at https://aistudio.google.com/docs/models/gemini-live-1, https://aistudio.google.com/docs/pricing, https://gemini.google/release-notes/, and https://gemini.google/overview/agent/.",
     sourceUrl: "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
     checkedAt: "2026-12-10",
     gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
     verifiedAt: "2026-12-10",
     status: "verified",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-17",
   },
   changelog: [
+    {
+      date: "2026-12-17",
+      field: "features",
+      summary:
+        "X-watch: Gemini Live 1 (gemini-live-1) is the recommended upgrade from Gemini 4 Live at the same paid prices, and gemini-4-live stays available. Gemini Live Duplex 1 is $0.09 per minute for audio or $0.105 with video, plus $1.50 / $7.50 per 1M thinking tokens; both have a free tier with no published end date. Computer use in the Gemini app for Mac and the new Gemini agent are rolling out free of charge to eligible personal accounts (18+). Sources: https://aistudio.google.com/docs/models/gemini-live-1, https://aistudio.google.com/docs/pricing, https://gemini.google/release-notes/ and https://gemini.google/overview/agent/.",
+      updatesSummary:
+        "New Gemini Live 1 and Live Duplex 1 models. Free Mac computer use and Gemini agent for eligible accounts.",
+    },
     {
       date: "2026-12-14",
       field: "features",
