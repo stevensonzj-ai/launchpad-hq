@@ -142,10 +142,11 @@ describe("catalog X-watch guarded SQL (2026-12-14)", () => {
     assert.match(features, /December 15, 2026/);
     assert.match(features, /gemini-transcribe-1/);
     assert.match(features, /gemini-transcribe-live-1/);
-    assert.equal(facts.features?.updatedAt, "2026-12-14");
+    // Later batches move features.updatedAt; the 2026-12-14 entry stays in the changelog.
+    assert.ok((facts.features?.updatedAt ?? "") >= "2026-12-14");
     assert.match(facts.features?.note ?? "", /2026-12-14/);
-    assert.equal(facts.changelog?.[0]?.date, "2026-12-14");
-    assert.equal(facts.changelog?.[0]?.field, "features");
+    const entry = facts.changelog?.find((item) => item.date === "2026-12-14" && item.field === "features");
+    assert.ok(entry, "2026-12-14 features changelog entry");
     // The 2026-12-03 apiPricing pin stays as it was.
     assert.equal(facts.apiPricing?.updatedAt, "2026-12-03");
   });
