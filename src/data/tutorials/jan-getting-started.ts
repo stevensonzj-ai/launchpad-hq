@@ -67,9 +67,9 @@ export const janTutorial: PlatformTutorialData = {
     },
   ],
 
-  // docs.jan.ai/desktop/privacy (stored copy dated 2026-12-18) read on 2026-12-18.
+  // docs.jan.ai/desktop/privacy ("Zero data collection until you say so"; stored copy dated 2026-12-18) read on 2026-12-18.
   privacySummary:
-    `Jan's privacy page says it tracks only basic app usage, tied to a random ID, and that you choose your tracking preference at first launch and can change it in Settings. It says Jan does not log prompts or monitor conversations. If you connect a cloud model with an API key, your messages go to that provider under its rules.`,
+    `Jan's privacy page says there is zero data collection until you say so: usage tracking starts off until you choose to allow it at first launch, and you can change it in Settings. When it is on, Jan tracks only basic app usage, tied to a random ID, and does not log prompts or monitor conversations. If you connect a cloud model with an API key, your messages go to that provider under its rules.`,
 
   // docs.jan.ai/desktop/quickstart read on 2026-12-18.
   planAdvice:

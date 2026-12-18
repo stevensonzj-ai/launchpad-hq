@@ -63,13 +63,13 @@ export const gpt4allTutorial: PlatformTutorialData = {
     },
   ],
 
-  // Nomic's GPT4All product page (stored copy, date unknown) read on 2026-12-18.
+  // nomic.ai/gpt4all FAQ and docs.gpt4all.io/gpt4all_desktop/settings.html read on 2026-12-18.
   privacySummary:
-    `Nomic's GPT4All page says your chats stay on your device and that conversation history does not leave your computer by default. Sharing chats with Nomic's open data collection is opt-in, so say no when the app asks if privacy is why you are here. Connecting an outside provider with an API key sends those chats to that provider.`,
+    `Nomic's GPT4All FAQ says the app runs locally, keeping your data completely on your machine. The desktop settings docs say Enable Datalake is opt-in and off by default: it shares your chats with the GPT4All community, so leave it off if privacy is why you are here. Connecting an outside provider with an API key sends those chats to that provider.`,
 
-  // Nomic's GPT4All product page (stored copy, date unknown) read on 2026-12-18.
+  // nomic.ai/gpt4all FAQ read on 2026-12-18.
   planAdvice:
-    `There is nothing to buy as an individual. Nomic's page says the community edition is free, needs no account and can be used commercially without contacting Nomic. An Enterprise edition exists for businesses, licensed per device and sold through Nomic's sales contact.`,
+    `There is nothing to buy. Nomic's GPT4All FAQ says the app is completely free and open-source: you can download and run it on your computer at no cost, with no subscription fees or API charges.`,
 
   triad: {
     bestAt: [

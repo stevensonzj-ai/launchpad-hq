@@ -14,12 +14,12 @@ export const comfyuiTutorial: PlatformTutorialData = {
   howItWorks:
     "You build a **workflow**: boxes called **nodes**, each doing one step — load a model, read your prompt, generate, save the image — joined by wires that pass the result along. You press Run, and your own graphics card does the work. Ready-made templates mean you rarely start from an empty canvas.",
 
-  // docs.comfy.org/installation/desktop/overview (stored copy dated 2026-10-26) and get_started/first_generation read on 2026-12-18.
+  // docs.comfy.org/installation/desktop/install and get_started/first_generation read on 2026-12-18.
   firstSteps: {
     steps: [
       "Download Comfy Desktop from comfy.org/download and install it.",
-      "On first launch, choose Local when it asks how you want to run Comfy, and agree to the terms.",
-      "Look at the optional boxes before you click Continue. Comfy's docs say sharing usage data is ticked by default.",
+      "On first launch, the setup screen installs a local build directly and asks you to tick \"I agree to the EULA and Terms of Service\".",
+      "Look at the optional boxes before you click Install. Comfy's docs say the anonymous usage-data checkbox is ticked by default.",
       "Follow Comfy's first-image tutorial. It has you download a small starter model, put it in the checkpoints folder and build a short workflow.",
       "Click Run. Your image appears in the Save Image node and under Assets, then Generated.",
     ],
