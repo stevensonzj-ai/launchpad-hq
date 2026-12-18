@@ -14,6 +14,19 @@ export const googleVeo31Tutorial: PlatformTutorialData = {
   howItWorks:
     "You describe a shot — what's in frame, how the camera moves, what you hear — and the **model** (the AI \"brain\" doing the work) returns a few seconds of video with its own sound. Each attempt is a fresh roll, not an edit, so you steer by rewriting and going again.",
 
+  // support.google.com/flow/answer/16353333 (stored copy dated 2026-12-17) and answer/17025472 (read live in Chrome) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Check that you are 18 or over and in a region Flow supports. Google asks you to verify your age.",
+      "On a desktop computer, open Flow at labs.google/fx/tools/flow in Chrome or another Chromium-based browser such as Edge. Google's help says other browsers and phones may have bugs.",
+      "Sign in with your Google account. Flow's Get started article says you do not need a subscription for basic video generation and editing, and you get a daily allotment of credits.",
+      "Start a project, pick the cheapest model on offer and describe one shot.",
+      "Watch your credits. Each generation spends some, and the amount depends on the model, the resolution and the length.",
+      "If you do not want your work used to improve Google's products, click More at the top of Flow and turn off Help improve Google Flow.",
+    ],
+    sourceUrl: "https://support.google.com/flow/answer/16353333",
+  },
+
   whatItIs: [
     "A text-to-video tool from Google DeepMind, reached through Google's own apps — a Google account is the only login you need.",
     "It makes picture and sound in one pass — Google's docs list native audio as always on, where most rivals in this class hand you silent video you score yourself.",
@@ -22,7 +35,7 @@ export const googleVeo31Tutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**Start in Google Flow** (`flow.google.com`), not the Gemini chat app — video there currently needs a paid Google AI plan.",
-    "The free allowance is small and spent per attempt — and Google is inconsistent about whether you get one. Flow's own page and its credits help article say a signed-in Google account currently gets a small daily allowance of Flow **credits**, the unit of spend; Flow's \"Get started\" article lists a paid Google AI plan as a requirement. Check which one your account lands on before planning around it. On that reading, the top-quality Veo setting costs about ten times the cheapest: a handful of short clips a day, or a single top-quality one. Credits don't roll over, and mush costs the same as your hero shot.",
+    "The free allowance is small and spent per attempt. Flow's \"Get started\" article and its credits help article (both read on 18 December 2026) say a signed-in Google account gets basic generation and editing and a small daily allowance of Flow **credits**, the unit of spend, with no subscription. The top-quality Veo setting costs about ten times the cheapest: a handful of short clips a day, or a single top-quality one. Credits don't roll over, and mush costs the same as your hero shot.",
     "You'll pay past the experimenting stage, because ten attempts at one shot is a normal session. Paid Google AI plans run from a low-cost entry tier through a mainstream tier to expensive top tiers; check the plan page, these move.",
     "**First step:** sign in, pick the cheapest model, and run one description several times. How much a single wording varies is day one's real lesson. You must be 18 or over and in a supported country.",
   ],
@@ -30,7 +43,7 @@ export const googleVeo31Tutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Flow runs on your Google account and what you type is treated like other Gemini activity: Google says a subset of conversations is read by people (disconnected from your account first) and kept up to three years, and that your activity trains its generative AI models. Turning off Keep Activity stops that and cuts retention to around 72 hours. Assume a person could read what you type.",
+      text: "Flow runs on your Google account and has its own privacy notice. Google's \"Manage your data in Google Flow\" help page (read on 18 December 2026) says that while the Help improve Google Flow setting is on, Google may use your interactions, uploads and generated output to improve and develop its products and machine-learning technologies. It says interactions are reviewed by trained reviewers once automated tools have removed identifying details, and kept for up to 18 months separately from your Google Account. You can turn the setting off under More at the top of Flow. Assume a person could read what you type.",
     },
     {
       kind: "list",
@@ -42,6 +55,14 @@ export const googleVeo31Tutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // support.google.com/flow/answer/17025472, Manage your data in Google Flow (read live in Chrome) read on 2026-12-18.
+  privacySummary:
+    `Flow has its own privacy notice. Google's help page says that while the Help improve Google Flow setting is on, Google may use what you type, upload and generate to improve and develop its products and machine-learning technologies. It also says interactions are reviewed by trained reviewers after automated tools remove details such as email addresses and phone numbers, and are kept for up to 18 months, separately from your Google Account. You can turn the setting off under More. Do not enter anything you would not want a reviewer to see.`,
+
+  // support.google.com/flow/answer/16353333 and answer/16526234 (stored copies dated 2026-12-17 and 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `Start without a subscription. Flow's help pages say a signed-in Google account gets daily credits for basic generation and editing, and that the Google AI Plus, Pro and Ultra plans add a larger monthly pool. Neither daily nor monthly credits roll over. Pay only when a normal session keeps running out before the shot is right.`,
 
   triad: {
     bestAt: [

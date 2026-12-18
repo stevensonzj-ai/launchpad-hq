@@ -14,6 +14,19 @@ export const mubertTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Render, type a short description of the music you want into the box (this is your **prompt** — the message you type), or pick a genre and mood from the lists instead, and press Generate. A finished instrumental track plays back a few moments later. Regenerate it or download it.",
 
+  // mubert.com how-it-works section and mubert.com/render/pricing (stored copies dated 2026-12-18) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create a free account at mubert.com and open Render. A free account is on the Ambassador plan.",
+      "Type a short description of the music you want, pick a genre or mood, or upload an image.",
+      "Choose a track type: Track, Jingle, Loop or Mix.",
+      "Set the duration if your plan lets you. The free plan uses fixed lengths.",
+      "Click Generate and listen to the result.",
+      "Download the track and save the licence that comes with it. Free downloads are MP3 and must credit Mubert.",
+    ],
+    sourceUrl: "https://mubert.com/",
+  },
+
   whatItIs: [
     "Mubert is an AI music generator aimed at background music — the bed that sits under a video, a podcast, a stream or a game, rather than songs you would listen to on their own.",
     "It is built differently from the song-writing generators it gets compared with. Mubert assembles a track from a library it says holds more than 2.5 million short pieces of recorded music, contributed by artists it pays through its Mubert Studio programme, rather than composing a whole song from scratch. The output is instrumental: there are no lyrics, and where a vocal layer exists it is textures and short vocal samples rather than singing.",
@@ -24,28 +37,36 @@ export const mubertTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "A free account — email, Google or Facebook — puts you on the Ambassador plan: a monthly allowance of generations, but a much smaller **monthly download allowance**, MP3 only, and a track length you cannot change, because the Duration field is locked behind an \"Upgrade to edit\" note. Downloads, not generations, are what you run out of first. Mubert's pricing page calls this plan Ambassador and its licence page calls it Free; they appear to be the same plan. Its public pages also don't make clear whether you can generate a track before signing in — you certainly need a free account to download one. Mubert's terms require account holders to be 18, or to have a parent's permission.",
     "**The free plan is not licensed for anything you earn from, and it may not be silent either.** Mubert's plan-comparison table lists an audible watermark on Ambassador downloads and its Terms of Use describe free tracks as watermark-protected, although its FAQ says the watermark is removed once you download — so treat a free download as marked until you can hear otherwise. Crediting is not optional: the FAQ calls it obligatory.",
-    "Where the money line falls depends on what the music is *for*, not how much you make. Creator adds higher-quality WAV files, tracks up to 25 minutes and promoted or boosted posts. Pro is the first plan cleared for a monetised channel, digital ads and commercial content. Business, the top plan, covers client and agency work, apps, games and sub-licensing. Annual billing currently costs less per month, and current prices are on its Launchpad page. Nothing on the public pricing page suggests the free plan asks for a card, though Mubert doesn't say so outright.",
+    "Where the money line falls depends on what the music is *for*, not how much you make. Creator adds higher-quality WAV files and longer tracks, and removes the watermark and the credit, but the pricing page still lists it as non-commercial. Pro is the first plan cleared for a monetised channel, digital ads and commercial content. Ultra, the top plan, covers client and agency work, apps, games and sub-licensing. Annual billing currently costs less per month, and current prices are on its Launchpad page. Nothing on the public pricing page suggests the free plan asks for a card, though Mubert doesn't say so outright.",
     "Paid plans renew automatically until you cancel them in My Profile, and Mubert's terms say payments are non-refundable because the music is delivered immediately. Card only — Visa, MasterCard or American Express; PayPal isn't supported.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Mubert asks for very little. An account is an email address or a Google or Facebook login; if you pay, Mubert's privacy policy says card details sit with third-party processors such as Stripe rather than with Mubert, and that it shares your data with nobody else except on a court or government request.",
+      text: "Mubert asks for very little. An account is an email address or a Google or Facebook login; if you pay, Mubert's privacy policy says card details are entered directly with third-party payment providers and are not stored on Mubert's servers.",
     },
     {
       kind: "text",
-      text: "The gap worth knowing about is what that policy doesn't cover. Mubert Render's privacy policy is marked \"Last revised 31.08.2021\" — years before the text-prompt and image-to-music features the site now leads with — and it accounts only for account details, payment data, contact forms, cookies and analytics. It says nothing either way about what becomes of the descriptions you type or the images you upload, so it is safest to assume they may be kept.",
+      text: "The policy was rewritten and is now marked \"Last revised: 12 November 2026\". It covers the descriptions you type, chat messages, images and uploaded audio or video. It says these may be sent to outside AI providers, only as needed for the task you asked for, and that sending them does not by itself authorise reuse for unrelated purposes such as training general-purpose AI models.",
     },
     {
       kind: "list",
       label: "Two habits that follow from that",
       items: [
-        "Don't upload an image you don't own, or one showing someone identifiable — nothing published tells you where it goes",
-        "Delete the account from My Profile if you stop using it; the policy says profile data is stored \"as long as it is necessary\", which is not a period",
+        "Don't upload an image you don't own, or one showing someone identifiable — the policy says uploads may be passed to outside AI providers",
+        "Ask for the account to be deleted if you stop using it; the policy says deletion requests go to Mubert's support address by email, and that some records may be kept where the law allows",
       ],
     },
   ],
+
+  // mubert.com/render/docs/privacy-policy (last revised 12 November 2026) read on 2026-12-18.
+  privacySummary:
+    `Mubert's privacy policy, last revised on 12 November 2026, covers your prompts, chat messages, images and uploaded audio or video. It says these may be sent to outside AI providers when a task needs it, and that sending them does not by itself allow reuse for unrelated purposes such as training general-purpose AI models. Card details are entered with outside payment companies and are not stored on Mubert's servers. You can ask for your account to be deleted by email.`,
+
+  // mubert.com/render/pricing (stored copy dated 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `Pick the plan by what the music is for. Ambassador is free, non-commercial, carries an audible watermark and requires a credit to Mubert. Creator removes the watermark and the credit but is still listed as non-commercial. Pro is the first plan listed for monetised content and digital ads. Ultra adds client work, apps and games. No plan lets you release the tracks as music on streaming services.`,
 
   triad: {
     bestAt: [
@@ -55,7 +76,7 @@ export const mubertTutorial: PlatformTutorialData = {
     ],
     okayAt: [
       "Matching a reference track: you can paste a link and Mubert analyses its style rather than copying the composition, but the field is marked beta on the page",
-      "Precise control: every plan can regenerate or remove individual instrument layers — Mubert calls them stems — with Quick Remix, but reshaping a track's structure, tempo or key needs the full Track Editor on Pro or Business",
+      "Precise control: every plan can regenerate or remove individual instrument layers — Mubert calls them stems — with Quick Remix, but reshaping a track's structure, tempo or key needs the full Track Editor, which is included on Pro and Ultra and limited to a few trial versions a month on the lower plans",
     ],
     avoid: [
       "Releasing what you make as music. Every plan, paid ones included, forbids putting Mubert tracks on Spotify, Apple Music, YouTube Music or a stock library, and forbids registering them in Content ID (the system that spots a track inside a video and claims it for whoever owns the music).",

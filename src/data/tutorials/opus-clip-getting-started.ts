@@ -14,6 +14,19 @@ export const opusClipTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste a link to a long video or upload the file, then wait while it watches the whole thing. It hands back a set of short vertical clips, each one already cut, captioned and ranked. You play them, keep the ones you like, adjust the wording or the timing, and download them one at a time.",
 
+  // help.opus.pro/docs/article/introduction-to-opusclip read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Log in to OpusClip. A free account works for a first try.",
+      "Set up your Brand Kit so your clips share one caption style.",
+      "Connect your social accounts only if you plan to post from OpusClip. Posting straight to social is a paid feature.",
+      "Import a long video from an online link or from your computer.",
+      "Choose your settings, such as the aspect ratio and clip length.",
+      "Click the button to get your clips, then watch each one before you export it.",
+    ],
+    sourceUrl: "https://help.opus.pro/docs/article/introduction-to-opusclip",
+  },
+
   whatItIs: [
     "OpusClip takes one long video — a podcast episode, a livestream, a conference talk, a webinar — and cuts it into short vertical clips for TikTok, Reels and Shorts. It decides which moments are worth clipping, so your job becomes reviewing its picks instead of scrubbing through an hour of footage.",
     "It is built for people who already have long footage and no time to edit it. Making a video from scratch is a different job and a different product — the same company sells one called Agent Opus, which this page does not cover.",
@@ -47,6 +60,14 @@ export const opusClipTutorial: PlatformTutorialData = {
       text: "One mismatch is worth naming rather than smoothing over. OpusClip's marketing and help pages describe the free plan as an ordinary creator product and never mention the non-commercial limit that sits in the terms of service. Where a binding document and a friendly one disagree, the binding one governs.",
     },
   ],
+
+  // opus.pro/privacy-policy (effective November 17th, 2025; stored copy dated 2026-12-18) read on 2026-12-18.
+  privacySummary:
+    `OpusClip's privacy policy says it runs on Google Cloud servers in the United States and keeps personal data for as long as necessary to provide its services, with no fixed period for your videos. It does not say plainly whether uploads train its AI. People in the EU and EEA are told they can opt out of AI research and model development by email. The policy says it does not knowingly collect data from anyone under 16. OpusClip takes in your whole recording, so everyone in it is uploaded.`,
+
+  // opus.pro/pricing (stored copy dated 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `Start on Free to see whether its picks suit your footage. OpusClip's pricing page says Free gives a monthly batch of credits, puts a watermark on exports and stops clips being exportable after 3 days. Starter, the first paid plan, removes the watermark and adds the editor, the virality score and automatic posting. Read the commercial-use note in the section above before you post free clips for a business.`,
 
   triad: {
     bestAt: [
