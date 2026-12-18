@@ -14,6 +14,18 @@ export const replicateTutorial: PlatformTutorialData = {
   howItWorks:
     "You browse a directory of AI **models** (the AI \"brain\" that does the actual thinking), open the one you want, and its page gives you a form — type a description, upload a photo, set a couple of options. Press Run, wait a few seconds, and the result appears underneath. Change an input, run it again.",
 
+  // Replicate has no browser-only setup guide; steps follow its sign-in page and billing docs, read 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to replicate.com and choose Sign in with GitHub. It is the only sign-in offered, so create a free GitHub account first if you do not have one.",
+      "Open the Try for free collection and pick a model, such as an image generator.",
+      "Fill in the form on the model's page: type a description or upload a photo.",
+      "Press Run and wait for the result to appear under the form. A model nobody has used lately can take a while to start.",
+      "Download anything you want to keep, and check the price on the model's page before you set up billing to run more.",
+    ],
+    sourceUrl: "https://replicate.com/docs/topics/billing",
+  },
+
   whatItIs: [
     "Replicate is a directory of AI models you rent by the run. Thousands of them — image generators, video models, upscalers, transcription, old-photo restoration, text models — each on its own page with a form, a price and a Run button. You don't open an account with the lab that built each model; you open one here and run any of them.",
     "Two things shape what it feels like. Models come in two grades: \"official\" ones Replicate maintains, which stay running and charge a flat price per image or per thousand words, and community ones uploaded by their authors, charged for the seconds of hardware time they use. And Replicate was acquired by Cloudflare in late 2025 — replicate.com still runs under its own name and was still shipping changes into 2026, but its long-term direction is now Cloudflare's call.",
@@ -41,6 +53,13 @@ export const replicateTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  privacySummary:
+    `Replicate stores what you run. Its docs say runs made in the browser are kept indefinitely until you delete them, while runs made through code are removed after an hour. Many models are uploaded by other people, and some pass your input to another company. Do not upload anything you would not hand a third party.`,
+
+  // replicate.com/docs/topics/billing read on 2026-12-18.
+  planAdvice:
+    `There are no plans. Start in the Try for free collection, which runs selected models without billing set up. After that you pay per run, so add a small amount of credit and stick to Official models, which show their price before you run them.`,
 
   triad: {
     bestAt: [

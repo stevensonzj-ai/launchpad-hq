@@ -14,6 +14,18 @@ export const googleAntigravityTutorial: PlatformTutorialData = {
   howItWorks:
     "You install it like any desktop app, open a folder of code, and type what you want in plain language. It works through the task on its own — reading files, editing them, running things, even clicking through a browser — then hands back a plan and screenshots of what it did for you to approve or send back.",
 
+  // Steps read on antigravity.google/docs/getting-started on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download the installer for your computer from antigravity.google/download and install it.",
+      "Open the app and sign in through your browser with a personal Google account. Read the data use screen it shows you.",
+      "Pick the kind of work you do when it asks. The app sets its layout from your answer.",
+      "Create a project and add a throwaway folder of code, not your only copy of anything.",
+      "Type a small task in plain language, choose Local mode when asked, and review the plan and changes it hands back.",
+    ],
+    sourceUrl: "https://antigravity.google/docs/getting-started",
+  },
+
   whatItIs: [
     "Google Antigravity is a free desktop app for building software with **agents** (AI that takes actions on its own rather than only answering): you hand out tasks, several run in parallel, and you review what comes back.",
     "The unusual part is the reach. As well as your files, an agent can drive a real browser, opening what it just built and clicking through it.",
@@ -23,8 +35,8 @@ export const googleAntigravityTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**You must be 18 or over.** Google says Antigravity is currently unavailable to under-18 users, and checks the age on your Google account. It is a hard stop, and it rules the tool out as a school or family starting point.",
     "Sign in with a personal @gmail.com address — Google's own FAQ points people there when a work or school (Workspace) account misbehaves. Eligibility also follows the country on your Google account: most of the world, not everywhere.",
-    "It costs nothing and asks for no card; the paid tiers are Google's general AI subscriptions, AI Pro and AI Ultra, and they buy headroom rather than features. How the allowance refills matters more than the price. The free allowance refreshes weekly, while paid plans also get a top-up roughly every five hours, so running dry on the free plan can cost you days rather than an evening.",
-    "You need a folder of code to point it at. To build something without that background, Lovable in this same category works from a written description in a browser. Installs on macOS 12+, Windows 10 (64-bit)+ and Linux.",
+    "It costs nothing and asks for no card; the paid tiers are Google's general AI subscriptions, AI Pro and AI Ultra, and they buy more headroom, faster refills and access to more models. How the allowance refills matters more than the price. The free allowance refreshes weekly, while paid plans also get a top-up roughly every five hours, so running dry on the free plan can cost you days rather than an evening.",
+    "You need a folder of code to point it at. To build something without that background, Lovable in this same category works from a written description in a browser. Google's setup page lists macOS 13 or later, Windows 10 (64-bit) or 11, and Linux.",
   ],
 
   gettingSetUpSafely: {
@@ -52,6 +64,13 @@ export const googleAntigravityTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  privacySummary:
+    `Files an agent touches are sent to Google. On a personal account your interactions are used to improve Google's products and may be reviewed by people, unless you switch off Enable Telemetry under Account in Settings. Even then Google still uses your data to provide the service and keep it safe. Start with code you would not mind someone reading.`,
+
+  // antigravity.google/docs/getting-started read on 2026-12-18.
+  planAdvice:
+    `Start free with a personal Google account. The paid Google AI Pro and Google AI Ultra plans buy more headroom, faster refills and access to more models. Pay only if you keep running out mid-task.`,
 
   triad: {
     bestAt: [

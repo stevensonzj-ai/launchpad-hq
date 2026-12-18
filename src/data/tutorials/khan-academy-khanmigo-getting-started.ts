@@ -13,6 +13,18 @@ export const khanAcademyKhanmigoTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in on Khan Academy's site and open a chat panel next to the lesson you're working on. You type a question — your **prompt**, the message you type — and it usually replies with a question of its own rather than the answer, so you work through the problem in turns.",
 
+  // Steps read on Khan Academy's "How do I sign up for Khanmigo?" help article on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to khanmigo.ai. Teachers choose Sign up for free. Parents and learners choose Get Khanmigo.",
+      "Create a Khan Academy account or log in to the one you have. You must be 18 or older, or have a parent or guardian sign you up.",
+      "Fill in the required fields and accept the terms. Paid plans ask for payment details and a US billing address.",
+      "Wait to be sent on to Khanmigo, and look for the confirmation email.",
+      "Open a lesson or a problem and tell Khanmigo what you have tried so far. Expect it to answer with a question.",
+    ],
+    sourceUrl: "https://support.khanacademy.org/hc/en-us/articles/13982227159437-How-do-I-sign-up-for-Khanmigo",
+  },
+
   whatItIs: [
     "Khanmigo is the AI tutor and teaching assistant built by Khan Academy, the non-profit behind the free lesson library that millions of students already use for maths, science, coding and humanities.",
     "Its defining design choice is a refusal. Khan Academy's own description is that Khanmigo \"doesn't just give answers\" and instead \"guides learners to find the answer themselves\" — so a student who pastes in a homework question gets asked what they have tried, rather than a worked solution.",
@@ -58,6 +70,13 @@ export const khanAcademyKhanmigoTutorial: PlatformTutorialData = {
       text: "Teachers have one rule worth following from day one, and it is Khan Academy's own: its educator guidelines, updated January 2026, tell teachers to keep details that identify a particular student out of Khanmigo queries entirely.",
     },
   ],
+
+  privacySummary:
+    `Khanmigo is built to be watched. A parent can read the full transcript of a child's chats, and flagged messages trigger an email to a connected adult. Khan Academy says its district programme does not let AI providers train on student data. We found no equally clear statement for individual paid accounts.`,
+
+  // khanmigo.ai/pricing and the sign-up help article read on 2026-12-18.
+  planAdvice:
+    `Teachers should use the free teacher tools. A learner or parent in the US pays for the low-cost individual plan, and parents should pick the Parent plan so they can add children and see their chats. Ask your school first, because some schools and states already provide it.`,
 
   triad: {
     bestAt: [
