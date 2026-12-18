@@ -13,10 +13,22 @@ export const figmaAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You work in a Figma file in your browser as normal. Select something on the canvas — a layer, a frame, a block of text — then right-click or open the actions menu and describe what you want in plain words. The change lands on the canvas, where you can undo it, adjust it, and ask again.",
 
+  // help.figma.com "Explore Figma Make" and "Get started with Figma AI" read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to figma.com and create a free account, or sign in.",
+      "In the file browser, open your drafts.",
+      "Click Make in the upper-right corner to start a new Figma Make file.",
+      "In the chat, describe one screen you want in a sentence and send it.",
+      "Click through the preview that appears, then ask for one change at a time.",
+    ],
+    sourceUrl: "https://help.figma.com/hc/en-us/articles/31304412302231-Explore-Figma-Make",
+  },
+
   whatItIs: [
     "Figma AI isn't one button. It's a set of AI tools spread through Figma's products — inside design files, in FigJam boards, and in Figma Make, which builds a clickable web page from a written description — all drawing on one shared monthly balance of **credits** (the platform's unit of spend — each thing you make costs some).",
-    "Which of them you can reach depends on your plan rather than on how much you use. Figma's help pages put the in-file tools — generating and editing images, rewriting text, renaming layers — on paid plans, while a free account's practical way in is Figma Make inside its own drafts.",
-    "There is also a Figma **agent** (AI that takes actions on its own rather than only answering), which takes instructions in a side panel and changes the canvas itself. Figma's documentation still describes it as an open beta.",
+    "Which of them you can reach depends on your plan rather than on how much you use. Figma's help pages put most of the in-file tools — rewriting text, renaming layers — on paid plans. A free Starter account gets Figma Make (with limits), the image tools in Figma Design, and the agent in Figma Design.",
+    "There is also a Figma **agent** (AI that takes actions on its own rather than only answering), which takes instructions in a side panel and changes the canvas itself. Figma moved it out of beta on 6 October 2026, and it has drawn on your credits since then.",
   ],
 
   beforeYouStart: [
@@ -41,6 +53,14 @@ export const figmaAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // figma.com/ai/our-approach read on 2026-12-18.
+  privacySummary:
+    `Figma says content training is switched on by default for Starter and Professional teams, and off for Organization and Enterprise. A team admin can turn it off, and on a solo account that admin is you. Turn it off before you work on anything that belongs to a client.`,
+
+  // help.figma.com "How Figma AI credits work" and "Get started with Figma AI" read on 2026-12-18.
+  planAdvice:
+    `Start on the free Starter plan. Figma's help pages list Figma Make, the agent in Figma Design and the image tools there, on a small monthly credit allowance with a daily limit. Professional is the step up when you want the other in-file tools, such as rewriting text, or you keep running out of credits.`,
 
   triad: {
     bestAt: [
@@ -99,8 +119,8 @@ export const figmaAiTutorial: PlatformTutorialData = {
   ],
 
   pitfalls: [
-    "**Free today is not free next month.** Figma said on 25 August 2026 that the Figma Design agent and the Weave tools would leave free beta \"in a few weeks\" and start consuming credits like everything else. That window has probably closed by the time you read this, so check what the agent costs before you build a habit around it.",
-    "**Figma's own documentation disagrees with itself about who gets the agent.** One help article says the agent beta is \"available on all plans\"; the getting-started page and the Config 2026 round-up both say Professional, Organization and Enterprise. Assume the narrower answer and be pleasantly surprised.",
+    "**The agent is no longer free.** Figma's credit FAQ says the Figma Design agent left beta on 6 October 2026 and has used credits since, from the same balance as Figma Make. What a request costs varies with how complex it is and what you attach, so watch your balance after the first few.",
+    "**Who gets the agent depends on which Figma product you are in.** Figma's getting-started page, read on 18 December 2026, lists the agent in Figma Design on Starter, Professional, Organization and Enterprise, but the agent in FigJam and Slides only from Professional up.",
     "**The model choice is yours to get wrong.** If a result disappoints, change the model before you rewrite the prompt — nothing in the interface will suggest that as the cause.",
     "**On a free account, undo runs out.** Starter keeps only 30 days of version history, so a file you reshaped with AI four months ago has no earlier state left to compare against. Duplicate a file before a big AI pass.",
     "**\"Figma AI\" is a moving label.** Weave is Figma's new name for Weavy, a product it acquired that currently runs at its own address and keeps a credit balance separate from your Figma AI credits. Two balances, two products, one brand — read which one a help page is actually about.",

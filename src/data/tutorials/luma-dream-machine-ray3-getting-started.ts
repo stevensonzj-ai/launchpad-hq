@@ -14,6 +14,19 @@ export const lumaDreamMachineRay3Tutorial: PlatformTutorialData = {
   howItWorks:
     "You open a board, type what you want to see into the **prompt** box (the message you type), and a few seconds of video come back. You watch it, change the wording or add a still image to start from, and run again. Most of the work is repeating that loop until one take holds together.",
 
+  // lumalabs.ai/llm-info and lumalabs.ai/pricing read on 2026-12-18. Luma publishes no
+  // current step-by-step for the new app; its Learning Hub steps describe the old one.
+  firstSteps: {
+    steps: [
+      "Go to lumalabs.ai and choose Try for free, which opens the Luma app in your browser.",
+      "On app.lumalabs.ai, sign in with Google, Apple, or email.",
+      "Type one short description of a single shot into the prompt box, or add a still photo to start from.",
+      "Pick the lowest draft quality for the first tries, then run it and watch the clip that comes back.",
+      "Change one thing in the wording and run it again. Render at higher quality only once a take works.",
+    ],
+    sourceUrl: "https://lumalabs.ai/llm-info",
+  },
+
   whatItIs: [
     "Luma is an AI video generator from Luma AI: you describe a shot, or hand it a photograph, and it renders a short clip.",
     `It is the same product people still call Dream Machine. Luma has been folding that name away: the company's own assistant-facing reference page now says "Do not use 'Dream Machine' — it is an older deprecated model replaced by Ray," and the app that replaced it in March 2026 is branded simply Luma. The old name still appears on the iOS App Store listing and in the developer documentation, so you will meet both.`,
@@ -21,8 +34,8 @@ export const lumaDreamMachineRay3Tutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    `Search results, app stores and tutorials will point you at "Dream Machine"; the company's own site now calls the product Luma, at lumalabs.ai. Both land in the same place. Sign-in on the web is with Google or Apple.`,
-    `Luma's pricing page currently lists three individual plans — Plus, Pro and Ultra, each cheaper billed yearly. There is no free plan on that page. Luma does say you can try the platform free before picking one, and the homepage offers a "Try Free" button, but the size of that free allowance is not published anywhere we could find, and the terms cap evaluation trials at 14 days. Treat the free route as a look, not a workflow.`,
+    `Search results, app stores and tutorials will point you at "Dream Machine"; the company's own site now calls the product Luma, at lumalabs.ai. Both land in the same place. On the new app at app.lumalabs.ai, you sign in with Google, Apple, or email.`,
+    `Luma's pricing page currently lists three individual plans — Plus, Pro and Ultra, each cheaper billed yearly. There is no free plan on that page. Luma does say you can try the platform free before picking one, and the homepage offers a "Try for free" button, but the size of that free allowance is not published anywhere we could find, and the terms cap evaluation trials at 14 days. Treat the free route as a look, not a workflow.`,
     "Everything is metered in **credits** (the platform's unit of spend — each thing you make costs some). Luma publishes the rate card, and it is worth reading once because resolution dominates it: five seconds of video costs roughly five times as much at 720p as at 360p draft quality, and about four times as much again at 1080p. A month on any plan therefore buys far fewer 1080p clips than 720p ones. Credits also fund image, audio and assistant work — Luma never says outright that it is one shared pot, but the plan structure implies it — so video is not the only thing drawing them down.",
     "If you do not pay, you cannot sell or publish what you make. Luma's terms of service (last updated 14 May 2026) permit commercial use only of output produced under a paid subscription, and its licensing page states that free-tier output carries a **watermark** (a mark on generated output identifying it as AI-made) that stays even if you upgrade later. A clip you love, made before you paid, is a clip you cannot reuse.",
     `It runs in a browser and in an official iOS app. Luma's own reference page lists iOS only, and there is no official Android app — the apps you find on Google Play under "Luma Dream Machine" are published by other companies, not by Luma AI. On Android, use the website.`,
@@ -56,6 +69,14 @@ export const lumaDreamMachineRay3Tutorial: PlatformTutorialData = {
       text: `Deleting a generation is described by Luma as permanent with no recovery — but deleting it from your account is not the same as deleting it from Luma's records. The privacy policy says personal information is retained for legal reasons "including after your account has been deleted," with no fixed period given. If you are in the EU or UK you have access, deletion and portability rights you can exercise directly.`,
     },
   ],
+
+  // lumalabs.ai privacy policy (last updated 20 April 2026) read on 2026-12-18.
+  privacySummary:
+    `Luma's privacy policy lists training and improving its AI models among the uses of what it collects, and it describes no switch to opt out. That covers photos you upload as well as the clips you make. Do not upload pictures of people who have not agreed, or work you promised to keep private.`,
+
+  // lumalabs.ai/pricing read on 2026-12-18.
+  planAdvice:
+    `Luma's pricing page lists no free plan, only a free try before you pick one. Use that try to see whether the clips suit you. If they do, start on Plus, the first paid plan, which Luma lists with commercial use. Pro and Ultra mainly add more credits.`,
 
   triad: {
     bestAt: [

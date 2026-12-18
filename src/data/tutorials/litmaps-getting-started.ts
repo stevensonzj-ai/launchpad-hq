@@ -13,6 +13,18 @@ export const litmapsTutorial: PlatformTutorialData = {
   howItWorks:
     "You search for one paper you already trust, select it, and click Explore Related Articles. Litmaps draws a map of dots — papers — joined by lines showing which cites which. You click promising dots to add them, refresh, and the map redraws around your growing set.",
 
+  // docs.litmaps.com "Create a Litmap" read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to app.litmaps.com and create a free account with your email address.",
+      "Click the search bar at the top left and type the title of one paper you already trust.",
+      "Select that paper in the results as your starting article.",
+      "Click Explore Related Articles. Litmaps draws a map of papers linked to your starting one.",
+      "On any suggested paper that looks useful, choose More Like This to add it and widen the map.",
+    ],
+    sourceUrl: "https://docs.litmaps.com/en/articles/9057179-create-a-litmap",
+  },
+
   whatItIs: [
     "Litmaps is a citation-mapping tool for academic literature, not a chatbot. You hand it papers you already have, and it shows you what they cite, what cites them, and what sits nearby in the web of references.",
     "It draws on a catalogue Litmaps puts at over 270 million articles, assembled from Crossref, Semantic Scholar and OpenAlex — which between them cover PubMed, arXiv, bioRxiv and medRxiv — and refreshed weekly.",
@@ -22,7 +34,7 @@ export const litmapsTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "A free account gets you in at app.litmaps.com — email sign-up, no card. That is the whole barrier; there is nothing to install.",
-    "**The free tier is small, and its shape is the thing to understand before you start building.** Each map is capped at 100 articles, a search will take up to 20 articles as inputs, and you get basic search only — filtering by publication date, author, journal or journal ranking is a paid feature. You get two maps (Litmaps calls each one a Litmap); its pricing page, checked in a browser on 29 October 2026, says \"2 Litmaps, 100 articles per Map\".",
+    "**The free tier is small, and its shape is the thing to understand before you start building.** Each map is capped at 100 articles, a search will take up to 20 articles as inputs, and you get basic search only — filtering by publication date, author, journal or journal ranking is a paid feature. You get two maps (Litmaps calls each one a Litmap); its pricing page, checked in a browser on 29 October 2026, says \"2 Litmaps, 100 articles per Map\". Read again on 18 December 2026, another part of the same page says \"100 articles, 1 Litmap\", so count on one map and treat a second as a bonus.",
     "Paying is per person and priced by country, so the figure you are quoted may be lower than the advertised list rates. Litmaps Pro has a cheaper education rate, which requires an academic email address, and a higher commercial rate; both cost less per month billed annually than billed monthly.",
     "You need a starting paper. Litmaps works outward from something you already hold — a title you can search for, or an article from a reading list — so it is the wrong tool for the very first hour on a brand-new topic, when you have nothing to seed it with.",
   ],
@@ -47,6 +59,14 @@ export const litmapsTutorial: PlatformTutorialData = {
       text: "Two gaps worth naming rather than glossing over. The privacy policy says nothing either way about whether your saved articles and searches are used to improve Litmaps' own systems, so treat that as unanswered rather than settled. And the terms and conditions carry a last-modified date of 10 June 2024 — two years older than the privacy policy — so the two documents are plainly not revised together.",
     },
   ],
+
+  // litmaps.com/privacy-policy (last updated 23 June 2026) read on 2026-12-18.
+  privacySummary:
+    `Litmaps holds your account details and the papers, maps and notes you save. Its privacy policy says it does not sell your personal data, and that it records a sample of sessions with text fields masked. The policy does not say whether your saved work is used to improve its systems. Litmaps is based in New Zealand.`,
+
+  // litmaps.com/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Free. It is enough to build a first map and find out whether seeing papers this way helps you. Pro is worth a look once you run out of maps or want to filter searches by date, author or journal. If you have an academic email address, ask for the Education rate.`,
 
   triad: {
     bestAt: [
