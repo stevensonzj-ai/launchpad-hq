@@ -14,6 +14,18 @@ export const llamaCppTutorial: PlatformTutorialData = {
   howItWorks:
     "You install it — a small desktop app on a Mac or Windows PC, or one command elsewhere — then fetch a **model** (the AI \"brain\" that does the actual thinking) and start it up. Then you type at it in a text window or a chat page in your browser, read the answer, and keep going.",
 
+  // llama.app/docs/installation and docs/quickstart (stored copies dated 2026-12-17) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "On a Mac or a Windows 11 PC, download the Llama desktop app from llama.app. It also sets up the llama command.",
+      "On Linux, or if you only want the command line, run the one-line install command shown on the installation page.",
+      "Check the install: open a new terminal and run llama --version. In the app, look for its icon in the menu bar or system tray.",
+      "In the app, click the download arrow next to a recommended model. Then click the model and choose a context window to start chatting.",
+      "In a terminal, the quickstart's llama cli command downloads its suggested model the first time you run it and opens a chat.",
+    ],
+    sourceUrl: "https://llama.app/docs/quickstart",
+  },
+
   whatItIs: [
     "llama.cpp is the engine that runs an AI model on your own hardware — a C++ program (that's where the \".cpp\" comes from) that loads a model file and produces the words, with no company's server anywhere in the loop. Most people meet it without realising: Ollama's own README lists llama.cpp among the engines it runs on, and LM Studio runs the same model files, so both of those apps are graphical front doors onto this engine. Going direct means support for brand-new models as soon as the project ships it, and you decide exactly what runs and where the files live. Going direct no longer has to mean the terminal: the project's site now offers **Llama**, which it describes as \"a tiny menu bar app\" for Mac and \"a system tray app\" for Windows, made \"by the llama.cpp team and Hugging Face.\"",
   ],
@@ -51,6 +63,14 @@ export const llamaCppTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // llama.app/docs/installation and docs/quickstart (stored copies dated 2026-12-17) read on 2026-12-18.
+  privacySummary:
+    `There is no account and no company server in normal use. The model runs on your own computer, and the project's install and quickstart pages mention no sign-in or usage tracking. Model files are downloaded from Hugging Face the first time you use them. The built-in server answers only your own computer unless you change its settings.`,
+
+  // llama.app/docs/installation and docs/quickstart (stored copies dated 2026-12-17) read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy and no plan to pick. The software is free, and the project's pages mention no account or charge. What it costs you is disk space for model files and the memory to run them, so start with the small model the quickstart suggests.`,
 
   triad: {
     bestAt: [

@@ -13,6 +13,18 @@ export const gpt4allTutorial: PlatformTutorialData = {
   howItWorks:
     "You install the app, pick an AI **model** — the \"brain\" that does the thinking — from a list, and wait while it downloads onto your hard drive. Then you type into a chat box and read the reply, which your own computer worked out. Ask a follow-up and it keeps going.",
 
+  // docs.gpt4all.io quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download the installer for Windows, Mac or Linux from Nomic's GPT4All page, install it and open the app.",
+      "Click Start Chatting.",
+      "Click + Add Model and download one. The quickstart suggests a Llama model.",
+      "Go to Chats in the left menu and click Load Default Model.",
+      "Try one of the example chats, or type your own question.",
+    ],
+    sourceUrl: "https://docs.gpt4all.io/gpt4all_desktop/quickstart.html",
+  },
+
   whatItIs: [
     "GPT4All is a free desktop app from a company called Nomic that downloads AI models onto your own machine and lets you chat with them with the internet switched off. Where Ollama started life as a tool you typed commands into and grew a window around it later, GPT4All has been a plain install-and-chat window from the beginning — and it ships with something a browser chatbot doesn't have: LocalDocs, which points the model at a folder of your own files and then shows you which file each answer came from.",
   ],
@@ -50,6 +62,14 @@ export const gpt4allTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // nomic.ai/gpt4all FAQ and docs.gpt4all.io/gpt4all_desktop/settings.html read on 2026-12-18.
+  privacySummary:
+    `Nomic's GPT4All FAQ says the app runs locally, keeping your data completely on your machine. The desktop settings docs say Enable Datalake is opt-in and off by default: it shares your chats with the GPT4All community, so leave it off if privacy is why you are here. Connecting an outside provider with an API key sends those chats to that provider.`,
+
+  // nomic.ai/gpt4all FAQ read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy. Nomic's GPT4All FAQ says the app is completely free and open-source: you can download and run it on your computer at no cost, with no subscription fees or API charges.`,
 
   triad: {
     bestAt: [

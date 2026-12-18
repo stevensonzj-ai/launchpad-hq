@@ -14,6 +14,18 @@ export const comfyuiTutorial: PlatformTutorialData = {
   howItWorks:
     "You build a **workflow**: boxes called **nodes**, each doing one step — load a model, read your prompt, generate, save the image — joined by wires that pass the result along. You press Run, and your own graphics card does the work. Ready-made templates mean you rarely start from an empty canvas.",
 
+  // docs.comfy.org/installation/desktop/install and get_started/first_generation read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download Comfy Desktop from comfy.org/download and install it.",
+      "On first launch, the setup screen installs a local build directly and asks you to tick \"I agree to the EULA and Terms of Service\".",
+      "Look at the optional boxes before you click Install. Comfy's docs say the anonymous usage-data checkbox is ticked by default.",
+      "Follow Comfy's first-image tutorial. It has you download a small starter model, put it in the checkpoints folder and build a short workflow.",
+      "Click Run. Your image appears in the Save Image node and under Assets, then Generated.",
+    ],
+    sourceUrl: "https://docs.comfy.org/get_started/first_generation",
+  },
+
   whatItIs: [
     "ComfyUI is a program for running generative AI models — the kind that make images, video and audio — with every step visible. Its docs describe it as a node-based interface and inference engine that is completely open source and can run on your own device. It is free, under the GNU GPL v3 licence.",
     "Where most image apps give you one prompt box, ComfyUI shows the whole recipe. A basic text-to-image workflow is a short chain: a node that loads a model, nodes that turn your positive and negative prompts into something the model understands, a **sampler** node that does the generating, and a node that saves the result. Change any box — the model, the size, the number of steps — and run again. That openness is why so many new open models get ComfyUI support first.",
@@ -54,6 +66,14 @@ export const comfyuiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.comfy.org/installation/desktop/overview (stored copy dated 2026-10-26) read on 2026-12-18.
+  privacySummary:
+    `Run locally, your prompts, images and models stay on your computer. Comfy's desktop docs say the app's usage-data sharing is switched on by default at first launch, is anonymous, and never collects workflow contents, prompts or generated media. You can turn it off in Desktop Settings. Comfy Cloud and Partner Nodes do send your work to other companies' servers.`,
+
+  // comfy.org/pricing (stored copy dated 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `Running ComfyUI on your own computer is free, so start there if your graphics card can cope. Comfy Cloud gives new users a handful of free runs, then needs a paid plan: Standard, Creator, Pro or Team. The pricing page says plan credits do not roll over and that refunds are reviewed case by case, so take a monthly plan before a yearly one.`,
 
   triad: {
     bestAt: [

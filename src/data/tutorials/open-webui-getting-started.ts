@@ -14,6 +14,19 @@ export const openWebuiTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Open WebUI on your own computer and open it in a browser tab — except the site runs on your machine, not someone else's. That's what **self-hosted** means. What you type goes to whichever AI you've connected.",
 
+  // docs.openwebui.com/getting-started/quick-start (stored copy dated 2026-12-17) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Install Docker, the route the quick start recommends for most people.",
+      "Generate a secret key and run the single Docker command from the quick start. Copy it from that page, because it changes between versions.",
+      "Wait for it to start, then open http://localhost:3000 in your browser.",
+      "Click Create Admin Account. The first account becomes the administrator, and sign-up closes after it.",
+      "Connect a model in the admin settings under Connections. Ollama on the same computer is found automatically.",
+      "Click New Chat, choose a model and send a message.",
+    ],
+    sourceUrl: "https://docs.openwebui.com/getting-started/quick-start/",
+  },
+
   whatItIs: [
     "A browser-based chat window for AI you host yourself. It has no **model** of its own — the model is the AI \"brain\" that does the thinking — so you connect one separately.",
     "Why this over Jan or LM Studio: those are desktop apps, one person, one computer. This one keeps running in the background, so your household reaches it from their own phones and logins.",
@@ -55,6 +68,14 @@ export const openWebuiTutorial: PlatformTutorialData = {
       text: "Securing it is your job: keep it on your home network unless you have a reason not to. An instance left open is a stranger's free chat window on your hardware.",
     },
   ],
+
+  // docs.openwebui.com/getting-started/quick-start (stored copy dated 2026-12-17) read on 2026-12-18.
+  privacySummary:
+    `Open WebUI's quick start says your data stays in your own storage on your machine. It also lists the few calls a standard install makes to the internet, such as a version check and an update check for a small built-in model, and gives a setting to switch each one off. Chats only leave your machine when you connect an online model provider.`,
+
+  // docs.openwebui.com/getting-started/quick-start (stored copy dated 2026-12-17) read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy for home use. The software is free to run, and the quick start only links to a separate offering for enterprises. Your real costs are the computer it runs on, and any online model provider you connect, which bills you through your own key.`,
 
   triad: {
     bestAt: [

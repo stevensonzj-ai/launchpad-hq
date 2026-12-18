@@ -14,6 +14,18 @@ export const janTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Jan like any other desktop app, download a **model** from inside it — the AI \"brain\" that does the thinking — then chat in a window like any other assistant. Answers come from your own machine, so nothing you type is sent anywhere.",
 
+  // docs.jan.ai/desktop/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download Jan from jan.ai/download and install it for Mac, Windows or Linux.",
+      "Launch Jan. The quickstart says it downloads its default model by itself the first time.",
+      "Type a message in the chat box to check that it answers.",
+      "To try another model, open the Hub in the left sidebar, search for one and click Download.",
+      "Choose the new model from the model selector in any chat.",
+    ],
+    sourceUrl: "https://docs.jan.ai/desktop/quickstart",
+  },
+
   whatItIs: [
     "A desktop app for Mac, Windows and Linux that runs AI models on your own computer. Its code is public under the Apache 2.0 licence, so anyone can inspect it and it is genuinely free, including for work.",
     "Ollama is built mainly as an engine other tools plug into, handing you plumbing rather than a place to chat; LM Studio is polished but closed. All three run the same engine and model files, so you are choosing an interface and a licence, not a smarter AI.",
@@ -54,6 +66,14 @@ export const janTutorial: PlatformTutorialData = {
       text: "Your chats sit on disk as ordinary readable files, with no encryption Jan's documentation mentions. **Device security is now the whole of your data security** — anyone who opens your unlocked laptop reads every one. Use a login password and disk encryption.",
     },
   ],
+
+  // docs.jan.ai/desktop/privacy ("Zero data collection until you say so"; stored copy dated 2026-12-18) read on 2026-12-18.
+  privacySummary:
+    `Jan's privacy page says there is zero data collection until you say so: usage tracking starts off until you choose to allow it at first launch, and you can change it in Settings. When it is on, Jan tracks only basic app usage, tied to a random ID, and does not log prompts or monitor conversations. If you connect a cloud model with an API key, your messages go to that provider under its rules.`,
+
+  // docs.jan.ai/desktop/quickstart read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy. Jan's quickstart mentions no account and no paid plan, and local models cost nothing to run. The only way to spend money is to connect a cloud provider with your own API key, and that provider bills you directly.`,
 
   triad: {
     bestAt: [

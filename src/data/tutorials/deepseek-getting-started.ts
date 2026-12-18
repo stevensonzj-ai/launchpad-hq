@@ -13,6 +13,18 @@ export const deepseekTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a prompt (the message you type) into the chat box on DeepSeek's website or app, and it writes back in plain language. On harder questions it shows its working first, folded away. Reply to steer it, correct it, or ask again.",
 
+  // chat.deepseek.com sign-in page, read live, on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to chat.deepseek.com in a browser, or install the DeepSeek app.",
+      "Sign up with an email address, or log in with Google or Apple. Signing up means you accept DeepSeek's terms and privacy policy.",
+      "When the cookie notice appears, choose Necessary cookies only.",
+      "Decide what you will not type here before your first message. The privacy section below explains why.",
+      "Type a question in the message box and send it.",
+    ],
+    sourceUrl: "https://chat.deepseek.com/sign_in",
+  },
+
   whatItIs: [
     "DeepSeek is a general-purpose AI chatbot made by Hangzhou DeepSeek Artificial Intelligence Co., Ltd., a research company based in China. You can use it in a web browser, on your phone, or through a desktop app, and it handles the everyday jobs you would expect: answering questions, writing and rewriting, working through problems step by step, and reading photos and files you upload.",
     "What sets it apart is less what it can do than who makes it and what they publish. DeepSeek releases its model (the AI \"brain\" that does the actual thinking) for anyone to download, under a permissive licence — so DeepSeek's AI can also be run on someone's own hardware, entirely outside DeepSeek's servers. That is unusual for a chatbot this capable, and it is why DeepSeek gets talked about far beyond its own app.",
@@ -40,6 +52,14 @@ export const deepseekTutorial: PlatformTutorialData = {
     ] },
     { kind: 'text', text: "If you like DeepSeek but not where the chats are stored, its published models are the way round it: they can be run on hardware you control, where nothing leaves your machine. That is a heavier lift than signing in — the local and open-source AI tools on this site are the place to start." },
   ],
+
+  // cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html (last update Feb 10, 2026) read on 2026-12-18.
+  privacySummary:
+    `DeepSeek's privacy policy says it stores your personal data in the People's Republic of China and uses it to train and improve its models. It says you have the right to opt out of that training, but names no setting for doing so. It keeps your data for as long as you have an account, and a deleted account cannot be recovered.`,
+
+  // chat.deepseek.com sign-in page, read live, on 2026-12-18.
+  planAdvice:
+    `The sign-in page shows no plans and asks for no payment, so there is nothing to choose to start chatting. The developer API is a separate product that charges per use, and chat users do not need it. Check the Quick facts panel on this page for the prices this site has verified.`,
 
   triad: {
     bestAt: [
