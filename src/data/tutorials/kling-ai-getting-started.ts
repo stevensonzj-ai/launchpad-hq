@@ -12,6 +12,18 @@ export const klingAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Kling in your browser, choose video or image, and type a **prompt** (the message you type) describing the scene: what is in it, how the camera moves, what the light is like. Kling takes a little while to make the clip, then you watch it, adjust the wording or a setting, and generate again.",
 
+  // Steps read on kling.ai/explore/kling_ai_sign_up on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to kling.ai and create an account.",
+      "Choose video, then write a prompt describing the scene. You can add a reference picture to start from.",
+      "Describe the action and the camera movement in the same prompt. Leave sound off for your first test, because it costs more credits.",
+      "Choose the aspect ratio and a short duration, check the credit cost shown on screen, and press Generate.",
+      "Preview the clip and download it. Free downloads carry Kling's watermark.",
+    ],
+    sourceUrl: "https://kling.ai/explore/kling_ai_sign_up",
+  },
+
   whatItIs: [
     "Kling AI is a video and image generator from Kuaishou, a Chinese technology company; the service you sign up to is run by its Singapore company, Kling AI Pte. Ltd. You describe a scene in words, or upload a picture to start from, and it produces a short clip or an image. It runs in a web browser, and Kling also offers developer access so other software can use it.",
     "Its current headline video model is Kling 4.0, and its image model is Kling Image 4.0. Kling's blog post dated 18 November 2026 says Image 4.0 is live on Kling Creative Studio and available through the API, and that it is available to all users.",
@@ -33,6 +45,13 @@ export const klingAiTutorial: PlatformTutorialData = {
       "Don't upload confidential footage, client work or brand assets you do not control, given the licence above.",
     ] },
   ],
+
+  privacySummary:
+    `Kling's terms give it a licence to what you upload and make, including for promotion and to train its AI, until you email to withdraw permission. Its privacy policy says data is stored in Singapore. Unless you are a paying member, its terms bar commercial use of your clips. Do not upload other people's faces or confidential footage.`,
+
+  // kling.ai sign-up and free-credit pages read on 2026-12-18; Kling states no free-credit amount there.
+  planAdvice:
+    `Try it free first. Kling says free accounts get limited credits and watermarked downloads. Pay for a membership only if you need to use clips commercially or remove the watermark, and check on the membership page whether the first-month price changes on renewal.`,
 
   triad: {
     bestAt: [
