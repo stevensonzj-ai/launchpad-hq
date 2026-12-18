@@ -52,13 +52,13 @@ export const heygenTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On rights: paid users generally own their exports for commercial use (subject to the terms and to consent), and stock avatars/voices are licensed for commercial use — but free-tier output is watermarked and more restricted. Read the terms before running client work or ads.",
+      text: "On rights: paid users generally own their exports for commercial use (subject to the terms and to consent), and stock avatars/voices are licensed for commercial use — but Free-plan output is for personal, non-commercial use only. Read the terms before running client work or ads.",
     },
   ],
 
-  // heygen.com/faq (stored copy dated 2026-12-18) read on 2026-12-18.
+  // heygen.com/privacy (last updated October 15, 2026) and heygen.com/terms (last updated October 16, 2026) read on 2026-12-18.
   privacySummary:
-    `HeyGen's FAQ says your data stays private and is not used to train AI models. It also says HeyGen enforces strict guidelines on consent and avatar use. The larger risk is other people's faces and voices: only make an avatar or voice clone of yourself, or of someone who has clearly agreed.`,
+    `HeyGen's Privacy Policy and Terms say HeyGen may use your inputs and content to train and enhance its AI models unless you request to opt out by contacting HeyGen. The Terms also require you to be 18 or older. The larger risk is other people's faces and voices: only make an avatar or voice clone of yourself, or of someone who has clearly agreed.`,
 
   // heygen.com/pricing (stored copy dated 2026-12-18) read on 2026-12-18.
   planAdvice:

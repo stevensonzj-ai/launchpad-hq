@@ -39,7 +39,7 @@ export const runwayTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Runway is unusually **creator-friendly on rights**: it grants **commercial-use rights on every tier, including the free plan**, and you **retain ownership** of what you generate, with **no attribution** to Runway required. The practical catch on free is the **watermark**, which makes those clips fine for testing but not for client delivery — that clears on the paid plans.",
+      text: "Runway is unusually **creator-friendly on rights**: it grants **commercial-use rights on every tier, including the free plan**, and you **retain ownership** of what you generate, with **no attribution** to Runway required. The practical catch on free is the **watermark**, which makes those clips fine for testing but not for client delivery — that clears on the paid plans. Under Runway's Terms of Use (updated October 23, 2026), your inputs and outputs may be used to train and improve Runway's AI models.",
     },
     {
       kind: "list",
