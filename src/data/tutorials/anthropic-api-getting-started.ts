@@ -77,7 +77,7 @@ export const anthropicApiTutorial: PlatformTutorialData = {
 
   // Anthropic help article on API billing and prepaid credits read on 2026-12-18.
   planAdvice:
-    `There are no plans to choose between. Anthropic's billing help says you buy credits in advance, calls stop when they run out, and purchased credits expire a year after purchase and cannot be refunded. Buy a small amount first, and leave auto-reload off on the Billing page until you know your usual spend.`,
+    `There are no plans to choose between. Anthropic's billing help says you buy credits in advance, calls stop when they run out, and purchased credits expire a year after purchase and cannot be refunded. Some Claude Max, Ultra, and Team plans include monthly API credits. Buy a small amount first, and leave auto-reload off on the Billing page until you know your usual spend.`,
 
   triad: {
     bestAt: [

@@ -59,7 +59,7 @@ export const fireworksAiTutorial: PlatformTutorialData = {
 
   // fireworks.ai/pricing read on 2026-12-18.
   planAdvice:
-    `Fireworks' pricing page describes prepaid credits: you buy them and usage draws them down, and it mentions no free starting credit. Buy a small amount to begin with. The page also lists plans called Nexus, with Pro, Team and Enterprise levels. This guide has not checked what they include, so read that page before you subscribe to one.`,
+    `Fireworks' pricing page describes prepaid credits: you buy them and usage draws them down, and it mentions no free starting credit. Buy a small amount to begin with. The same page lists Nexus Pro, Team and Enterprise. Nexus is Fireworks' separate coding and co-work subscription, with its own account and billing, not API credits.`,
 
   triad: {
     bestAt: [

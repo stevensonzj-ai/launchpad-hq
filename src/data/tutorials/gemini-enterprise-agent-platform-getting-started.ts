@@ -5,7 +5,7 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
   platformSlug: "gemini-enterprise-agent-platform",
   title: "Getting Started with Gemini Enterprise Agent Platform (formerly Vertex AI)",
   tagline:
-    "Google Cloud's platform for building with AI rather than chatting with it — the new name for Vertex AI, and free to try for 90 days without a card.",
+    "Google Cloud's platform for building with AI rather than chatting with it — the new name for Vertex AI, and free to try for 90 days without a card for eligible new users with a @gmail.com account.",
   archetype: "pick-and-setup",
   lastReviewedAt: "2026-10-29",
   changelogUrl:
@@ -59,7 +59,7 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
 
   // Google Cloud docs: express mode overview (stored copy dated 2026-12-17) read on 2026-12-18.
   planAdvice:
-    `Start in express mode. Google's overview says it needs no billing details and lasts up to 90 days within set limits, and that you lose access after that unless you turn on Cloud Billing. Google labels express mode a preview. Turn on billing only when you have something that needs it, and set a budget alert first.`,
+    `Start in express mode. Google's overview says eligible new users with a @gmail.com Google account need no billing details and that it lasts up to 90 days within set limits, and that you lose access after that unless you turn on Cloud Billing. Google labels express mode a preview. Turn on billing only when you have something that needs it, and set a budget alert first.`,
 
   triad: {
     bestAt: [
@@ -82,9 +82,9 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
     {
       title: "Sign up in express mode before you set up a billing account",
       whatItDoes:
-        "Signs in with an ordinary Google account and chooses express mode, which skips the billing setup for 90 days.",
+        "Signs in with an eligible new @gmail.com Google account and chooses express mode, which skips the billing setup for 90 days.",
       whyHere:
-        "Google's FAQ states that no payment information is required to try express mode for 90 days. Amazon Bedrock, the closest equivalent, has no such door — an AWS account with a payment method comes first. It also leaves the trial credit unspent until you need it.",
+        "Google's FAQ states that no payment information is required to try express mode for 90 days, and the overview limits that offer to eligible new users with a @gmail.com Google account. Amazon Bedrock, the closest equivalent, has no such door — an AWS account with a payment method comes first. It also leaves the trial credit unspent until you need it.",
       tweak:
         "Write down the date. Express projects stop at 90 days; deletion follows 30 days later.",
     },
