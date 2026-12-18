@@ -35,7 +35,7 @@ export const googleAntigravityTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**You must be 18 or over.** Google says Antigravity is currently unavailable to under-18 users, and checks the age on your Google account. It is a hard stop, and it rules the tool out as a school or family starting point.",
     "Sign in with a personal @gmail.com address — Google's own FAQ points people there when a work or school (Workspace) account misbehaves. Eligibility also follows the country on your Google account: most of the world, not everywhere.",
-    "It costs nothing and asks for no card; the paid tiers are Google's general AI subscriptions, AI Pro and AI Ultra, and they buy headroom rather than features. How the allowance refills matters more than the price. The free allowance refreshes weekly, while paid plans also get a top-up roughly every five hours, so running dry on the free plan can cost you days rather than an evening.",
+    "It costs nothing and asks for no card; the paid tiers are Google's general AI subscriptions, AI Pro and AI Ultra, and they buy more headroom, faster refills and access to more models. How the allowance refills matters more than the price. The free allowance refreshes weekly, while paid plans also get a top-up roughly every five hours, so running dry on the free plan can cost you days rather than an evening.",
     "You need a folder of code to point it at. To build something without that background, Lovable in this same category works from a written description in a browser. Google's setup page lists macOS 13 or later, Windows 10 (64-bit) or 11, and Linux.",
   ],
 
@@ -70,7 +70,7 @@ export const googleAntigravityTutorial: PlatformTutorialData = {
 
   // antigravity.google/docs/getting-started read on 2026-12-18.
   planAdvice:
-    `Start free with a personal Google account. The paid Google AI Pro and Google AI Ultra plans buy more headroom and faster refills, not different features in the desktop app. Pay only if you keep running out mid-task.`,
+    `Start free with a personal Google account. The paid Google AI Pro and Google AI Ultra plans buy more headroom, faster refills and access to more models. Pay only if you keep running out mid-task.`,
 
   triad: {
     bestAt: [

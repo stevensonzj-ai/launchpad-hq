@@ -76,7 +76,7 @@ export const khanAcademyKhanmigoTutorial: PlatformTutorialData = {
 
   // khanmigo.ai/pricing and the sign-up help article read on 2026-12-18.
   planAdvice:
-    `Teachers should use the free teacher tools. A learner or parent in the US pays for the low-cost individual plan, and parents should pick the family option so they can add children and see their chats. Ask your school first, because some schools and states already provide it.`,
+    `Teachers should use the free teacher tools. A learner or parent in the US pays for the low-cost individual plan, and parents should pick the Parent plan so they can add children and see their chats. Ask your school first, because some schools and states already provide it.`,
 
   triad: {
     bestAt: [

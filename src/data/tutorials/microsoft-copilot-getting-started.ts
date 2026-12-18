@@ -19,7 +19,7 @@ export const microsoftCopilotTutorial: PlatformTutorialData = {
       "Go to copilot.com in a browser, or open the Copilot app on Windows, Mac, iPhone or Android.",
       "Sign in with a personal Microsoft account. On the web, on a phone and on a Mac you can use an Apple or Google account instead.",
       "Check the label next to your profile. It should say Personal, not Work.",
-      "Open the privacy settings and find the Model training section. Turn it off if you do not want your conversations used for training.",
+      "Open Settings, then Personalization, to review the privacy controls for memory, chat history and personalized ads. Microsoft says conversations in the updated Copilot app are not used to train its foundation models.",
       "Type a question or paste in some text, read the answer, and reply in the same thread to sharpen it.",
     ],
     sourceUrl: "https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-microsoft-copilot",
@@ -46,7 +46,7 @@ export const microsoftCopilotTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Personal account versus work or school account",
       items: [
-        "**On a personal Microsoft account**, Microsoft's privacy FAQ says it uses Copilot conversations, including voice and uploaded files, to train its **models** — the AI \"brains\" that do the thinking. The Model training section of the Copilot privacy controls opts your conversation activity out; find it early. The FAQ says conversations are kept for 18 months by default and that you can delete single conversations or your whole history. It was written for the older Copilot app, and we did not find a matching page for the updated one.",
+        "On a personal Microsoft account in the updated Copilot app (available since August 18, 2026), Microsoft says your prompts, responses and uploaded file contents are not used to train its foundation models. You can delete single conversations or your whole history. The older app's privacy FAQ described model training with an opt-out and 18-month default retention.",
         "**On a work or school account** — the sign-in from your employer — Microsoft states plainly it does not train Copilot on that data, and that what you type and what it answers are not used to train the underlying models. Your IT admins then get controls and visibility they lack over your personal account.",
         "**You can see which one you are in:** the app puts a `Work` or `Personal` label next to your profile. Glance at it before pasting anything sensitive.",
       ],
@@ -58,11 +58,11 @@ export const microsoftCopilotTutorial: PlatformTutorialData = {
   ],
 
   privacySummary:
-    `On a personal account, Microsoft says it uses your Copilot conversations to train its AI unless you turn off Model training in the privacy controls. Conversations are kept for 18 months by default and you can delete them. On a work or school account Microsoft says it does not train on your data. Check the Work or Personal label before pasting anything sensitive.`,
+    `On a personal account, Microsoft says conversations in the updated Copilot app are not used to train its AI models. Your chats are saved in your history, and you can delete single conversations or all of them. On a work or school account Microsoft says it does not train on your data. Check the Work or Personal label before pasting anything sensitive.`,
 
   // support.microsoft.com Copilot help pages read on 2026-12-18.
   planAdvice:
-    `Start free with a personal account. Most beginners never need to pay. A Microsoft 365 Personal, Family or Premium subscription is worth it only if you want Copilot inside Word, Excel and PowerPoint, or Copilot Vision. It does not buy better chat answers.`,
+    `Start free with a personal account. Most beginners never need to pay. A Microsoft 365 Personal, Family or Premium subscription is worth it only if you want Copilot inside Word, Excel and PowerPoint, or Copilot Vision. It mainly buys higher limits and features in the Office apps.`,
 
   triad: {
     bestAt: [
@@ -78,7 +78,7 @@ export const microsoftCopilotTutorial: PlatformTutorialData = {
     ],
     avoid: [
       "Serious programming work — that is GitHub Copilot, a separate paid product",
-      "Confidential, client or regulated material in a personal account, where activity feeds model training unless you opt out",
+      "Confidential, client or regulated material in a personal account, unless you have checked Microsoft's current privacy terms.",
       "Expecting a subscription to make it cleverer; Microsoft 365 buys reach, not better answers",
       "Anything where being confidently wrong is expensive — medical, legal, financial, tax — or any figure you cannot check",
     ],
