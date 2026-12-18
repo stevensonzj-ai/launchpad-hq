@@ -13,7 +13,19 @@ export const amazonQDeveloperTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You sign in to the AWS website, click the hexagonal Q icon in the top corner, and type your question into the panel that slides out. It answers in plain language, you ask follow-ups in the same panel, and it keeps the thread of the conversation as you go.",
+    "You sign in to the AWS website, click the assistant icon in the top bar, and type your question into the panel that slides out. It answers in plain language, you ask follow-ups in the same panel, and it keeps the thread of the conversation as you go.",
+
+  // docs.aws.amazon.com AWS assistant getting-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create a free AWS account if you do not have one. AWS asks for a payment method and a phone check.",
+      "Sign in to the AWS Management Console at console.aws.amazon.com.",
+      "Choose the AWS assistant icon in the bar across the top. A chat panel opens at the side.",
+      "Type a question about AWS in plain words, such as what a service does.",
+      "Read the answer and open the source links under it to check anything you plan to act on.",
+    ],
+    sourceUrl: "https://docs.aws.amazon.com/assistant/latest/userguide/getting-started.html",
+  },
 
   whatItIs: [
     "Amazon Q Developer is the AI assistant Amazon built into Amazon Web Services (AWS) — the cloud platform a large share of the internet runs on. It answers questions about AWS itself: what a service does, why a setting won't save, what a charge on your bill is for.",
@@ -24,8 +36,8 @@ export const amazonQDeveloperTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**This is for people using AWS, not a general assistant.** AWS builds and sells it to answer questions about AWS and about your own account; nothing about it is offered as a general chatbot, so don't judge it as one.",
     "You need a free AWS account, and creating one means giving AWS a payment method it can validate and passing an automated phone verification call. The assistant itself costs nothing at the Free Tier level.",
-    "There is nothing to install — the assistant is the hexagonal Q icon on the AWS console and on AWS documentation pages. The paid tier (Pro) is shut to newcomers, so the free level is all you get.",
-    "Skip the code-editor add-ons: new accounts can no longer sign in to them. If an AI coding tool is what you actually want, try kiro.dev or one of the coding tools linked at the bottom of this page.",
+    "There is nothing to install — the assistant is an icon in the top bar of the AWS console, and it also appears on AWS documentation pages. AWS's documentation, read on 18 December 2026, now calls the console chat \"the AWS assistant\", so you will see both names. The paid tier (Pro) is shut to newcomers, so the free level is all you get.",
+    "Skip the code-editor add-ons: new accounts can no longer sign in to them, and AWS says it will end support for them on 30 April 2027. If an AI coding tool is what you actually want, try kiro.dev or one of the coding tools linked at the bottom of this page.",
   ],
 
   security: [
@@ -42,6 +54,14 @@ export const amazonQDeveloperTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Restates the security section below; AWS's data-use page was not re-read on 2026-12-18.
+  privacySummary:
+    `On the Free tier, AWS's documentation says your questions and its answers may be stored and used to improve the service, including training. The way to switch that off is an administrator setting, not a personal one. Keep access keys, passwords and customer records out of the chat.`,
+
+  // aws.amazon.com end-of-support announcement and AWS assistant docs read on 2026-12-18.
+  planAdvice:
+    `Use the Free tier. AWS stopped taking new Pro subscriptions in May 2026, so Free is the only option for a new account. If you want an AI coding tool inside your editor, AWS now points people to Kiro.`,
 
   triad: {
     bestAt: [

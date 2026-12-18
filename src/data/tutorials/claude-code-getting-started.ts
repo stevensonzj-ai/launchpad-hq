@@ -14,6 +14,18 @@ export const claudeCodeTutorial: PlatformTutorialData = {
   howItWorks:
     "You open it inside a project folder on your own computer and describe the change you want in plain English. It reads the files itself, proposes edits, runs commands to check its own work, and asks permission as it goes. You read what it did and say what to fix.",
 
+  // code.claude.com/docs/en/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open Anthropic's Claude Code quickstart page and copy the install command for your computer.",
+      "Paste it into a terminal, wait for it to finish, then open a new terminal window.",
+      "Move into a project folder and type claude.",
+      "Follow the prompts to log in through your browser the first time.",
+      "Ask a question that changes nothing, such as: what does this project do?",
+    ],
+    sourceUrl: "https://code.claude.com/docs/en/quickstart",
+  },
+
   whatItIs: [
     "Claude Code is Anthropic's coding **agent** — AI that takes actions on its own rather than only answering. Instead of handing you a snippet to paste, it reads, edits and runs a project's files on your machine, across a whole codebase rather than one file.",
     "It runs in a **terminal** (a text window where you type instructions instead of clicking), in editors like VS Code and JetBrains, and in desktop, browser and phone apps.",
@@ -52,6 +64,14 @@ export const claudeCodeTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Restates the security section below; Anthropic's privacy pages were not re-read on 2026-12-18.
+  privacySummary:
+    `Claude Code sends the code it works on to Anthropic. On Pro, Max and Ultra, Anthropic may use that data to train its models while the setting is on, and you can turn it off in your account settings. Team, Enterprise and Console accounts are not used for training by default. Check your contract before you use it on a client's code.`,
+
+  // code.claude.com/docs/en/quickstart read on 2026-12-18.
+  planAdvice:
+    `Claude Code needs a paid Claude plan or a Console account; there is no free route. Start on Pro, the entry plan, and see how often you hit the usage limit. Move up only if you keep running into it.`,
 
   triad: {
     bestAt: [

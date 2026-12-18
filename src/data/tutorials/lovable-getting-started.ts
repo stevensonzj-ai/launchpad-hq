@@ -14,13 +14,25 @@ export const lovableTutorial: PlatformTutorialData = {
   howItWorks:
     "You chat with Lovable the way you'd chat with any assistant, but each message builds or edits your app rather than answering a question. You describe what you want, try what it made, describe the next change, and keep going until it does what you meant.",
 
+  // docs.lovable.dev getting-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to lovable.dev and sign up with email, Google, GitHub or Apple.",
+      "In the prompt box on your dashboard, describe a small app in plain words and send it.",
+      "Wait a few minutes while Lovable builds the first version. The chat is on the left and the preview on the right.",
+      "Ask for one change at a time in the chat and check the preview after each.",
+      "Click through the buttons and links in the preview to test it before you think about publishing.",
+    ],
+    sourceUrl: "https://docs.lovable.dev/introduction/getting-started",
+  },
+
   whatItIs: [
     "Lovable is an **AI app builder** — the style of tool people call \"vibe coding.\" You describe what you want in plain language and it generates a working web app: a clickable front end, a database behind it, a login flow, and the plumbing that connects them, then deploys it. It's aimed squarely at **non-developers** — founders, product people, hobbyists — who want a real, editable app without writing code. And because you can export the code, it doesn't lock you in.",
   ],
 
   beforeYouStart: [
-    "The free plan is genuinely free (no card, not a time-limited trial): a small daily grant of build credits, unlimited public projects, GitHub integration, and **code export on every plan**. It's enough to build a small prototype; a serious build day will exhaust it.",
-    "**Paid plans start with Pro**, which adds more credits, private projects, and custom domains.",
+    "The free plan is genuinely free (no card, not a time-limited trial): 5 daily build credits, capped at 30 for the calendar month, 5 lovable.app domains, invite-only publishing, GitHub integration, and **code export on every plan**. Workspace-private projects are included on every plan. It's enough to build a small prototype; a serious build day will exhaust it.",
+    "**Paid plans start with Pro**, which adds monthly subscription credits, unlimited lovable.app domains, and custom domains.",
     "Know the two cost layers (building credits vs. runtime hosting/AI) before you build something you plan to keep live — a prototype is cheap, a trafficked app is not.",
   ],
 
@@ -43,6 +55,14 @@ export const lovableTutorial: PlatformTutorialData = {
       text: "Because credits scale with request complexity and runtime is billed separately, an app that gets real traffic has real ongoing cost. Price the \"running it\" layer before you launch, not after.",
     },
   ],
+
+  // Restates the security section below. Training opt-out read on docs.lovable.dev/features/business/data-opt-out on 2026-12-18.
+  privacySummary:
+    `Lovable handles your prompts, your project and the code it writes on its own servers, and it sets up outside services such as a database for your app. Since September 2026, Lovable uses prompts, code and project files on Free and Pro plans to train AI models by default. The opt-out is Account Settings → Preferences → AI model training. Business and Enterprise workspaces are excluded by default. You own what you build and can export the code. Do not store real customer data in an app until someone has checked its security.`,
+
+  // lovable.dev/pricing and docs.lovable.dev read on 2026-12-18.
+  planAdvice:
+    `Start on Free. It gives a few build credits a day, which is enough to make a small prototype and see whether this way of building suits you. Pro is the step up when you run out of credits most days or want your own web address.`,
 
   triad: {
     bestAt: [

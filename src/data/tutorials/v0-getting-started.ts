@@ -14,6 +14,18 @@ export const v0Tutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of the app or page you want. v0 works on it and shows a live, clickable version next to your message. You can click something in that preview and say what to change, or look at the code behind it. You keep replying until it's right, then publish it to a live web address.",
 
+  // v0.app/docs/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to v0.app and sign in with a Vercel account, creating one if you need to.",
+      "Start a new chat and describe a small app or page in plain words.",
+      "Look at the live version that appears next to your message and click around in it.",
+      "Reply with one change at a time until it looks right.",
+      "When you are happy, open Publish in the chat header to put it on a live web address.",
+    ],
+    sourceUrl: "https://v0.app/docs/quickstart",
+  },
+
   whatItIs: [
     "v0 is Vercel's app builder: you describe a website or app in ordinary language and it writes the working code.",
     "It began as a tool that produced single pieces of interface. Since August 2025 Vercel has positioned it as something that builds the whole thing — the pages people see and the machinery behind them.",
@@ -23,9 +35,9 @@ export const v0Tutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "v0 lives at v0.app; the older v0.dev address redirects there. Signing in uses a Vercel account. The free plan costs nothing, though no public page says whether a card is requested during sign-up — worth watching for at that step.",
-    "**The free plan's shape is the thing to understand before you start: a small monthly allowance of credits (credits are the platform's unit of spend — each thing you make costs some) and a low daily cap on messages.** A single small project usually takes more rounds of \"no, change that\" than one day allows, so plan on spreading work across days, or on paying.",
-    "How fast credits drain depends on which **model** (the AI \"brain\" doing the work) handled the message. v0 publishes four model tiers whose rates differ by more than twentyfold. v0's pricing docs say unused monthly credits roll over and expire after 65 days; when the balance reaches zero, generation stops.",
-    "Paid plans are priced per user per month; they raise the monthly credit allowance, add a small bonus of free credits on each day you log in, and open access to all models. v0's own FAQ also lists an older Premium plan it describes as being sunsetted — don't plan around it.",
+    "**The free plan's shape is the thing to understand before you start: no credits, and a daily cap of 7 messages.** Credits — the platform's unit of spend — start on paid plans. A single small project usually takes more rounds of \"no, change that\" than one day allows, so plan on spreading work across days, or on paying.",
+    "On a paid plan, how fast credits drain depends on which **model** (the AI \"brain\" doing the work) handled the message. v0 publishes four model tiers whose rates differ by more than twentyfold. v0's pricing docs say unused monthly credits roll over and expire after 65 days; when the balance reaches zero, generation stops.",
+    "Paid plans are priced per user per month; they add a monthly credit allowance, a small bonus of free credits on each day you log in, and access to all models. v0's own FAQ also lists an older Premium plan it describes as being sunsetted — don't plan around it.",
     "You don't need to know how to code to get something running. What you do need is patience for the moment something breaks and the fix isn't obvious — the code is real, and real code has real bugs.",
   ],
 
@@ -48,6 +60,14 @@ export const v0Tutorial: PlatformTutorialData = {
       text: "One trap specific to what v0 builds: anything you store in a setting whose name begins with `NEXT_PUBLIC_` is sent to every visitor's browser. v0's security docs say it analyses your project and warns you about this, but the warning is a safety net rather than the rule — keep passwords and any key that spends money out of those.",
     },
   ],
+
+  // Restates the security section below; v0.app/pricing (training opt-out row) read on 2026-12-18.
+  privacySummary:
+    `Vercel's AI Policy says what you type may be used to improve its AI products. v0's pricing page lists training opt-out by default only from the Business plan up, so on cheaper plans check the setting yourself. Also look at the sharing control on your first chat, because a chat can be visible to anyone with the link.`,
+
+  // v0.app/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Free, which has a low daily message limit. That is enough to see what v0 builds, but a real project takes more back and forth than one day allows. Plus is the step up when the daily limit keeps stopping you.`,
 
   triad: {
     bestAt: [
@@ -90,7 +110,7 @@ export const v0Tutorial: PlatformTutorialData = {
     {
       title: "Make it tell you the plan first",
       whyHere:
-        "You get a short written plan to correct before any code is generated. Every generation draws on the same daily message cap and monthly credit balance described above, so with v0 the cheapest fix is the build that never happens — and a wrong build on an expensive model costs several right ones on a cheap one.",
+        "You get a short written plan to correct before any code is generated. Every generation draws on the daily message cap described above, and on a credit balance only after a paid plan gives you one, so with v0 the cheapest fix is the build that never happens — and a wrong build on an expensive model costs several right ones on a cheap one.",
       tweak: "Ask for five bullets instead of three for anything with more than one screen.",
       prompt:
         "Before you build anything, tell me in three bullets what you are going to make and what you are assuming about it. Then stop and wait for me to say go.",
