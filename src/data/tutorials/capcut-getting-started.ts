@@ -13,6 +13,18 @@ export const capcutTutorial: PlatformTutorialData = {
   howItWorks:
     "You add your clips, photos or a recording, and they line up in order along a strip at the bottom of the screen. You trim, rearrange and layer text or music by clicking and dragging, watching the result in a preview window above. When it looks right, you export a finished video file or post it straight to social media.",
 
+  // capcut.com/login (read live) and capcut.com/help/log-in-to-capcut (updated Dec 23, 2025) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open capcut.com in your browser, or download the phone or desktop app.",
+      "Sign up with Google, email, TikTok or Facebook. On the web you can also continue from the CapCut phone app.",
+      "Start a new video and upload a clip, or pick one of the free templates.",
+      "Trim the clip and add captions with the basic editing tools, which the free plan includes.",
+      "Export the video. If an AI button asks you to upgrade or spend credits, that tool is not part of the free plan.",
+    ],
+    sourceUrl: "https://www.capcut.com/help/log-in-to-capcut",
+  },
+
   whatItIs: [
     "CapCut is a video editor made by ByteDance, the company behind TikTok, and it is built around the short, vertical videos people post to TikTok, Instagram and YouTube. It runs in a web browser, as a desktop app and on phones, and the three versions share the same basic layout, so what you learn on one carries over.",
     "Most of CapCut is ordinary editing — cutting, adding text, music and transitions by clicking — with AI tools sitting alongside as buttons. The ones a beginner reaches for first are automatic captions (CapCut listens to the speech in your video and types it out as on-screen text, timed to the words), text-to-speech, background removal and noise clean-up.",
@@ -46,6 +58,14 @@ export const capcutTutorial: PlatformTutorialData = {
       text: "CapCut's US privacy policy (updated 15 April 2026) also says it may use your information to 'train, test, and improve technology, such as machine learning models,' including by scanning and reviewing the content you add — and it counts the prompts and files you submit to its AI tools as part of that content.",
     },
   ],
+
+  // CapCut US Privacy Policy (last updated April 15, 2026), read live read on 2026-12-18.
+  privacySummary:
+    `CapCut's US privacy policy names TikTok USDS Joint Venture LLC as the operator. It says it uses your information to train, test and improve technology such as machine learning models. It also says CapCut is not intended for children under 13. Read the licence terms in the security section below before you upload other people's footage.`,
+
+  // capcut.com/pricing (read live) read on 2026-12-18.
+  planAdvice:
+    `Start on Free, which CapCut's pricing page says covers free templates and basic editing. Pro adds monthly AI credits, premium templates and the AI features. Ultra adds many more credits. The page says its listed prices are for reference only and that you see your final price after signing in, so check that before you pay.`,
 
   triad: {
     bestAt: [

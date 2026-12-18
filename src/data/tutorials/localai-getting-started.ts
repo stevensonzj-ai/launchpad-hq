@@ -14,6 +14,18 @@ export const localaiTutorial: PlatformTutorialData = {
   howItWorks:
     "You install LocalAI, open a web page it serves on your own computer, pick a **model** (the AI \"brain\" that does the actual thinking) from its built-in list, and wait while it downloads. Then you type in the chat box on that same page and it answers — with nothing leaving your machine.",
 
+  // localai.io home page read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to localai.io and pick the install for your computer: the LocalAI.dmg file for a Mac with Apple silicon, the launcher or install script for Linux, or the container for anything else, including Windows.",
+      "Start LocalAI and open http://localhost:8080 in your browser.",
+      "Install a model from the gallery on that page. The parts it needs download the first time you use it.",
+      "Send the model a short message to check that it answers.",
+      "Before you let anything else on your network reach it, set up the sign-in protection described in the security section below.",
+    ],
+    sourceUrl: "https://localai.io/",
+  },
+
   whatItIs: [
     "LocalAI runs AI models on hardware you own, and nothing you type is sent anywhere. What separates it from Ollama, the usual first stop for local AI, is what it is built to impersonate: it answers on the same **API** (a way for programs to talk to each other without a person clicking) shapes that OpenAI's and Anthropic's paid services use, so software already written against one of those can be pointed at your own machine instead. It also does pictures, speech and transcription from the same server, where Ollama stays with text — which is why people reach for LocalAI when they want one private stand-in for a whole cloud subscription, rather than just a private chat window.",
   ],
@@ -51,6 +63,14 @@ export const localaiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // localai.io home page read on 2026-12-18.
+  privacySummary:
+    `LocalAI runs on your own computer, and its home page says your files stay on your server. No company account holds your chats. The risk is the server itself: check who on your network can reach it and turn on its sign-in protection, as the security section below explains.`,
+
+  // localai.io home page read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy. LocalAI's home page describes it as free and open source under the MIT licence, and it mentions no paid plan. Your costs are the computer it runs on and the disk space its models take.`,
 
   triad: {
     bestAt: [

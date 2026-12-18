@@ -14,6 +14,18 @@ export const ai21LabsJambaTutorial: PlatformTutorialData = {
   howItWorks:
     "You pick one of the published Jamba files by size, download it, and open it in an app on your computer that can load it. After that you type into that app's message box and read the reply there, and you swap in a different file to try a bigger or smaller one.",
 
+  // docs.ai21.com/docs/local-inference read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open AI21's own account on Hugging Face, at huggingface.co/ai21labs, and pick a Jamba model. Start with the smallest one.",
+      "Read that model's licence terms before you download anything.",
+      "Install llama.cpp, the free program AI21's local-inference page names for running models on your own computer.",
+      "Find a copy of the model in GGUF format, the single-file format llama.cpp reads. AI21's page says it does not publish or support these copies and cannot verify other people's conversions.",
+      "Run the model with llama.cpp and ask it one short question to check that it answers.",
+    ],
+    sourceUrl: "https://docs.ai21.com/docs/local-inference",
+  },
+
   whatItIs: [
     "Jamba is a family of **open-weight** AI models from AI21 Labs — open-weight meaning the model file itself is published, so you can run it yourself. A **model** is the AI \"brain\" that does the actual thinking, and here you get the brain rather than a subscription to somebody else's copy of it.",
     "Its distinguishing design is that Jamba is a hybrid: it mixes the usual transformer machinery with a different technique called Mamba, and AI21 built it that way to keep very long inputs cheap to process.",
@@ -54,6 +66,14 @@ export const ai21LabsJambaTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.ai21.com/docs/local-inference read on 2026-12-18.
+  privacySummary:
+    `When you run a Jamba file on your own computer, nothing you type goes to AI21. The thing to check is the file itself. AI21's local-inference page says it does not distribute or support the repackaged GGUF copies and cannot verify other people's conversions, so download only from accounts you have a reason to trust.`,
+
+  // docs.ai21.com/docs/usage-cost and studio.ai21.com (checked live) read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy on the local route. AI21's documentation still describes a free trial credit for new accounts on its hosted service, but its sign-up address sent visitors to the marketing homepage when checked on 18 December 2026. Treat the hosted service as closed to new sign-ups unless that changes.`,
 
   triad: {
     bestAt: [
