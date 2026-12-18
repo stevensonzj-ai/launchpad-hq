@@ -20,7 +20,7 @@ export const githubCopilotTutorial: PlatformTutorialData = {
       "Create a free GitHub account at github.com, or sign in.",
       "Sign up for Copilot Free from your GitHub Copilot settings.",
       "Install VS Code if you do not have a code editor. It is free.",
-      "In VS Code, sign in to Copilot with your GitHub account when the editor offers it.",
+      "In VS Code, click Sign In in the title bar, or the Copilot icon in the bottom status bar, and sign in with your GitHub account.",
       "Open a code file and start typing to see a suggestion, or open the chat panel and ask about the file.",
     ],
     sourceUrl: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-self",

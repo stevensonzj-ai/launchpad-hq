@@ -14,13 +14,13 @@ export const clineTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Cline in your editor and connect it to an AI model. You describe a change in plain language; Cline reads your project, proposes a plan, then edits files and runs terminal commands — showing each change and waiting for your approval. You pay the model provider for the AI it uses, not Cline for the tool.",
 
-  // docs.cline.bot installing-cline read on 2026-12-18.
+  // docs.cline.bot installing-cline and joining-replit read on 2026-12-18.
   firstSteps: {
     steps: [
       "Open VS Code and go to the Extensions view.",
       "Search for Cline and check the publisher before you click Install.",
       "Open Cline from the sidebar.",
-      "In Cline's settings, pick how to pay for the AI: Cline's own provider, ClinePass, or your own key from a model provider.",
+      "On the welcome screen, skip any Cline account or ClinePass option — new sign-ups closed on December 16, 2026 — and connect your own API key from a provider such as OpenRouter, Anthropic or OpenAI, or a local model.",
       "Open an empty folder and ask for something tiny, such as a one-page to-do list, approving each step.",
     ],
     sourceUrl: "https://docs.cline.bot/getting-started/installing-cline",
@@ -33,8 +33,8 @@ export const clineTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "**The tool is free; the AI isn't.** Cline's pricing page says it is completely free for individual developers, and you pay only for AI usage. You choose how: Cline's own provider (sign in, buy credits, no API key needed), ClinePass — an optional monthly subscription for extra usage on selected open coding models, per Cline's docs as of 24 October 2026 — or your own key from a provider such as Anthropic, OpenAI or OpenRouter, billed at that provider's rates.",
-    "**Some free models exist, with conditions.** Cline's docs describe rotating, time-limited free models for anyone with a Cline account, up to a quota, and note that free-model usage may be used to help improve those models. Don't use them for private code.",
+    "**The extension is free and open source; the model is not.** You pay your own API provider, or run a local model. Credits and a ClinePass subscription you already have keep working until January 15, 2027. New account sign-ups, credit purchases and new ClinePass subscriptions closed on December 16, 2026. Skip those options on the welcome screen and connect a key from a provider such as OpenRouter, Anthropic or OpenAI.",
+    "**Cline-account free models are not a path for a new user.** The docs describe rotating, time-limited free models for a Cline account, and note that usage may be used to help improve those models. Sign-ups are closed, so don't count on them. If you still have an account, don't use those models for private code.",
     "**Running a model on your own computer is possible but demanding.** Cline works with Ollama and LM Studio; its docs suggest 16–32 GB of memory for small models and 64 GB or more for larger ones, and warn local models are much slower.",
     "**You should be comfortable reading code.** Cline asks you to approve each change and command. If you can't tell whether a change is safe, start with a chat assistant instead.",
   ],
@@ -61,19 +61,19 @@ export const clineTutorial: PlatformTutorialData = {
       label: "Where your code goes:",
       items: [
         "With your own API key, Cline's privacy notice says your content goes straight to that provider and Cline doesn't collect it.",
-        "With Cline's own provider or ClinePass, Cline receives your prompts and passes them to the model provider, some of which may train on it unless you opt out.",
+        "With Cline's own provider or ClinePass — closed to new sign-ups on December 16, 2026, and ending January 15, 2027 — Cline receives your prompts and passes them to the model provider, some of which may train on it unless you opt out.",
         "Only install MCP servers you trust; Cline's docs say so plainly, because an MCP server is code with access to what Cline can reach.",
       ],
     },
   ],
 
-  // Restates the security section below; Cline's privacy notice was not re-read on 2026-12-18.
+  // joining-replit read on 2026-12-18 for the account sunset. The own-key sentence restates the security section; Cline's privacy notice was not re-read that day.
   privacySummary:
-    `With your own API key, Cline says your code goes straight to that provider and Cline does not collect it. With Cline's own provider or ClinePass, Cline receives your prompts and passes them on. Usage reporting is on by default and can be turned off in settings. Do not use the free models on private code.`,
+    `New users connect their own API provider, so code and prompts go to that provider under its terms, or they run a local model. Cline's hosted provider and ClinePass closed to new sign-ups on December 16, 2026; existing credits and ClinePass end on January 15, 2027. With your own key, Cline says your code goes straight to that provider and Cline does not collect it. Usage reporting is on by default and can be turned off in settings.`,
 
-  // docs.cline.bot installing-cline read on 2026-12-18.
+  // docs.cline.bot joining-replit read on 2026-12-18.
   planAdvice:
-    `Cline itself is free, so there is no plan to pick at the start. Begin with a small amount of credit, through Cline's own provider or your own key, and watch what one task costs. ClinePass is an optional monthly subscription to look at once you use Cline regularly.`,
+    `The extension is free and open source, so there is no Cline plan to buy. Account sign-ups, credit purchases and ClinePass closed on December 16, 2026; credits and ClinePass you already have expire on January 15, 2027. You pay your own API provider, or you run a local model.`,
 
   triad: {
     bestAt: [

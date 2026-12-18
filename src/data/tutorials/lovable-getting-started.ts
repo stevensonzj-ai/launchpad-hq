@@ -31,8 +31,8 @@ export const lovableTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "The free plan is genuinely free (no card, not a time-limited trial): a small daily grant of build credits, unlimited public projects, GitHub integration, and **code export on every plan**. It's enough to build a small prototype; a serious build day will exhaust it.",
-    "**Paid plans start with Pro**, which adds more credits, private projects, and custom domains.",
+    "The free plan is genuinely free (no card, not a time-limited trial): 5 daily build credits, capped at 30 for the calendar month, 5 lovable.app domains, invite-only publishing, GitHub integration, and **code export on every plan**. Workspace-private projects are included on every plan. It's enough to build a small prototype; a serious build day will exhaust it.",
+    "**Paid plans start with Pro**, which adds monthly subscription credits, unlimited lovable.app domains, and custom domains.",
     "Know the two cost layers (building credits vs. runtime hosting/AI) before you build something you plan to keep live — a prototype is cheap, a trafficked app is not.",
   ],
 
@@ -56,9 +56,9 @@ export const lovableTutorial: PlatformTutorialData = {
     },
   ],
 
-  // Restates the security section below; no Lovable privacy page was re-read on 2026-12-18.
+  // Restates the security section below. Training opt-out read on docs.lovable.dev/features/business/data-opt-out on 2026-12-18.
   privacySummary:
-    `Lovable handles your prompts, your project and the code it writes on its own servers, and it sets up outside services such as a database for your app. You own what you build and can export the code. Do not store real customer data in an app until someone has checked its security.`,
+    `Lovable handles your prompts, your project and the code it writes on its own servers, and it sets up outside services such as a database for your app. Since September 2026, Lovable uses prompts, code and project files on Free and Pro plans to train AI models by default. The opt-out is Account Settings → Preferences → AI model training. Business and Enterprise workspaces are excluded by default. You own what you build and can export the code. Do not store real customer data in an app until someone has checked its security.`,
 
   // lovable.dev/pricing and docs.lovable.dev read on 2026-12-18.
   planAdvice:

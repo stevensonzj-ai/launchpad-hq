@@ -67,7 +67,7 @@ export const claudeCodeTutorial: PlatformTutorialData = {
 
   // Restates the security section below; Anthropic's privacy pages were not re-read on 2026-12-18.
   privacySummary:
-    `Claude Code sends the code it works on to Anthropic. On Pro and Max, Anthropic may use that data to train its models while the setting is on, and you can turn it off in your account settings. Team, Enterprise and Console accounts are not used for training by default. Check your contract before you use it on a client's code.`,
+    `Claude Code sends the code it works on to Anthropic. On Pro, Max and Ultra, Anthropic may use that data to train its models while the setting is on, and you can turn it off in your account settings. Team, Enterprise and Console accounts are not used for training by default. Check your contract before you use it on a client's code.`,
 
   // code.claude.com/docs/en/quickstart read on 2026-12-18.
   planAdvice:

@@ -59,9 +59,9 @@ export const boltNewTutorial: PlatformTutorialData = {
     },
   ],
 
-  // Restates the security section below; Bolt's privacy policy was not re-read on 2026-12-18.
+  // Model training toggle read on support.bolt.new/settings/account-settings on 2026-12-18. The privacy-policy sentence below was not re-read that day.
   privacySummary:
-    `Bolt's privacy policy says it may use what you type and what the AI writes to improve the service, on anonymised data, and that parts of files you attach go to outside AI providers. Bolt's own advice is to keep passwords, keys and confidential information out of prompts and code.`,
+    `Bolt's privacy policy says it may use what you type and what the AI writes to improve the service, on anonymised data, and that parts of files you attach go to outside AI providers. Account Settings has a Model training toggle, on by default since October 7, 2026 outside the EU, UK and Switzerland, and off by default in those regions. You can turn it off anytime without affecting your plan. Bolt's own advice is to keep passwords, keys and confidential information out of prompts and code.`,
 
   // bolt.new/pricing read on 2026-12-18.
   planAdvice:
