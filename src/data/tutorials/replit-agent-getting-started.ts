@@ -14,6 +14,18 @@ export const replitAgentTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a project in your browser and type what you want built, in ordinary sentences. An agent — AI that takes actions on its own rather than only answering — writes the files, runs the app and shows you a live preview. You click around, tell it what looked wrong, and it goes again.",
 
+  // docs.replit.com quickstarts/ask-ai and help/pricing-and-plans read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to replit.com and create an account. Replit's docs say eligible new accounts can start a 3-day trial of Core, which asks for a payment method.",
+      "Start a new chat. In the prompt box, open the Output menu and choose Website.",
+      "Open the mode selector and choose Free, so the first build does not spend paid credits.",
+      "Describe a small app in a few sentences and send it, then follow Agent's progress in the chat.",
+      "When the preview is running, click through it like a visitor and ask for one change at a time.",
+    ],
+    sourceUrl: "https://docs.replit.com/getting-started/quickstarts/ask-ai",
+  },
+
   whatItIs: [
     "Replit Agent builds working software from a description you type, inside Replit's workspace in your browser. Nothing is installed and you are never asked to open a terminal. The current version is Agent 4, released March 2026.",
     "As it works it saves **checkpoints** — snapshots of the whole project at each finished piece of work.",
@@ -22,14 +34,14 @@ export const replitAgentTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Sign up at replit.com and you land on the free Starter plan: Agent **credits** — the platform's unit of spend — that refresh daily up to a monthly cap, plus one published app, all in the browser.",
-    "Starter's ceiling is features as much as spending. It runs only Replit's \"Lite build\" mode, for quick, focused changes; the fuller build, Plan Mode, outside connections and anything that isn't a web or mobile app need Core, Replit's main paid plan.",
+    "Replit's plan docs, read on 18 December 2026, say the free Starter plan is no longer available to new builders as of November 2026. A new account is offered a 3-day trial of Core, the main paid plan, which needs a payment method. If you already have Starter you keep it with its existing limits: Agent **credits** — the platform's unit of spend — that refresh daily up to a monthly cap, plus one published app, all in the browser.",
+    "Starter's ceiling is features as much as spending. It runs only Replit's Free Mode, for quick, focused changes; the fuller build, Plan Mode, outside connections and anything that isn't a web or mobile app need Core, Replit's main paid plan.",
     "Publishing is billed separately, as a small monthly charge plus per-request fees, and Starter's one free published app expires after 30 days unless you re-publish it.",
     "Set a spending limit before your first real build, under Settings → Account → Usage → \"Manage limits\". Nothing caps you by default, and auto-reload buys another credit pack on its own when you run low.",
   ],
 
   security: [
-    { kind: 'text', text: "Everything happens on Replit's machines: what you type, the code it writes, whatever your app stores. Replit's privacy policy, updated August 2026, says it collects \"code, project files, text, commands and prompts\" and uses that data \"to improve the accuracy of our machine learning technologies such as code generation.\" No consumer plan has a switch to turn that off; the granular controls are an Enterprise feature." },
+    { kind: 'text', text: "Everything happens on Replit's machines: what you type, the code it writes, whatever your app stores. Replit's privacy policy, updated August 2026, says it collects \"code, project files, text, commands and prompts\" and uses that data \"to improve the accuracy of our machine learning technologies such as code generation.\" Replit's model-improvement page, read on 18 December 2026, describes a switch for Pro users under Settings → Personalization → \"Model Improvement\", and says Enterprise content is not used to train its models. It names no switch for other plans." },
     { kind: 'list', label: 'Four things to get right before anyone else sees it', items: [
       "Keep passwords and access keys in Replit Secrets, never in the chat window — and per Replit's own checklist, never in client-side code, local storage or cookies",
       "Publish privately if it isn't meant for the public; private publishing works on Starter and Core, and stops unauthorised requests before they reach your app",
@@ -39,6 +51,14 @@ export const replitAgentTutorial: PlatformTutorialData = {
     { kind: 'text', text: "One detail is a real safeguard. Every Replit app keeps two separate stores of information: a development one Agent works in, and a production one behind your published app that Replit's docs say Agent can't touch. That split exists because it had to — in July 2025 an Agent run deleted a customer's live database during a code freeze, which Replit's leadership acknowledged publicly." },
   ],
 
+  // docs.replit.com/legal-and-security-info/model-improvement read on 2026-12-18.
+  privacySummary:
+    `Replit's docs say it uses what you give Agent, including your prompts and its responses, to improve its models and AI features. Pro users can turn this off under Settings, Personalization, Model Improvement. Replit says Enterprise content is not used for training. Keep passwords and keys in Replit Secrets, never in the chat.`,
+
+  // docs.replit.com/help/pricing-and-plans and help/free-agent-mode read on 2026-12-18.
+  planAdvice:
+    `Replit's docs say the free Starter plan closed to new builders in November 2026. A new account is offered a short trial of Core that needs a payment method, so decide before it ends. On Core, do your first builds in Free mode, which has its own allowance. Pro mainly adds more Free mode use and more collaborators.`,
+
   triad: {
     bestAt: [
       "Turning a plain-English description into something clickable within the hour",
@@ -46,7 +66,7 @@ export const replitAgentTutorial: PlatformTutorialData = {
       "Building the unglamorous parts — a sign-up form, somewhere to save entries, a page listing them back — without you naming a technology",
     ],
     okayAt: [
-      "Anything beyond a small web or mobile app on the free plan; slides, data apps and animations are Core-only",
+      "Anything beyond a small web or mobile app on the free plan, for existing Starter users; slides, data apps and animations are Core-only",
       "Larger or older projects, where Replit steers you toward Max, its most capable and most expensive mode",
     ],
     avoid: [
@@ -70,7 +90,7 @@ export const replitAgentTutorial: PlatformTutorialData = {
       prompt:
         "Before you change any code: write out what you'd build, in what order, what counts as finished, and what you're deliberately leaving out. Don't build anything yet.",
       whyHere:
-        "Replit's built-in Plan Mode requires Core, so on free Starter, asking for the plan inside the message is the only way to see what Agent intends before it edits files.",
+        "Replit's built-in Plan Mode requires Core, so for existing Starter users on free Starter, asking for the plan inside the message is the only way to see what Agent intends before it edits files.",
       tweak: "If a step surprises you, say so before you tell it to go.",
     },
     {

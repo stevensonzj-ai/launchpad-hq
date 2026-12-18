@@ -14,6 +14,18 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in to AWS, open Bedrock, and pick a **model** (the AI \"brain\" that does the actual thinking) from a catalog. You type a question in the browser and read the reply. When you want it inside your own software, you generate a key and call the same models from code — swapping models means changing one line.",
 
+  // docs.aws.amazon.com Bedrock model-access page and aws.amazon.com/bedrock/faqs read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create an AWS account if you do not have one. AWS asks for a credit or debit card.",
+      "Sign in to the AWS console and open Amazon Bedrock.",
+      "Choose Model catalog in the side menu and pick a model.",
+      "Open the model in the playground. If it is an Anthropic model earlier than Claude Opus 4.7, fill in the short use-case form first.",
+      "Type a question in the chat box and read the reply.",
+    ],
+    sourceUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
+  },
+
   whatItIs: [
     "Amazon Bedrock is AWS's single door to AI models built by other companies. Instead of an account with Anthropic, another with OpenAI, another with Mistral, you reach models from around eighteen labs behind one login and one AWS bill. It's built for people making software — an **API** (a way for programs to talk to each other without a person clicking), not a chat app.",
   ],
@@ -21,7 +33,7 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**The barrier here is AWS, not Bedrock.** There's no Bedrock signup — you open an AWS account, which needs a real credit or debit card even on the free plan, and you meet AWS's permissions and regions before you meet a model.",
     "Cost is per use, with no subscription. A new AWS account gets a starting credit at signup and can earn more by trying services, Bedrock among them — but the free plan ends six months in, or when the credit runs out. A trial, not an allowance.",
-    "Anthropic's models need a one-time use-case form per AWS account before your first call. Other providers' models subscribe themselves on first use.",
+    "Some of Anthropic's models need a one-time use-case form per AWS account before your first call. AWS's model-access page, read on 18 December 2026, limits that to Anthropic models earlier than Claude Opus 4.7. Other providers' models subscribe themselves on first use.",
     "Which models you can reach depends on the AWS region you pick, and newer ones are called through a geographic profile — the same name with `us.` or `eu.` in front.",
   ],
 
@@ -43,6 +55,14 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
       text: "One honest wrinkle: geographic profiles spread a request across regions inside a geography like US or EU. Your data stays in that geography, but AWS states inputs and outputs may leave the region you picked, and may be stored there for abuse detection.",
     },
   ],
+
+  // aws.amazon.com/bedrock/faqs read on 2026-12-18.
+  privacySummary:
+    `AWS's Bedrock FAQ says your content is not used to improve the base models and is not shared with any model provider. That is the main reason companies use Bedrock. The bigger risk is your key: treat it like a card number, give it an expiry date and never put it in shared code.`,
+
+  // Restates beforeYouStart; the Bedrock pricing page was not re-read on 2026-12-18.
+  planAdvice:
+    `There are no plans to choose. You pay for what you use, model by model, on your AWS bill. Try a few questions in the playground first, and look up the model's price on the Bedrock pricing page before you run anything large.`,
 
   triad: {
     bestAt: [
@@ -86,9 +106,9 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
     {
       title: "Clear the Anthropic form first",
       whatItDoes:
-        "Submit the one-time use-case form for Anthropic models, once per AWS account.",
+        "Submit the one-time use-case form for Anthropic models earlier than Claude Opus 4.7, once per AWS account.",
       whyHere:
-        "Anthropic is the provider on Bedrock that gates first use this way; access opens the moment you submit, and a form filed at an organisation's management account carries down to the accounts beneath it.",
+        "AWS requires that form for Anthropic models earlier than Claude Opus 4.7; access opens the moment you submit, and a form filed at an organisation's management account carries down to the accounts beneath it.",
     },
   ],
 

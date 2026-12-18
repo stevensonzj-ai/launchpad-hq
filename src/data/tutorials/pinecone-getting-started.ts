@@ -14,6 +14,18 @@ export const pineconeTutorial: PlatformTutorialData = {
   howItWorks:
     "Pinecone's docs describe a console in a browser: you create a store for your material and upload documents into it, then ask a question in a chat box and get an answer with citations pointing at the files it came from. Programs do the same thing without the browser, sending questions in and getting matches back.",
 
+  // docs.pinecone.io/guides/get-started/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign up at app.pinecone.io. New accounts start on the free Starter plan.",
+      "Create an API key in the console and copy it somewhere private.",
+      "Open Pinecone's quickstart and pick the language you code in.",
+      "Run its sample to create a first index and load a few short documents.",
+      "Run the sample search and read which documents come back for your question.",
+    ],
+    sourceUrl: "https://docs.pinecone.io/guides/get-started/quickstart",
+  },
+
   whatItIs: [
     "Pinecone is a **vector database** — a store that finds things by meaning rather than by matching exact words. Ask it about \"refund policy\" and it surfaces a paragraph on money-back guarantees though not one word lines up. It is the part you never see: when an app answers questions about files you uploaded, something has to hold that material in a searchable form.",
     "It is built for people making things — with one documented exception. Pinecone's docs present its assistant as usable from the console: upload documents, ask questions about them in a chat box, citations included, no code. They describe that route rather than walk through it, so treat the browser-only path as the vendor's claim and expect to confirm it once you are signed in. Everything past it assumes you write software.",
@@ -41,6 +53,14 @@ export const pineconeTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // pinecone.io/security read on 2026-12-18.
+  privacySummary:
+    `Everything you upload lives on Pinecone's servers. Its security page says your data is only used for servicing API calls, and that it is encrypted in transit and at rest. The key matters most: one API key can read, change and delete everything you stored, so keep it private.`,
+
+  // pinecone.io/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Starter. It is free, does not expire, and blocks you at its limits instead of billing you. Builder is the step up when you need more room, more than one project or more people. Standard and Enterprise bill for what you use with no monthly cap.`,
 
   triad: {
     bestAt: [

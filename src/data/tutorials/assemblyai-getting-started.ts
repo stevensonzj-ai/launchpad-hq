@@ -14,6 +14,18 @@ export const assemblyaiTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in, drag an audio or video file into the browser playground, and a transcript comes back with each speaker's lines separated. You flick switches to change what comes back, run the file again, and compare. When it looks right, you copy the code the page has written for you into your own project.",
 
+  // assemblyai.com/docs getting-started and assemblyai.com/pricing read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign up on the AssemblyAI dashboard. No card is asked for.",
+      "Open the Playground, which transcribes audio without any code.",
+      "Upload a short recording that holds nothing private.",
+      "Read the transcript, then switch a feature on, run it again and compare.",
+      "When you are ready to write code, copy your API key from the dashboard and keep it private.",
+    ],
+    sourceUrl: "https://www.assemblyai.com/docs/getting-started/transcribe-an-audio-file",
+  },
+
   whatItIs: [
     "AssemblyAI is a speech-to-text service that programs talk to through an **API** (a way for programs to talk to each other without a person clicking): your code sends a recording, and it sends back the words, with timestamps, speaker labels and — if you ask — a summary. There is no consumer app and no meeting bot. It is the transcription engine other products are built on, sold by the hour of audio.",
     "So it is a component, not a destination. Speaker separation, translation, topic tagging and blanking out personal details are switches on one request rather than separate products, and the **model** (the AI \"brain\" that does the actual thinking) it routes to is chosen the same way.",
@@ -39,6 +51,14 @@ export const assemblyaiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // assemblyai.com/docs data-retention-and-model-training and the opt-out FAQ read on 2026-12-18.
+  privacySummary:
+    `AssemblyAI's docs say free users cannot opt out of its model improvement program. Paid customers can, on the Data Controls page of the dashboard, and the choice only covers new requests. Uploaded audio starts being deleted after about a day and transcripts after about 30 days. Test with audio you would not mind a stranger hearing.`,
+
+  // assemblyai.com/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on the free plan, which needs no card and is enough to test accuracy on your own kind of audio. After that it is pay-as-you-go, billed by the hour of audio. Moving to paid is also what lets you opt out of model training.`,
 
   triad: {
     bestAt: [
