@@ -13,6 +13,17 @@ export const lmStudioTutorial: PlatformTutorialData = {
   howItWorks:
     `LM Studio is a desktop app that downloads AI models onto your machine and runs them there. You browse a built-in catalogue, download a model file, load it, and chat with it in a window that looks like any other assistant — except the processing happens on your own hardware.`,
 
+  // lmstudio.ai/docs/app/basics (stored copy dated 2026-12-18) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Check that your computer meets LM Studio's system requirements, then download and install the app from lmstudio.ai/download.",
+      "Open the Discover tab and pick one of the suggested models, or search for one by name.",
+      "Open the Chat tab, click the model loader and select the model you downloaded.",
+      "Once it has loaded, type your first message in the Chat tab.",
+    ],
+    sourceUrl: "https://lmstudio.ai/docs/app/basics",
+  },
+
   whatItIs: [
     `A desktop app for Windows, macOS, and Linux that runs open models locally with a graphical interface.`,
     `The point-and-click counterpart to command-line local runners — same underlying capability, no terminal required.`,
@@ -59,6 +70,14 @@ export const lmStudioTutorial: PlatformTutorialData = {
       text: `Worth stating plainly because it inverts the usual advice: with a local model, **there is no vendor to trust and no policy to check**. The trade is that you also have no vendor to fall back on — no uptime guarantee, no support, and capability bounded by the machine on your desk.`,
     },
   ],
+
+  // lmstudio.ai/app-privacy (last updated 10/19/2026; stored copy dated 2026-12-18) read on 2026-12-18.
+  privacySummary:
+    `LM Studio's app privacy policy says that with local models none of your messages, chat histories or documents are ever sent from your computer, and that the app has no telemetry. It does send your app version, operating system and IP address when it checks for updates. The paid cloud features send your requests to LM Studio's servers, which the policy says process them briefly and do not store them.`,
+
+  // lmstudio.ai/pricing read on 2026-12-18.
+  planAdvice:
+    `Stay on Free. LM Studio's pricing page lists three plans, Free, Bionic+ and Pro, and Free covers running models on your own computer. The paid plans add models hosted on LM Studio's servers and let you link more of your devices. Pay only if your computer is too slow for the models you need.`,
 
   triad: {
     bestAt: [
