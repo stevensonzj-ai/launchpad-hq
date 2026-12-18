@@ -14,6 +14,19 @@ export const veedTutorial: PlatformTutorialData = {
   howItWorks:
     "You open VEED in your web browser, upload a video or recording, and work on it in an editor: your clips sit on a timeline (the strip showing your footage in order) and the tools sit in a menu down the left. Click a tool, watch the preview change, adjust it, then press Done and download the finished video.",
 
+  // support.veed.io sign-up article and article 18626000, Getting started with VEED AI read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to veed.io and click Sign Up at the top right.",
+      "Choose Google, Apple, Microsoft or your work email. With email, VEED sends a 5-digit code and there is no password.",
+      "Enter your name and a name for your workspace.",
+      "To make a video with VEED AI, describe the video you want and add any files. To edit your own footage, click Edit Video on the dashboard and upload a file.",
+      "Answer VEED AI's questions and review its plan. It asks you to approve costly generations before it runs them.",
+      "Ask for changes until it is right, then download the video.",
+    ],
+    sourceUrl: "https://support.veed.io/en/articles/18626000-getting-started-with-veed-ai-say-what-you-want-get-a-video-ready-to-post",
+  },
+
   whatItIs: [
     "VEED is an online video editor made by Veed Limited, a London company. Everything happens in a browser tab: you upload footage, trim it, add subtitles and music, and download an MP4 at the end, without installing editing software.",
     "Its strength is talking-to-camera video — explainers, tutorials, social clips, recorded presentations. VEED turns your speech into a transcript, and several of its tools work from that transcript: delete a sentence from the text and the matching footage disappears from the video.",
@@ -29,7 +42,7 @@ export const veedTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "VEED's privacy policy, last updated 6 January 2025, says that personal data in content uploaded on its free plan may be used for 'training and developing' its artificial intelligence models. You can object, but the policy says that if you do, you cannot keep using the free plan — you would have to upgrade or delete your account. The policy gives no settings switch for this; it directs you to contact VEED's data privacy manager using the details in the policy itself.",
+      text: "VEED's privacy policy, marked last updated November 2026, says that personal data in content uploaded on its free plan may be used for training and developing its artificial intelligence models, and that uploads from the mobile app are excluded. You can object, but the policy says that if you do, you cannot keep using the free plan — you would have to upgrade or delete your account. The policy gives no settings switch for this; it directs you to contact VEED's data privacy manager using the details in the policy itself.",
     },
     {
       kind: "list",
@@ -45,6 +58,14 @@ export const veedTutorial: PlatformTutorialData = {
       text: "None of this makes ordinary editing risky. Just treat footage of other people, and anything filmed at work, as something you are handing to a company that may learn from it.",
     },
   ],
+
+  // veed.io privacy policy (last updated "November, 2026") read on 2026-12-18.
+  privacySummary:
+    `VEED's privacy policy says content you upload on the free plan may be used to train and develop its AI models. Uploads from the mobile app are excluded. You can object, but the policy says you then cannot stay on the free plan. The policy also says VEED is not intended for children. Treat footage of other people, and anything filmed at work, as material the company may learn from unless you are on a paid plan.`,
+
+  // veed.io/pricing (read live in Chrome) read on 2026-12-18.
+  planAdvice:
+    `Start free to learn the editor. VEED's pricing page lists Creator, Pro and Enterprise above the free plan. Creator exports in 1080p without the VEED logo and includes a pool of AI credits, and Pro adds 4K exports and a larger pool. Credits do not carry over when the plan renews. The pricing FAQ offers a free trial only to Enterprise customers, so you cannot trial Creator or Pro first.`,
 
   triad: {
     bestAt: [

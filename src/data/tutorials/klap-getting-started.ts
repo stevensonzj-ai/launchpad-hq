@@ -14,6 +14,18 @@ export const klapTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste a YouTube link or upload a video file, then wait a few minutes while it works through the recording. It hands back a set of short vertical clips, each cut, captioned and scored. You preview them, adjust the ones you keep, then download or post them.",
 
+  // klap.app home page (stored copy dated 2026-12-18) and klap.app/pricing FAQ (read live in Chrome) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to klap.app and click Get started to create a free account. Klap's pricing FAQ says you can try it on one video with no credit card.",
+      "Paste a YouTube link or drop in a video file, then click Generate. Pick a long recording with clear speech.",
+      "Wait a few minutes while Klap makes the vertical clips.",
+      "Preview the clips and edit the ones you would keep. Check the captions and the framing.",
+      "Choose a paid plan only if the picks suit your footage. Downloading and posting clips needs a paid plan.",
+    ],
+    sourceUrl: "https://klap.app/",
+  },
+
   whatItIs: [
     "Klap turns one long video — a podcast, a webinar, a YouTube episode — into many short vertical clips. It picks the moments, reframes a wide shot into a tall one so the speaker stays in frame, adds captions, and gives each clip a score for how likely it is to go viral.",
     "It is built for talking footage. Klap's own FAQ says it \"works best for videos that incorporate speaking\" because its algorithm \"relies heavily on speech detection,\" and gives a rule of thumb of about five clips for every minute of video. Music videos, gameplay without commentary or silent footage give it much less to go on.",
@@ -25,19 +37,19 @@ export const klapTutorial: PlatformTutorialData = {
     "You can try it on one video with no credit card, and Klap's own FAQ is plain about the catch: you can preview and edit those clips, but \"downloading and posting clips needs a paid plan.\" Paid exports carry no Klap branding. Treat the free video as a test of whether its picks suit your footage, not as a free way to publish.",
     "Paid plans are capped by the number of clips you make each month, not by minutes of video uploaded; the pricing page's headline is \"Only pay for clips you generate.\" Month to month, Basic is {{price:klap:Basic}}, Pro {{price:klap:Pro}} and Pro+ (sold for teams) {{price:klap:Pro+}}, and each step up gives a bigger monthly clip allowance. Billing yearly is marked \"Save 50%\", and the pricing page shows that yearly figure first, so check which one you are looking at. The exact clip allowances and yearly prices are on its Launchpad page. Every plan includes AI clipping, unlimited connected social accounts and analytics.",
     "If you pay and change your mind, the terms of service allow a refund request before the end of your first month; on a yearly plan, a full refund is only available in that first month. You start the refund yourself from your billing page after cancelling.",
-    "Klap's homepage FAQ says it edits and transcribes videos in 52 languages. If your videos are not in English, check yours on the free video before paying.",
+    "Klap's homepage says it edits and transcribes videos in 99+ languages. If your videos are not in English, check yours on the free video before paying.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "To find a 30-second moment, Klap reads your whole recording, so everything said in it leaves your hands, not just the clip you wanted. Its privacy policy (last updated 1 October 2026) is unusually specific about where that goes.",
+      text: "To find a 30-second moment, Klap reads your whole recording, so everything said in it leaves your hands, not just the clip you wanted. Its privacy policy (last updated 10/12/2026 in its own notation) is unusually specific about where that goes.",
     },
     {
       kind: "list",
       label: "What Klap's privacy policy says",
       items: [
-        "Your videos and account data are stored with Supabase and Google Cloud in the United States. Content is kept until you delete it or your account, \"plus up to 30 days in our backups.\"",
+        "Your videos and account data are stored with Supabase and Google Cloud in the United States. The policy read on 18 December 2026 says a deleted account is permanently removed after 14 days and backups are overwritten within 30 days.",
         "Your transcripts and clipping instructions go to outside AI services — OpenRouter, \"the model providers it routes to,\" and OpenAI — and Google's Gemini receives the video itself when it has no speech to transcribe.",
         "Contractors may review \"samples of video frames\" to improve Klap's reframing.",
         "The policy says users are told about this AI processing, but \"explicit consent before data sharing with third-party AI models is not obtained\"; it says an opt-in checkbox is being built.",
@@ -49,6 +61,14 @@ export const klapTutorial: PlatformTutorialData = {
       text: "Connecting your TikTok, YouTube, Instagram or LinkedIn account to post from Klap gives it access tokens for that account. The policy says those are deleted as soon as you disconnect the account, so disconnect any channel you stop posting to.",
     },
   ],
+
+  // klap.app/privacy-policy (last updated 10/12/2026) read on 2026-12-18.
+  privacySummary:
+    `Klap's privacy policy says your videos and account data are stored with Supabase and Google Cloud in the United States. Transcripts and clipping instructions go to outside AI services, and Google's Gemini receives the video itself when there is no speech to transcribe. Contractors may review sample frames. The policy does not say whether your videos train AI models. A deleted account is removed for good after 14 days and backups are overwritten within 30 days.`,
+
+  // klap.app/pricing (read live in Chrome) read on 2026-12-18.
+  planAdvice:
+    `Use the one free video to judge Klap's picks before you pay. Basic, Pro and Pro+ differ by how many clips you can make each month, so choose by how often you post, not by video length. Klap's refund terms let you ask for your money back during the first month, after you cancel.`,
 
   triad: {
     bestAt: [
