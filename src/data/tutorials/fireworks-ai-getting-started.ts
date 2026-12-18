@@ -14,6 +14,18 @@ export const fireworksAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Fireworks in a browser, pick an AI **model** (the AI \"brain\" that does the actual thinking) from a long list, and type into a chat box to see what comes back. Swap to a different model and send the same message again. When you want it inside your own software, the same models answer from code.",
 
+  // docs.fireworks.ai/getting-started/quickstart (stored copy dated 2026-11-16) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign in at app.fireworks.ai.",
+      "Open the API keys page in your account settings and click Create API key. Store the key somewhere safe.",
+      "Save it as an environment variable called FIREWORKS_API_KEY.",
+      "Install the Fireworks SDK, or point an SDK you already use at Fireworks' address, as the quickstart shows.",
+      "Run the quickstart's example, which asks a model to say hello in Spanish.",
+    ],
+    sourceUrl: "https://docs.fireworks.ai/getting-started/quickstart",
+  },
+
   whatItIs: [
     "Fireworks is a hosting company, not a model maker. Labs like DeepSeek, Alibaba, Meta and Mistral publish their AI models as files anyone may download and run; Fireworks runs them on its own machines and rents you access. That is why one login reaches a hundred-plus models rather than one company's.",
     "It is built for people putting AI inside something they are making. The browser chat box is the right place to start, but there is no phone app, no saved conversations, no sidebar of documents; the paid layers rent dedicated hardware or tune a model on your own examples. If you want an assistant to talk to daily, a consumer chatbot is the better door.",
@@ -21,7 +33,7 @@ export const fireworksAiTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**Understand the money before anything else.** Fireworks runs on prepaid **credits** (the platform's unit of spend — each thing you make costs some), not a subscription. Fireworks' pricing page states no free starting credit: you add a payment method, buy credits, and usage is deducted from that balance. Until you do, an account is held to a very low request rate, so plan on putting a small amount of money in before your first real test.",
-    "It goes further than it sounds. The cheapest text models currently list at cents per million chunks of text handled (a chunk is roughly a short word); only the flagships cost dollars. An afternoon in the browser spends a fraction of the grant.",
+    "It goes further than it sounds. The cheapest text models currently list at cents per million chunks of text handled (a chunk is roughly a short word); only the flagships cost dollars. An afternoon in the browser spends a fraction of a small top-up.",
     "Until a card is on file the account is capped at roughly ten requests a minute — ample for typing questions by hand, far too little to run anything real.",
     "Nothing to install. Sign in with Google, GitHub, LinkedIn or an email address; Fireworks' own onboarding puts experimenting in the model playground before anything else, so the model list and chat box are where to head first.",
   ],
@@ -40,6 +52,14 @@ export const fireworksAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.fireworks.ai data handling page (stored copy dated 2026-11-18) read on 2026-12-18.
+  privacySummary:
+    `Fireworks' data handling page says it does not log or store your prompts or the replies for open models unless you opt in. Two features are exceptions. The Responses API stores conversations by default for up to 30 days unless you set store to false, and batch jobs are not covered by the no-storage promise.`,
+
+  // fireworks.ai/pricing read on 2026-12-18.
+  planAdvice:
+    `Fireworks' pricing page describes prepaid credits: you buy them and usage draws them down, and it mentions no free starting credit. Buy a small amount to begin with. The page also lists plans called Nexus, with Pro, Team and Enterprise levels. This guide has not checked what they include, so read that page before you subscribe to one.`,
 
   triad: {
     bestAt: [

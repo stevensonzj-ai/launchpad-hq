@@ -15,6 +15,18 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in with your Google account, pick a model (the AI \"brain\" that does the actual thinking) from a list in your browser, type an instruction, and read the reply in the same window. You change a setting, try again, and when you like the result you copy code that calls that model from your own program.",
 
+  // Google Cloud docs: express mode overview (stored copy dated 2026-12-17) and the Studio in express mode tutorial read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign up for express mode with a Google account. Google's overview says eligible new users with an @gmail.com account can try it at no cost for up to 90 days, with no billing details.",
+      "In the Google Cloud console, go to the Studio page.",
+      "Click Gallery, then Text, and open a sample card to see a ready-made prompt run.",
+      "To write your own, click New, then Chat. Type how the assistant should behave in the System instructions field.",
+      "Type a message in the Prompt field and submit it.",
+    ],
+    sourceUrl: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/studio-express-mode-quickstart",
+  },
+
   whatItIs: [
     "Gemini Enterprise Agent Platform — Vertex AI until April 2026 — is where Google Cloud lets you build with AI instead of only talking to it: a workspace in your browser, plus the plumbing to call the same models from your own software. \"Agent\" means AI that takes actions on its own rather than only answering. Google's own pages now shorten it to \"Agent Platform\" or, on the product page, \"Gemini platform\", and the old name is still everywhere.",
     "It is built for people making software or wiring AI into a company's systems. If you mainly want to ask an AI questions, the Gemini app or Google AI Studio gets you there in a minute.",
@@ -22,7 +34,7 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**The name changed and the internet has not caught up.** Google's release notes for 22 April 2026 say \"Vertex AI is now part of Gemini Enterprise Agent Platform\", with a table mapping each old name to its new one (Vertex AI Studio became Agent Studio, for example). Old links to the Vertex AI product page now land on the new one. Guides you find elsewhere — and some of Google's own pages — still say Vertex AI, and usually still describe the right thing.",
-    "There is a free way in that most write-ups skip: express mode signs you up with nothing but a Google account. Google's product page sums it up as \"Free for 90 days, no credit card needed\", within set usage limits. A window, not an ongoing free plan.",
+    "There is a free way in that most write-ups skip: express mode signs you up with nothing but a Google account. Google's overview, read on 18 December 2026, limits the no-cost offer to eligible new users with an @gmail.com account. Google's product page sums it up as \"Free for 90 days, no credit card needed\", within set usage limits. A window, not an ongoing free plan.",
     "The better-known offer wants a card: a Welcome credit across a 90-day trial, spendable on all of Google Cloud, so anything else you leave running draws down the same pot. After both windows close it is metered by the amount of text going in and coming back, with no permanent free allowance.",
   ],
 
@@ -36,10 +48,18 @@ export const geminiEnterpriseAgentPlatformTutorial: PlatformTutorialData = {
       label: "Two things to know before you send anything real:",
       items: [
         "An **API key** (a password that identifies your app, and that spends your money) is the one secret here. Anyone holding it can bill your project.",
-        "Letting the model check Google Search before it answers is the exception to that promise: Google keeps what you sent and what came back for 30 days, with no way to turn it off.",
+        "Letting the model check Google Search or Google Maps before it answers is the exception to that promise. Google's zero data retention page, read on 18 December 2026, says Search grounding stores the search queries drawn from your prompt for up to three days, and Maps grounding stores your prompt and the answer for 30 days, with no way to turn either off.",
       ],
     },
   ],
+
+  // Google Cloud docs: zero data retention page (page dated 2026-12-17, stored copy of 2026-12-18) read on 2026-12-18.
+  privacySummary:
+    `Google's docs say it won't use your data to train or fine-tune models without your permission or instruction. By default its Gemini models keep a short-lived copy of what you send to speed up replies, deleted within 24 hours, and Google may log prompts to check for abuse. Letting the model check Google Search or Google Maps stores some data for longer, and that cannot be switched off.`,
+
+  // Google Cloud docs: express mode overview (stored copy dated 2026-12-17) read on 2026-12-18.
+  planAdvice:
+    `Start in express mode. Google's overview says it needs no billing details and lasts up to 90 days within set limits, and that you lose access after that unless you turn on Cloud Billing. Google labels express mode a preview. Turn on billing only when you have something that needs it, and set a budget alert first.`,
 
   triad: {
     bestAt: [

@@ -14,6 +14,18 @@ export const openrouterTutorial: PlatformTutorialData = {
   howItWorks:
     "You make an account, add credits, and create an **API key** (a secret password your code sends with each request). Your app sends a request to OpenRouter naming the model you want; OpenRouter passes it to a company that runs that model and returns the answer. You can also chat with models in the browser, no code needed.",
 
+  // openrouter.ai/docs/faq (stored copy dated 2026-11-05) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create an account at openrouter.ai.",
+      "To try it without paying, open the chat room and pick a model whose ID ends in :free.",
+      "To use paid models, add credits on the Credits page. OpenRouter's FAQ says a fee is charged when you buy credits.",
+      "Create an API key in Settings, under Keys, and give it a credit limit.",
+      "Follow the quickstart to send your first request with that key.",
+    ],
+    sourceUrl: "https://openrouter.ai/docs/faq",
+  },
+
   whatItIs: [
     "OpenRouter is a middleman between you and the companies that run AI models. Instead of opening separate accounts with OpenAI, Anthropic, Google and the rest, you open one account, keep one balance, and reach all of them through a single connection. Its pricing page lists more than 500 models from more than 80 providers on paid accounts.",
     "It is built for people writing code. OpenRouter's API is **OpenAI-compatible**, meaning software already written for OpenAI's API can usually switch over by changing the web address it talks to and the model name. Its docs say it can also **fall back** automatically: if the model or provider you asked for errors, it tries the next one on a list you supply.",
@@ -58,6 +70,14 @@ export const openrouterTutorial: PlatformTutorialData = {
       text: "Don't send personal, client or confidential information until you have set those privacy controls and checked which providers your chosen model routes to.",
     },
   ],
+
+  // openrouter.ai/docs/faq (stored copy dated 2026-11-05) read on 2026-12-18.
+  privacySummary:
+    `OpenRouter's FAQ says your prompts and the replies are not logged by default, only details such as token counts. You can opt in to logging for a small discount, so leave that off for private work. The companies that run each model have their own rules, and the FAQ says providers that train on data are skipped unless the model training switch in your privacy settings is on.`,
+
+  // openrouter.ai/docs/faq (stored copy dated 2026-11-05) read on 2026-12-18.
+  planAdvice:
+    `Start on the free models. The FAQ says they have a low daily request cap, and that the cap rises once you have bought a small amount of credits in total. Buy credits in small amounts, because refunds are only offered within 24 hours of purchase, the purchase fee is not refunded, and OpenRouter may expire credits left unused for a year.`,
 
   triad: {
     bestAt: [
