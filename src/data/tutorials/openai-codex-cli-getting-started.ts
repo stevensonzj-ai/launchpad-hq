@@ -34,7 +34,7 @@ export const openaiCodexCliTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "The entry requirement is code already on your disk and comfort opening a command line. Never used one? A browser-based coding assistant is the better first step; this will still be here.",
-    "You do not buy Codex; you sign in with a ChatGPT account and your plan pays for it. Codex is included in ChatGPT plans, with usage limits that depend on the plan. The free and Go plans include the CLI too, within their usage limits; what they leave out is Codex cloud, the version that runs tasks on OpenAI's servers, which starts at Plus ({{price:chatgpt:Plus}}). Billing your own OpenAI developer account per use is the other route.",
+    "You do not buy Codex; you sign in with a ChatGPT account and your plan pays for it. Codex is included in ChatGPT plans, with usage limits that depend on the plan. OpenAI's current pricing pages describe Free and Go as the Codex desktop app rather than the CLI. Codex cloud, the version that runs tasks on OpenAI's servers, starts at Plus ({{price:chatgpt:Plus}}). Billing your own OpenAI developer account per use is the other route.",
     "Usage runs as rolling five-hour and weekly windows rather than a balance you can watch, and Plus and Pro can buy extra credits instead of upgrading.",
   ],
 
@@ -63,7 +63,7 @@ export const openaiCodexCliTutorial: PlatformTutorialData = {
 
   // learn.chatgpt.com/docs/pricing read on 2026-12-18.
   planAdvice:
-    `Codex comes with your ChatGPT plan, so start with the plan you already have. OpenAI's pricing page lists Codex on every plan, Free and Go included, but describes the Free one narrowly, so check that page for what your plan covers today. If you keep hitting limits on Plus, you can add credits without moving up a plan.`,
+    `Codex comes with your ChatGPT plan, so start with the plan you already have. OpenAI's current pricing pages describe Free and Go as the Codex desktop app rather than the CLI, so check that page for what your plan covers today. If you keep hitting limits on Plus, you can add credits without moving up a plan.`,
 
   triad: {
     bestAt: [
