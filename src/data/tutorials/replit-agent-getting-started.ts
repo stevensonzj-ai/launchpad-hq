@@ -35,7 +35,7 @@ export const replitAgentTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "Replit's plan docs, read on 18 December 2026, say the free Starter plan is no longer available to new builders as of November 2026. A new account is offered a 3-day trial of Core, the main paid plan, which needs a payment method. If you already have Starter you keep it with its existing limits: Agent **credits** — the platform's unit of spend — that refresh daily up to a monthly cap, plus one published app, all in the browser.",
-    "Starter's ceiling is features as much as spending. It runs only Replit's \"Lite build\" mode, for quick, focused changes; the fuller build, Plan Mode, outside connections and anything that isn't a web or mobile app need Core, Replit's main paid plan.",
+    "Starter's ceiling is features as much as spending. It runs only Replit's Free Mode, for quick, focused changes; the fuller build, Plan Mode, outside connections and anything that isn't a web or mobile app need Core, Replit's main paid plan.",
     "Publishing is billed separately, as a small monthly charge plus per-request fees, and Starter's one free published app expires after 30 days unless you re-publish it.",
     "Set a spending limit before your first real build, under Settings → Account → Usage → \"Manage limits\". Nothing caps you by default, and auto-reload buys another credit pack on its own when you run low.",
   ],
@@ -66,7 +66,7 @@ export const replitAgentTutorial: PlatformTutorialData = {
       "Building the unglamorous parts — a sign-up form, somewhere to save entries, a page listing them back — without you naming a technology",
     ],
     okayAt: [
-      "Anything beyond a small web or mobile app on the free plan; slides, data apps and animations are Core-only",
+      "Anything beyond a small web or mobile app on the free plan, for existing Starter users; slides, data apps and animations are Core-only",
       "Larger or older projects, where Replit steers you toward Max, its most capable and most expensive mode",
     ],
     avoid: [
@@ -90,7 +90,7 @@ export const replitAgentTutorial: PlatformTutorialData = {
       prompt:
         "Before you change any code: write out what you'd build, in what order, what counts as finished, and what you're deliberately leaving out. Don't build anything yet.",
       whyHere:
-        "Replit's built-in Plan Mode requires Core, so on free Starter, asking for the plan inside the message is the only way to see what Agent intends before it edits files.",
+        "Replit's built-in Plan Mode requires Core, so for existing Starter users on free Starter, asking for the plan inside the message is the only way to see what Agent intends before it edits files.",
       tweak: "If a step surprises you, say so before you tell it to go.",
     },
     {

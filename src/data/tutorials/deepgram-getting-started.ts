@@ -40,7 +40,7 @@ export const deepgramTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Your audio travels to Deepgram's servers and comes back as text. Deepgram's data page, read on 18 December 2026, says its main address processes in the US today but may serve traffic from outside the US after 31 January 2027, and that regional addresses keep processing in their own region. Its compliance position is unusually strong for a tool a beginner might meet: SOC 2 Type 1 and Type 2 certification (an independent audit of how a company handles customer data), stated readiness for European privacy law, and healthcare paperwork on request.",
+      text: "Your audio travels to Deepgram's servers and comes back as text. Deepgram's data page, read on 18 December 2026, says its main address processes in the US today but may serve traffic from outside the US after 31 January 2027, and that regional addresses keep processing in their own region. Model improvement on retained data can happen outside that region, so processing is fully in-region only when the request is also opted out of Deepgram's model improvement program with `mip_opt_out=true`. Its compliance position is unusually strong for a tool a beginner might meet: SOC 2 Type 1 and Type 2 certification (an independent audit of how a company handles customer data), stated readiness for European privacy law, and healthcare paperwork on request.",
     },
     {
       kind: "list",
@@ -54,7 +54,7 @@ export const deepgramTutorial: PlatformTutorialData = {
 
   // developers.deepgram.com/trust-security/your-data read on 2026-12-18.
   privacySummary:
-    `Deepgram's docs say requests join its Model Improvement Program by default and the audio and transcripts are kept. There is no account switch. You opt out by adding mip_opt_out=true to each request, and then nothing is stored after the reply. Use a regional address if your audio must stay in one region.`,
+    `Deepgram's docs say requests join its Model Improvement Program by default and the audio and transcripts are kept. There is no account switch. You opt out by adding mip_opt_out=true to each request, and then nothing is stored after the reply. Use a regional address if your audio must stay in one region, and keep mip_opt_out=true on that request. Model improvement on retained data can happen outside that region, so a full in-region guarantee needs both.`,
 
   // deepgram.com/pricing read on 2026-12-18.
   planAdvice:

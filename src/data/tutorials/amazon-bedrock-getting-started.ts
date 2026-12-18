@@ -20,7 +20,7 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
       "Create an AWS account if you do not have one. AWS asks for a credit or debit card.",
       "Sign in to the AWS console and open Amazon Bedrock.",
       "Choose Model catalog in the side menu and pick a model.",
-      "Open the model in the playground. If it is one of Anthropic's older models, fill in the short use-case form first.",
+      "Open the model in the playground. If it is an Anthropic model earlier than Claude Opus 4.7, fill in the short use-case form first.",
       "Type a question in the chat box and read the reply.",
     ],
     sourceUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
@@ -33,7 +33,7 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**The barrier here is AWS, not Bedrock.** There's no Bedrock signup — you open an AWS account, which needs a real credit or debit card even on the free plan, and you meet AWS's permissions and regions before you meet a model.",
     "Cost is per use, with no subscription. A new AWS account gets a starting credit at signup and can earn more by trying services, Bedrock among them — but the free plan ends six months in, or when the credit runs out. A trial, not an allowance.",
-    "Some of Anthropic's models need a one-time use-case form per AWS account before your first call. AWS's model-access page, read on 18 December 2026, limits that to Anthropic's older models. Other providers' models subscribe themselves on first use.",
+    "Some of Anthropic's models need a one-time use-case form per AWS account before your first call. AWS's model-access page, read on 18 December 2026, limits that to Anthropic models earlier than Claude Opus 4.7. Other providers' models subscribe themselves on first use.",
     "Which models you can reach depends on the AWS region you pick, and newer ones are called through a geographic profile — the same name with `us.` or `eu.` in front.",
   ],
 
@@ -106,9 +106,9 @@ export const amazonBedrockTutorial: PlatformTutorialData = {
     {
       title: "Clear the Anthropic form first",
       whatItDoes:
-        "Submit the one-time use-case form for Anthropic models, once per AWS account.",
+        "Submit the one-time use-case form for Anthropic models earlier than Claude Opus 4.7, once per AWS account.",
       whyHere:
-        "Anthropic is the provider on Bedrock that gates first use this way; access opens the moment you submit, and a form filed at an organisation's management account carries down to the accounts beneath it.",
+        "AWS requires that form for Anthropic models earlier than Claude Opus 4.7; access opens the moment you submit, and a form filed at an organisation's management account carries down to the accounts beneath it.",
     },
   ],
 

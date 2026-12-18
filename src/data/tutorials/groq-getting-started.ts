@@ -59,9 +59,9 @@ export const groqTutorial: PlatformTutorialData = {
   privacySummary:
     `Groq's docs say it does not keep customer data from requests by default. Inputs and outputs may be logged for up to 30 days to fix problems and investigate abuse. Any customer can switch that off with zero data retention under Data Controls in the console. The page does not say whether data is used for training.`,
 
-  // groq.com/pricing and console.groq.com/docs/your-data read on 2026-12-18. The pricing page named no plans that day.
+  // groq.com/pricing and console.groq.com/docs/your-data read on 2026-12-18. The pricing page named no plans that day; Developer is the paid per-token step up from Free.
   planAdvice:
-    `Start free. You do not buy anything up front; the free level only limits how often you can ask. That is plenty for learning. Think about paying only when something you built for other people keeps hitting those limits.`,
+    `Start free. You do not buy anything up front; the free level only limits how often you can ask. That is plenty for learning. The paid step up is Developer, which you pay for per token. Consider it only when something you built for other people keeps hitting those limits.`,
 
   triad: {
     bestAt: [
