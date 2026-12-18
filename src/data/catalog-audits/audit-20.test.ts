@@ -540,15 +540,17 @@ describe("catalog audit 20: Research Analyst batch-3 browser check (2026-10-29)"
     for (const x of snapshotRows()) assert.doesNotMatch(JSON.stringify(x), /Explain My Answer/i, x.slug);
   });
 
-  it("Lyria: the current model is Lyria 3.5 in the facts and the guide; no date claimed; name and slug unchanged", () => {
+  it("Lyria: facts still say Lyria 3.5 with no announcement date; the guide records Lyria 4 from 15 December 2026", () => {
     const facts = getToolFacts("google-lyria-3")!;
     assert.deepEqual(facts.models!.value, ["Lyria 3.5 (current)"]);
     assert.ok(isPublishedVerified(facts.models!));
     assert.match(JSON.stringify(facts.features!.value), /Lyria 3\.5 is the current model/);
     assert.match(facts.features!.note ?? "", /does not give an announcement date/);
     const g = getStaticTutorialForPlatform("google-lyria-3")!;
-    assert.equal(g.lastReviewedAt, CHECKED_AT);
-    assert.match(JSON.stringify(g), /the current model is Lyria 3\.5/);
+    // Guide refreshed 2026-12-17 for Google's 15 December 2026 Lyria 4 announcement. Facts stay on the 2026-10-29 check.
+    assert.equal(g.lastReviewedAt, "2026-12-17");
+    assert.match(JSON.stringify(g), /features Lyria 3\.5/);
+    assert.match(JSON.stringify(g), /introduced Lyria 4 on 15 December 2026/);
     assert.doesNotMatch(JSON.stringify(g), /from September 2026/);
     assert.equal(snap("google-lyria-3")?.name, "Google Lyria 3.5"); // renamed by catalog audit 22 (2026-10-30)
     assert.equal(AUDIT_20_PATCHES.some((x) => x.slug === "google-lyria-3"), false);

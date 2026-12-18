@@ -3,11 +3,11 @@ import type { PlatformTutorialData } from "./types";
 export const googleLyria3Tutorial: PlatformTutorialData = {
   slug: "google-lyria-3-getting-started",
   platformSlug: "google-lyria-3",
-  title: "Getting Started with Google Lyria 3.5",
+  title: "Getting Started with Google Lyria",
   tagline:
     "Describe a song in a sentence and Google's Gemini app writes, sings and mixes it — free.",
   archetype: "prompts",
-  lastReviewedAt: "2026-10-29",
+  lastReviewedAt: "2026-12-17",
   changelogUrl: "https://gemini.google/release-notes/",
   accessTier: "FREE",
 
@@ -29,12 +29,12 @@ export const googleLyria3Tutorial: PlatformTutorialData = {
   whatItIs: [
     "Lyria is Google's music-generating **model** (the AI \"brain\" that does the actual thinking) — it writes, performs and mixes a complete track, vocals and all, from a plain-English description.",
     "You rarely meet it by name. It runs inside the Gemini app, behind the same login you would use to chat with Gemini — Google's help page has you choose \"Create music\" from the tools menu under the text box.",
-    "Google keeps shipping new versions under the same name: the current model is Lyria 3.5, which Google calls its newest music generation model (its page gives no announcement date). Businesses and developers can also buy Lyria through Google's paid Vertex AI and developer products, but you need none of that to make a song.",
+    "Google keeps shipping new versions under the same name: Gemini's music page features Lyria 3.5 for general Gemini app users, while Google introduced Lyria 4 on 15 December 2026 as its newest music model — rolling out as an early preview in the Gemini app for eligible Google AI Ultra subscribers, alongside Google Flow Music, Google AI Studio and the Gemini API (where developers pay per song). You need none of the developer tools to make a song in Gemini.",
   ],
 
   beforeYouStart: [
     "You need a Google account, and Google requires you to be 18 or older to use music generation at all.",
-    "Nothing to pay to start. Google's plan comparison lists music generation on every Gemini plan including the free one, so a free account can make tracks. What the paid Google AI Plus, Pro and Ultra plans buy you is a higher ceiling on how much you can generate — not a better music model.",
+    "Nothing to pay to start. Google's plan comparison lists music generation on every Gemini plan including the free one, so a free account can make tracks. Paid Google AI Plus and Pro plans raise how much you can generate (and give more access to the Pro model that full-length tracks need); Google AI Ultra also adds early-preview access to Lyria 4 in the Gemini app, including uploading your own audio files as references (excluding human vocals in the EEA, Switzerland, the UK and certain US states).",
     "**The one setting that will stop you:** Google's help page lists having History on as a requirement for music generation. That is the setting that saves your chats to your Google account (it was called Keep Activity until recently), so the price of making a song here is that the session is kept.",
     "Full-length tracks — around two to three minutes — need the Gemini model switched to **Pro** in the model picker. Free accounts get some Pro access rather than unlimited, so you will run out of long tracks sooner than short ones, which run about a minute.",
     "Available in every country where the Gemini app itself is available. Google's launch announcement named eight interface languages — English, German, Spanish, French, Hindi, Japanese, Korean and Portuguese — and that list may well have grown since; what language your *lyrics* are in is a separate question from what language the app speaks.",
@@ -60,7 +60,7 @@ export const googleLyria3Tutorial: PlatformTutorialData = {
 
   // gemini.google/overview/music-generation and the Gemini help page read on 2026-12-14.
   planAdvice:
-    `Start on the free plan, which can make tracks. Paid Google AI plans raise how much you can generate and give more access to the Pro model that full-length tracks need. Pay only if you keep hitting the limit.`,
+    `Start on the free plan, which can make tracks. Paid Google AI plans raise how much you can generate and give more access to the Pro model that full-length tracks need, and Google AI Ultra adds early-preview access to Lyria 4 with audio reference uploads. Pay only if you keep hitting the limit or specifically want Lyria 4.`,
 
   triad: {
     bestAt: [
@@ -71,7 +71,7 @@ export const googleLyria3Tutorial: PlatformTutorialData = {
     okayAt: [
       "Song structure — asking for a shape works better than it once did, but you are still describing a shape, not arranging one.",
       "Long-form music — anything past the full-length ceiling has to be several tracks joined together outside Gemini.",
-      "Revising one moment in a track you otherwise like. The documented flow is describe-and-regenerate; if there is a way to edit an existing track in place, Google's help page does not describe one.",
+      "Revising one moment in a track you otherwise like. In the Gemini app today the documented flow is still describe-and-regenerate — Google's 15 December 2026 Lyria 4 announcement says section and stem editing are live in Google Flow Music, Google AI Studio and the Gemini API, with editing coming to the Gemini app in the next few months.",
     ],
     avoid: [
       "Sounding like a named artist. Google states the model treats a named artist as broad creative inspiration rather than something to imitate, so \"in the style of [famous singer]\" gets you the genre and not the voice — and the gap between those two is where beginners waste an afternoon.",

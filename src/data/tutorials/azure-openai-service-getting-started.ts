@@ -7,7 +7,7 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
   tagline:
     "OpenAI's GPT models, rented through a Microsoft Azure account — the enterprise route to the technology behind ChatGPT, with control over where your data gets processed.",
   archetype: "pick-and-setup",
-  lastReviewedAt: "2026-12-14",
+  lastReviewedAt: "2026-12-17",
   changelogUrl: "https://devblogs.microsoft.com/foundry/",
   accessTier: "FREE",
 
@@ -48,7 +48,7 @@ export const azureOpenaiServiceTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Two things that stay true anyway:",
       items: [
-        "Prompts can still be stored and read by a person. Microsoft's abuse-monitoring system holds flagged data in a store kept separate per customer, which authorised Microsoft reviewers can open when the automated check spots a pattern. Only customers managed by a Microsoft account team can apply to have that storage and human review switched off, and Microsoft's page says that option will end, on a date still to be announced, for models released on or after 1 November 2026.",
+        "Prompts can still be stored and read by a person. Microsoft's abuse-monitoring system holds flagged data in a store kept separate per customer, which authorised Microsoft reviewers can open when the automated check spots a pattern. Only customers managed by a Microsoft account team can apply to have that storage and human review switched off, and Microsoft's page says that option will no longer be available for models first made available on or after 15 January 2027 (existing approvals keep working for earlier models).",
         "Where your prompts are processed is a setting you choose, not a given. If data residency is the reason you are here, that one dropdown is most of your answer.",
       ],
     },
