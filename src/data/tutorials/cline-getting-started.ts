@@ -14,6 +14,18 @@ export const clineTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Cline in your editor and connect it to an AI model. You describe a change in plain language; Cline reads your project, proposes a plan, then edits files and runs terminal commands — showing each change and waiting for your approval. You pay the model provider for the AI it uses, not Cline for the tool.",
 
+  // docs.cline.bot installing-cline read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open VS Code and go to the Extensions view.",
+      "Search for Cline and check the publisher before you click Install.",
+      "Open Cline from the sidebar.",
+      "In Cline's settings, pick how to pay for the AI: Cline's own provider, ClinePass, or your own key from a model provider.",
+      "Open an empty folder and ask for something tiny, such as a one-page to-do list, approving each step.",
+    ],
+    sourceUrl: "https://docs.cline.bot/getting-started/installing-cline",
+  },
+
   whatItIs: [
     "Cline is an **AI coding agent** — it doesn't just suggest code, it carries out a task across your project. Its docs describe an agent that reads and writes files, runs commands and uses a browser, with every action requiring your explicit approval. It runs as an extension in VS Code and VS Code-based editors such as Cursor and Devin Desktop (formerly Windsurf), as a JetBrains plugin, and as a command-line tool.",
     "It has two modes. In **Plan** mode it can read your code and talk the task through, but its docs say it cannot modify files or run commands. In **Act** mode it makes the changes. A good habit is to agree a plan first, then switch to Act. Cline also saves **checkpoints** — snapshots after each step, kept separately from your own Git history — so you can roll files back if a change goes wrong.",
@@ -54,6 +66,14 @@ export const clineTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Restates the security section below; Cline's privacy notice was not re-read on 2026-12-18.
+  privacySummary:
+    `With your own API key, Cline says your code goes straight to that provider and Cline does not collect it. With Cline's own provider or ClinePass, Cline receives your prompts and passes them on. Usage reporting is on by default and can be turned off in settings. Do not use the free models on private code.`,
+
+  // docs.cline.bot installing-cline read on 2026-12-18.
+  planAdvice:
+    `Cline itself is free, so there is no plan to pick at the start. Begin with a small amount of credit, through Cline's own provider or your own key, and watch what one task costs. ClinePass is an optional monthly subscription to look at once you use Cline regularly.`,
 
   triad: {
     bestAt: [

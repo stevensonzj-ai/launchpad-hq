@@ -14,6 +14,18 @@ export const boltNewTutorial: PlatformTutorialData = {
   howItWorks:
     "You open bolt.new in a browser and type what you want built. Bolt writes the app and a working version appears in a preview panel beside the chat a few minutes later. From there you keep talking to it — describe a change, or click the thing on screen you want different — and it rebuilds in place.",
 
+  // support.bolt.new quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to bolt.new and type what you want built into the chat box, such as a simple name picker.",
+      "Click Build now, then sign in with Google, GitHub or email. No card is asked for.",
+      "Answer the short survey and wait about five minutes while Bolt builds the app.",
+      "Try the app in the Preview window beside the chat.",
+      "Describe one change in the chat and watch the preview rebuild.",
+    ],
+    sourceUrl: "https://support.bolt.new/building/quickstart",
+  },
+
   whatItIs: [
     "Bolt is an AI app builder from StackBlitz: you describe a website or web app in plain language and it writes the whole thing — the screens people see and the storage behind them — and puts it on a live web address.",
     "Nothing is installed: it builds and previews your project inside your own browser tab rather than on a distant server, so a Chromebook is enough.",
@@ -46,6 +58,14 @@ export const boltNewTutorial: PlatformTutorialData = {
       text: "Ownership is refreshingly plain: Bolt's documentation states that all code you create with Bolt and StackBlitz is your own, usable for any legal purpose including commercial ones.",
     },
   ],
+
+  // Restates the security section below; Bolt's privacy policy was not re-read on 2026-12-18.
+  privacySummary:
+    `Bolt's privacy policy says it may use what you type and what the AI writes to improve the service, on anonymised data, and that parts of files you attach go to outside AI providers. Bolt's own advice is to keep passwords, keys and confidential information out of prompts and code.`,
+
+  // bolt.new/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Free. Its daily token limit is about one small app, so expect to stop for the day after the first build. Pro is worth it when that daily stop keeps interrupting you, because it removes the daily limit and the Bolt branding on your site. Subscriptions are not refunded, so decide on Free first.`,
 
   triad: {
     bestAt: [

@@ -14,6 +14,18 @@ export const v0Tutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of the app or page you want. v0 works on it and shows a live, clickable version next to your message. You can click something in that preview and say what to change, or look at the code behind it. You keep replying until it's right, then publish it to a live web address.",
 
+  // v0.app/docs/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to v0.app and sign in with a Vercel account, creating one if you need to.",
+      "Start a new chat and describe a small app or page in plain words.",
+      "Look at the live version that appears next to your message and click around in it.",
+      "Reply with one change at a time until it looks right.",
+      "When you are happy, open Publish in the chat header to put it on a live web address.",
+    ],
+    sourceUrl: "https://v0.app/docs/quickstart",
+  },
+
   whatItIs: [
     "v0 is Vercel's app builder: you describe a website or app in ordinary language and it writes the working code.",
     "It began as a tool that produced single pieces of interface. Since August 2025 Vercel has positioned it as something that builds the whole thing — the pages people see and the machinery behind them.",
@@ -48,6 +60,14 @@ export const v0Tutorial: PlatformTutorialData = {
       text: "One trap specific to what v0 builds: anything you store in a setting whose name begins with `NEXT_PUBLIC_` is sent to every visitor's browser. v0's security docs say it analyses your project and warns you about this, but the warning is a safety net rather than the rule — keep passwords and any key that spends money out of those.",
     },
   ],
+
+  // Restates the security section below; v0.app/pricing (training opt-out row) read on 2026-12-18.
+  privacySummary:
+    `Vercel's AI Policy says what you type may be used to improve its AI products. v0's pricing page lists training opt-out by default only from the Business plan up, so on cheaper plans check the setting yourself. Also look at the sharing control on your first chat, because a chat can be visible to anyone with the link.`,
+
+  // v0.app/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Free, which has a low daily message limit. That is enough to see what v0 builds, but a real project takes more back and forth than one day allows. Plus is the step up when the daily limit keeps stopping you.`,
 
   triad: {
     bestAt: [

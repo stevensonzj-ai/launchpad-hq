@@ -14,6 +14,18 @@ export const githubCopilotTutorial: PlatformTutorialData = {
   howItWorks:
     "Copilot watches the code around your cursor and suggests what probably comes next — a line, a function, a block — which you accept with a keystroke or ignore by carrying on typing. Alongside that, you can ask it things in plain English in a chat panel and get answers grounded in the code you have open.",
 
+  // docs.github.com Copilot set-up-for-self and plans pages read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create a free GitHub account at github.com, or sign in.",
+      "Sign up for Copilot Free from your GitHub Copilot settings.",
+      "Install VS Code if you do not have a code editor. It is free.",
+      "In VS Code, sign in to Copilot with your GitHub account when the editor offers it.",
+      "Open a code file and start typing to see a suggestion, or open the chat panel and ask about the file.",
+    ],
+    sourceUrl: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-self",
+  },
+
   whatItIs: [
     "GitHub Copilot is an AI coding assistant that runs **inside your editor** — it autocompletes code as you type, and answers questions in a chat panel about the file or project you're in. It's built by GitHub with models from several AI labs, and it works in the popular editors (**VS Code, Visual Studio, the JetBrains IDEs, and Vim/Neovim**) rather than being its own separate app. It's aimed at anyone who writes code, from first-project beginners to professionals; you don't need to be an expert to get value from the autocomplete.",
   ],
@@ -43,6 +55,14 @@ export const githubCopilotTutorial: PlatformTutorialData = {
       text: "Suggestions can occasionally mirror public code, and generated code can carry bugs or security flaws. Treat every suggestion as a **draft to review**, not a finished answer — you're still the author on the hook for what ships. (The paid **Business/Enterprise** tiers add IP indemnity; the individual tiers don't.)",
     },
   ],
+
+  // Restates the security section below; GitHub's data-use settings page was not re-read on 2026-12-18.
+  privacySummary:
+    `Copilot sends the code around your cursor and your chat messages to GitHub. On individual plans GitHub may use that to train its models unless you opt out in settings. Business and Enterprise plans are left out of training by default. Turn the setting off before you work on anything sensitive.`,
+
+  // docs.github.com/en/copilot/get-started/plans read on 2026-12-18.
+  planAdvice:
+    `Start on Copilot Free. It has a monthly cap on code suggestions and limited chat, which is plenty to find out whether it helps you. Students can apply for Copilot Student at no cost. Move to Pro when you keep hitting the Free limits.`,
 
   triad: {
     bestAt: [

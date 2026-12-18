@@ -14,6 +14,18 @@ export const lovableTutorial: PlatformTutorialData = {
   howItWorks:
     "You chat with Lovable the way you'd chat with any assistant, but each message builds or edits your app rather than answering a question. You describe what you want, try what it made, describe the next change, and keep going until it does what you meant.",
 
+  // docs.lovable.dev getting-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to lovable.dev and sign up with email, Google, GitHub or Apple.",
+      "In the prompt box on your dashboard, describe a small app in plain words and send it.",
+      "Wait a few minutes while Lovable builds the first version. The chat is on the left and the preview on the right.",
+      "Ask for one change at a time in the chat and check the preview after each.",
+      "Click through the buttons and links in the preview to test it before you think about publishing.",
+    ],
+    sourceUrl: "https://docs.lovable.dev/introduction/getting-started",
+  },
+
   whatItIs: [
     "Lovable is an **AI app builder** — the style of tool people call \"vibe coding.\" You describe what you want in plain language and it generates a working web app: a clickable front end, a database behind it, a login flow, and the plumbing that connects them, then deploys it. It's aimed squarely at **non-developers** — founders, product people, hobbyists — who want a real, editable app without writing code. And because you can export the code, it doesn't lock you in.",
   ],
@@ -43,6 +55,14 @@ export const lovableTutorial: PlatformTutorialData = {
       text: "Because credits scale with request complexity and runtime is billed separately, an app that gets real traffic has real ongoing cost. Price the \"running it\" layer before you launch, not after.",
     },
   ],
+
+  // Restates the security section below; no Lovable privacy page was re-read on 2026-12-18.
+  privacySummary:
+    `Lovable handles your prompts, your project and the code it writes on its own servers, and it sets up outside services such as a database for your app. You own what you build and can export the code. Do not store real customer data in an app until someone has checked its security.`,
+
+  // lovable.dev/pricing and docs.lovable.dev read on 2026-12-18.
+  planAdvice:
+    `Start on Free. It gives a few build credits a day, which is enough to make a small prototype and see whether this way of building suits you. Pro is the step up when you run out of credits most days or want your own web address.`,
 
   triad: {
     bestAt: [

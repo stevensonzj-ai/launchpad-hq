@@ -14,6 +14,18 @@ export const aiderTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a **terminal** — a text window where you type instructions instead of clicking — in your project's folder, start Aider, and name the files you want changed. You describe the change in plain English; it edits those files and saves the result. You read what it did, then ask for the next change.",
 
+  // aider.chat/docs/install.html read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Get an API key from the AI provider you want to use, such as Anthropic, OpenAI or DeepSeek.",
+      "Open aider.chat's install page and copy the install command for your computer.",
+      "Paste the command into a terminal and let it finish.",
+      "Move into your project folder, which should already be tracked in Git.",
+      "Start Aider with your model and key, as the install page shows, then describe one small change.",
+    ],
+    sourceUrl: "https://aider.chat/docs/install.html",
+  },
+
   whatItIs: [
     "Aider installs on your own computer and edits the files of a coding project you already have. Its code is public for anyone to inspect.",
     "It contains no AI of its own. You point it at somebody else's AI service — a dozen or so are documented, from OpenAI and Anthropic to a model running on your own machine — using an **API key**, a password that identifies your app and that spends your money.",
@@ -50,6 +62,14 @@ export const aiderTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Restates the security section below; Aider's analytics page was not re-read on 2026-12-18.
+  privacySummary:
+    `Aider has no servers of its own. Your code goes to whichever AI provider you gave it a key for, under that provider's terms. It also sends a short map of your whole project, not only the files you name. If you run a model on your own computer, nothing leaves it.`,
+
+  // aider.chat/docs/install.html read on 2026-12-18.
+  planAdvice:
+    `Aider itself is free and has no plans. What you pay for is the AI model, billed by its provider for what you use. Start with a small amount of credit at one provider and watch what a session costs before you add more.`,
 
   triad: {
     bestAt: [
