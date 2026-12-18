@@ -14,6 +14,18 @@ export const wondersharePdfelementAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a PDF in a desktop window and work on it the way you would a document. When you want the AI, you click the button in the corner and a panel opens beside the page. You type a question about the file, read the answer, and keep asking.",
 
+  // pdf.wondershare.com/guide/chat-with-multiple-pdfs.html read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download PDFelement from Wondershare's own download page and install it.",
+      "Open the app and click Open PDF to load a document that holds nothing private.",
+      "On the Home tab, choose AI Assistant, then AI Chat, then Chat with PDF.",
+      "Type a question about the document in the prompt box and read the answer.",
+      "Before you do real work, export one test page to see the trial watermark for yourself.",
+    ],
+    sourceUrl: "https://pdf.wondershare.com/guide/chat-with-multiple-pdfs.html",
+  },
+
   whatItIs: [
     "PDFelement is a desktop PDF editor first and an AI tool second. Its main job is the unglamorous work: editing text inside a PDF, turning a scan into text you can actually select and search, filling and signing forms, converting to Word, combining files, blacking out details you don't want sent onward.",
     "The AI features — asking a document questions, summarising it, translating it, flagging clauses in a contract — are a layer added on top of that.",
@@ -53,7 +65,7 @@ export const wondersharePdfelementAiTutorial: PlatformTutorialData = {
         "Editing offline is genuinely offline — changing text, reordering pages, filling a form and signing are local work on a local file.",
         "The AI panel is a different decision: it needs a connection to work at all.",
         "Wondershare's privacy policy states that it does not use this data to train its own general AI models. The same policy describes AI work being routed to outside model providers under contract — but the providers it names by name are from its video product, not PDFelement, so exactly whose servers handle a PDF isn't something the public pages settle.",
-        "Wondershare describes the desktop AI assistant as powered by ChatGPT, which is consistent with the upload clause: the thinking is happening somewhere else.",
+        "Wondershare describes the desktop AI assistant as powered by ChatGPT, and its AI help page, read on 18 December 2026, says the AI features are \"supported by Microsoft\". Either way it is consistent with the upload clause: the thinking is happening somewhere else.",
       ],
     },
     {
@@ -61,6 +73,14 @@ export const wondersharePdfelementAiTutorial: PlatformTutorialData = {
       text: "None of that makes it a bad choice — it's a disclosed mechanism rather than a hidden one. The practical line is that the confidential contract is the one you edit locally and don't run the AI over, which, unlike with a browser-only tool, is an option you actually have here.",
     },
   ],
+
+  // pdf.wondershare.com/store/ai-help-center.html read on 2026-12-18.
+  privacySummary:
+    `Editing a PDF happens on your own computer. The AI features do not: Wondershare says they upload your PDF to its cloud first, and its AI help page says the AI is supported by Microsoft. Edit confidential files as much as you like, but do not run the AI over them.`,
+
+  // pdf.wondershare.com/store/ai-help-center.html read on 2026-12-18.
+  planAdvice:
+    `Start with the free trial, or the browser version if you only want to test the AI. The trial includes a few AI uses and puts a watermark on what you export. Buy a licence when you need clean exports. Add the separate AI Add-on only if you use up the AI uses your licence includes.`,
 
   triad: {
     bestAt: [

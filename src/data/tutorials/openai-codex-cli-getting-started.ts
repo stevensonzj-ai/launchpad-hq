@@ -14,6 +14,18 @@ export const openaiCodexCliTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a project folder on your computer and start Codex in a **terminal** (a text window where you type instructions instead of clicking). Describe the change you want in plain English. It reads the files, shows you the edits and commands it proposes, and waits for your approval. You read the result and say what to fix.",
 
+  // learn.chatgpt.com/docs/codex/cli read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open OpenAI's Codex CLI page and copy the install command for your computer.",
+      "Paste the command into a terminal and let it finish.",
+      "In the terminal, move into a project folder and type codex.",
+      "Choose Sign in with ChatGPT the first time and finish the sign-in in your browser.",
+      "Ask a question that changes nothing, such as: Tell me about this project.",
+    ],
+    sourceUrl: "https://learn.chatgpt.com/docs/codex/cli",
+  },
+
   whatItIs: [
     "Codex CLI is OpenAI's coding **agent** — AI that takes actions on its own rather than only answering — running on your own machine: it opens your real files and runs commands rather than handing you code to paste.",
     "It is one front door onto one product: Codex also lives in the ChatGPT app, a VS Code extension and a desktop app. The CLI is the one you drive where the code sits.",
@@ -27,14 +39,14 @@ export const openaiCodexCliTutorial: PlatformTutorialData = {
   ],
 
   gettingSetUpSafely: {
-    officialSource: "OpenAI's Codex CLI documentation, read 26 November 2026.",
+    officialSource: "OpenAI's Codex CLI documentation, read 26 November 2026. The page has since moved to learn.chatgpt.com; the old address forwards there.",
     body: [
       "Install from that page, not from a copied command on a blog. On macOS and Linux the command OpenAI publishes is `curl -fsSL https://chatgpt.com/codex/install.sh | sh`. The same page also offers a Windows installer, an npm package, and a Homebrew cask.",
       "Open a project folder in the terminal and run `codex`. The first time, sign in with ChatGPT. That sign-in is what a ChatGPT plan pays for; current plan prices are on the ChatGPT page on Launchpad ({{from:chatgpt}}).",
       "Ask it something that does not change files yet, such as \"Tell me about this project.\" Make a git checkpoint before you let it edit, so you can undo the result.",
       "`/permissions` chooses what this run may change. `/init` writes an AGENTS.md file Codex reads before later work. `/review` looks at changes without editing them.",
     ],
-    vendorDocsUrl: "https://developers.openai.com/codex/cli",
+    vendorDocsUrl: "https://learn.chatgpt.com/docs/codex/cli",
   },
 
   security: [
@@ -44,6 +56,14 @@ export const openaiCodexCliTutorial: PlatformTutorialData = {
       "Everything it reads is input, including text other people wrote: a README can be phrased to steer the agent rather than inform you. The approval prompts are the check on that.",
     ] },
   ],
+
+  // Restates the security section below (OpenAI's data-controls FAQ, read 2026-11-26).
+  privacySummary:
+    `Codex sends the code it works on to OpenAI's servers. On personal ChatGPT plans OpenAI may use that content for training, and the training switch in ChatGPT's settings does not cover Codex, so turn it off inside Codex too. Do not run it on code you are not allowed to send off your computer.`,
+
+  // learn.chatgpt.com/docs/pricing read on 2026-12-18.
+  planAdvice:
+    `Codex comes with your ChatGPT plan, so start with the plan you already have. OpenAI's pricing page lists Codex on every plan, Free and Go included, but describes the Free one narrowly, so check that page for what your plan covers today. If you keep hitting limits on Plus, you can add credits without moving up a plan.`,
 
   triad: {
     bestAt: [

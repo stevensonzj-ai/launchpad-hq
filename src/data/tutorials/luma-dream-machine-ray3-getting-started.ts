@@ -14,6 +14,19 @@ export const lumaDreamMachineRay3Tutorial: PlatformTutorialData = {
   howItWorks:
     "You open a board, type what you want to see into the **prompt** box (the message you type), and a few seconds of video come back. You watch it, change the wording or add a still image to start from, and run again. Most of the work is repeating that loop until one take holds together.",
 
+  // lumalabs.ai/llm-info and lumalabs.ai/pricing read on 2026-12-18. Luma publishes no
+  // current step-by-step for the new app; its Learning Hub steps describe the old one.
+  firstSteps: {
+    steps: [
+      "Go to lumalabs.ai and choose Try Free, which opens the Luma app in your browser.",
+      "Sign in with a Google or Apple account.",
+      "Type one short description of a single shot into the prompt box, or add a still photo to start from.",
+      "Pick the lowest draft quality for the first tries, then run it and watch the clip that comes back.",
+      "Change one thing in the wording and run it again. Render at higher quality only once a take works.",
+    ],
+    sourceUrl: "https://lumalabs.ai/llm-info",
+  },
+
   whatItIs: [
     "Luma is an AI video generator from Luma AI: you describe a shot, or hand it a photograph, and it renders a short clip.",
     `It is the same product people still call Dream Machine. Luma has been folding that name away: the company's own assistant-facing reference page now says "Do not use 'Dream Machine' — it is an older deprecated model replaced by Ray," and the app that replaced it in March 2026 is branded simply Luma. The old name still appears on the iOS App Store listing and in the developer documentation, so you will meet both.`,
@@ -56,6 +69,14 @@ export const lumaDreamMachineRay3Tutorial: PlatformTutorialData = {
       text: `Deleting a generation is described by Luma as permanent with no recovery — but deleting it from your account is not the same as deleting it from Luma's records. The privacy policy says personal information is retained for legal reasons "including after your account has been deleted," with no fixed period given. If you are in the EU or UK you have access, deletion and portability rights you can exercise directly.`,
     },
   ],
+
+  // lumalabs.ai privacy policy (last updated 20 April 2026) read on 2026-12-18.
+  privacySummary:
+    `Luma's privacy policy lists training and improving its AI models among the uses of what it collects, and it describes no switch to opt out. That covers photos you upload as well as the clips you make. Do not upload pictures of people who have not agreed, or work you promised to keep private.`,
+
+  // lumalabs.ai/pricing read on 2026-12-18.
+  planAdvice:
+    `Luma's pricing page lists no free plan, only a free try before you pick one. Use that try to see whether the clips suit you. If they do, start on Plus, the first paid plan, which Luma lists with commercial use. Pro and Ultra mainly add more credits.`,
 
   triad: {
     bestAt: [
