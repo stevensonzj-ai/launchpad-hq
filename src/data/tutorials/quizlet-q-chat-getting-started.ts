@@ -13,6 +13,18 @@ export const quizletQChatTutorial: PlatformTutorialData = {
   howItWorks:
     "You open the chat from your Quizlet home page or from a set you're already studying, type a question about whatever you're stuck on — or hand it a photo of your notes — and it answers in the window. You keep asking follow-ups, and it can turn what it just explained into flashcards.",
 
+  // Steps read on Quizlet's "Studying with Ask Quizlet" help article on 2026-12-14.
+  firstSteps: {
+    steps: [
+      "Log in to your Quizlet account. Ask Quizlet is only offered in the United States to people aged 14 or older.",
+      "Open Ask Quizlet from your Home page, or from the page of a set you are studying.",
+      "Type what you want to study. You can also upload a file or a photo of your notes and say what you need from it.",
+      "Read the response and ask a follow-up if something is still unclear.",
+      "Use a suggested action, such as generating flashcards or starting a study session, before you leave the page. The chat is not saved once you leave.",
+    ],
+    sourceUrl: "https://help.quizlet.com/hc/en-us/articles/42790350723725-Studying-with-Ask-Quizlet",
+  },
+
   whatItIs: [
     "Q-Chat was Quizlet's AI tutor, launched in March 2023 and built on the technology behind ChatGPT. Quizlet's help centre has no article on it today and no page says what became of it, so we can't tell you its status; the AI feature Quizlet documents now is the one below.",
     "What Quizlet documents now is Ask Quizlet — a chat window inside Quizlet that explains things from your coursework, points you at study sets, and turns its own explanations into flashcards you can study. No Quizlet page says it replaces or renames Q-Chat, so treat it as the current tool rather than the old one under a new label.",
@@ -40,6 +52,13 @@ export const quizletQChatTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  privacySummary:
+    `We could not confirm from Quizlet's public pages whether Ask Quizlet chats are used to improve its AI, or which company's model answers you. Quizlet says the chat is not saved once you leave it. Do not upload other people's work or anything with their names on it.`,
+
+  // Quizlet's Ask Quizlet help article read on 2026-12-14; it names no plan requirement.
+  planAdvice:
+    `Start on a free account. Quizlet's help page for Ask Quizlet names no paid plan as a requirement. The paid plans are about Quizlet's other study modes, so upgrade for those and not for the chat.`,
 
   triad: {
     bestAt: [
