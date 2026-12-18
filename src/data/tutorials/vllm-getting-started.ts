@@ -14,6 +14,18 @@ export const vllmTutorial: PlatformTutorialData = {
   howItWorks:
     "On a Linux machine with a graphics card, you run one command naming the **model** (the AI \"brain\" that does the thinking) you want. It downloads, loads, and keeps running as a service. Nothing opens on screen — instead other programs, or a chat app you point at it, send questions and get answers back.",
 
+  // docs.vllm.ai quickstart and GPU installation pages read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Check that you have a Linux machine with a supported graphics card. On Windows, the docs say to use WSL, Microsoft's Linux layer.",
+      "Create a fresh Python environment and install vLLM with the commands on the installation page.",
+      "Start the server with the vllm serve command and the name of a small model. The model downloads the first time.",
+      "The server answers at http://localhost:8000. Ask it to list its models, as the quickstart shows, to check that it works.",
+      "Before anyone else can reach the machine, start it with an API key and read the security section below.",
+    ],
+    sourceUrl: "https://docs.vllm.ai/en/stable/getting_started/quickstart/",
+  },
+
   whatItIs: [
     "vLLM is the engine underneath a lot of AI products you have already used: the part that takes a question, runs it through a published AI model, and hands back an answer — for many people at the same time, on one machine, without falling over. It is built for the person putting a model in front of other users: a team standing up its own internal AI service, or an organisation that wants requests staying on hardware it controls. If you have heard of Ollama or LM Studio, those are the laptop-scale relatives of the same idea — one person, one conversation, your own computer. vLLM is that idea scaled up and pointed outwards.",
   ],
@@ -53,6 +65,14 @@ export const vllmTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.vllm.ai/en/stable/usage/usage_stats (stored copy dated 2026-12-18) read on 2026-12-18.
+  privacySummary:
+    `Your prompts stay on your own hardware. vLLM's docs do say it collects anonymous usage data by default, such as your hardware type and model settings, which they say contains nothing sensitive. You can switch that off by setting VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 before you start it.`,
+
+  // docs.vllm.ai quickstart and GPU installation pages read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy from the project and no account. The software is free. The real cost is the graphics card, whether you own one or rent a machine by the hour, so try a small model on hardware you already have before renting anything.`,
 
   triad: {
     bestAt: [

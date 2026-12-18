@@ -14,6 +14,18 @@ export const stabilityAiTutorial: PlatformTutorialData = {
   howItWorks:
     "Stability AI makes generative models for images, audio and 3D. There are three ways in: the Stable Audio web app for making music in a browser; the Developer Platform, where your code pays a few cents per image; or downloading the open models and running them on your own computer with a tool like ComfyUI.",
 
+  // docs.stability.ai/getting-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create an account on Stability's developer platform, with a username and password or with your Google account.",
+      "If you want the small free allowance, sign up with Google. Stability's guide says free credits go to accounts created that way.",
+      "Open the API Keys page of the platform dashboard and create a key. Keep it secret.",
+      "Make one image with a cheaper model first to check that the key works.",
+      "When the free credits run out, buy more from the Billing dashboard.",
+    ],
+    sourceUrl: "https://docs.stability.ai/getting-started",
+  },
+
   whatItIs: [
     "Stability AI is best known for **Stable Diffusion**, the family of image models anyone can download and run. Today it offers image models (Stable Diffusion and its \"Stable Image\" services, from the fast and cheap Core to the flagship Ultra), the **Stable Audio** family for music and sound effects, and 3D models that turn an image into a 3D object.",
     "Unlike most AI companies, it publishes many of its models as **open weights** — files you can download from its Hugging Face page and run on your own hardware. Its model pages recommend ComfyUI or the diffusers code library for this. Running locally means no per-image cost and nothing leaves your computer, but you need a capable graphics card.",
@@ -53,6 +65,14 @@ export const stabilityAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // stability.ai/privacypolicy (effective September 30, 2026) read on 2026-12-18.
+  privacySummary:
+    `Stability's privacy policy says it may use your inputs and outputs to train its models and that you can opt out from your Account Settings. It gives no fixed period for how long it keeps your data. Running Stability's open models on your own computer sends nothing to Stability at all.`,
+
+  // docs.stability.ai/pricing and getting-started read on 2026-12-18.
+  planAdvice:
+    `The developer platform has no monthly plan. You spend credits per image, new accounts start with a small free amount, and you buy more only when you need them. Use the free credits to compare a cheap model with an expensive one before you pay. Stable Audio is separate and has its own plans.`,
 
   triad: {
     bestAt: [

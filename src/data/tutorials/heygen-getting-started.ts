@@ -14,6 +14,18 @@ export const heygenTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste a script, pick a presenter and a voice, and it renders a video of that avatar speaking your words with matched lips and gestures. You watch it back, fix the script or swap the presenter, and render again.",
 
+  // heygen.com/faq (stored copy dated 2026-12-18) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create a free account at heygen.com.",
+      "Click Create Video to start from scratch. You can also start from a template, or pick an avatar first.",
+      "Choose a stock presenter. Do not make an avatar of a real person until you have read the consent section below.",
+      "Write and polish your script before you generate, because each new version uses up your allowance.",
+      "Generate the video and watch it through before you share it.",
+    ],
+    sourceUrl: "https://www.heygen.com/faq",
+  },
+
   whatItIs: [
     "HeyGen makes **AI avatar videos**. You paste a script, pick a presenter — a stock avatar, one built from a single photo, or a **digital twin** of yourself trained from a short recording — choose a voice, and it generates a video where the avatar speaks your words with synced lips, gestures, and expressions. It also **translates videos into 175+ languages** (re-syncing the speaker's lips) and can build a whole video from a single prompt. It's used for training content, product explainers, marketing, and localization.",
   ],
@@ -40,9 +52,17 @@ export const heygenTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On rights: paid users generally own their exports for commercial use (subject to the terms and to consent), and stock avatars/voices are licensed for commercial use — but free-tier output is watermarked and more restricted. Read the terms before running client work or ads.",
+      text: "On rights: paid users generally own their exports for commercial use (subject to the terms and to consent), and stock avatars/voices are licensed for commercial use — but Free-plan output is for personal, non-commercial use only. Read the terms before running client work or ads.",
     },
   ],
+
+  // heygen.com/privacy (last updated October 15, 2026) and heygen.com/terms (last updated October 16, 2026) read on 2026-12-18.
+  privacySummary:
+    `HeyGen's Privacy Policy and Terms say HeyGen may use your inputs and content to train and enhance its AI models unless you request to opt out by contacting HeyGen. The Terms also require you to be 18 or older. The larger risk is other people's faces and voices: only make an avatar or voice clone of yourself, or of someone who has clearly agreed.`,
+
+  // heygen.com/pricing (stored copy dated 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `Start on Free to see the quality. HeyGen's pricing page says free videos are short, few each month and watermarked. Creator, the first paid plan, removes the HeyGen branding, allows much longer videos and adds monthly credits. Unused credits carry over for one month on a monthly plan and are lost if you cancel.`,
 
   triad: {
     bestAt: [

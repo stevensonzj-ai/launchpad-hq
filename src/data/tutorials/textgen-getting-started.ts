@@ -14,6 +14,18 @@ export const textgenTutorial: PlatformTutorialData = {
   howItWorks:
     "You download a ready-to-run build, unzip it, and double-click it — a window opens on your own computer. You drop a **model** file (the AI \"brain\" that does the actual thinking) into its models folder, pick it from a menu, and type into a chat box. Answers come back locally, and you can adjust the settings and retry.",
 
+  // github.com/oobabooga/textgen README (stored copy dated 2026-12-13) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download the ready-to-run build for your system from the project's releases page on GitHub.",
+      "Unzip it and double-click textgen. A window opens.",
+      "Download a model file in GGUF format from Hugging Face. Start with a small one.",
+      "Put the file in the user_data/models folder. The app finds it automatically.",
+      "Load the model in the app and type your first message.",
+    ],
+    sourceUrl: "https://github.com/oobabooga/textgen#installation",
+  },
+
   whatItIs: [
     "TextGen — the project most people still know as oobabooga's text-generation-webui — runs AI models on your own machine and shows you the machinery while it does. Its README now calls it \"A desktop app for local LLMs. Open source, no telemetry.\" Where Ollama and LM Studio pick an engine for you and hide the rest, TextGen currently lets you choose among five different engines for the same model, switch between them without restarting, and change dozens of generation settings from a dedicated tab. That control is the entire reason to choose it.",
   ],
@@ -52,6 +64,14 @@ export const textgenTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // github.com/oobabooga/textgen README (stored copy dated 2026-12-13) read on 2026-12-18.
+  privacySummary:
+    `The project's own description is that it is fully offline and private, with zero telemetry and no remote update requests. Nothing you type leaves your computer unless you switch on one of the sharing options described in the security section below.`,
+
+  // github.com/oobabooga/textgen README (stored copy dated 2026-12-13) read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy and no account to create. The code is public and the README lists no paid version. What it costs you is disk space, which the longer installation uses a lot of, so begin with the ready-to-run build.`,
 
   triad: {
     bestAt: [

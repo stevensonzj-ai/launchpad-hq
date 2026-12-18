@@ -14,13 +14,25 @@ export const localaiTutorial: PlatformTutorialData = {
   howItWorks:
     "You install LocalAI, open a web page it serves on your own computer, pick a **model** (the AI \"brain\" that does the actual thinking) from its built-in list, and wait while it downloads. Then you type in the chat box on that same page and it answers — with nothing leaving your machine.",
 
+  // localai.io home page read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to localai.io and pick the install for your computer: the LocalAI.dmg file for a Mac with Apple silicon, the launcher or install script for Linux, the experimental Windows launcher or PowerShell installer for Windows, or Docker if you prefer a container.",
+      "Start LocalAI and open http://localhost:8080 in your browser.",
+      "Install a model from the gallery on that page. The parts it needs download the first time you use it.",
+      "Send the model a short message to check that it answers.",
+      "Before you let anything else on your network reach it, set up the sign-in protection described in the security section below.",
+    ],
+    sourceUrl: "https://localai.io/",
+  },
+
   whatItIs: [
     "LocalAI runs AI models on hardware you own, and nothing you type is sent anywhere. What separates it from Ollama, the usual first stop for local AI, is what it is built to impersonate: it answers on the same **API** (a way for programs to talk to each other without a person clicking) shapes that OpenAI's and Anthropic's paid services use, so software already written against one of those can be pointed at your own machine instead. It also does pictures, speech and transcription from the same server, where Ollama stays with text — which is why people reach for LocalAI when they want one private stand-in for a whole cloud subscription, rather than just a private chat window.",
   ],
 
   beforeYouStart: [
     "How well this runs is a question about the model you pick and the machine you pick it for, not about LocalAI itself. The project's own answer on hardware is that requirements \"vary based on\" the model's size, how much it has been shrunk to fit, and which runner it uses — they publish no minimum, which is honest but unhelpful when you're deciding. Plan for roughly the same ballpark as any other local AI tool: currently around 8 GB of spare memory to run a small model comfortably, and check what your machine has before you start (Task Manager on Windows, About This Mac on a Mac). \"No GPU required\" is the project's headline claim and it is true — CPU-only is a supported, tested path — but true is not the same as fast.",
-    "**Which computer you have decides how much work this is.** On a Mac there is a proper signed installer you double-click. On Linux there is a plain downloadable program. **On Windows there is no installer at all** — the project publishes no Windows version, so the route is **Docker** (a way of running an app in a self-contained box, so you don't install its parts by hand), which is the project's own recommended path on every platform anyway. That is a genuine extra thing to learn. If you're on Windows and you mainly want private AI chat rather than a stand-in for a cloud service, Ollama is a shorter road to the same feeling — come back here when you have something you actually want to point at it.",
+    "**Which computer you have decides how much work this is.** On a Mac there is a proper signed installer you double-click. On Linux there is a plain downloadable program. **On Windows, LocalAI now runs natively** without WSL or Docker: use the experimental Windows launcher (`LocalAI-Launcher-Setup-x64.exe`) or the PowerShell installer (`irm https://localai.io/install.ps1 | iex`). Docker is still available if you prefer it. If you're on Windows and you mainly want private AI chat rather than a stand-in for a cloud service, Ollama is a shorter road to the same feeling — come back here when you have something you actually want to point at it.",
     "It is free in the way that matters: MIT-licensed, code public, no account, no card, no usage cap, and — unusually for this category — no paid cloud tier sitting next to it trying to catch you. You will never be asked to pay LocalAI anything. What it does cost you is disk and electricity, and the models are separate downloads of several gigabytes each.",
     "It arrives empty. Installing LocalAI gets you a server and a web page with nothing to talk to; the chat page only lists models you have installed yourself. The project's quickstart names a small, CPU-friendly starter model (currently `qwen3-4b`) as the first thing to install, which is the sensible place to begin.",
   ],
@@ -52,6 +64,14 @@ export const localaiTutorial: PlatformTutorialData = {
     },
   ],
 
+  // localai.io home page read on 2026-12-18.
+  privacySummary:
+    `LocalAI runs on your own computer, and its home page says your files stay on your server. No company account holds your chats. The risk is the server itself: check who on your network can reach it and turn on its sign-in protection, as the security section below explains.`,
+
+  // localai.io home page read on 2026-12-18.
+  planAdvice:
+    `There is nothing to buy. LocalAI's home page describes it as free and open source under the MIT licence, and it mentions no paid plan. Your costs are the computer it runs on and the disk space its models take.`,
+
   triad: {
     bestAt: [
       "Standing in for a paid cloud service on hardware you own",
@@ -61,10 +81,10 @@ export const localaiTutorial: PlatformTutorialData = {
     okayAt: [
       "Raw answer quality — nothing you can fit on your own hardware competes with a hosted frontier model, and LocalAI does not change that",
       "Speed: \"no GPU required\" means it runs without a graphics card, not that it feels like one",
-      "First-day friendliness — the Mac installer is easy, the Windows route is not",
+      "First-day friendliness — the Mac installer is easy; Windows now has a native launcher and PowerShell installer, though the Windows launcher is still experimental",
     ],
     avoid: [
-      "Being your only Windows option if you have never touched Docker — Ollama installs on Windows in one step",
+      "Assuming Windows still requires Docker — LocalAI now runs natively on Windows, though the launcher is experimental",
       "Reading \"no GPU required\" as \"you don't need a GPU\" — nobody is promising you a usable speed",
       "Using it purely as a chat window. Everything that repays the extra setup is the part where something else talks to it. If a private chat box is all you want, you are doing more work than the result needs.",
     ],
@@ -74,7 +94,7 @@ export const localaiTutorial: PlatformTutorialData = {
     {
       title: "Start with the small CPU-friendly model the quickstart names",
       whatItDoes:
-        "Installs the starter model LocalAI's own getting-started guide points to — currently a small Qwen3 model chosen because it runs on an ordinary processor and still supports tool use. You install it from the Models page in the web interface, which shows you an estimated download size before you commit.",
+        "Installs the starter model LocalAI's own getting-started guide points to — currently a small Gemma 4 model chosen because it runs on an ordinary processor and still supports tool use. You install it from the Models page in the web interface, which shows you an estimated download size before you commit.",
       whyHere:
         "Which model you install changes what LocalAI installs alongside it: the project keeps a small core and fetches the runner for a model's type only when a model needs it. Starting with the plain CPU-friendly one keeps you off the graphics-card-specific builds entirely — where Ollama ships one engine and one installer regardless of what you pull, so the choice there changes the download and not the software.",
     },
