@@ -14,6 +14,18 @@ export const deepgramTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Deepgram's playground in a browser, point it at a piece of audio, and a transcript comes back within a few seconds with the words laid out on screen. Change a setting, run it again, and compare. When you want it inside your own software, that same request comes from a code file instead.",
 
+  // developers.deepgram.com introduction and deepgram.com/pricing read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open playground.deepgram.com to see a transcript made in your browser.",
+      "Sign up at console.deepgram.com. No card is asked for, and new accounts get free credit.",
+      "Create an API key in the console and copy it somewhere private.",
+      "Follow Deepgram's first API request guide to send one short audio file.",
+      "Add mip_opt_out=true to that request if you do not want the audio kept to improve Deepgram's models.",
+    ],
+    sourceUrl: "https://developers.deepgram.com/docs/introduction",
+  },
+
   whatItIs: [
     "Deepgram does one narrow thing at industrial scale: it listens to audio and writes down the words, usually faster than the audio took to play. It runs the trick backwards too, reading text aloud in a synthetic voice. What it does not do is keep anything — no library of your recordings, no notes app, no Friday summary.",
     "So the real decision is what you are shopping for. If the goal is your own meetings written down and searchable, tools built for that job — Otter and tl;dv on this site — will get you there sooner. Deepgram is sold to the people who build tools like those, which is why it is billed by the minute of audio rather than by the person using it.",
@@ -28,7 +40,7 @@ export const deepgramTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Your audio travels to Deepgram's servers, which it says sit in the US, and comes back as text. Its compliance position is unusually strong for a tool a beginner might meet: SOC 2 Type 1 and Type 2 certification (an independent audit of how a company handles customer data), stated readiness for European privacy law, and healthcare paperwork on request.",
+      text: "Your audio travels to Deepgram's servers and comes back as text. Deepgram's data page, read on 18 December 2026, says its main address processes in the US today but may serve traffic from outside the US after 31 January 2027, and that regional addresses keep processing in their own region. Its compliance position is unusually strong for a tool a beginner might meet: SOC 2 Type 1 and Type 2 certification (an independent audit of how a company handles customer data), stated readiness for European privacy law, and healthcare paperwork on request.",
     },
     {
       kind: "list",
@@ -39,6 +51,14 @@ export const deepgramTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // developers.deepgram.com/trust-security/your-data read on 2026-12-18.
+  privacySummary:
+    `Deepgram's docs say requests join its Model Improvement Program by default and the audio and transcripts are kept. There is no account switch. You opt out by adding mip_opt_out=true to each request, and then nothing is stored after the reply. Use a regional address if your audio must stay in one region.`,
+
+  // deepgram.com/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Pay as you go. It comes with free credit that Deepgram says does not expire and needs no card, so you can test accuracy before spending anything. Growth is for steady, larger use and needs a card on file.`,
 
   triad: {
     bestAt: [

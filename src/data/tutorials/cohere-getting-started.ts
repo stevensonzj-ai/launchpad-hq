@@ -14,6 +14,18 @@ export const cohereTutorial: PlatformTutorialData = {
   howItWorks:
     "Cohere's documentation describes the motion like this: you sign in, open the Playground, pick a model (the AI \"brain\" that does the actual thinking) from a panel on the right, type into a message box at the bottom, and read the reply. You adjust your wording or switch models and send again, then click through to the code.",
 
+  // docs.cohere.com/docs/playground-overview read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to dashboard.cohere.com and create an account with Google, GitHub or email.",
+      "Open the Playground from the top menu and stay on Chat.",
+      "Pick a model in the panel on the right.",
+      "Type into the message box at the bottom and press Enter.",
+      "Click View Code to see the same request as code you could copy later.",
+    ],
+    sourceUrl: "https://docs.cohere.com/docs/playground-overview",
+  },
+
   whatItIs: [
     "Cohere is a Canadian AI company that sells its models to other businesses rather than running a chatbot of its own — the things it makes end up inside other companies' products, not on your phone.",
     "It is still worth a beginner's twenty minutes, because Cohere publishes its current flagship, Command A+, as a file anyone can download from Hugging Face under the Apache 2.0 licence — the licence that lets a business, not just a hobbyist, run it — which almost no other frontier lab does with its best model.",
@@ -47,6 +59,14 @@ export const cohereTutorial: PlatformTutorialData = {
       text: "None of this is unusual for a developer platform. What is unusual is how plainly Cohere addresses the sentence to you.",
     },
   ],
+
+  // cohere.com/privacy read on 2026-12-18 from a stored copy dated 2026-11-11.
+  privacySummary:
+    `Cohere's privacy policy says it collects what trial users submit and what comes back, and may use it for research and development. It asks trial users not to submit personal information. Only Enterprise users can control how Cohere trains on their data. Treat the free key as public practice space.`,
+
+  // cohere.com/pricing read on 2026-12-18.
+  planAdvice:
+    `Start with the trial key you get at sign-up. Calls on it are free, but it is rate limited and Cohere does not allow it for production or commercial use. When something you build needs to earn money, an account owner requests a production key, which bills pay-as-you-go.`,
 
   triad: {
     bestAt: [

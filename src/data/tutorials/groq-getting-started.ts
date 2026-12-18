@@ -14,6 +14,18 @@ export const groqTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Groq's console in a browser, pick a **model** (the AI \"brain\" that does the actual thinking) from a dropdown, and type a question into a chat box. The answer arrives about as fast as the page loaded. Swap the model, ask again.",
 
+  // console.groq.com/docs/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to console.groq.com and sign in with an email or Google account. No card is asked for.",
+      "Open the Playground, which lets you try Groq in your browser.",
+      "Pick a model from the list and type a question.",
+      "Switch to another model and ask the same thing to compare speed and answers.",
+      "Only when you have code to run, create an API key on the API keys page and keep it private.",
+    ],
+    sourceUrl: "https://console.groq.com/docs/quickstart",
+  },
+
   whatItIs: [
     "**First, the name.** Groq is not Grok. Grok is xAI's chatbot, the one on X. Groq makes computer chips and sells fast AI hosting to developers.",
     "It didn't build the models it offers; it runs open ones from other labs on its own machines. Most AI services use GPUs, chips designed for video game graphics — Groq built its own chip for language models, which is why words arrive at page-load speed. You're renting speed, not intelligence.",
@@ -42,6 +54,14 @@ export const groqTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // console.groq.com/docs/your-data read on 2026-12-18.
+  privacySummary:
+    `Groq's docs say it does not keep customer data from requests by default. Inputs and outputs may be logged for up to 30 days to fix problems and investigate abuse. Any customer can switch that off with zero data retention under Data Controls in the console. The page does not say whether data is used for training.`,
+
+  // groq.com/pricing and console.groq.com/docs/your-data read on 2026-12-18. The pricing page named no plans that day.
+  planAdvice:
+    `Start free. You do not buy anything up front; the free level only limits how often you can ask. That is plenty for learning. Think about paying only when something you built for other people keeps hitting those limits.`,
 
   triad: {
     bestAt: [

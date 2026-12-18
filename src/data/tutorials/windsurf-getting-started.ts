@@ -13,6 +13,18 @@ export const windsurfTutorial: PlatformTutorialData = {
   howItWorks:
     "Devin Desktop is the app formerly called Windsurf. You install it and open a folder of code in it. Describe a job in a side panel and its **agent** — AI that takes actions rather than only answering — proposes edits across the files involved, for you to approve.",
 
+  // docs.devin.ai/desktop/getting-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Download Devin Desktop from Cognition's own download page and pick the version for your computer.",
+      "Install it: drag the app to Applications on a Mac, or run the installer on Windows.",
+      "Go through onboarding, where you choose a theme and can import your keyboard shortcuts.",
+      "Sign in with a Devin account, or sign up for free.",
+      "Choose Open project, pick a folder of code, then type a small task into the agent box and send it.",
+    ],
+    sourceUrl: "https://docs.devin.ai/desktop/getting-started",
+  },
+
   whatItIs: [
     "**Windsurf, and before that Codeium.** Cognition bought it in July 2025 and renamed it in June 2026 — same editor, same account, same plans, `windsurf.com` now redirecting to `devin.ai`. A tutorial saying Windsurf is still the right one.",
     "It is honestly a developer tool, assuming files and folders. Cursor is the closest comparison; Claude Code runs in a text window with no editor around it. Its own bet is fleet management — one subscription covering the agent on your laptop, agents in the cloud, and a command-line version.",
@@ -50,6 +62,14 @@ export const windsurfTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.devin.ai/admin/security read on 2026-12-18.
+  privacySummary:
+    `Your code goes to a cloud model on every request. Cognition's security page says it may use your data for model training by default. On paid plans you can turn that off under Settings, General, Allow training, which also switches on zero data retention with its model providers. On Free, assume your code is used.`,
+
+  // devin.ai/pricing read on 2026-12-18.
+  planAdvice:
+    `Start on Free. It lists unlimited inline edits and tab completions with a light quota for the agent, which is enough to see whether you like the editor. Pro is the step up when you hand the agent multi-file jobs most days, and it is also the cheapest plan where you can opt out of training.`,
 
   triad: {
     bestAt: [
