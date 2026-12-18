@@ -13,6 +13,17 @@ export const anthropicApiTutorial: PlatformTutorialData = {
   howItWorks:
     `Your own code sends text to Anthropic's models and gets a response back, instead of you typing into a chat window. You create an account on the developer console, generate a key, and your program sends requests with that key attached. You read what comes back, change the request, and send it again.`,
 
+  // platform.claude.com/docs/en/get-started read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Go to platform.claude.com and create a Claude Console account. It is separate from a Claude chat subscription.",
+      "Choose how to sign in from your code. Anthropic's guide recommends its command-line tool for work on your own computer: install it and run ant auth login, which opens your browser.",
+      "Or create an API key in the Console and save it as an environment variable called ANTHROPIC_API_KEY.",
+      "Run the first example from the guide. It sends one message and prints the reply.",
+    ],
+    sourceUrl: "https://platform.claude.com/docs/en/get-started",
+  },
+
   whatItIs: [
     `A pay-per-use interface to the same model family behind the Claude chat assistant.`,
     `Aimed at people building something — a tool, a script, a product feature — rather than at people who want to chat.`,
@@ -59,6 +70,14 @@ export const anthropicApiTutorial: PlatformTutorialData = {
       text: `The transferable lesson: **which door you walk through determines which contract you are under.** Two interfaces to the same underlying model can have opposite data defaults, and neither one advertises this at the moment you paste something sensitive.`,
     },
   ],
+
+  // Anthropic privacy center articles on API data retention and training, and its zero data retention docs, read on 2026-12-18.
+  privacySummary:
+    `Anthropic's privacy pages say API inputs and outputs are deleted within 30 days by default and are never used to train models without your express permission. The stated exceptions are files you upload to keep, content flagged for breaking the usage policy, which can be held for up to two years, and feedback you choose to send. Zero data retention is arranged through Anthropic's sales team, not a setting.`,
+
+  // Anthropic help article on API billing and prepaid credits read on 2026-12-18.
+  planAdvice:
+    `There are no plans to choose between. Anthropic's billing help says you buy credits in advance, calls stop when they run out, and purchased credits expire a year after purchase and cannot be refunded. Some Claude Max, Ultra, and Team plans include monthly API credits. Buy a small amount first, and leave auto-reload off on the Billing page until you know your usual spend.`,
 
   triad: {
     bestAt: [

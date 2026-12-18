@@ -14,6 +14,17 @@ export const scaleAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Scale's public leaderboards in a browser, pick a skill you care about — coding, reasoning, voice, safety — and read a ranked table of which AI **models** (the AI \"brain\" that does the actual thinking) did best at it. Then you go use whichever one won.",
 
+  // labs.scale.com/leaderboard and scale.com/pricing read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Open labs.scale.com/leaderboard in a browser. No account is needed.",
+      "Use the tabs, such as Agentic, Safety and Frontier, to narrow the list of benchmarks.",
+      "Pick a benchmark and click View Full Ranking to see how each model scored.",
+      "If your company wants Scale's paid services, the pricing page leads to a form for booking a demo. There is nothing to buy online.",
+    ],
+    sourceUrl: "https://labs.scale.com/leaderboard",
+  },
+
   whatItIs: [
     "Scale AI doesn't sell you an AI. It sells the raw material the AI companies need: enormous volumes of carefully labelled, human-checked training data, plus the tests used to grade the results. Its customers are AI labs, large enterprises and governments, on negotiated contracts. If you came looking for something to sign up for and type into, this isn't it.",
     "What Scale gives away is useful, and it's why this page exists. Its research arm, Scale Labs, publishes free public leaderboards at labs.scale.com ranking the well-known models against each other on specific named tests — agentic coding, scientific reasoning, legal and finance work, voice, honesty under pressure. No account, no card, nothing to install. It is one of the better free answers to the question every beginner has and nobody answers well: which one of these should I actually be using?",
@@ -41,6 +52,14 @@ export const scaleAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // labs.scale.com/leaderboard and scale.com/pricing read on 2026-12-18.
+  privacySummary:
+    `Reading the leaderboards is ordinary web browsing. You type nothing in and need no account. Data only changes hands if you fill in the demo form, apply to Outlier as a paid contributor, or your employer signs a contract, and in that last case a negotiated agreement sets the rules.`,
+
+  // scale.com/pricing read on 2026-12-18.
+  planAdvice:
+    `There is no plan to pick. Scale's pricing page shows no prices and no self-serve option, and every route ends in booking a demo. The leaderboards are free to read, and for an individual that is the whole product.`,
 
   triad: {
     bestAt: [

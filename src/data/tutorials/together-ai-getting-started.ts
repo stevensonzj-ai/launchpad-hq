@@ -14,6 +14,18 @@ export const togetherAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in, put a small amount of money on the account, then open Together's playground in a browser, pick a **model** (the AI \"brain\" that does the actual thinking) from a long list, and type into a box. An answer comes back and the cost comes off your balance. Swap the model, ask again.",
 
+  // docs.together.ai/docs/quickstart (stored copy dated 2026-10-27) and Together's support article on credits read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Register for an account at api.together.ai.",
+      "Buy a credit pack and connect a card. Together's support pages say there are no free sign-up credits, so nothing runs until you do.",
+      "Open your project's API keys page and select Create key. Give it a name and copy it straight away, because Together shows a new key only once.",
+      "Save the key as an environment variable called TOGETHER_API_KEY, not inside your code.",
+      "Install Together's SDK and run the short example from the quickstart to make your first call.",
+    ],
+    sourceUrl: "https://docs.together.ai/docs/quickstart",
+  },
+
   whatItIs: [
     "Together AI is infrastructure, not an app. It runs openly published models — made by other labs, not by Together — on its own machines and rents access through an **API** (a way for programs to talk to each other without a person clicking). Chatbots built on DeepSeek, Qwen or Llama often have something like Together underneath.",
     "What sets it apart from the other rent-a-model companies is range: one account and one balance reach 200-plus models across about ten kinds of work, so a video clip and a page of text bill to the same place. It will also train a model on your own examples, or rent you the machines themselves by the hour. There is a plain chat window too — Together Chat, hosted in the US and Canada — separate from the developer platform.",
@@ -40,6 +52,14 @@ export const togetherAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // together.ai privacy policy (updated Dec 17, 2025) read on 2026-12-18.
+  privacySummary:
+    `Together's privacy policy says it does not use your data to train its models unless you explicitly opt in, and you can withdraw that later. In the privacy settings you can also choose not to have prompts stored, which Together calls Zero Data Retention. It applies only from the moment you switch it on.`,
+
+  // Together support article on credits and the quickstart read on 2026-12-18.
+  planAdvice:
+    `There is no free plan to weigh up. You buy credits in advance and each call draws them down, and access pauses when the balance reaches zero. Start with the smallest credit pack Together offers and leave auto-reload off until you know what a normal week costs you.`,
 
   triad: {
     bestAt: [

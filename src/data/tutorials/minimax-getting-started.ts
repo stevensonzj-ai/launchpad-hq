@@ -14,6 +14,18 @@ export const minimaxTutorial: PlatformTutorialData = {
   howItWorks:
     "MiniMax is a family of models, not one chat box. You either open MiniMax Code and describe a task, call the API from software you write, or download the weights and run them on hardware you control.",
 
+  // platform.minimax.io/docs/guides/quickstart-preparation read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Register or log in at platform.minimax.io.",
+      "For pay-as-you-go use, go to API Keys and click Create new secret key.",
+      "Top up on the Billing page, under Balance. The page mentions no free credits.",
+      "If you subscribe to M Plan instead, your key is a separate Subscription Key, shown under Billing, then M Plan.",
+      "Store the key as an environment variable, not in your code, and never commit it to a repository.",
+    ],
+    sourceUrl: "https://platform.minimax.io/docs/guides/quickstart-preparation",
+  },
+
   whatItIs: [
     "MiniMax's homepage lists flagship models across language, video, image and speech, and names MiniMax Code and MiniMax Design as products, plus an API platform for developers. This page covers the two models with a public how-to: M3.1 Flash and H3-Image.",
     "M3.1 Flash, announced 19 October 2026, is a text model that also accepts images and video and answers in text. MiniMax says it is available through the API, M Plan, and MiniMax Code. The model card says about 428 billion parameters in total, about 23 billion active, and a context window of up to 1 million tokens. It is not an image generator. Drawing a picture is H3-Image's job.",
@@ -40,7 +52,7 @@ export const minimaxTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "The API platform's privacy policy is at platform.minimax.io/protocol/privacy-policy. On 26 November 2026 that page did not return its text, so this guide does not say where data is stored or whether prompts are used for training. Read the policy before you upload a client's files, and do not treat silence here as a promise.",
+      text: "The API platform's privacy policy is at platform.minimax.io/protocol/privacy-policy. Read on 18 December 2026, it is dated effective December 2, 2026, names Nanonoble Pte. Ltd. in Singapore as the operator, and says data is stored in a data center in the United States. It says MiniMax does not use personal data for training to profile or target consumers. It also says MiniMax may de-identify or anonymize data into a set it can analyze and use commercially for research and development, and it names no opt-out for that. The policy says the service is not for anyone under 16. Read it before you upload a client's files.",
     },
     {
       kind: "list",
@@ -53,6 +65,14 @@ export const minimaxTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // platform.minimax.io/protocol/privacy-policy (effective December 2, 2026) read on 2026-12-18.
+  privacySummary:
+    `MiniMax's API privacy policy names Nanonoble Pte. Ltd. in Singapore as the operator and says data is stored in a data center in the United States. It says it does not use personal data for training to profile or target consumers, but that it may turn data into a de-identified set it can use for research and development. The policy names no switch to opt out of that.`,
+
+  // platform.minimax.io/docs/guides/quickstart-preparation read on 2026-12-18.
+  planAdvice:
+    `There are two ways to pay and they use different keys. Pay-as-you-go draws on a balance you top up and works with every kind of model. M Plan is a subscription with its own key. Start with a small pay-as-you-go top-up, and move to M Plan only if you find you use it most days.`,
 
   triad: {
     bestAt: [

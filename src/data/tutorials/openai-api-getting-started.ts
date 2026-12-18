@@ -14,12 +14,24 @@ export const openaiApiTutorial: PlatformTutorialData = {
   howItWorks:
     "You create an account, generate an **API key** (a secret credential that identifies your account), and your code sends a request to OpenAI's servers with that key attached. The model's response comes back to your program, which does whatever you wrote it to do with it. You adjust the request and send it again.",
 
+  // developers.openai.com/api/docs/quickstart read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign in at platform.openai.com and open the API keys page. OpenAI asks you to verify a phone number before you can create a key.",
+      "Create an API key and save it as an environment variable called OPENAI_API_KEY.",
+      "Check that your account has credits. The quickstart says eligible ChatGPT subscribers can claim API credits, and that otherwise you add paid credits.",
+      "Install OpenAI's SDK for your language.",
+      "Run the quickstart's first request and read the reply.",
+    ],
+    sourceUrl: "https://developers.openai.com/api/docs/quickstart",
+  },
+
   whatItIs: [
     "The OpenAI API is how **developers build their own software** on OpenAI's models (text, images, speech-to-text, text-to-speech, embeddings) — the same underlying models as ChatGPT, but called from your own code instead of a chat window. It's for people writing applications: a chatbot, a summarizer, a coding tool. It is **not** the ChatGPT app, and a ChatGPT subscription does **not** include API access — they're separate products with separate billing.",
   ],
 
   beforeYouStart: [
-    "**There's no real free tier for building.** New accounts may get a small one-time trial credit after identity verification; after that it's pay-as-you-go, billed **per token** — for the text going in and the text coming out, at a per-model rate, with output usually costing more than input. (There's a fringe \"free daily tokens in exchange for sharing your traffic for training\" program — skip it for anything real; see security.)",
+    "**There's no real free tier for building.** OpenAI's quickstart, read on 18 December 2026, mentions no free starting credit for new accounts. It says eligible ChatGPT subscribers can claim API credits and that otherwise you add paid credits. From there it's pay-as-you-go, billed **per token** — for the text going in and the text coming out, at a per-model rate, with output usually costing more than input. (There's a fringe \"free daily tokens in exchange for sharing your traffic for training\" program — skip it for anything real; see security.)",
     "**Set a hard spend limit in the billing dashboard before your first project.** Agent-style or high-volume usage can run up a bill fast; a monthly cap is your safety net.",
     "You'll write (or paste) a little code to make your first call — this page assumes you're comfortable with that. If you're not coding yet, start with the ChatGPT app instead.",
   ],
@@ -47,6 +59,14 @@ export const openaiApiTutorial: PlatformTutorialData = {
       text: "A healthcare model configuration does not by itself let you send patient data. OpenAI's help article says these configurations are available to API organisations, that you do not need a ChatGPT for Healthcare workspace to call one, and that processing protected health information requires an applicable Business Associate Agreement.",
     },
   ],
+
+  // OpenAI platform docs page on your data read on 2026-12-18.
+  privacySummary:
+    `OpenAI's data page says what you send through the API is not used to train its models unless you opt in. It says logs kept to check for abuse can be held for up to 30 days. Keeping nothing at all, which OpenAI calls zero data retention, needs OpenAI's approval and is not a setting you can switch on yourself.`,
+
+  // developers.openai.com/api/docs/quickstart read on 2026-12-18.
+  planAdvice:
+    `API use is billed to your organization and is separate from any ChatGPT subscription, so paying for ChatGPT does not cover it. The quickstart says eligible ChatGPT subscribers can claim some API credits, so look for that before you pay. Otherwise add a small amount of credit and set a monthly spending limit before your first project.`,
 
   triad: {
     bestAt: [
