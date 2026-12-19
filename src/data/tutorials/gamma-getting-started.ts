@@ -13,6 +13,19 @@ export const gammaTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a request into a box on your dashboard — a sentence is enough. Gamma's agent (AI that takes actions on its own rather than only answering) asks a few questions, shows you a plan, then builds finished, designed slides. You change them by chatting with it, or by clicking in and editing yourself.",
 
+  // help.gamma.app article 18343586, What is Gamma and how do I get started (stored copy, undated) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Sign up free at gamma.app.",
+      "From your dashboard, pick Presentation or Document and describe what you want in the prompt bar. You can paste in notes or attach files.",
+      "Answer the agent's questions about your goal and audience, then review the plan it shows. Adjust it and give the go-ahead.",
+      "Ask the agent for changes in your own words, or click anywhere to edit by hand. Editing by hand costs no credits.",
+      "Click Share to send a link, or export a PDF or PowerPoint file. Free exports carry a Gamma badge.",
+      "If you do not want your content used to train Gamma's AI, click your avatar, open Settings and turn it off under Data Controls.",
+    ],
+    sourceUrl: "https://help.gamma.app/en/articles/18343586-what-is-gamma-and-how-do-i-get-started",
+  },
+
   whatItIs: [
     "Gamma builds finished-looking presentations, documents, one-page websites and social posts from a description. You type what you need — \"a ten-slide talk for new volunteers\" — and it writes the text, picks a layout and adds images, so your first draft already looks designed rather than being a blank template you fill in.",
     "Since its October 2026 update, called Gamma 5, the starting point is a conversation. In its default Plan mode the agent asks about your goal, audience and priorities, then shows a written plan for the story and the look, and builds nothing until you approve it. An Express mode skips the questions and goes straight to a draft.",
@@ -46,6 +59,14 @@ export const gammaTutorial: PlatformTutorialData = {
       text: "Gamma's help centre says that on every individual plan, including Free, its default setting lets Gamma use what you make to train its AI. You can switch that off under your avatar → Settings → Data Controls — do it before you upload anything you would not want reused.",
     },
   ],
+
+  // help.gamma.app article 12281928, Does Gamma use my content to train its AI features (stored copy, undated) read on 2026-12-19.
+  privacySummary:
+    `Gamma's help centre says that on individual plans (Free, Plus, Pro and Ultra) your data is allowed to be used to train its AI models unless you opt out. You can opt out at any time under your avatar, Settings, Data Controls. On Business and Enterprise the data is excluded automatically and the setting is locked. A shared link is open to anyone who has it, so check the link setting each time you share.`,
+
+  // gamma.app/pricing (stored copy dated 2026-12-18) and help.gamma.app article 18343586 read on 2026-12-19.
+  planAdvice:
+    `Start on Free. Gamma's help centre says a new account gets a one-time batch of credits, and paid plans add monthly credits. Plus is the first paid plan and removes the Gamma branding. Pro adds custom branding, analytics and more advanced image models, and Ultra has the largest allowance. Pay when the badge or the one-time credits get in your way.`,
 
   triad: {
     bestAt: [

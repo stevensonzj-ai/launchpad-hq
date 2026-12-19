@@ -14,6 +14,19 @@ export const wonderDynamicsWonderStudioTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload a video of someone moving, pick a 3D character — a digital figure built in 3D software — to stand in for them, and the site processes the clip. A while later the shot comes back with your character doing what the person did. Adjust the settings and run it again until it looks right.",
 
+  // Autodesk Flow Studio Questions and Answers (dated Nov 12, 2026, read live in Chrome) and help.wonderdynamics.com Live Action Easy (updated November 30, 2026) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Open Autodesk's Flow Studio Compare page and click Access now on the Free plan.",
+      "Sign in with an Autodesk account. Autodesk's Q&A page says sign-in has gone through Autodesk since 4 May 2026. If you had a Wonder Dynamics account, use the same email address to keep your projects.",
+      "Use Chrome or Safari on a desktop or laptop. Autodesk says Flow Studio is not yet optimized for mobile browsers.",
+      "Create a Live Action Easy project and upload your footage.",
+      "Scan a frame for actors, then assign a character to each actor you want replaced. Use a built-in template character if you do not have your own.",
+      "Choose every export you want in Export Setup, then click Start Processing.",
+    ],
+    sourceUrl: "https://help.wonderdynamics.com/create-new-project/live-action-easy/",
+  },
+
   whatItIs: [
     "Autodesk Flow Studio takes an ordinary video of a person and replaces them with a 3D character that copies their movement, their position in the frame and, to a point, their expression. It was called Wonder Studio until Autodesk — the company behind AutoCAD and Maya — bought its maker, Wonder Dynamics, and renamed it. The old name is still on the old website, the documentation site and nearly every tutorial video; it is the same product.",
     "It is built for someone who has footage and an idea but no motion-capture stage and no visual-effects artist. What comes back is not only a finished clip but the raw material a 3D program expects.",
@@ -22,7 +35,7 @@ export const wonderDynamicsWonderStudioTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "You can still sign up, and there is still a free tier — but not where the old links send you. Since 12 August 2025, all new sign-ups and purchases go through Autodesk: start at `autodesk.com/products/flow-studio/overview` and use the Compare page's \"Access now\". The original wonderdynamics.com site is still up, still has a \"Get Started\" button, and carries no notice that anything has changed. Subscriptions bought on Wonder Dynamics before that date do not renew automatically.",
+    "You can still sign up, and there is still a free tier — but not where the old links send you. Since 12 August 2025, all new sign-ups and purchases go through Autodesk: start at `autodesk.com/products/flow-studio/overview` and use the Compare page's \"Access now\". The original wonderdynamics.com address now redirects to Autodesk's Flow Studio page. Subscriptions bought on Wonder Dynamics before that date do not renew automatically.",
     "**You bring two things: a video, and a character.** The video has to be an .mp4 or .mov, no more than two minutes long, and on the free tier under 100MB. The character is the harder half: Flow Studio expects a rigged 3D character file (.blend or .fbx) posed with the arms straight out in a T shape. Building one is a separate craft and this page does not teach it — if you do not have one, the built-in Templates are the way in.",
     "The free tier is real but small: a modest monthly allowance of **credits** (the platform's unit of spend — each thing you make costs some), the finished video capped at 720p, a **watermark** (a mark on generated output identifying it as AI-made), one actor tracked per project, three custom characters and 1GB of storage. At the credit rate in Autodesk's own Flow Studio terms, a free month buys only a few seconds of finished full character replacement, or roughly five times as much if you take only the movement data and skip the render. Autodesk moved to \"more granular pricing controls per model and configuration\" in August 2026, and that rate is published for a paid entitlement rather than the free tier, so treat it as a ballpark and check your own credit cost before running a job. You would move to a paid plan the moment you want a second actor, a clean 1080p export, or more than a test's worth of footage; the entry Lite plan was cut in price when the free tier launched.",
     "It runs in a browser, and only in Chrome or Safari — the documentation says it is \"not yet optimized for mobile browsers\". Your own computer's power is irrelevant; the work happens on Autodesk's servers.",
@@ -38,11 +51,19 @@ export const wonderDynamicsWonderStudioTutorial: PlatformTutorialData = {
       label: "Three things worth settling before your first upload",
       items: [
         "Get the person in the footage to agree first. Their face and the way they move are both in that file, and both go to a cloud service processed in the United States.",
-        "Know which terms you accepted, because there are two sets. Signing up now runs through Autodesk, whose General Terms were last updated 30 March 2026 — but you also end up with a Wonder Dynamics account governed by its own, undated terms of service, and it is those that carry the AI-improvement clause above. Autodesk's Flow Studio special terms (dated 8 December 2025) say they \"take precedence over any terms You may be required to accept during Wonder Dynamics account creation\", but that sentence sits inside a section about a paid Media & Entertainment Collection entitlement, so it may not cover a free sign-up. If your footage is sensitive, read both before you upload.",
+        "Know which terms you accepted. Signing up now runs through Autodesk, whose General Terms were last updated 11 November 2026. The old Wonder Dynamics terms URLs now redirect to Autodesk Flow Studio, and the app links to Autodesk's General Terms, so the older Wonder Dynamics AI-improvement clause quoted above could not be confirmed as still published or in force. Autodesk's Flow Studio special terms (dated 8 December 2025) say they \"take precedence over any terms You may be required to accept during Wonder Dynamics account creation\" if you are shown older terms, but that sentence sits inside a section about a paid Media & Entertainment Collection entitlement, so it may not cover a free sign-up. If your footage is sensitive, read the terms you are shown before you upload.",
         "Assume uploaded footage stays. We could not find a retention period for uploaded video stated anywhere in the public terms or privacy policy, and nothing documents that deleting a project deletes the file.",
       ],
     },
   ],
+
+  // Autodesk Flow Studio Questions and Answers (Nov 12, 2026) and Autodesk General Terms section 8.5 (last updated November 11, 2026), both read live in Chrome read on 2026-12-19.
+  privacySummary:
+    `Autodesk's Q&A page points to section 8.5 of its Terms of Use for how it uses your data with AI. That section says Autodesk staff will not use your content except at your request or with your consent, to provide and improve its products, or for legal reasons. It does not mention AI training by name and gives no opt-out. The older Wonder Dynamics terms went further, though those URLs now redirect to Autodesk and could not be confirmed as still published. Get agreement from anyone who appears in your footage before you upload it.`,
+
+  // Autodesk Flow Studio pricing and subscription guide (published September 28, 2026) and Questions and Answers (Nov 12, 2026) read on 2026-12-19.
+  planAdvice:
+    `Start on Free. Autodesk's pricing guide says Free has a small monthly batch of credits, a watermark, 720p export and one performer per project. Lite, the first paid plan, removes the watermark, exports in 1080p and tracks two performers. Standard, Pro and Enterprise sit above it. Credits refresh every month and do not carry over, and Autodesk says extra credits cannot be bought, so the only way to get more is a higher plan.`,
 
   triad: {
     bestAt: [

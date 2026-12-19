@@ -12,6 +12,19 @@ export const freepikAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open the image or video generator in your browser, type a prompt (the message you type) describing what you want, and pick which AI engine to use from a list. A few seconds later your results appear. You keep the ones you like, adjust the wording or settings, and run it again.",
 
+  // magnific.com/ai/docs/quickstart (stored copy dated 2026-12-18) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to magnific.com and click Sign in. You can use an email and password, Google, Apple or Microsoft. An old Freepik login still works.",
+      "Stay on the Free plan while you explore.",
+      "Open the AI Suite from the top menu and choose Image Generator.",
+      "Type a prompt. Let Magnific pick a model, or choose one yourself, and check the credit cost before you run it.",
+      "Generate. Your results are saved automatically to your Personal Project.",
+      "Before you use anything for a business, read the licence note below: free results are for personal use only.",
+    ],
+    sourceUrl: "https://www.magnific.com/ai/docs/quickstart",
+  },
+
   whatItIs: [
     "Magnific is the new name for Freepik, the Spanish company that started as a library of ready-made stock images — photos, illustrations, icons and templates you can download and use. It announced the rename in April 2026. freepik.com now forwards you to magnific.com, an old Freepik login still works, and many guides online still use the old name, so if you see \"Freepik\" in a tutorial it means this site.",
     "Alongside the stock library sits a suite of AI tools: an image generator, a video generator, an upscaler (which enlarges a picture and sharpens its detail), a background remover, an image editor, plus sound-effect and music generators. The upscaler is where the name comes from — Magnific was an upscaling startup Freepik bought in 2024.",
@@ -20,21 +33,29 @@ export const freepikAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Sign-up is self-serve on magnific.com — you register with an email address, or use a Google login. If you already had a Freepik account, it carries over with the same email and password; you do not need a new one.",
-    "The AI tools run on credits (the platform's unit of spend — each thing you make costs some). Paid plans are currently Premium at {{price:freepik-ai:Premium}}, Premium+ at {{price:freepik-ai:Premium+}} and Pro Starter at {{price:freepik-ai:Pro Starter}}, each cheaper per month if billed annually. Magnific's terms let it change how many credits a tool costs \"at its sole discretion and without prior notice,\" so check the cost shown next to the button before you run something expensive, especially video.",
-    "**The licence on what the AI makes depends on whether you are paying at the moment you make it.** Magnific's AI Products Terms (June 2026) say that a subscriber owns an image or video it generates, provided the subscription \"remains active at the time of generation.\" Without a paid subscription you get only a personal, non-commercial licence to use it, which Magnific can revoke. So anything you might use for a business, a client or a product should be generated while subscribed — upgrading later does not, on the terms' wording, convert things you made earlier.",
+    "Sign-up is self-serve on magnific.com — you register with an email address, or use a Google, Apple or Microsoft login. If you already had a Freepik account, it carries over with the same email and password; you do not need a new one.",
+    "The AI tools run on credits (the platform's unit of spend — each thing you make costs some). Paid plans are currently Premium at {{price:freepik-ai:Premium}}, Plus (formerly Premium+) at {{price:freepik-ai:Premium+}} and Pro at {{price:freepik-ai:Pro Starter}}, each cheaper per month if billed annually. Magnific's terms let it change how many credits a tool costs \"at its sole discretion and without prior notice,\" so check the cost shown next to the button before you run something expensive, especially video.",
+    "**The licence on what the AI makes depends on whether you are paying at the moment you make it.** Magnific's AI Products Terms (November 2026) say that a subscriber owns an image or video it generates, provided the subscription \"remains active at the time of generation.\" Without a paid subscription you get only a personal, non-commercial licence to use it, which Magnific can revoke. So anything you might use for a business, a client or a product should be generated while subscribed — upgrading later does not, on the terms' wording, convert things you made earlier.",
     "Downloaded stock follows a different rule. Magnific's Terms of Use (June 2026) let you use stock content without paying on condition that you credit it; its help centre gives the credit line as \"Designed by Magnific,\" linked to magnific.com, placed next to the image or, failing that, in the footer or credits. A paid subscription removes the credit requirement for stock you download while subscribed. Crediting the stock does not change the AI rule above: a credit line is not what makes an AI image usable commercially.",
   ],
 
   security: [
-    { kind: 'text', text: "Magnific is a Spanish company working under EU privacy law, and its AI terms are firmer than most on one point: Magnific's AI Products Terms (June 2026) say it 'will not use Inputs (including the User's image captured when using certain AI Products) or Outputs to train its own AI models.' What you make is private by default — the same terms say your prompts and results stay confidential unless you choose to share them publicly, at which point other users may use them under the platform's terms." },
-    { kind: 'list', label: "What the April 2026 privacy policy adds", items: [
+    { kind: 'text', text: "Magnific is a Spanish company working under EU privacy law, and its AI terms are firmer than most on one point: Magnific's AI Products Terms (November 2026) say it 'will not use Inputs (including the User's image captured when using certain AI Products) or Outputs to train its own AI models.' What you make is private by default — the same terms say your prompts and results stay confidential unless you choose to share them publicly, at which point other users may use them under the platform's terms." },
+    { kind: 'list', label: "What the December 2026 privacy policy adds", items: [
       "Photos and audio you upload as a starting point are, per the policy, deleted immediately after the AI has used them. Your prompts and results are kept for as long as you have an account.",
       "When you pick a third-party model, your upload is processed by that company, which the policy says keeps it for up to 30 days. The policy also says some models are hosted in countries without EU-level privacy protection, and that choosing one is your decision — so the model menu is also a choice about where your data goes.",
       "Magnific still studies how prompts, results and your feedback relate in order to improve its tools. The policy says you have the right to object to this; it does not say this covers uploaded faces or voices, which it says it never uses for training.",
       "Uploading another person's face or voice is on you. The AI terms require you to have permission from anyone whose image, voice or identity is in what you upload.",
     ] },
   ],
+
+  // magnific.com/legal/privacy (dated December 2026) and magnific.com/legal/ai-products (dated November 2026), stored copies dated 2026-12-19 read on 2026-12-19.
+  privacySummary:
+    `Magnific's AI terms say it will not use your inputs or outputs to train its own AI models, and its privacy policy says your images and voices are never used for training. Photos and audio you upload are deleted straight after the result is made. Your prompts and results are kept for as long as you have an account. When you pick another company's model, that company can keep your data for up to 30 days. You have the right to object to Magnific studying your use to improve its tools.`,
+
+  // magnific.com/ai/docs/plans-and-pricing (stored copy dated 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `Start on Free, which gives limited daily AI use for personal projects only and requires a credit to Magnific. Premium is the first plan with a commercial licence and a monthly batch of credits, but you cannot buy extra credits on it. Plus, which used to be called Premium+, adds a relaxed mode with free generations on most image models and lets you buy extra credits. Pro, Business and Enterprise sit above it. Generate anything for a business while you are subscribed.`,
 
   triad: {
     bestAt: [

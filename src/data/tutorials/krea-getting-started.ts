@@ -13,6 +13,19 @@ export const kreaTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of the picture you want into a box at the bottom of the screen (this is your **prompt** — the message you type), press Generate, and a few images come back. Pick the one closest to your idea, change a few words, and run it again until it looks right.",
 
+  // krea.ai/docs/user-guide/features/krea-image (stored copy, undated) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Sign up free at krea.ai.",
+      "Click the image icon in the left navigation bar.",
+      "Type your description in the prompt box at the bottom of the screen.",
+      "Check the model name at the bottom left. Click it to choose another model. Cheaper models use fewer of your units.",
+      "Set the aspect ratio under the prompt box and click Generate.",
+      "Remember that Delete only removes an image from your view, and Publish makes a public page for it.",
+    ],
+    sourceUrl: "https://www.krea.ai/docs/user-guide/features/krea-image",
+  },
+
   whatItIs: [
     "Krea is a browser studio for making and editing images and short videos with AI. It puts many other companies' image and video **models** (the AI \"brain\" that does the actual work) behind one account — among them Nano Banana 2 and Seedance 2.0 — and you choose between them from a menu, or let Krea choose for you.",
     "Two tools are what set it apart from a plain image generator. **Realtime** is a drawing canvas with the result on the right that redraws itself as you work — no Generate button, no queue — so a rough circle and a few strokes become a finished-looking image while your hand is still moving. The **Enhancer** takes an existing picture and makes it larger and sharper, filling in detail as it goes.",
@@ -22,7 +35,7 @@ export const kreaTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "Signing up is free. The free plan gives you a small allowance of units that refills every day — Krea's help pages confirm the daily allowance but do not say what time it resets — so a free account is for trying things out a little each day rather than for a big project in one sitting.",
-    "**Read this before you use anything you make on the free plan for work.** As of 15 October 2026, Krea's pricing page marks \"Commercial license\" as **not** included on the free plan, and its own FAQ names Pro, Max and Business among the plans that include the commercial licence. That means a logo, product shot or client image made on a free account is not covered for commercial use. The FAQ does not mention the Basic plan either way, so if commercial use is your reason for paying, confirm it on the pricing page before choosing Basic over Pro. Krea's terms (last updated 20 May 2024) also say it can change its commercial-use terms \"at any time\".",
+    "**Read this before you use anything you make on the free plan for work.** Krea's pricing page marks \"Commercial license\" as **not** included on the free plan, and its own FAQ says the Basic, Pro, Max, Business and Enterprise plans include it. That means a logo, product shot or client image made on a free account is not covered for commercial use. Both were read on 19 December 2026. Krea's terms (last updated 20 May 2024) also say it can change its commercial-use terms \"at any time\".",
     "Who owns what you make depends on your plan. Krea's general terms (last updated 20 May 2024) give you a licence to \"use (and in certain instances download, display, and re-share)\" what you generate, and never say in plain words that you own it. Only the separate Business terms (last updated 1 January 2026) say \"You retain all ownership rights in your Inputs and Outputs\" — and even those warn that AI output may not be protected by copyright in some countries and that someone else may get a similar result.",
     "If you do pay, Basic is {{price:krea:Basic}}, and Pro, Max and a Business plan for teams step up from there, each with a larger monthly allowance of units and a discount for paying yearly. Subscriptions renew automatically until you cancel.",
   ],
@@ -35,6 +48,14 @@ export const kreaTutorial: PlatformTutorialData = {
       "Krea's terms prohibit impersonating people without their consent, including deepfakes. A photo of a friend fed into the Enhancer or Realtime is a photo of a real person on someone else's servers.",
     ] },
   ],
+
+  // krea.ai/privacy and krea.ai/terms (both last updated May 20, 2024) and krea.ai/business-terms (last updated January 01, 2026), stored copies dated 2026-12-18 and 2026-12-19 read on 2026-12-19.
+  privacySummary:
+    `Krea's privacy policy says the service is hosted in the United States and that it uses your photos and videos to provide, customise and improve its services. It does not say whether they train its AI, and it offers no opt-out. Only the Business terms promise in writing not to train on your inputs or outputs. The general terms say some of what you make may be viewable by other users unless your plan lets you make it private. Krea is not for anyone under 18.`,
+
+  // krea.ai/pricing FAQ (read live in Chrome) read on 2026-12-19.
+  planAdvice:
+    `Start on Free to learn the tools. It gives a small daily batch of units and no commercial licence. Krea's pricing FAQ says the Basic, Pro, Max, Business and Enterprise plans include a commercial licence, so Basic is enough if that is your only reason to pay. Monthly units on Basic, Pro and Max do not roll over. Move up when you need more units or the pricier models.`,
 
   triad: {
     bestAt: [

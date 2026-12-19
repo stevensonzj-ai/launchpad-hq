@@ -13,6 +13,19 @@ export const gptImage15DallESuccessorTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of a picture into the same message box you'd use for a question, and a few moments later the image appears in the conversation. If something's off, you say so in plain words — smaller, warmer, move the sign left — and a new version appears underneath. You keep going until it's right.",
 
+  // help.openai.com article 11084440, Images in ChatGPT (read live in Chrome) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to chatgpt.com and sign in, or create a free account.",
+      "Describe the picture you want in a chat. You can also open Images in the sidebar and type there. If you do not see Images, look under Explore.",
+      "Choose an aspect ratio from the menu, or describe the shape you want in your message.",
+      "Wait. OpenAI says an image may take a few minutes, and you can keep using ChatGPT while it is made.",
+      "To change one detail on the web, open the image, select Comment, click the spot you mean, describe the change and select Send.",
+      "To keep the picture, open it and select Download.",
+    ],
+    sourceUrl: "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+  },
+
   whatItIs: [
     "This is OpenAI's image generator, the one that replaced DALL·E. It doesn't have a separate app or website: it lives inside ChatGPT.",
     "The **model** (the AI \"brain\" that does the actual thinking) behind the pictures in ChatGPT is Images 2.6. OpenAI's post dated 4 November 2026 says Images 2.6 is in ChatGPT, Codex, and the API, on every subscription tier. In ChatGPT you do not pick a model name. On the API, the same post says developers choose GPT Image 2.6 Flare or GPT Image 2.6 Sunburst.",
@@ -45,6 +58,14 @@ export const gptImage15DallESuccessorTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // help.openai.com article 5722486, How your data is used to improve model performance (stored copy, undated) and article 11084440 (read live in Chrome) read on 2026-12-19.
+  privacySummary:
+    `OpenAI's help centre says that on its services for individuals it may use your content to train its models unless you opt out, which you can do in Data Controls or through its privacy portal. Content from its business plans is not used for training. The page does not say whether pictures you upload are treated differently, so assume they are covered. Deleting a chat also removes the images made in it from your Images page.`,
+
+  // help.openai.com article 11084440 (read live in Chrome) and article 9275245, ChatGPT Free Tier FAQ (stored copy, undated) read on 2026-12-19.
+  planAdvice:
+    `Start on the free plan. OpenAI's help centre says every ChatGPT plan includes image creation and that how many images you can make depends on your plan. When you reach the limit, ChatGPT shows when you can try again. Images with thinking, which handles complicated instructions better, is on Plus, Pro and Business. Pay if you keep hitting the limit or need that feature.`,
 
   triad: {
     bestAt: [
@@ -107,7 +128,7 @@ export const gptImage15DallESuccessorTutorial: PlatformTutorialData = {
 
   pitfalls: [
     "Following any guide that tells you to choose DALL·E or GPT Image 1.5 inside ChatGPT. OpenAI's current name for the pictures in the app is Images 2.6.",
-    "Re-describing an edit instead of pointing at it. OpenAI's help pages describe an editor you open by clicking the image, with a Select tool that highlights only the area you mean and a slider to size the selection; find that first, then describe the change.",
+    "Re-describing an edit instead of pointing at it. OpenAI's help page describes an editor you open by clicking the image. On the web you select Comment, click the spot you mean and describe the change; in the mobile app you select Edit. It warns that edits may extend beyond the area you select, so check the rest of the picture afterwards.",
     "Resending because nothing's happening. OpenAI says a picture can take a few minutes. A second attempt doesn't speed anything up; it spends another image from your cap.",
     "Hunting for the sketch tool on a laptop. Drawing a rough layout and having ChatGPT render it is a mobile-app feature — you type \"@\" in the message box, choose Sketch, draw, then tap the checkmark and describe what it should become. It isn't in the desktop browser, and people conclude it doesn't exist.",
   ],
