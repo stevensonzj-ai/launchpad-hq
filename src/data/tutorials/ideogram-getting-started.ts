@@ -21,7 +21,7 @@ export const ideogramTutorial: PlatformTutorialData = {
       "Get some credits. New accounts no longer start with free ones, so buy a small credit pack or choose a monthly plan.",
       "Type a description of the image, including any words you want written in it.",
       "Generate, then pick the best result. Ideogram says failed or timed-out generations are not charged.",
-      "Check whether the image is published. A published image is public next to your username.",
+      "Check whether the image is public or private. Ideogram's pay-as-you-go docs and pricing page disagree, and any published image is public next to your username.",
     ],
     sourceUrl: "https://docs.ideogram.ai/plans-and-billing/available-plans",
   },
@@ -40,7 +40,7 @@ export const ideogramTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "**New images stay private until you publish them.** Ideogram's pricing page, read on 19 December 2026, lists private generation on credit packs and on every paid plan. Older free accounts that still use weekly free credits generate publicly. One of Ideogram's own help pages still describes pay-as-you-go images as public, so check an image's status before you rely on it. Publishing puts the image on the site next to your handle, where others can find and remix it.",
+      text: "**Ideogram's own pages disagree on pay-as-you-go privacy.** Its pricing page, read on 19 December 2026, lists private generation on credit packs and on every paid plan, while its plans page, FAQ and publishing docs say pay-as-you-go generations are public — so check an image's privacy status before you rely on it. Older free accounts that still use weekly free credits generate publicly. Publishing puts the image on the site next to your handle, where others can find and remix it.",
     },
     {
       kind: "list",
@@ -59,7 +59,7 @@ export const ideogramTutorial: PlatformTutorialData = {
 
   // ideogram.ai/legal/privacy (last revised January 15, 2025; stored copy undated) and ideogram.ai/pricing (read live in Chrome) read on 2026-12-19.
   privacySummary:
-    `Ideogram's privacy policy lists training the models behind its services among its uses of what you submit, and it describes no way to opt out. Published images appear publicly with your handle and profile picture. Ideogram's pricing page lists private generation on credit packs and on every paid plan, so new images stay private until you publish them. The policy says the service is not intended for children.`,
+    `Ideogram's privacy policy lists training the models behind its services among its uses of what you submit, and it describes no way to opt out. Published images appear publicly with your handle and profile picture. Ideogram's pricing page lists private generation on credit packs and paid plans, while its docs still say pay-as-you-go generations are public — check an image's privacy status before relying on it. The policy says the service is not intended for children.`,
 
   // docs.ideogram.ai/plans-and-billing/available-plans (stored copy dated 2026-12-18) and ideogram.ai/pricing (read live in Chrome) read on 2026-12-19.
   planAdvice:

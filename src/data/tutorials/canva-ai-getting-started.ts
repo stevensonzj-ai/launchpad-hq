@@ -78,7 +78,7 @@ export const canvaAiTutorial: PlatformTutorialData = {
       "Brand consistency without setting up a Brand Kit first",
     ],
     avoid: [
-      "Assuming your designs aren't used for AI training (opt out first on Free/Pro)",
+      "Assuming your designs aren't used for AI training (check the setting on Free/Pro)",
       "High-stakes commercial work without a review step (no indemnity below Enterprise)",
       "Prompts built on real brands, characters, or people",
     ],
