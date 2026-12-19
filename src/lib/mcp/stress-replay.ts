@@ -74,7 +74,7 @@ export const RULES: Record<string, (r: CallResult) => Verdict> = {
   },
   A03: (r) => pass(count(top(r), ["kickresume", "rezi", "teal"]) === 3, "Kickresume, Rezi, Teal"),
   A04: (r) => pass(count(top(r), ["kickresume", "rezi", "teal"]) === 3, "Rezi, Teal, Kickresume"),
-  A05: (r) => pass(count(top(r), ["ideogram", "canva-ai-magic-studio", "recraft"]) === 3, "Ideogram, Canva, Recraft"),
+  A05: (r) => pass(count(top(r), ["canva-ai-magic-studio", "recraft"]) === 2 && !has(top(r), "ideogram"), "Canva and Recraft; Ideogram is paid for new accounts"),
   A06: (r) => pass(tagged(top(r), "image-generation").length >= 4, "4+ image generators"),
   A07: (r) => pass(count(top(r), ["captions", "capcut"]) >= 1 && !has(top(r, 3), "midjourney"), "a mobile video editor; Midjourney not top 3"),
   A08: (r) => pass(count(top(r), ["heygen", "synthesia", "captions"]) >= 2, "avatar video tools"),

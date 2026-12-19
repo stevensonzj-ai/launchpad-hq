@@ -55,9 +55,9 @@
    "skill_level": "beginner"
   },
   "top5": [
-   "ideogram",
    "recraft",
-   "canva-ai-magic-studio"
+   "canva-ai-magic-studio",
+   "adobe-firefly"
   ]
  },
  "A06": {
@@ -348,10 +348,10 @@
   },
   "top5": [
    "canva-ai-magic-studio",
-   "ideogram",
    "recraft",
    "hubspot-ai",
-   "mailchimp-ai"
+   "mailchimp-ai",
+   "microsoft-designer"
   ]
  },
  "E11": {
@@ -922,9 +922,9 @@
   },
   "top5": [
    "adobe-firefly",
-   "ideogram",
    "leonardo-ai",
    "flux",
+   "ideogram",
    "gpt-image-1-5-dall-e-successor"
   ]
  },

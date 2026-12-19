@@ -153,9 +153,11 @@ describe("catalog xwatch 2026-12-07 fact overlays", () => {
     assert.match(text, /not an Adobe product/);
     assert.match(text, /Ideogram Vector makes scalable/);
     assert.doesNotMatch(text, /2026-12-04|December 4|Dec 4/);
-    assert.equal(facts.plans!.checkedAt, "2026-11-20");
-    assert.equal(facts.freeTier!.checkedAt, "2026-11-23");
-    assert.equal(facts.changelog?.[0]?.date, "2026-12-07");
+    assert.equal(facts.plans!.checkedAt, "2026-12-19");
+    assert.equal(facts.freeTier!.checkedAt, "2026-12-19");
+    assert.equal(facts.freeTier!.value.available, false);
+    assert.ok(facts.changelog?.some((c) => c.date === "2026-12-07"));
+    assert.equal(facts.changelog?.[0]?.date, "2026-12-19");
   });
 
   it("notes Personal Finance as a gradual beta and leaves Claude plan dates", () => {

@@ -148,6 +148,14 @@ describe("catalog audit 9: row fixes from the official pages", () => {
         assert.match(facts.models?.note ?? "", /minimax-m31f/);
         continue;
       }
+      // 2026-12-19: Ideogram's price facts moved to ideogram.ai/pricing. This
+      // patch keeps the 2026-10-26 plans help page and the old Free $0 row.
+      if (patch.slug === "ideogram") {
+        assert.ok(patch.sources.includes("https://docs.ideogram.ai/plans-and-billing/available-plans"));
+        assert.equal(facts.plans?.sourceUrl, "https://ideogram.ai/pricing");
+        assert.equal(facts.freeTier?.value.available, false);
+        continue;
+      }
       assert.ok(patch.sources.some((u) => factUrls.includes(u)), `${patch.slug} cites its fact source`);
       const plans = facts.plans?.value ?? [];
       // The 2026-11-20 re-check replaced Perplexity's hub prices. This patch is the Oct 26 row.
