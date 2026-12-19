@@ -52,7 +52,7 @@ export const klapTutorial: PlatformTutorialData = {
         "Your videos and account data are stored with Supabase and Google Cloud in the United States. The policy read on 18 December 2026 says a deleted account is permanently removed after 14 days and backups are overwritten within 30 days.",
         "Your transcripts and clipping instructions go to outside AI services — OpenRouter, \"the model providers it routes to,\" and OpenAI — and Google's Gemini receives the video itself when it has no speech to transcribe.",
         "Contractors may review \"samples of video frames\" to improve Klap's reframing.",
-        "The policy says users are told about this AI processing, but \"explicit consent before data sharing with third-party AI models is not obtained\"; it says an opt-in checkbox is being built.",
+        "In the mobile app, Klap asks for your explicit agreement before it sends a video to these providers. On the website, the policy currently informs you of this processing while Klap adds the same consent step there.",
         "It does not say whether your videos are used to train AI models.",
       ],
     },

@@ -60,7 +60,7 @@ export const magi2Tutorial: PlatformTutorialData = {
 
   // platform.sand.ai/docs/model-pricing (read live in Chrome) and platform.sand.ai/docs/credits (stored copy dated 2026-12-18) read on 2026-12-18.
   planAdvice:
-    `There is no monthly plan on the developer platform. You top up a balance and pay per second of video, with a lower rate for batch requests than for real-time ones. The pricing and billing pages mention no free credits. Add a small amount first and test with short clips. Sand AI also runs a separate consumer site whose FAQ describes free credits and subscriptions; this guide has not checked which model that site uses.`,
+    `There is no monthly plan on the developer platform. You top up a balance and pay per second of video, with a lower rate for batch requests than for real-time ones. The pricing and billing pages mention no free credits. Add a small amount first and test with short clips. Sand AI also runs a separate consumer site, VidMuse, which offers MAGI-2 and describes free credits and subscriptions in its FAQ.`,
 
   triad: {
     bestAt: [

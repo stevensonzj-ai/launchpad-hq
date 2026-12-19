@@ -35,7 +35,7 @@ export const googleVeo31Tutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**Start in Google Flow** (`flow.google.com`), not the Gemini chat app — video there currently needs a paid Google AI plan.",
-    "The free allowance is small and spent per attempt. Flow's \"Get started\" article and its credits help article (both read on 18 December 2026) say a signed-in Google account gets basic generation and editing and a small daily allowance of Flow **credits**, the unit of spend, with no subscription. The top-quality Veo setting costs about ten times the cheapest: a handful of short clips a day, or a single top-quality one. Credits don't roll over, and mush costs the same as your hero shot.",
+    "The free allowance is small and spent per attempt. Flow's \"Get started\" article and its credits help article (both read on 18 December 2026) say a signed-in Google account gets basic generation and editing and a small daily allowance of Flow **credits**, the unit of spend, with no subscription. Omni Flash 1.2 costs 1 credit per second at 360p and 3 per second at 720p; Veo 3.1 Lite costs 10 for a 4, 6 or 8 second 720p video, or 5 for Ultra subscribers, so a daily allowance covers a few short clips. Credits don't roll over, and mush costs the same as your hero shot.",
     "You'll pay past the experimenting stage, because ten attempts at one shot is a normal session. Paid Google AI plans run from a low-cost entry tier through a mainstream tier to expensive top tiers; check the plan page, these move.",
     "**First step:** sign in, pick the cheapest model, and run one description several times. How much a single wording varies is day one's real lesson. You must be 18 or over and in a supported country.",
   ],
