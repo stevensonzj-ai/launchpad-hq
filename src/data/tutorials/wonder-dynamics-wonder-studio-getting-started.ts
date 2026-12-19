@@ -14,6 +14,19 @@ export const wonderDynamicsWonderStudioTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload a video of someone moving, pick a 3D character — a digital figure built in 3D software — to stand in for them, and the site processes the clip. A while later the shot comes back with your character doing what the person did. Adjust the settings and run it again until it looks right.",
 
+  // Autodesk Flow Studio Questions and Answers (dated Nov 12, 2026, read live in Chrome) and help.wonderdynamics.com Live Action Easy (updated November 30, 2026) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Open Autodesk's Flow Studio Compare page and click Access now on the Free plan.",
+      "Sign in with an Autodesk account. Autodesk's Q&A page says sign-in has gone through Autodesk since 4 May 2026. If you had a Wonder Dynamics account, use the same email address to keep your projects.",
+      "Use Chrome or Safari on a desktop or laptop. Autodesk says Flow Studio is not yet optimized for mobile browsers.",
+      "Create a Live Action Easy project and upload your footage.",
+      "Scan a frame for actors, then assign a character to each actor you want replaced. Use a built-in template character if you do not have your own.",
+      "Choose every export you want in Export Setup, then click Start Processing.",
+    ],
+    sourceUrl: "https://help.wonderdynamics.com/create-new-project/live-action-easy/",
+  },
+
   whatItIs: [
     "Autodesk Flow Studio takes an ordinary video of a person and replaces them with a 3D character that copies their movement, their position in the frame and, to a point, their expression. It was called Wonder Studio until Autodesk — the company behind AutoCAD and Maya — bought its maker, Wonder Dynamics, and renamed it. The old name is still on the old website, the documentation site and nearly every tutorial video; it is the same product.",
     "It is built for someone who has footage and an idea but no motion-capture stage and no visual-effects artist. What comes back is not only a finished clip but the raw material a 3D program expects.",
@@ -38,11 +51,19 @@ export const wonderDynamicsWonderStudioTutorial: PlatformTutorialData = {
       label: "Three things worth settling before your first upload",
       items: [
         "Get the person in the footage to agree first. Their face and the way they move are both in that file, and both go to a cloud service processed in the United States.",
-        "Know which terms you accepted, because there are two sets. Signing up now runs through Autodesk, whose General Terms were last updated 30 March 2026 — but you also end up with a Wonder Dynamics account governed by its own, undated terms of service, and it is those that carry the AI-improvement clause above. Autodesk's Flow Studio special terms (dated 8 December 2025) say they \"take precedence over any terms You may be required to accept during Wonder Dynamics account creation\", but that sentence sits inside a section about a paid Media & Entertainment Collection entitlement, so it may not cover a free sign-up. If your footage is sensitive, read both before you upload.",
+        "Know which terms you accepted, because there are two sets. Signing up now runs through Autodesk, whose General Terms were last updated 11 November 2026 — but you also end up with a Wonder Dynamics account governed by its own, undated terms of service, and it is those that carry the AI-improvement clause above. Autodesk's Flow Studio special terms (dated 8 December 2025) say they \"take precedence over any terms You may be required to accept during Wonder Dynamics account creation\", but that sentence sits inside a section about a paid Media & Entertainment Collection entitlement, so it may not cover a free sign-up. If your footage is sensitive, read both before you upload.",
         "Assume uploaded footage stays. We could not find a retention period for uploaded video stated anywhere in the public terms or privacy policy, and nothing documents that deleting a project deletes the file.",
       ],
     },
   ],
+
+  // Autodesk Flow Studio Questions and Answers (Nov 12, 2026) and Autodesk General Terms section 8.5 (last updated November 11, 2026), both read live in Chrome read on 2026-12-19.
+  privacySummary:
+    `Autodesk's Q&A page points to section 8.5 of its Terms of Use for how it uses your data with AI. That section says Autodesk staff will not use your content except at your request or with your consent, to provide and improve its products, or for legal reasons. It does not mention AI training by name and gives no opt-out. The older Wonder Dynamics terms, described in the section below, go further. Get agreement from anyone who appears in your footage before you upload it.`,
+
+  // Autodesk Flow Studio pricing and subscription guide (published September 28, 2026) and Questions and Answers (Nov 12, 2026) read on 2026-12-19.
+  planAdvice:
+    `Start on Free. Autodesk's pricing guide says Free has a small monthly batch of credits, a watermark, 720p export and one performer per project. Lite, the first paid plan, removes the watermark, exports in 1080p and tracks two performers. Standard, Pro and Enterprise sit above it. Credits refresh every month and do not carry over, and Autodesk says extra credits cannot be bought, so the only way to get more is a higher plan.`,
 
   triad: {
     bestAt: [

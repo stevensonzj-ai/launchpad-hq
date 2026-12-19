@@ -14,6 +14,19 @@ export const adobeFireflyTutorial: PlatformTutorialData = {
   howItWorks:
     "You describe the image you want and it generates several options in seconds. You pick one and refine it — change the style, the shape of the frame, ask for more variations — until you have something worth keeping.",
 
+  // helpx.adobe.com Generate images from text descriptions (last updated Dec 14, 2026; stored copy dated 2026-12-18) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Open firefly.adobe.com and sign in with a free Adobe ID.",
+      "On the Firefly homepage, select Image and then Generate image from the left panel.",
+      "Type a description of the picture you want.",
+      "In the Generative settings panel, open Model and check which model is selected. Pick an Adobe Firefly model if commercial safety is the reason you are here.",
+      "Set the Aspect ratio, then select the generate icon.",
+      "Look through the results in the Generations workspace and refine the ones you like.",
+    ],
+    sourceUrl: "https://helpx.adobe.com/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html",
+  },
+
   whatItIs: [
     "Firefly is Adobe's **generative AI for images** (and increasingly video, audio, and vector art). You describe what you want and it generates it — as a standalone web app, and baked into Adobe tools like Photoshop (Generative Fill) and Illustrator. What sets it apart isn't image quality — Midjourney generally beats it there — it's **legal safety**: Adobe says its own Firefly models are trained on licensed content such as Adobe Stock and on public-domain material, which is why it can stand behind commercial use in a way most generators can't. It's aimed at marketers, designers, and businesses who need images they can actually use without a copyright headache. Every Firefly output also carries **Content Credentials** — provenance metadata marking it as AI-made, part of Adobe's transparency push.",
     "**One app, two kinds of model.** The Firefly app now also offers **partner models** from other companies — Adobe's product page lists Google's Nano Banana, OpenAI's GPT Image, FLUX, Runway, Luma and ElevenLabs among them. Those are not Adobe's models, and Adobe's licensed-training description is about its own. The model picker tells you which one you're using; for commercial work, that choice matters more than anything else on this page.",
@@ -55,6 +68,14 @@ export const adobeFireflyTutorial: PlatformTutorialData = {
       text: "Separate but important: indemnity protects against claims that you infringed **someone else's** copyright; it does **not** give you a copyright **in** your image. As with any generator, a pure prompt-to-image result may not be copyrightable — so you can use it commercially, but you may not be able to stop others from using something similar.",
     },
   ],
+
+  // helpx.adobe.com Adobe Firefly FAQ (last updated Nov 10, 2026; stored copy dated 2026-12-18) and the Firefly plans FAQ (stored copy dated 2026-12-19) read on 2026-12-19.
+  privacySummary:
+    `Adobe's Firefly FAQ says it does not train on any Creative Cloud subscribers' personal content, and that its Firefly models were trained on licensed content such as Adobe Stock and on public-domain content. Models from other companies sit in the same app, and Adobe's plans FAQ says it is up to you to judge whether their output suits your project. Adobe attaches Content Credentials to certain Firefly exports to show an AI tool was used.`,
+
+  // adobe.com/products/firefly/plans.html and its FAQ (stored copies dated 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `Start on the free plan, which gives daily generations to try Firefly. Adobe's plans FAQ says every paid plan includes unlimited use of standard features such as Generate Image and Generative Fill, plus a monthly batch of credits for premium features: video, audio and partner models. Credits do not roll over. Firefly Standard is the first paid plan, with Pro, Pro Plus and Premium above it. If you already pay for Creative Cloud, check what your plan includes first.`,
 
   triad: {
     bestAt: [
