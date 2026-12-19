@@ -13,6 +13,18 @@ export const napkinAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a blank page in your browser and paste in something you've already written. Highlight a paragraph and click the blue Generate Visual button; a few seconds later Napkin shows several diagrams built from those words. Pick one, choose a style, and it drops into your page, where you can change colours, icons and wording by hand.",
 
+  // napkin.ai home page (stored copy 2026-12-19) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Click Get Napkin Free at napkin.ai and create an account.",
+      "Start by importing or pasting your text.",
+      "Click to generate visuals, then pick the one that explains your point best.",
+      "Polish it by hand: change the colours, icons and wording. Editing is unlimited on the Free plan.",
+      "Export it. The Free plan exports PNG and PDF files.",
+    ],
+    sourceUrl: "https://www.napkin.ai/",
+  },
+
   whatItIs: [
     "Napkin AI turns writing into diagrams — flowcharts, mind maps, timelines, comparison charts, data charts and similar visuals. You give it text you already have, and it reads that text and proposes several ways of drawing it.",
     "That is the difference from an image generator. You are not describing a picture and hoping; Napkin lays out your own points as boxes, icons and arrows, and every piece stays editable afterwards. Its homepage puts it bluntly: \"Forget prompting, Napkin works directly from your text.\"",
@@ -30,7 +42,7 @@ export const napkinAiTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Napkin is a cloud service: the text you paste is stored with your account and sent to outside AI companies to produce the visuals. Napkin's privacy policy, effective 31 August 2026, says its data is hosted in the United States, names OpenAI, Anthropic and Google (Vertex AI and Gemini) among the services it uses for AI generation, and says your visuals and input text are kept for as long as your account is active.",
+      text: "Napkin is a cloud service: the text you paste is stored with your account and sent to outside AI companies to produce the visuals. Napkin's privacy policy, effective 15 October 2026, says its data is hosted in the United States, names OpenAI, Anthropic and Google (Vertex AI and Gemini) among the services it uses for AI generation, and says your visuals and input text are kept for as long as your account is active.",
     },
     {
       kind: "list",
@@ -45,6 +57,14 @@ export const napkinAiTutorial: PlatformTutorialData = {
       text: "To delete your data, the privacy policy says you request account deletion; most personal data is then removed from active systems straight away, with backups purged later on their normal schedule.",
     },
   ],
+
+  // napkin.ai privacy policy (effective 2026-10-15) and help article 15924483 (dated 2026-10-09) read on 2026-12-19.
+  privacySummary:
+    `Napkin's privacy policy, effective 15 October 2026, says its data is hosted in the United States and that your content is kept while your account is active. It says your text goes to OpenAI, Anthropic and Google (Gemini and Vertex AI) for generation, and that Napkin also runs an Alibaba image model itself on Google Cloud. Napkin's help centre, in an article dated 9 October 2026, says anonymised interaction data may be used to improve its AI. You can turn that off under Account Settings, Data Privacy, with the switch named Use my content for product improvements. In a Teamspace the admin controls it. The policy says Napkin is not for children under 13.`,
+
+  // napkin.ai home page plan section (stored copy 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `Start on Free. Napkin's site lists weekly AI credits, unlimited editing, and PNG and PDF export on that plan. The paid plans are Plus and Pro. Pay when you need what Free leaves out, which the site lists as PowerPoint and SVG export and your own branding, or when the weekly credits keep running out. For an occasional diagram in your own document, Free is enough.`,
 
   triad: {
     bestAt: [

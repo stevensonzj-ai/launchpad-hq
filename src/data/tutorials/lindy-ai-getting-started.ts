@@ -14,6 +14,18 @@ export const lindyAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You message Lindy the way you'd message a colleague and it comes back with the work done. For jobs you want repeated, you describe one in a box in plain English, and Lindy runs it on a schedule or on a **trigger** (the \"when\" — the event that starts an automation).",
 
+  // docs.lindy.ai/start-here/quickstart (stored copy 2026-12-18) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Open the Lindy web app at chat.lindy.ai and sign up. Lindy's pricing page says the free credits need no card.",
+      "Open Integrations and connect the tools you want Lindy to work with.",
+      "Open Home, then pick a suggestion or describe the job in plain words.",
+      "Review the result. Ask for changes, or ask Lindy to make it a routine.",
+      "Add Slack, text messages or email and calendar later if you want them. The quickstart treats them as optional.",
+    ],
+    sourceUrl: "https://docs.lindy.ai/start-here/quickstart",
+  },
+
   whatItIs: [
     "Lindy sells itself as an AI employee rather than an automation builder. Its own documentation opens: \"Lindy is an AI employee. It lives in your Slack, connects to your tools, and comes back with the work done.\" You give it standing access to your mailbox and calendar, and it works from those continuously rather than from one form submission at a time.",
     "The work it is built around is the admin layer of a job: labelling and archiving incoming mail, drafting replies in your phrasing, joining Meet, Zoom and Teams calls to record and write them up, prepping you before a meeting, chasing emails that got no reply, and scheduling. Those ship as built-in routines you switch on, not as flows you assemble.",
@@ -25,7 +37,7 @@ export const lindyAiTutorial: PlatformTutorialData = {
     "**There is no ongoing free plan.** You start with free credits that last 7 days, no credit card. After that, Team is billed monthly for every active user, with a pooled credit allowance, and you can buy top-ups when it runs low. Direct signups are billed right away; a 7-day seat trial still applies to teammates who join through Slack.",
     "Setup starts by connecting your Google or Microsoft account so Lindy can, in its own words, \"run your inbox, prep and take notes on meetings, and handle scheduling.\" That is your live mailbox and your live calendar, not a copy. If the account belongs to an employer, expect a second obstacle: Google lets Workspace administrators decide which third-party apps may reach Workspace data, so on a locked-down work account the connection can be refused until an admin allows it. Lindy publishes nothing about this either way, so check with whoever runs your email before you plan around it.",
     "Usage is metered in **credits** (the platform's unit of spend — each thing you make costs some). Lindy's pricing page shows everyday asks costing the fewest credits, research-grade work more, and big builds the most. Credits pool across everyone on the workspace and do not roll over. Run out and, per the same FAQ, \"Lindy pauses credit-using actions until your credits reset\" — nothing breaks and you are not billed extra.",
-    "The documented starting point is Slack, and installing the Lindy app there is normally an administrator's job. There is a web app as well — its sidebar carries Home, Chat, Meetings, Files, Routines, Skills and Integrations — so you are not locked out without Slack, but the quickstart Lindy publishes assumes the Slack route, and how much of a solo setup works without it is not something we could confirm from the public docs.",
+    "You do not need Slack to start. Lindy's quickstart begins in the web app: connect your tools under Integrations, then describe a job on Home. Slack, text messages and email and calendar are optional extras. If you do add Slack, installing the Lindy app there is normally an administrator's job.",
   ],
 
   security: [
@@ -39,11 +51,19 @@ export const lindyAiTutorial: PlatformTutorialData = {
       items: [
         "**Decide whose mail this really is.** If your inbox carries other people's confidential correspondence, that is the fact to weigh, and it is a different question from whether you trust the drafts it writes.",
         "**Treat archiving as the setting to watch.** A label is visible and reversible; archiving moves mail out of your inbox before you have seen it.",
-        "**Check the age of the binding document.** Lindy's security page says your data is \"never sold, never shared, never used to train models\" and lists an independent **SOC 2** Type II audit (an audit of how a company handles customer data) alongside GDPR and HIPAA. Its privacy policy — the document that actually binds — is dated 13 February 2024, before the product that reads your mail existed. It does commit that Google-sourced data will not be used \"for any artificial intelligence model training or evaluation purposes.\"",
+        "**Read the privacy notice, not only the security page.** Lindy's security page says your data is \"never sold, never shared, never used to train models\" and lists an independent **SOC 2** Type II audit (an audit of how a company handles customer data) alongside GDPR and HIPAA. Its privacy notice, last updated 28 September 2026, commits that Google-sourced data will not be used \"for any artificial intelligence model training or evaluation purposes.\"",
         "**Know both ways to revoke.** Lindy stores connection secrets write-only — its docs say \"You cannot read the value back: not in the app, not through the API, not by asking Lindy\" — and offers a Revoke action. Access granted through a Google or Microsoft sign-in can also be withdrawn from that account's own security settings, which is the end that still works if you lose access to Lindy.",
       ],
     },
   ],
+
+  // lindy.ai/privacy (last updated 2026-09-28), lindy.ai/terms-of-service (last updated 2026-11-03) and lindy.ai/pricing FAQ, read live in Chrome, and docs security page read on 2026-12-19.
+  privacySummary:
+    `Lindy's pricing FAQ says your data is encrypted and never sold, and its security docs say it is not used to train models. Its privacy notice, last updated 28 September 2026, says data from Google APIs is not used for AI model training or evaluation, and that your personal information is never used to train a generative AI product. It keeps your information as long as needed for the purposes in the notice. The same FAQ says anything with outside impact, such as sending an email, waits for your approval, while work inside your own mailbox, such as labelling and archiving, runs on its own once switched on. The notice and the terms say Lindy is for people aged 18 and over.`,
+
+  // lindy.ai/pricing FAQ, read live in Chrome, and docs.lindy.ai pricing page (stored copy 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `The plans are Free, Team and Enterprise. Free is a short trial: Lindy's pricing page says the free credits last seven days and need no card. After that, Team is a monthly subscription where everyone who uses Lindy takes a seat and the credits are pooled. Monthly credits do not roll over. When they run out, credit-using actions pause until the next cycle, and an admin can top up. Lindy's terms, last updated 3 November 2026, say all purchases are non-refundable, so use the free week on real work before you pay.`,
 
   triad: {
     bestAt: [
@@ -56,8 +76,8 @@ export const lindyAiTutorial: PlatformTutorialData = {
       "Working alone. Everything is priced and documented around a shared Slack workspace. One person on their own still works; nothing about the design is aimed at it.",
     ],
     avoid: [
-      "Signing up just to have a look. Lindy's terms, last updated 14 March 2025, make all purchases non-refundable, so the minimum cost of deciding it is not for you is a full month's seat.",
-      "Relying on the changelog to tell you what changed. Lindy's published changelog currently stops at 21 October 2025, while the company's blog posts several times a week.",
+      "Paying just to have a look. Lindy's terms, last updated 3 November 2026, make all purchases non-refundable, so the minimum cost of deciding it is not for you is a full month's seat. Use the free credits first.",
+      "Following older tutorials. Most guides and videos online describe the old canvas builder, so check Lindy's own What's new page for how the product works today.",
     ],
   },
 

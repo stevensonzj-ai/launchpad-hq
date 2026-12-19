@@ -13,6 +13,18 @@ export const scenarioTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a panel on the left, pick which AI **model** (the AI \"brain\" that does the actual thinking) will draw for you, type a description of the picture you want, and press Generate. The pictures appear on the right. You change a word, generate again, and keep going until one is close.",
 
+  // help.scenario.com FAQ article 1129045411 (page says updated 1 day ago) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Create an account at scenario.com.",
+      "To use the Free plan's daily credits, save a payment method. Scenario's FAQ says it is saved but not charged.",
+      "Open Image Generation and pick a model.",
+      "Write a prompt that describes the picture, and add reference images if you have them.",
+      "Click Generate.",
+    ],
+    sourceUrl: "https://help.scenario.com/articles/1129045411-frequently-asked-questions-faq",
+  },
+
   whatItIs: [
     "Scenario is an AI image generator built for people making game art — characters, props, icons, background tiles, menu screens — rather than for people making one striking picture to post.",
     "Its distinguishing feature is that you can train it on your own artwork: give it reference images sharing one style and it builds a private model of that style, so afterwards a short **prompt** (the message you type) matches everything else you have made. Scenario's guide puts a workable style set at roughly 10–20 images, and 5–15 for a single character or object.",
@@ -20,7 +32,7 @@ export const scenarioTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Free to try without a card. Sign up at scenario.com and you get a small free allowance of **credits** — the platform's unit of spend, where each thing you make costs some (Scenario's help pages also call them Compute Units). Scenario's pages don't make clear whether that allowance refills daily or is a one-off, and what a single image costs depends on the model, so it buys a modest number of pictures. On paid plans the allowance renews on your billing date and unused credits do not roll over.",
+    "Free to try, with a payment method on file. Sign up at scenario.com and the Free plan gives you a small allowance of **credits** every day. Credits are the platform's unit of spend, where each thing you make costs some (Scenario's help pages also call them Compute Units). Scenario's FAQ calls the Free plan a limited offer and says that to use the daily credits an organization admin adds a payment method, which is saved but not charged. What a single image costs depends on the model, so the allowance buys a modest number of pictures. On paid plans credits renew monthly and unused ones do not roll over.",
     "The custom-style training Scenario is known for is not on the free tier, and not on the cheapest paid tier either. Its plan comparison table currently puts \"Train custom models\" on the Pro plan, while the cheaper Starter plan lists everything except training. By Scenario's own published figures a single training run costs far more credits than an image, so even setting the plan gate aside, the free allowance could not pay for one.",
     "What will actually decide this for you is not which plan to pick but whether you have a consistent body of your own artwork to train on. Without that, Scenario is a capable general image generator that bills you per picture, and there are free ones in the same category on this site.",
   ],
@@ -32,14 +44,22 @@ export const scenarioTutorial: PlatformTutorialData = {
     },
     {
       kind: "list",
-      label: "Three things to settle before you upload anything",
+      label: "Three things to know before you upload anything",
       items: [
         "Your prompts and generated assets are kept while the account is open and deleted within 60 days of closing it, per the same privacy policy.",
-        "Whether your free-tier work is visible to anyone else is not stated anywhere public. Scenario's pricing table lists \"Private generations\" as a feature of the paid Starter plan and shows no free column at all, which is suggestive but not an answer. Check the setting once you are signed in rather than assuming either way.",
-        "Whether you may sell what the free tier makes is contradictory on Scenario's own pages. The pricing page's FAQ says \"Free plan outputs are for personal and evaluation use only.\" The help centre says all generations from Scenario's ready-made models \"are cleared for commercial use.\" The terms and conditions in force today — v2.1.1, last updated 16 July 2026 — say \"You own your Generated Assets\" and draw no line between plans, while separately letting Scenario impose feature restrictions on free accounts. If money depends on the answer, the paid plans are the ones that state a commercial licence in writing.",
+        "Your work is private by default. Scenario's help FAQ says everything you generate or upload can be seen only by members of the project it belongs to.",
+        "Do not sell what the Free plan makes. Scenario's help FAQ says \"Free plan outputs are for personal and evaluation use only\", and that on paid plans generations from its public foundation models, platform models and tools are cleared for commercial use. The terms and conditions, v2.1.1, last updated 16 July 2026, say \"You own your Generated Assets\" and let Scenario put feature restrictions on free accounts. If money depends on it, use a paid plan.",
       ],
     },
   ],
+
+  // help.scenario.com FAQ article 1129045411 (updated 1 day ago) and scenario.com privacy policy (last updated 2026-07-16) read on 2026-12-19.
+  privacySummary:
+    `Scenario's help FAQ says everything you generate or upload is private by default, and only members of the project it belongs to can see it. Its privacy policy, last updated 16 July 2026, says that for ordinary accounts Scenario may use your content to operate, secure and improve its services and its AI models. The policy describes no opt-out, and its promise not to train on your work is written for enterprise contracts. Generated content is deleted within 60 days after the account closes. The policy says Scenario is not for anyone under 16. The FAQ says Free plan outputs are for personal and evaluation use only.`,
+
+  // help.scenario.com FAQ article 1129045411 and scenario.com/pricing read on 2026-12-19.
+  planAdvice:
+    `Start on Free to learn the workspace. Scenario's FAQ calls it a limited offer with daily credits, and you save a payment method to use them. The plans are Free, Starter, Pro, Max and Enterprise. Custom model training is on Pro and Max and not on Starter, so if training on your own art is why you came, Starter will not do it. The FAQ says generations on paid plans are cleared for commercial use, and that credits renew monthly and do not roll over.`,
 
   triad: {
     bestAt: [

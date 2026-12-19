@@ -14,6 +14,18 @@ export const nanoBananaTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Google's Gemini app in a browser or on your phone, pick the image tool, and type a description of the picture you want. Pictures come back a few seconds later. Then you talk to it — \"make the sky darker,\" \"lose the hat\" — and it redraws, keeping the parts you liked.",
 
+  // support.google.com/gemini/answer/14286560 (stored copy 2026-12-12) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to gemini.google.com, or open the Gemini app, and sign in with your Google Account.",
+      "Open the sidebar and choose Images.",
+      "Pick a template, or type a description of the picture you want, and send it.",
+      "To edit a picture later, open Library, click the image, describe the change and submit it. Google's help page puts editing at 18 and over.",
+      "Download the picture. Google's help page says it downloads at 1K resolution unless you have a Google AI plan.",
+    ],
+    sourceUrl: "https://support.google.com/gemini/answer/14286560",
+  },
+
   whatItIs: [
     "Nano Banana is a family of **models** — the AI \"brain\" that does the actual thinking — not an app you sign into. You reach it through Google's own products, chiefly the Gemini app, and the model underneath can be swapped for a newer one without your being asked. \"Nano Banana\" is its real name, not a nickname; the Gemini app puts a banana on the button.",
     "It replaced Google's earlier image models, called Imagen. Google's developer documentation now says plainly: \"Imagen models are shut down. Use Nano Banana for image generation.\" The family has several members — Google's pages currently name a free default, a newer one offered as an upgrade, and a Pro version for paid plans — and the lineup changes often, so this page describes how it works rather than which version number you'll see.",
@@ -39,11 +51,19 @@ export const nanoBananaTutorial: PlatformTutorialData = {
       items: [
         "The standalone Generative AI Additional Terms stopped applying on 22 May 2024, when Google folded AI into its main Terms of Service. The governing document today is the Google Terms of Service, version effective 30 July 2026 — read that, not the friendlier help pages.",
         "They say your content stays yours: you keep whatever intellectual-property rights you have, while granting Google a broad licence to host, reproduce and use it to operate and improve its services.",
-        "Google's Gemini Apps privacy hub, last updated 10 August 2026, asks you to get permission before using someone's face or voice in Gemini — guidance rather than a licence term, but the closest thing Google publishes to a plain rule about other people.",
+        "Google's Gemini Apps privacy hub, last updated 14 December 2026, asks you to get permission before using someone's face or voice in Gemini — guidance rather than a licence term, but the closest thing Google publishes to a plain rule about other people.",
         "Google may remove images when its systems detect a possible violation of the Terms of Service, including the Prohibited Use Policy — a picture appearing is not the same as one allowed to stay.",
       ],
     },
   ],
+
+  // support.google.com/gemini/answer/13594961 Gemini Apps Privacy Hub (stored copy 2026-12-19) read on 2026-12-19.
+  privacySummary:
+    `Google's Gemini Apps Privacy Hub, last updated 14 December 2026, says your chats are used to improve Google's services, including training its models, when the activity setting is on. By default your history is deleted automatically after 18 months, and chats that human reviewers look at are kept for up to three years. The hub asks you to get permission before you use other people's faces or voices in Gemini. Google's help page puts generating images at 13 and over, and editing them at 18 and over. Every picture carries Google's invisible SynthID watermark.`,
+
+  // support.google.com/gemini/answer/16275805 (stored copy 2026-12-19) and answer/14286560 (stored copy 2026-12-12) read on 2026-12-19.
+  planAdvice:
+    `Start without a plan. Google's limits page lists image generation for accounts with no plan. It describes usage as compute-based across everything you do in the app, refreshing every five hours until a weekly limit, so a long chat leaves less room for pictures. The paid tiers are Google AI Plus, Pro and Ultra. They raise those limits and give 2K downloads, and Pro and Ultra can return more images for one prompt. Pay when you keep hitting the limit or need bigger files. You do not need a plan to make pictures.`,
 
   triad: {
     bestAt: [

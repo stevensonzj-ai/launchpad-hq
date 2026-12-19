@@ -13,6 +13,18 @@ export const microsoftDesignerTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in, type a description of the picture or card you want, and a few finished designs come back within seconds. Pick the one closest to what you meant, then drag, retype and recolour anything on it, or describe a change and let it redo that part. Download the result when it looks right.",
 
+  // support.microsoft.com Designer FAQ and microsoft.com Designer page, both read live in Chrome, read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to designer.microsoft.com, or get the Designer app from the Apple App Store or Google Play Store.",
+      "Sign in with a personal Microsoft account. Microsoft's FAQ says an account is free and takes a few minutes to create.",
+      "Pick what to make, such as Images, Stickers, Greeting cards or Social posts, and describe it in your own words.",
+      "Choose one of the results, then edit it: erase a distraction, blur or remove the background, crop, add text or resize.",
+      "Download the result. Your designs stay under My projects, and photos you uploaded are saved to your OneDrive.",
+    ],
+    sourceUrl: "https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer",
+  },
+
   whatItIs: [
     "Microsoft Designer is Microsoft's design app for people who are not designers: you describe something in ordinary words and it produces a finished-looking image, card, invitation or social post that you can then edit.",
     "It runs in a browser at designer.microsoft.com and as a phone app, and it signs in with the Microsoft account you may already have from Outlook.com, Xbox or a Windows PC.",
@@ -43,6 +55,14 @@ export const microsoftDesignerTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // support.microsoft.com Designer FAQ, read live in Chrome, read on 2026-12-19.
+  privacySummary:
+    `Microsoft's Designer FAQ says that when you use Designer it collects data about the prompts you enter and how the app and its models responded. It uses that to find and fix harmful content and to provide, support and improve the service, under the Microsoft Privacy Statement. The FAQ names no setting that turns this off. Photos you upload are saved to your OneDrive, and to delete them you go to OneDrive, not Designer. Images made or edited with Designer's AI carry Content Credentials, a hidden tag based on the C2PA standard that shows AI was involved. The AI features are limited to people who meet a minimum age, which differs by region.`,
+
+  // microsoft.com/en-us/microsoft-365/microsoft-designer (plan cards and FAQ), read live in Chrome, read on 2026-12-19.
+  planAdvice:
+    `Start with Designer Free. Microsoft's Designer page says it comes with monthly credits for creating and editing with AI, and that you get a fresh set at the start of each month. Each use of an AI feature spends from that balance, and the balance is shared with Copilot in other Microsoft apps. Microsoft 365 Personal, Family and Premium give more credits, and Microsoft says they go to the account owner. Pay only if you keep running out before the month ends. The subscription raises the allowance. It does not unlock a different Designer.`,
 
   triad: {
     bestAt: [
