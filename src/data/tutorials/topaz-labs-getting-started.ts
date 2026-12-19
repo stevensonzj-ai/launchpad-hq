@@ -14,6 +14,19 @@ export const topazLabsTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a picture or a video file in the app, choose from a short list of AI **models** (the AI \"brain\" that does the actual thinking), and a preview pane shows you the before and after side by side. You nudge sliders until it looks right, then export the result as a new file.",
 
+  // docs.topazlabs.com/topaz-photo/quick-start, read live in Chrome, read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Check your computer against Topaz's system requirements before you buy.",
+      "Log in to your My Apps page and download the installer for Topaz Photo.",
+      "Run the installer and follow the Install Wizard.",
+      "Open Topaz Photo and log in. It opens your browser, where you enter your Topaz account details.",
+      "Import an image. With Autopilot on, the app analyses it and applies enhancements for you. You can adjust, remove or add enhancements.",
+      "Export the file. Set the file name, format and Save To location, then click Save.",
+    ],
+    sourceUrl: "https://docs.topazlabs.com/topaz-photo/quick-start",
+  },
+
   whatItIs: [
     "Topaz Labs isn't one app. It's a company selling several separate programs for improving pictures and video you already have: Topaz Photo (grain, softness and damage in still photos), Topaz Gigapixel (making a small image much bigger without it going mushy) and Topaz Video (the same idea for footage). There are browser and iPhone versions too, plus Bloom, for tidying up AI-generated art. They're sold separately, with an all-apps bundle called Topaz Studio.",
     "None of them invent a picture from nothing: you bring a file that already exists and the software rebuilds it at higher quality. That's why photographers and video editors run these alongside Photoshop or Premiere rather than instead of them — and what you're paying for over the enhance button in an editor you already own is the choice of which model does the work and how hard it pushes.",
@@ -48,10 +61,18 @@ export const topazLabsTutorial: PlatformTutorialData = {
         "Your files get uploaded. The browser version, the phone app and the cloud-rendering option inside the desktop apps all send your media to Topaz's servers, and its licence agreement, updated February 2026, has you grant Topaz a licence to store, copy and modify the file to the extent needed to do the job.",
         "You keep ownership. The same agreement states that as between you and Topaz you retain all ownership rights in your media, and Topaz makes no copyright claim over your files and no claim to royalties.",
         "Share links are public. If you hand someone a result using Topaz's sharing links, the agreement says that file stays hosted for public access until you ask for it to be removed.",
-        "One silence worth noticing: Topaz's published privacy policy doesn't address whether media you upload for cloud processing is used to train or improve its models. It doesn't say it is, and it doesn't say it isn't. Stay on the desktop apps and the question doesn't arise.",
+        "Training needs your consent. Topaz's privacy policy at app.topazlabs.com, last updated 15 September 2025, says Topaz will not use your images and videos to train its AI models without your prior consent, though it may use de-identified, aggregated or synthetic data derived from them to improve its algorithms. Stay on the desktop apps and the question doesn't arise.",
       ],
     },
   ],
+
+  // app.topazlabs.com/privacy-policy (last updated 2025-09-15), read live in Chrome, read on 2026-12-19.
+  privacySummary:
+    `The desktop apps do the work on your own computer unless you choose cloud rendering. For the cloud, Topaz's privacy policy at app.topazlabs.com, last updated 15 September 2025, says Topaz will not use your images and videos to train its AI models without your prior consent. It adds that Topaz may use de-identified, aggregated or synthetic data derived from them to improve its algorithms. For the web apps, the policy says how long your uploads are kept depends on your plan and is shown when you buy, and that you can delete content at any time. The policy says the services are not for anyone under 13.`,
+
+  // topazlabs.com/pricing (stored copy 2026-12-19) and docs.topazlabs.com refund policy page (stored copy 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `The pricing page lists no free plan and no trial, so check the system requirements first. If you have one job, pick one app: Topaz Photo, Topaz Gigapixel or Topaz Video. Topaz Studio bundles the apps. Topaz for Web runs in the browser if your computer falls short. Personal plans cover commercial use only for organisations under the revenue limit on the pricing page, and the Pro plans are for larger ones. Before you pay, check whether a monthly price carries an annual commitment. Topaz's refund policy gives two days to ask for a refund, and says annual-commitment plans cannot be cancelled or refunded during the term without a fee.`,
 
   triad: {
     bestAt: [

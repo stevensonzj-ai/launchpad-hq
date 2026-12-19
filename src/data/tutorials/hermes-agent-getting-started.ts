@@ -14,6 +14,18 @@ export const hermesAgentTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Hermes on your computer or a server, or let Nous host it, and connect it to an AI model. Then you message it from the terminal, its desktop app or a chat app such as Telegram. It works through the task, replies with the result, and remembers what it learned for next time.",
 
+  // hermesagent.com/docs/getting-started/installation (stored copy 2026-12-19) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Decide where Hermes will run. The docs call the desktop app the easiest start, on a Mac with Apple Silicon, Windows 11 or Linux.",
+      "Get the desktop app from the Download link on hermesagent.com, or use the command-line installer on the installation page.",
+      "In the command-line version, run hermes model to choose a model provider, or hermes setup --portal to sign in with Nous Portal.",
+      "Run hermes doctor to check the setup.",
+      "Run hermes and send it a small first task.",
+    ],
+    sourceUrl: "https://hermesagent.com/docs/getting-started/installation",
+  },
+
   whatItIs: [
     "Hermes Agent is an **AI agent** (AI that takes actions on its own rather than only answering) made by Nous Research. It is **open-source** under the MIT license: the code is public and anyone can inspect it. Nous calls it \"self-improving\" because it keeps a memory of past work and writes its own reusable skills as it goes; its skills follow the agentskills.io format.",
     "Where it runs is up to you. On your own machine there is a command-line version, a desktop app for Mac and Windows, Linux support and an Android route through Termux. Nous's site says it can also run on a rented server, a GPU cluster or serverless infrastructure. Or a Nous Portal account can host it in the cloud for you, running around the clock.",
@@ -29,13 +41,13 @@ export const hermesAgentTutorial: PlatformTutorialData = {
 
   gettingSetUpSafely: {
     officialSource:
-      "Download only from Nous Research's own pages: the site at hermes-agent.nousresearch.com and the code at github.com/NousResearch/hermes-agent. An agent acts on the machine it runs on, so a lookalike download from a search result does more damage here than a fake chat app would.",
+      "Download only from Nous Research's own pages: the site at hermesagent.com (the older address, hermes-agent.nousresearch.com, now redirects there) and the code at github.com/NousResearch/hermes-agent. An agent acts on the machine it runs on, so a lookalike download from a search result does more damage here than a fake chat app would.",
     body: [
       "Choose where its work happens before you install. Nous lists your own computer, Docker, a remote machine over SSH, and hosted sandboxes from Modal, Daytona and Vercel. Your own computer is the simplest to start with.",
       "Connect one model provider and one chat app first. Add more once you have seen how it behaves.",
       "Confirm it works: send it a small task and get a reply back in the app you connected. That is your \"set up correctly\" checkpoint.",
     ],
-    vendorDocsUrl: "https://hermes-agent.nousresearch.com/docs/",
+    vendorDocsUrl: "https://hermesagent.com/docs/",
   },
 
   security: [
@@ -48,12 +60,20 @@ export const hermesAgentTutorial: PlatformTutorialData = {
       label: "What Nous Research's pages say",
       items: [
         "Self-hosted, Hermes stores your conversations, memories and skills on your own machine. Your prompts still go to the model provider you chose, under that provider's own policy.",
-        "Nous Portal's privacy policy (last updated September 28, 2026) says Portal collects prompts, outputs and conversation history, and that data may go to providers for \"training, fine-tuning\".",
+        "Nous Portal's privacy policy (last updated November 10, 2026) says Portal collects prompts, outputs and conversation history, and that data may go to providers for \"training, fine-tuning\".",
         "The same policy describes a Privacy Mode that lets you \"opt out of the storage and use of certain inference payloads for training\". It is an opt-out, so switch it on if you use Portal.",
-        "The policy does not state how long data is kept.",
+        "The policy says a deletion takes effect seven days after you ask for it.",
       ],
     },
   ],
+
+  // portal.nousresearch.com privacy policy (last updated 2026-11-10) read on 2026-12-19.
+  privacySummary:
+    `Run it yourself and Hermes keeps your conversations, memories and skills on your own machine. Your prompts still go to the model provider you chose, under that provider's policy. If you use Nous Portal, its privacy policy, last updated 10 November 2026, says your prompts and outputs may be disclosed to model providers for training and fine-tuning. Privacy Mode, under Account Settings, Privacy Settings, opts you out, so switch it on. The policy says a deletion takes effect seven days after you ask for it, and that Portal is not for children under 13.`,
+
+  // portal.nousresearch.com/manage-subscription, read live in Chrome, and nousresearch.com/hermes.md (updated 2026-12-16) read on 2026-12-19.
+  planAdvice:
+    `Hermes itself is free and open source. What you pay for is the model provider you connect. Nous Portal is optional, and its plans are Free, Plus, Super and Ultra. The Free plan covers free models only. The paid plans add paid models and hosted tools such as web search, images and speech, and Nous says every subscription includes hosting for one Cloud agent. Start on your own computer with a provider you already use, or with Portal's Free plan. Pay for a Portal plan when you want Nous to host the agent or want its models and tools on one bill.`,
 
   triad: {
     bestAt: [
