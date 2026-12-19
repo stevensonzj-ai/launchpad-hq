@@ -36,13 +36,7 @@ describe("intent synonyms (snapshot)", () => {
 
   it("a few non-English words reach the same tasks", () => {
     const out = search("🎨 crear logotipos gratis für mein Geschäft ✨");
-    const logos = slugs(out).slice(0, 5);
-    assert.ok(logos.includes("canva-ai-magic-studio"), logos.join(", "));
-    assert.ok(logos.includes("recraft"), logos.join(", "));
-    assert.ok(
-      out.results.filter((r) => r.tasks?.includes("logo-design")).length >= 2,
-      logos.join(", "),
-    );
+    assert.deepEqual(slugs(out).slice(0, 3), ["canva-ai-magic-studio", "recraft", "hubspot-ai"]);
     assert.ok(slugs(search("traducir documentos")).includes("deepl"));
   });
 });

@@ -29,28 +29,28 @@ export default {
         name: "Pay as you go",
         price: "$10",
         period: "",
-        limits: "Credit packs from $10 to $1,000 at 1 cent/credit; unused credits roll over for a year; 1 running + queued generation; no relaxed/slow queue",
+        limits: "Credit packs from $10 to $1,000 at 1 cent/credit; unused credits roll over for a year; 1 running + queued generation; no relaxed/slow queue; Ideogram's pricing page and docs disagree on whether generations are private or public",
       },
       {
         name: "Plus",
         price: "$20",
         period: "month",
         limits:
-          "$15/month billed yearly ($180 a year), from Ideogram's plans help page as of 2026-11-20; $24 in credits/mo (2,400 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 8 running + queued generations",
+          "$16/month billed yearly ($192 a year); $24 in credits/mo (2,400 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 8 running + queued generations",
       },
       {
         name: "Pro",
         price: "$60",
         period: "month",
         limits:
-          "$42/month billed yearly ($504 a year), from Ideogram's plans help page as of 2026-11-20; $75 in credits/mo (7,500 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 32 running + queued generations; batch generation; limited custom model training",
+          "$48/month billed yearly ($576 a year); $75 in credits/mo (7,500 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 32 running + queued generations; batch generation; limited custom model training",
       },
       {
         name: "Max",
         price: "$125",
         period: "month",
         limits:
-          "$160 in credits/mo (16,000 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 32 running + queued generations; batch generation; limited custom model training. No yearly rate was listed on the 2026-12-19 pricing page.",
+          "$99/month billed yearly ($1,188 a year); $160 in credits/mo (16,000 priority credits/mo); unlimited Ideogram in the relaxed/slow queue; 32 running + queued generations; batch generation; limited custom model training",
       },
       {
         name: "Team pay as you go",
@@ -63,11 +63,11 @@ export default {
         price: "$30",
         period: "user/month",
         limits:
-          "$20 per user/month billed yearly ($240 per user a year), from Ideogram's plans help page as of 2026-11-20; $36 in credits/user/mo; unlimited Ideogram in the relaxed queue for every member; at least 2 users",
+          "$24 per user/month billed yearly ($288 per user a year); $36 in credits/user/mo; unlimited Ideogram in the relaxed queue for every member; at least 2 users",
       },
       { name: "Enterprise", price: "Custom", period: "", limits: "Custom credit amount / custom enterprise contract" },
     ],
-    note: "USD before tax. Monthly Plus, Pro, Max, Team, pay-as-you-go, and Enterprise rows are from https://ideogram.ai/pricing as of 2026-12-19. Yearly Plus $15, Pro $42, and Team $20 per user are the rates already verified on the plans help page as of 2026-11-20; the 2026-12-19 pricing page did not list yearly billing, so Max has none. Unused monthly subscription credits don't roll over; unused credit-pack credits roll over for a year. The Basic plan is no longer sold. All listed plans include access to image and video models, MCP/CLI/Batch and all apps, API with credit-based usage, private generations, unlimited character consistency, full-quality export, and credit top-ups.",
+    note: "USD before tax, from https://ideogram.ai/pricing (FAQ on that page) as of 2026-12-19. Yearly rates are Plus $16/mo ($192/yr), Pro $48/mo ($576/yr), Max $99/mo ($1,188/yr), Team $24/user/mo ($288/user/yr). The older plans help page still lists yearly Plus $15 / Pro $42 / Team $20. Unused monthly subscription credits don't roll over; unused credit-pack credits roll over for a year. The Basic plan is no longer sold. Plus, Pro, Max, Team, and Enterprise include private generations and full-quality export. Ideogram's pricing page and docs disagree on whether pay-as-you-go credit-pack images are private or public. All listed plans include access to image and video models, MCP/CLI/Batch and all apps, API with credit-based usage, unlimited character consistency, and credit top-ups.",
     sourceUrl: IDEOGRAM_PRICING_URL,
     checkedAt: "2026-12-19",
     gatheredBy: "cursor",
@@ -112,7 +112,7 @@ export default {
       date: "2026-12-19",
       field: "plans",
       summary:
-        "Pricing page re-read. Pay as you go from $10, Plus $20, Pro $60, Max $125, Team pay as you go from $10, Team $30/user. Yearly Plus/Pro/Team rates kept from the 2026-11-20 plans help page.",
+        "Pricing page re-read. Pay as you go from $10, Plus $20 or $16/mo yearly, Pro $60 or $48/mo yearly, Max $125 or $99/mo yearly, Team $30/user or $24/user/mo yearly.",
     },
     {
       date: "2026-12-07",

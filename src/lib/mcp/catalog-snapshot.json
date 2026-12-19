@@ -4890,7 +4890,7 @@
    "platformType": [
     "web"
    ],
-   "currentPricing": "Pay as you go from $10 (1c/credit, packs to $1,000); Plus $20/mo or $15/mo billed yearly; Pro $60/mo or $42/mo billed yearly; Max $125/mo; Team pay as you go from $10; Team $30/user/mo or $20/user/mo billed yearly, 2+ users; Enterprise custom (official, as of 2026-12-19)",
+   "currentPricing": "Pay as you go from $10 (1c/credit, packs to $1,000); Plus $20/mo or $16/mo billed yearly; Pro $60/mo or $48/mo billed yearly; Max $125/mo or $99/mo billed yearly; Team pay as you go from $10; Team $30/user/mo or $24/user/mo billed yearly, 2+ users; Enterprise custom (official, as of 2026-12-19)",
    "freeTierFeatures": "No free plan or free credits for accounts created since Nov 26, 2026 03:30 UTC. Eligible accounts created before that cutoff keep 30 weekly free credits (https://ideogram.ai/pricing, as of 2026-12-19)",
    "usageLimits": "Pay as you go: 1 running + queued generation, no relaxed/slow queue. Plus: 2,400 priority credits/mo, 8 concurrent, unlimited relaxed/slow queue. Pro: 7,500 priority credits/mo, 32 concurrent, batch generation, unlimited relaxed/slow queue. Max: 16,000 priority credits/mo, 32 concurrent, batch generation, unlimited relaxed/slow queue. Team: 3,600 credits/user/mo plus unlimited relaxed queue per member. Unused pay-as-you-go and team credit-pack credits roll over for a year (https://ideogram.ai/pricing, as of 2026-12-19)",
    "apiAvailable": true,

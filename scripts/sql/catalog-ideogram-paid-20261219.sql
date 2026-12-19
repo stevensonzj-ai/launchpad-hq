@@ -7,15 +7,18 @@
 -- production row still describes a Free $0 plan with 30 credits a week,
 -- FREEMIUM, and stale free-tier quotas. New accounts cannot get that plan.
 --
--- Source: https://ideogram.ai/pricing, read live on 2026-12-19. Pay as you
--- go credit packs from $10 to $1,000 at 1c/credit (no subscription; unused
--- credits roll over for a year; 1 running + queued generation; no slow
--- queue). Plus $20/mo, Pro $60/mo, Max $125/mo, Team pay as you go from $10,
--- Team $30/user/mo, Enterprise custom. All listed plans include private
--- generations and full-quality export. Yearly Plus $15 / Pro $42 / Team $20
--- per user are the rates already verified in src/data/facts/ideogram.ts from
--- Ideogram's plans help page (as of 2026-11-20); the 2026-12-19 pricing page
--- did not list yearly billing, so Max has no yearly rate here.
+-- Source: https://ideogram.ai/pricing, read live on 2026-12-19 (FAQ on that
+-- page). Pay as you go credit packs from $10 to $1,000 at 1c/credit (no
+-- subscription; unused credits roll over for a year; 1 running + queued
+-- generation; no slow queue). Plus $20/mo or $16/mo billed yearly ($192/yr);
+-- Pro $60/mo or $48/mo billed yearly ($576/yr); Max $125/mo or $99/mo billed
+-- yearly ($1,188/yr); Team pay as you go from $10; Team $30/user/mo or
+-- $24/user/mo billed yearly ($288/user/yr), 2+ users; Enterprise custom.
+-- The older plans help page still shows yearly Plus $15 / Pro $42 / Team $20;
+-- this file uses the live pricing-page yearly rates. Plus, Pro, Max, Team,
+-- and Enterprise include private generations and full-quality export.
+-- Ideogram's pricing page and docs disagree on whether pay-as-you-go
+-- credit-pack images are private or public.
 --
 -- The Nov 26, 2026 03:30 UTC cutoff is the date Ideogram stopped giving new
 -- accounts a free plan or free credits. Eligible accounts created before
@@ -32,7 +35,7 @@
 
 -- Statement 1. Official prices: drop Free $0 weekly credits; add credit packs and Max.
 UPDATE platforms SET
-  "currentPricing" = $ig$Pay as you go from $10 (1c/credit, packs to $1,000); Plus $20/mo or $15/mo billed yearly; Pro $60/mo or $42/mo billed yearly; Max $125/mo; Team pay as you go from $10; Team $30/user/mo or $20/user/mo billed yearly, 2+ users; Enterprise custom (official, as of 2026-12-19)$ig$,
+  "currentPricing" = $ig$Pay as you go from $10 (1c/credit, packs to $1,000); Plus $20/mo or $16/mo billed yearly; Pro $60/mo or $48/mo billed yearly; Max $125/mo or $99/mo billed yearly; Team pay as you go from $10; Team $30/user/mo or $24/user/mo billed yearly, 2+ users; Enterprise custom (official, as of 2026-12-19)$ig$,
   "updatedAt" = now()
 WHERE slug = $ig$ideogram$ig$
   AND "currentPricing" = $ig$Free $0 (30 credits a week); Plus $20/mo or $15/mo billed yearly; Pro $60/mo or $42/mo billed yearly; Team $30/user/mo or $20/user/mo billed yearly, 2+ users; Enterprise custom (official, as of 2026-10-26)$ig$;
@@ -51,9 +54,10 @@ UPDATE platforms SET
 WHERE slug = $ig$ideogram$ig$
   AND "usageLimits" = $ig$Free: 10/day (40 images via 4 per prompt); Plus: 400 fast/mo; Pro: 1000 fast/mo + unlimited slow$ig$;
 
--- Statement 4. Quality restrictions (private generation is no longer paid-only).
+-- Statement 4. Quality restrictions. Plus/Pro/Max/Team/Enterprise include
+-- private generations; pricing page and docs disagree on pay-as-you-go.
 UPDATE platforms SET
-  "qualityRestrictions" = $ig$Pay as you go: 1 running + queued generation; no relaxed/slow queue. Plus: 8 concurrent. Pro and Max: 32 concurrent, batch generation, limited custom model training. All listed plans include private generations and full-quality export (https://ideogram.ai/pricing, as of 2026-12-19)$ig$,
+  "qualityRestrictions" = $ig$Pay as you go: 1 running + queued generation; no relaxed/slow queue. Plus: 8 concurrent. Pro and Max: 32 concurrent, batch generation, limited custom model training. Plus, Pro, Max, Team, and Enterprise include private generations and full-quality export. Ideogram's pricing page and docs disagree on whether pay-as-you-go credit-pack images are private or public (https://ideogram.ai/pricing, as of 2026-12-19)$ig$,
   "updatedAt" = now()
 WHERE slug = $ig$ideogram$ig$
   AND "qualityRestrictions" = $ig$Free: public images only; slower generation; lower priority; no private mode$ig$;
