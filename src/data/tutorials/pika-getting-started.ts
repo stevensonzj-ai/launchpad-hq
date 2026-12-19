@@ -14,6 +14,19 @@ export const pikaTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload a photo, type a description, or hand it a video you already have, and Pika gives back a clip a few seconds long. Adjust and run again if it isn't right — each run spends some of your **credits**, the platform's unit of spend.",
 
+  // pika.art/faq (read live in Chrome) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Sign in at pika.art. Pika's FAQ says Google and Apple sign-ins can lead to separate accounts even with the same email address, so use the same one every time.",
+      "Get some credits. The Free plan includes no monthly credits, so you buy a credit pack or pick a paid plan before you can generate.",
+      "Choose an app for what you want to make, such as a video from a photo.",
+      "Add a prompt or your own picture and choose your settings.",
+      "Read the estimated credit cost the app shows before you generate. Longer or sharper videos cost more.",
+      "Generate, watch the result and download it. Downloads on current plans have no watermark.",
+    ],
+    sourceUrl: "https://pika.art/faq",
+  },
+
   whatItIs: [
     "A short-form AI video generator from Mellis, Inc., on the web and in an iOS app. Pika calls what it makes \"social-first content\" and its homepage offers \"a reality-bending video with just one tap\": the tap is real, the reality-bending is five seconds long and often takes three goes.",
     "It is built around **Pikaffects**, a menu of pre-made effects: instead of describing what should happen you upload a picture and pick \"melt\", \"squish\" or \"cake-ify\". Runway is the stronger craft tool for building shots; Pika is the faster toy, with a free plan where you buy credit packs rather than getting monthly credits. Veo leads on realism and sound but needs a Google subscription; Pika is cheaper and more fun, not more realistic.",
@@ -23,13 +36,13 @@ export const pikaTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "Pika's pricing compare table (pika.art/pricing, as of 2026-10-14) lists the Free plan with **no monthly credits** included (you buy credit packs instead) and no watermark on downloads.",
     "Paid monthly credits reset; unused ones vanish and only purchased top-ups carry over. Starter, Creator and Fancy are monthly plans with growing credit allowances, cheaper billed annually; current prices are on its Launchpad page.",
-    "Free is a look, not a workflow — you buy a pack or subscribe before you make anything regularly. Bring an email or Google sign-in and a photo; image-to-video is where Pika is strongest. First step: sign up at pika.art, upload a clear photo of one object on a plain background, open Pikaffects, pick an effect.",
+    "Free is a look, not a workflow — you buy a pack or subscribe before you make anything regularly. Bring a Google or Apple sign-in, the two Pika's FAQ names, and a photo; image-to-video is where Pika is strongest. Start with a clear photo of one object on a plain background.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Your generations are not fully private, and Pika says so: its FAQ answers whether videos in your account are private with \"No, but let us explain.\" Others see only what you share, but Pika may feature yours on its Templates page under your display name; deleting the video removes it.",
+      text: "Your generations are not fully private, and Pika says so. Asked \"Are my creations private?\", its FAQ (read on 18 December 2026) answers that Pika may use your uploads and creations to operate and improve its services, including its models, and that a third-party model's own data practices may also apply.",
     },
     {
       kind: "list",
@@ -49,6 +62,14 @@ export const pikaTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // pika.art/faq (read live in Chrome) and pika.art privacy policy (last updated 11/25/2026, stored copy dated 2026-12-17) read on 2026-12-18.
+  privacySummary:
+    `Pika's FAQ says it may use your uploads and creations to operate and improve its services, including its models, and that when you use another company's model that company's data practices may also apply. Its privacy policy describes no way to opt out of this. The policy says Pika may collect face or voice scans for features built on your likeness and keep them for at most three years after you delete your account. Pika is not for anyone under 18.`,
+
+  // pika.art/pricing (stored copy dated 2026-12-17) and pika.art/faq (read live in Chrome) read on 2026-12-18.
+  planAdvice:
+    `Free is for looking around: it has no monthly credits and no commercial use, even when you buy credit packs. Buy one small pack to test before you subscribe. Starter, Creator and Fancy each include monthly credits and commercial use. Monthly credits do not carry over, pack credits last 365 days, and Pika says payments are not refundable.`,
 
   triad: {
     bestAt: [

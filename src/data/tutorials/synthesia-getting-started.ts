@@ -14,6 +14,19 @@ export const synthesiaTutorial: PlatformTutorialData = {
   howItWorks:
     "You write what you want said, choose an **avatar** (a synthetic presenter — a person-shaped video generated from text, not filmed), and Synthesia renders it speaking your words, lips matched to the audio.",
 
+  // docs.synthesia.io/docs/video-creation (read live in Chrome) and help.synthesia.io article 9189319 read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "Create a free account at synthesia.io. The free plan is called Basic.",
+      "Start with a template. Synthesia's docs say free plans can start from a template, a PowerPoint or a blank video, and that starting from a prompt needs a paid plan.",
+      "Replace the sample script with your own words and pick a presenter.",
+      "Read the script aloud and fix it before you render, because each render uses your allowance.",
+      "Click Generate at the top right, add a title, and click Generate again.",
+      "Wait while Synthesia checks and renders the video, then watch it through. Free videos carry a watermark.",
+    ],
+    sourceUrl: "https://docs.synthesia.io/docs/video-creation",
+  },
+
   whatItIs: [
     "A text-to-video tool built on synthetic presenters: you bring the script, it brings the face, the voice and the visuals. Beginners pick it over filming for unglamorous reasons — no need to be presentable, no editing to learn, and you re-render rather than re-shoot when a policy changes.",
     "It aims squarely at workplace video: onboarding, compliance training, internal explainers, product walkthroughs. Its other strength is localisation — one script, many languages.",
@@ -22,7 +35,7 @@ export const synthesiaTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "There is a genuinely free plan, not a time-limited trial: the Basic tier is currently free, takes no card, and doesn't expire.",
-    "Free is small but real: a small monthly allowance of video minutes, a limited set of stock presenters, and a Synthesia **watermark** (a mark identifying output as AI-made) on what you export.",
+    "Free is small but real: a small monthly allowance (Synthesia's plans have been counted in credits since 1 October 2026), a limited set of stock presenters, and a Synthesia **watermark** (a mark identifying output as AI-made) on what you export.",
     "**The mechanism to learn is a monthly allowance that resets and doesn't roll over.** Length is what spends it, and anything unused at period end is gone. If you want the watermark gone or more video each month, you need a paid self-serve plan; prices depend on the billing period, and current plans are on the tool page.",
     "First step: sign up free, open a template rather than a blank project, and paste 60 seconds of your own words over the sample script.",
   ],
@@ -48,6 +61,14 @@ export const synthesiaTutorial: PlatformTutorialData = {
       text: "Your scripts and uploads sit on Synthesia's servers so it can re-render them, under standard account terms rather than a negotiated contract. Keep unreleased financials, customer names and anything under a confidentiality agreement out of the script box.",
     },
   ],
+
+  // synthesia.io privacy policy (effective October 1, 2026) and Synthesia AI Governance Practices page read on 2026-12-18.
+  privacySummary:
+    `Synthesia's AI governance page says it does not use customer data, including your inputs and outputs, to pre-train its AI, and fine-tunes on it only on written instruction. Its privacy policy says usage data and feedback are used to improve its models. Every video passes a moderation check before it renders. Synthesia is not for anyone under 16. An avatar of a real person needs that person's own recorded consent.`,
+
+  // synthesia.io/pricing (stored copy dated 2026-12-18) and docs.synthesia.io/docs/video-creation (read live in Chrome) read on 2026-12-18.
+  planAdvice:
+    `Start on Basic, the free plan, to hear how your script sounds. Synthesia's pricing page says Basic has a small monthly allowance, a watermark and a limited set of avatars. Starter, the first paid plan, removes the watermark, allows downloads and adds more avatars, and Synthesia's docs say paid plans also unlock starting a video from a prompt. Pro, Team and Enterprise sit above it.`,
 
   triad: {
     bestAt: [

@@ -14,6 +14,19 @@ export const magi2Tutorial: PlatformTutorialData = {
   howItWorks:
     "You describe a scene, and you can attach pictures, video or audio as references. MAGI-2 returns a short clip with the sound made in the same pass. The research post caps that clip at 30 seconds, 1080p, and 25 frames a second.",
 
+  // platform.sand.ai/docs/get-started (stored copy dated 2026-12-18) read on 2026-12-18.
+  firstSteps: {
+    steps: [
+      "This route is for developers. Sign in to Sand AI's Open Platform Console and create an API key on the keys page.",
+      "Store the key as SAND_API_KEY on your own computer. Keep it secret.",
+      "Add funds on the Top up page, because generations are paid from your balance.",
+      "Send one short request to the generations address shown in the quickstart, with a plain one-subject description.",
+      "Check the job every 10 seconds, as the quickstart does, until it finishes.",
+      "Download the finished clip from the video link in the reply.",
+    ],
+    sourceUrl: "https://platform.sand.ai/docs/get-started",
+  },
+
   whatItIs: [
     "MAGI-2 is a video model from Sand AI. The homepage and the research post dated 24 November 2026 both say it can make up to 30 seconds of 1080p video with native audio in one pass. The post also says 25 frames a second, about 480 billion parameters in total and about 28 billion active, and references across images, video and audio (up to 20 items).",
     "A playground is linked at platform.sand.ai/app/playground/. On 26 November 2026 that page returned only a loading shell, so this guide does not describe the buttons inside it. What the model can make is taken from the homepage and the research post, not from a screen we clicked through.",
@@ -21,25 +34,33 @@ export const magi2Tutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "The model pricing page lists one rate: magi-2 at 1080p, billed per second. It does not state a free tier or an end date for that rate. The figure is on this tool's Launchpad page. This guide does not type it.",
-    "**The pricing page and the billing page disagree about adding funds.** The pricing page says \"Top-up is not supported for the time being.\" The balance and billing page describes opening Top up and paying online, with Stripe on the global site and Alipay on the China site. Do not assume you can buy more credit until the screen in your own account completes a payment.",
+    "The model pricing page lists magi-2 at 1080p, billed per second, with one rate for real-time requests and a lower one for batch requests. It does not state a free tier or an end date for those rates. The figure is on this tool's Launchpad page. This guide does not type it.",
+    "**You pay from a balance you top up.** The balance and billing page describes opening Top up, choosing a preset or custom amount and paying online, with Stripe on the global site and Alipay or bank transfer on the China site. An earlier version of the pricing page said \"Top-up is not supported for the time being.\" That line was gone when the page was read on 18 December 2026.",
     "There is no consumer plan price on those pages. If a salesperson quotes one, it was not on the pages this guide used.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Sand AI's privacy policy is at sand.ai/privacy-policy/. This guide does not summarise it: a privacy rating was not taken from that page. Read it before you upload a face, a client's footage, or anything you would not post. A reference image is still your file, sent to their service.",
+      text: "Sand AI's privacy policy is at sand.ai/privacy-policy/. Read on 18 December 2026, it says Sand AI uses the information it collects to improve its services, including training its artificial intelligence models, and names no opt-out. Read it before you upload a face, a client's footage, or anything you would not post. A reference image is still your file, sent to their service.",
     },
     {
       kind: "list",
       label: "Two billing facts to read before you pay",
       items: [
-        "The pricing page says top-up is not supported for the time being, and points people to Sand AI's X account for a launch date.",
-        "The billing page still walks through Top up, a preset or custom amount, and an online payment. Treat that as a description of a screen, not as proof the button works today.",
+        "The pricing page lists two per-second rates for the same model: one for real-time requests and a lower one for batch requests.",
+        "The billing page walks through Top up, a preset or custom amount, and an online payment. Neither page mentions free credits.",
       ],
     },
   ],
+
+  // sand.ai/privacy-policy (marked "Last updated [April 21st]" with no year) read on 2026-12-18.
+  privacySummary:
+    `Sand AI's privacy policy names SandAI Pte. Limited in Singapore as the company. It says Sand AI uses the information it collects to improve its services, including training its artificial intelligence models, and it describes no way to opt out. Biometric data can be kept for up to three years after you delete your account. The service is not for anyone under 16. Do not upload a face or a client's footage you would not want used that way.`,
+
+  // platform.sand.ai/docs/model-pricing (read live in Chrome) and platform.sand.ai/docs/credits (stored copy dated 2026-12-18) read on 2026-12-18.
+  planAdvice:
+    `There is no monthly plan on the developer platform. You top up a balance and pay per second of video, with a lower rate for batch requests than for real-time ones. The pricing and billing pages mention no free credits. Add a small amount first and test with short clips. Sand AI also runs a separate consumer site, VidMuse, which offers MAGI-2 and describes free credits and subscriptions in its FAQ.`,
 
   triad: {
     bestAt: [
@@ -51,7 +72,7 @@ export const magi2Tutorial: PlatformTutorialData = {
     ],
     avoid: [
       "A film longer than 30 seconds, or a master above 1080p. That is the ceiling the homepage and the research post describe.",
-      "Planning a budget around top-up. The two official pages do not agree that you can add funds.",
+      "Counting on free credits on the developer platform. The pricing and billing pages read on 18 December 2026 mention none.",
       "Waiting on a download. Open-sourcing is described as something that will follow, not as a file you can get today.",
     ],
   },
@@ -68,9 +89,9 @@ export const magi2Tutorial: PlatformTutorialData = {
     {
       title: "Read both billing pages before you pay",
       whatItDoes:
-        "Open the model pricing page and the balance and billing page and read the top-up lines side by side.",
+        "Open the model pricing page and the balance and billing page and read them before your first top-up.",
       whyHere:
-        "One page says top-up is not supported for the time being. The other describes how to top up. The rate itself is per second of 1080p, and the Launchpad page shows the current figure.",
+        "You pay from a balance, per second of 1080p video, and batch requests cost less per second than real-time ones. The Launchpad page shows the current figures.",
     },
     {
       title: "Check the promise about the weights",
@@ -82,7 +103,7 @@ export const magi2Tutorial: PlatformTutorialData = {
   ],
 
   pitfalls: [
-    "**Do not budget for a top-up the pricing page says is unavailable.** The billing page describing the steps does not settle the disagreement.",
+    "**Check which rate you are paying before a long clip.** Real-time and batch requests are billed at different per-second rates, so the same clip costs more when you want it straight away.",
     "**30 seconds is the long end, not a default you should start with.** A short clip tells you whether the description worked before you spend several seconds of the per-second rate.",
     "**The playground page did not show its controls on 26 November 2026.** If a button you expected is missing, that is a gap in this guide, not a sign you did the prompt wrong.",
   ],
