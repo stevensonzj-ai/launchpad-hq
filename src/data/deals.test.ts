@@ -221,7 +221,8 @@ describe("what stays on the page", () => {
     assert.equal(counts.student, 5);
     assert.equal(counts.codes, 5);
     // 111 until 2026-12-03, when Z.ai and Fish Audio added verified free tiers.
-    assert.equal(counts.free, 113);
+    // 113 until 2026-12-19, when Ideogram dropped its free plan for new accounts.
+    assert.equal(counts.free, 112);
     assert.equal(page.indexable, true);
     assert.equal(dealsPageIndexable(LAUNCH), true);
     // 27 until 2026-12-07, when the Tray.ai trial offer was removed.

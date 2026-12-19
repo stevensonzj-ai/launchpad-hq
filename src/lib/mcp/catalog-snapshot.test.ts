@@ -70,6 +70,8 @@ const COPYFIX_20261112_DIFFICULTY = new Set(["claude"]);
  */
 /** Price re-verification 2026-11-20 moved free-tier checkedAt, which is the card as_of. */
 const PRICE_REVERIFY_20261120_AS_OF = new Set(["chatgpt", "grammarly", "ideogram", "kickresume", "notion-ai", "recraft", "rezi", "teal"]);
+/** Ideogram paid-only for new accounts (2026-12-19): cost_tier and starting_price left the 2026-10-26 stress labels. */
+const IDEOGRAM_PAID_20261219 = new Set(["ideogram"]);
 const AUDIT_35_AS_OF = new Set([
   "capcut",
   "captions",
@@ -151,6 +153,7 @@ describe("catalog snapshot", () => {
         if (COPYFIX_20261112_DIFFICULTY.has(row.slug) && key === "difficulty") continue;
         if (AUDIT_35_AS_OF.has(row.slug) && key === "as_of") continue;
         if (PRICE_REVERIFY_20261120_AS_OF.has(row.slug) && key === "as_of") continue;
+        if (IDEOGRAM_PAID_20261219.has(row.slug) && (key === "cost_tier" || key === "starting_price" || key === "free_tier")) continue;
         if (AUDIT_35_VERIFICATION.has(row.slug) && key === "verification") continue;
         if (AUDIT_35_STARTING_PRICE.has(row.slug) && key === "starting_price") continue;
         if (moved && AUDIT_15_FIELDS.has(key)) continue;

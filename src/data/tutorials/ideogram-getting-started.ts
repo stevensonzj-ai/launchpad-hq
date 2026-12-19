@@ -7,9 +7,10 @@ export const ideogramTutorial: PlatformTutorialData = {
   tagline:
     "The AI image generator that can actually spell — built for posters, logos, and anything with words in it.",
   archetype: "prompts",
-  lastReviewedAt: "2026-11-26",
+  lastReviewedAt: "2026-12-19",
   changelogUrl: "https://docs.ideogram.ai/about-ideogram/blog-posts",
-  accessTier: "FREE",
+  // Tutorials use FREE | PREMIUM (types.ts). PREMIUM is the paid-catalog equivalent of platforms.costTier PAID.
+  accessTier: "PREMIUM",
 
   howItWorks:
     "You type a description of the picture you want — your **prompt**, the message you give the AI — into a box and press go; a few seconds later a set of images comes back. If one is close but not right, change the wording or edit the image directly and run it again.",
