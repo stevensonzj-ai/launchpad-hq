@@ -13,6 +13,18 @@ export const pabblyConnectTutorial: PlatformTutorialData = {
   howItWorks:
     'You build workflows in your browser. Each one starts with a **trigger** (the "when" — the event that starts an automation), then you add one or more **actions** (the "then" — what happens once the trigger fires), picking apps and fields from menus rather than writing code. You run it manually to check the data, then switch it on.',
 
+  // pabbly.com/connect, read live in Chrome, read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Click Sign Up Free at pabbly.com/connect. No credit card is needed.",
+      "Create a workflow and set up its trigger, the event that starts it.",
+      "Add an action and select the app it should work on. A free workflow has two steps.",
+      "Enable the workflow.",
+      "Watch your task count. Only actions on outside apps count as tasks.",
+    ],
+    sourceUrl: "https://www.pabbly.com/connect/",
+  },
+
   whatItIs: [
     "Pabbly Connect links apps that don't naturally talk to each other — your email, your spreadsheets, your payment tool, your **CRM** (the system a sales team keeps its customer records in) — so something happening in one makes something happen in another. By Pabbly's own count it connects to around 2,000 apps.",
     "What makes it unusual isn't the automation. It's the price tag. Almost everything in this category is rented monthly; Pabbly also sells Connect as a **one-time purchase** — pay once, keep the software, with no recurring subscription.",
@@ -42,9 +54,17 @@ export const pabblyConnectTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On data: Pabbly's privacy policy, last updated 18 February 2026, says data is stored with Amazon Web Services in the United States and Hetzner in Finland, and that Connect automatically removes workflow history older than 15 days. That short window helps privacy and hurts debugging. The policy states compliance with European privacy law, but Pabbly is an Indian company, so if where your data is handled matters to you contractually, check that before you commit money.",
+      text: "On data: Pabbly's privacy policy, last updated 28 October 2026, says data is stored with Amazon Web Services in the United States and HighInbox in India, and that Connect automatically removes workflow history older than 15 days. That short window helps privacy and hurts debugging. The policy states compliance with European privacy law, but Pabbly is an Indian company, so if where your data is handled matters to you contractually, check that before you commit money.",
     },
   ],
+
+  // pabbly.com/privacy-policy (last updated 2026-10-28; stored copy 2026-12-19) read on 2026-12-19.
+  privacySummary:
+    `Pabbly's privacy policy, last updated 28 October 2026, says your data is stored with Amazon Web Services in the United States and HighInbox in India. It says Pabbly Connect automatically removes workflow history older than 15 days, and that when an account is closed its data is promptly and permanently deleted. The policy says Pabbly does not knowingly collect information from anyone under 18. It does not say whether customer data is used to train AI models.`,
+
+  // pabbly.com/connect plan section, read live in Chrome, read on 2026-12-19.
+  planAdvice:
+    `Start on the free plan. It needs no card and allows unlimited workflows of two steps each. The paid subscription plans raise the task allowance and allow longer workflows. Pabbly also sells three one-time plans: Standard Lifetime, Ultimate Lifetime and Ultimate Plus Lifetime. Try a subscription for a month before you buy one of those, so you know your real task volume. Pabbly's page promises a full refund on a plan within its money-back window, and says AI credit purchases are not refundable.`,
 
   triad: {
     bestAt: [

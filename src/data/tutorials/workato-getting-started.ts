@@ -14,6 +14,18 @@ export const workatoTutorial: PlatformTutorialData = {
   howItWorks:
     'Workato calls each automation a **recipe**. You build one in a browser builder: pick a **trigger** (the "when" — the event that starts an automation), then add **actions** (the "then" — what happens once the trigger fires), choosing each from a list of apps rather than writing code. Each finished recipe then runs on its own.',
 
+  // docs.workato.com/en/pricing/self-service/self-service, read live in Chrome, read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to workato.com and click Start for free.",
+      "Sign up with an email and password, Google, GitHub or Office 365.",
+      "Keep Workato Free, which is selected by default.",
+      "Build a first recipe: pick a trigger, then add the actions that should follow.",
+      "Test it with a trigger you fire by hand. Every run draws on the one-time credit grant.",
+    ],
+    sourceUrl: "https://docs.workato.com/en/pricing/self-service/self-service",
+  },
+
   whatItIs: [
     "Workato is an integration platform built for companies. It connects the large systems a business runs on — Salesforce, NetSuite, Workday, SAP, Slack, databases — so records, files and messages move between them without anyone copying and pasting. Its own connector directory currently lists more than 1,200 pre-built connections, and you can browse that directory publicly, before you sign up for anything.",
     "It is shaped around a central team rather than one person. A Workato workspace holds up to 100 collaborators, separate environments for testing and live use, and audit logs of who changed what. Even working alone you are using a console designed for an organisation, which is why it feels heavier than a consumer automation tool — that weight is the product, not a flaw in it.",
@@ -44,6 +56,14 @@ export const workatoTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // workato.com/legal/services-privacy-policy (last updated 2026-09-11; stored copy 2026-12-17) and docs.workato.com data retention page (stored copy 2026-12-19) read on 2026-12-19.
+  privacySummary:
+    `Workato's services privacy policy, last updated 11 September 2026, says it does not use the information from your app connections to develop, improve or train general AI or machine learning models without prior written consent. It says Workato may use usage data to improve its services, including by machine learning, and that usage data excludes the data processed in the services. Workato's docs give a default job history of 30 days on most plans and 90 days on Enterprise, after which the data is deleted permanently. The policy says Workato does not knowingly collect information from children under 16.`,
+
+  // docs.workato.com/en/pricing/self-service/self-service, read live in Chrome, read on 2026-12-19.
+  planAdvice:
+    `The self-service plans are Workato Free and Workato Pro, and Enterprise goes through sales. Workato Free gives a one-time grant of credits that does not refill. Workato Pro is paid monthly by credit card, and you choose its monthly credit limit when you sign up. Both give the same platform features. Cancelling Pro moves you back to Workato Free. Learn on Free, and pay for Pro only if the systems you need to connect are the enterprise ones Workato is built for.`,
 
   triad: {
     bestAt: [

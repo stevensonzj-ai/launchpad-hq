@@ -13,6 +13,19 @@ export const makeTutorial: PlatformTutorialData = {
   howItWorks:
     `You build on a visual canvas, dragging modules onto it and drawing the path between them. A scenario starts with a trigger — a new form response, an incoming email — and then runs each module in turn. You run it once by hand, open the execution to see what each step received and sent, and adjust.`,
 
+  // help.make.com/create-your-first-scenario and its step pages 3 to 6 and 10 (pages dated 30 Sep 2026; stored copies, oldest 2026-10-21) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Sign in to Make and click + Create a new scenario in the top-right corner.",
+      "Click the large plus in the middle of the canvas, search for your first app and choose a trigger module.",
+      "Click Create a connection and sign in to that app so Make can reach it.",
+      "Fill in the module's settings and click Save.",
+      "Right-click the module and select Run this module. Click the bubble above it to check what came through.",
+      "Add your next module. Then set the schedule in the toolbar, click Save, and click Activate scenario when asked.",
+    ],
+    sourceUrl: "https://help.make.com/create-your-first-scenario",
+  },
+
   whatItIs: [
     `A no-code automation platform connecting thousands of apps through a visual builder.`,
     `Best suited to workflows with real logic — branches, filters, loops — rather than simple two-app connections.`,
@@ -48,6 +61,14 @@ export const makeTutorial: PlatformTutorialData = {
       text: `Data passing through a scenario is processed on the platform's servers, so a workflow moving personal or customer information puts that data in a third party's hands. That is often perfectly acceptable — it is the same trade as any cloud tool — but it should be a decision you made rather than one you discovered.`,
     },
   ],
+
+  // make.com/en/security (stored copy 2026-12-19), make.com/en/privacy-notice (stored copy 2026-12-19) and help.make.com/ai-providers-and-data-zones-in-make (stored copy, undated) read on 2026-12-19.
+  privacySummary:
+    `Make's security page says data is encrypted at rest and in transit, that the platform runs on Amazon Web Services, and that log data is stored for 30 days by default. Its privacy notice, last updated 5 February 2026, makes one statement about AI training: Google Workspace data is not used to train general AI models. It says nothing about training on other scenario data. Make's help page on AI providers says its AI features send requests to outside providers, and that choosing an EU data zone does not mean every AI request is processed in the EU. Several of them are handled in the US whatever zone you chose.`,
+
+  // make.com/en/pricing (plan cards and FAQ) read on 2026-12-19.
+  planAdvice:
+    `The plans are Free, Core, Pro, Teams and Enterprise. Start on Free. It limits how many scenarios can be active and how often they can run, which is enough to learn on. Core removes the cap on active scenarios and lets you schedule down to the minute. Pro adds priority execution and search across execution logs, and Teams adds team roles. When your credits run out, scenarios stop until you add more, and unused credits expire at the end of the term. Count modules times runs for your own workflow before you choose a size.`,
 
   triad: {
     bestAt: [

@@ -14,6 +14,18 @@ export const manusTutorial: PlatformTutorialData = {
   howItWorks:
     "You describe a task in plain language. Manus makes a plan and carries it out in its own **sandbox** — a private computer in the cloud with a web browser and files — showing each step. It keeps working if you close the tab, then hands back the result: a report, spreadsheet, slides or a working web page.",
 
+  // manus.im/docs/introduction/quickstart (stored copy 2026-12-19) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to manus.im and sign in.",
+      "Pick a mode from the menu at the top of the task. The Free plan uses the Lite mode.",
+      "Describe the result you want: the topic, the scope and the format.",
+      "Let Manus work. It plans the task, runs each step in its sandbox and delivers the finished work in the task.",
+      "Refine the result with a follow-up message in the same task.",
+    ],
+    sourceUrl: "https://manus.im/docs/introduction/quickstart",
+  },
+
   whatItIs: [
     "Manus is an **AI agent** — software that takes actions to finish a job rather than only answering questions. Its docs describe it as a virtual colleague with its own computer: it can search the web, open pages, write and run code, install software and create files. You watch it work, and you can step in and take over its browser at any point; Manus will ask you to when it gets stuck, for example at a CAPTCHA.",
     "Because the work happens in the cloud, tasks keep running after you close your browser. Paid plans add **Wide Research**, which splits a big research job into many parallel sub-tasks, and **scheduled tasks** can repeat a job on a timetable — a weekday-morning briefing, say. **Connectors** link Manus to apps such as Gmail, Google Calendar, Notion and Slack, and an optional browser extension lets it work inside your own Chrome or Edge.",
@@ -22,8 +34,8 @@ export const manusTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**Everything runs on credits.** Manus's credits page says a task's cost depends on how complex and long it is — the AI's reading and writing, the cloud computer's time, and any outside services used. Its examples show a long web-app build costing several times what a short chart does. Its help centre says there's currently no way to see the cost before a task starts.",
-    "**The free plan is daily.** Manus's help centre lists a Free plan with a daily credit allowance (reset at midnight UTC, no rollover), one task at a time and two scheduled tasks. It also caps how much of that daily allowance a free user can spend in a month. Those daily credits can only be used with the lighter Manus 2.0 Lite model.",
-    "**Paid plans are monthly credit allowances.** Manus's pricing help article lists several paid tiers, each with a bigger monthly credit allowance than the last (the second comes with a 7-day free trial), and a discount for annual billing. Monthly credits reset each billing date, and Manus says leftover monthly credits are wiped if you cancel.",
+    "**The free plan is daily.** Manus's help centre lists a Free plan with a daily credit allowance (reset at midnight UTC, no rollover). Its pricing page lists three tasks at once and two automations on Free. It also caps how much of that daily allowance a free user can spend in a month. Those daily credits can only be used with the lighter Manus 2.0 Lite model.",
+    "**Paid plans are monthly credit allowances.** Manus's pricing page lists Pro and Max, each with a bigger monthly credit allowance than the last, plus Team plans, and a discount for annual billing. Its docs say plan credits reset monthly and that add-on credits you buy never expire. Max can pay as it goes when credits run out.",
     "**Refunds are limited.** Manus's terms say payments are non-refundable except where the law requires. Its help centre says credits are refunded when a task fails because of a technical problem on Manus's side — not if you simply don't like the result.",
   ],
 
@@ -47,6 +59,14 @@ export const manusTutorial: PlatformTutorialData = {
       text: "Manus's trust centre says its outside AI providers are contractually barred from training on your data, but its privacy policy says Manus may use de-identified data to improve its own models. A training opt-out is advertised as a Team-plan feature; we couldn't find one for individual plans on review day.",
     },
   ],
+
+  // manus.im/privacy (last updated 2026-12-16), read live in Chrome, read on 2026-12-19.
+  privacySummary:
+    `Manus's privacy policy, last updated 16 December 2026, says it may turn your data into aggregated, de-identified or anonymised data and use that to develop and improve its models. It says content from an account you connect may be kept in conversations, task files and memory. When you delete your account, the policy says Manus removes your data from its systems within 30 days. Sharing a task creates a public link, so share only what you would publish.`,
+
+  // manus.im/pricing, read live in Chrome, and manus.im/docs/introduction/plans (stored copy 2026-10-28) read on 2026-12-19.
+  planAdvice:
+    `The pricing page lists Free, Pro and Max, plus Team plans. Free gives daily credits, the Lite mode, a few tasks at once and two automations. Pro adds a monthly credit allowance, the stronger modes, Wide Research and the option to bring your own model keys. Max adds a larger allowance and can pay as it goes when credits run out. Start on Free with simple tasks to learn what a task costs you. Move to Pro when the daily credits or the Lite mode hold you back. Annual billing is cheaper.`,
 
   triad: {
     bestAt: [
