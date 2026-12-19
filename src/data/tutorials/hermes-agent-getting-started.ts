@@ -17,7 +17,7 @@ export const hermesAgentTutorial: PlatformTutorialData = {
   // hermesagent.com/docs/getting-started/installation (stored copy 2026-12-19) read on 2026-12-19.
   firstSteps: {
     steps: [
-      "Decide where Hermes will run. The docs call the desktop app the easiest start, on a Mac with Apple Silicon, Windows 11 or Linux.",
+      "Decide where Hermes will run. The desktop app is a simple start on a Mac with Apple Silicon, Windows 11 or Linux; the command line works everywhere.",
       "Get the desktop app from the Download link on hermesagent.com, or use the command-line installer on the installation page.",
       "In the command-line version, run hermes model to choose a model provider, or hermes setup --portal to sign in with Nous Portal.",
       "Run hermes doctor to check the setup.",
