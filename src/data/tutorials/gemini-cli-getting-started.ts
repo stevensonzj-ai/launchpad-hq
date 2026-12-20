@@ -14,6 +14,18 @@ export const geminiCliTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a text window on your computer, start it inside a project folder, and type what you want in plain English. It reads the files itself, proposes edits, runs commands to check its work, and asks before changing anything. You read what it did and say what to fix.",
 
+  // geminicli.com/docs/get-started/installation/ and /authentication/ (banner: replaced by Antigravity CLI on June 18th, 2026), live in Chrome, read on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Check what you hold before you install: a Gemini API key with billing switched on, Vertex AI access through a Google Cloud project, or a Gemini Code Assist Standard or Enterprise licence from an organisation. If you have none of these, install Antigravity CLI instead.",
+      "Check your computer. Google's install page asks for Node.js 20 or later and a recent macOS, Windows or Ubuntu.",
+      "Install it with npm install -g @google/gemini-cli, or with Homebrew on macOS or Linux.",
+      "Open a terminal in a project folder and type gemini.",
+      "When it asks how to sign in, choose the route you hold, such as Use Gemini API Key. The Sign in with Google option the docs still recommend is the one Google's banner says no longer serves unpaid and Google One accounts.",
+    ],
+    sourceUrl: "https://geminicli.com/docs/get-started/installation/",
+  },
+
   whatItIs: [
     "Gemini CLI is Google's coding **agent** — AI that takes actions on its own rather than only answering — driven from a **terminal**, the text window where you type instructions instead of clicking. It works on a whole project at once, not one file.",
     "Since 18 June 2026 it no longer serves free personal Google accounts, or Google AI Pro and Ultra subscribers. Google moved individuals to a separate tool, Antigravity CLI, which is where a beginner should now start.",
@@ -50,6 +62,14 @@ export const geminiCliTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // geminicli.com/docs/resources/tos-privacy/ live in Chrome, read on 2026-12-20. Gemini API terms at ai.google.dev/gemini-api/terms could not be opened live (redirects to AI Studio); read as a stored copy, page dated 2026-04-28.
+  privacySummary:
+    `Nothing runs on your own machine: every request goes to Google. Which terms apply depends on how you sign in, and Google's Gemini CLI terms page lists them route by route. With a Gemini API key, the Gemini API terms say Google does not use prompts or responses from paid services to improve its products, while on unpaid services it does, and human reviewers may read them. Through Vertex AI or a Code Assist Standard or Enterprise licence, Google Cloud's terms and privacy notice apply. Separately, the CLI sends usage statistics to Google unless you opt out in its settings.`,
+
+  // geminicli.com/docs/resources/quota-and-pricing/ and the banner on geminicli.com/docs, live in Chrome, read on 2026-12-20.
+  planAdvice:
+    `There is no plan for one person to pick here. Google's banner on the Gemini CLI docs says unpaid and Google One users were moved to Antigravity CLI on 18 June 2026, so a beginner should start there. Gemini CLI makes sense only if you already pay Google another way: a Gemini API key with billing on, which charges for what you use with no monthly ceiling until you set a budget, or a Code Assist Standard or Enterprise licence your organisation bought. If you use a paid key, set that budget before your first long session.`,
 
   triad: {
     bestAt: [

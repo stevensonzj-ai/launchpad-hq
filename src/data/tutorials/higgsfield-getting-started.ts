@@ -12,28 +12,49 @@ export const higgsfieldTutorial: PlatformTutorialData = {
   howItWorks:
     "Pick Image or Video at the top, choose a model (the AI \"brain\" doing the work) or keep the default, and type a description of the shot, optionally uploading a photo to start from. Set length and shape, check the cost shown on the Generate button, click it, and wait for the clip. Then adjust and try again.",
 
+  // higgsfield.ai/creator-hub/help-center/getting-started/how-do-i-create-my-first-generation and .../plans/what-does-the-free-plan-include (Updated Nov 11, 2026), live in Chrome, read on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Create an account at higgsfield.ai. Every new account starts on the free plan, which opens a limited set of models and runs one generation at a time.",
+      "In the top navigation, choose Image or Video.",
+      "Select a model or feature, or keep the default.",
+      "Type a prompt describing what you want, and upload a reference image if the model supports it.",
+      "Adjust settings such as duration, aspect ratio or resolution, then click Generate.",
+      "Find the result in the section where you made it, and in Assets, where everything you make is collected.",
+    ],
+    sourceUrl: "https://higgsfield.ai/creator-hub/help-center/getting-started/how-do-i-create-my-first-generation",
+  },
+
   whatItIs: [
     "Higgsfield, made by Higgsfield, Inc., is a studio for making short AI videos and images. It became known for letting you choose how the \"camera\" moves — a slow push-in, a drone-style sweep — from a menu instead of describing it in words, and that is still the part that sets it apart.",
-    "Much of what runs underneath is not Higgsfield's own. Alongside in-house tools such as the Soul image family, Cinema Studio 4.0, Canvas, Genjutsu, Katana and Popcorn, one subscription gives you access to models from other companies, including Kling, Veo, Seedance, Wan and Nano Banana. Higgsfield's job is the controls, presets and single bill wrapped around them — so two clips from the same description can look very different depending on which model you picked. Higgsfield's getting-started article, last modified 14 September 2026, still names Sora 2 in that external list. A later Higgsfield article says Sora 2 is retired because OpenAI ended the Sora API on 24 September 2026, so do not plan a clip around finding it in the menu.",
+    "Much of what runs underneath is not Higgsfield's own. Alongside in-house tools such as the Soul image family, Cinema Studio, Marketing Studio and Canvas, one subscription gives you access to models from other companies, including Seedance, Kling, Veo and Nano Banana. Higgsfield's job is the controls, presets and single bill wrapped around them — so two clips from the same description can look very different depending on which model you picked.",
     "Cinema Studio 4.0 is where the camera control lives. Higgsfield's help centre describes a Director's Panel where you set the film look, the camera move (it names options such as POV, Robot Arm and Helicopter Shot), the colour palette and the lighting, then generate.",
-    "It also includes an AI assistant, Supercomputer, which Higgsfield says plans and generates whole projects from a plain-language request; it runs on GPT-6 Astra, a third-party model. You do not need it to make a first clip.",
+    "It also includes an AI assistant, Supercomputer, which Higgsfield says plans a project from a plain-language request and sends each step to a suitable model. You do not need it to make a first clip.",
   ],
 
   beforeYouStart: [
-    "You can start without paying: Higgsfield has a free tier, described simply as limited use. Paid plans for individuals start with Starter at {{from:higgsfield}}, then step up through Plus and Ultra, which cost less per month if you pay for a year; teams pay per seat. Each plan comes with a monthly allowance of credits (the platform's unit of spend — each thing you make costs some), and the cost of a single clip depends on the model, the length and the quality, which is why the exact figure is shown on the Generate button before you commit.",
-    "**Read the refund rules before your first payment, because they are tighter than most.** Higgsfield's terms (updated 26 July 2026) allow a refund only within seven days of your first purchase and only if you have not used a single credit; renewals are not refundable, and its help centre says up to 6% is deducted as a service fee. Subscriptions renew automatically for the same length as the first term, so on an annual plan the next charge is a year's fee, and cancelling stops the next renewal without refunding any part of the current one. If you bought at a promotional price, the help centre says the renewal comes in at the standard price.",
+    "You can start without paying: Higgsfield has a free plan with no monthly credits and a limited set of models. Paid plans for individuals start with Starter at {{from:higgsfield}}, then step up through Plus and Ultra, which cost less per month if you pay for a year; teams pay per seat. Each plan comes with a monthly allowance of credits (the platform's unit of spend — each thing you make costs some), and the cost of a single clip depends on the model, the length and the quality, which is why the exact figure is shown on the Generate button before you commit.",
+    "**Read the refund rules before your first payment, because they are tighter than most.** Higgsfield's terms (last updated 16 December 2026) allow a refund only within seven days of your first purchase and only if you have not used a single credit; renewals are not refundable, and the terms allow a service fee of up to 6% to be deducted. Subscriptions renew automatically for the same length as the first term, so on an annual plan the next charge is a year's fee, and cancelling stops the next renewal without refunding any part of the current one. If you bought at a promotional price, the help centre says the renewal comes in at the standard price.",
     "Credits do not pile up. Plan credits reset at each renewal and unused ones expire; on annual plans they refresh every 30 days. Extra credit packs last 90 days from purchase. Higgsfield also offers Auto-Refill, which charges your saved card whenever your balance drops below a threshold — it is off unless you switch it on, under Manage Account → Subscription.",
     "You must be at least 18 to hold an account, per Higgsfield's terms.",
   ],
 
   security: [
-    { kind: 'text', text: "Higgsfield's privacy policy, updated 26 July 2026, says it may use what you upload and what you generate to train its own and its affiliates' AI models. The only way it describes to stop that is deleting the content or your account, and it says anything already used cannot feasibly be removed from a trained model. Deleted content can sit on its servers for up to 30 days, and copies may remain in backups after that." },
+    { kind: 'text', text: "Higgsfield's privacy policy, last updated 16 December 2026, says it may use what you upload and what you generate to train its own and its affiliates' AI models. The only way it describes to stop that is deleting the content or your account, and it says anything already used cannot feasibly be removed from a trained model. Deleted content can sit on its servers for up to 30 days, and copies may remain in backups after that." },
     { kind: 'list', label: 'Before you upload anything:', items: [
       "Your files may pass to other companies. The policy says data can be shared with 'third-party AI model and compute providers' — expected, since many of the models here belong to someone else — without naming them.",
       "Your data is processed in the US. The policy says personal information 'will necessarily be accessed and processed in the U.S.', and that Higgsfield also has a location in Kazakhstan.",
       "Don't upload someone else's face or voice without their permission. The terms require you to hold 'all necessary rights, releases, and consents' from anyone whose likeness or voice appears in what you upload.",
     ] },
   ],
+
+  // higgsfield.ai/privacy-policy (Last updated: December 16, 2026), live in Chrome, read on 2026-12-20.
+  privacySummary:
+    `Higgsfield's privacy policy, last updated 16 December 2026, says it uses your prompts, uploads and outputs to train and improve its own and its affiliates' AI models. It offers no switch for this. The only exit it describes is deleting the content or your account, and it says content already built into a trained model cannot feasibly be removed. The policy also says data is shared with third-party AI model and compute providers and is processed in the United States.`,
+
+  // higgsfield.ai/pricing and higgsfield.ai/pricing.md (Last updated: 2026-12-20), help article what-does-the-free-plan-include, and terms section 9.3 (Last updated: December 16, 2026), live in Chrome, read on 2026-12-20.
+  planAdvice:
+    `Start on the free plan. Higgsfield's help centre says it has no monthly credits, a limited set of models and one generation at a time, and that its results can carry a visible watermark. Paid plans for one person are Starter, Plus and Ultra, each with a monthly credit allowance that does not roll over. Starter opens selected models only, and Plus opens all models and features. If you pay, choose monthly billing first: the terms allow a refund only on a first purchase, within a week, and only if no credits have been used, and an annual plan renews for a full year.`,
 
   triad: {
     bestAt: [
@@ -81,7 +102,7 @@ export const higgsfieldTutorial: PlatformTutorialData = {
       whatItDoes:
         "Build a recurring character from an image you generated yourself, then put it in two different scenes.",
       whyHere:
-        "Higgsfield's help centre describes Soul ID training a character from photos so the same face carries across images and video. Given the consent rule in Security, a character you invented is the clean way to learn how it works.",
+        "Higgsfield's help centre describes Soul ID training a character from photos so the same face carries across images and video. Given the consent rule in Security, a character you invented is the clean way to learn how it works. The help centre lists Soul ID among the features that need a paid plan.",
     },
   ],
 

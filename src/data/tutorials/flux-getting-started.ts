@@ -14,6 +14,18 @@ export const fluxTutorial: PlatformTutorialData = {
   howItWorks:
     "FLUX is a **model** — the AI \"brain\" that does the actual work — not a website you log into. Whichever route you reach it through, the motion is the same: describe the picture you want, look at what comes back, change the wording, go again.",
 
+  // docs.bfl.ai/quick_start/get_started, live in Chrome, read on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Decide your route first. If you only want pictures, sign up at an app that runs FLUX for you, such as Krea or Freepik, and stop here. The steps below are Black Forest Labs' own route, which is built for developers.",
+      "Go to dashboard.bfl.ai and register. You confirm your email before you can log in.",
+      "Add credits: in the sidebar open API, then Credits, and click Add Credits. Payment goes through Stripe, and credits pay for both the API and the Playground.",
+      "Open the Playground to type a prompt and generate in your browser without writing code.",
+      "When you want FLUX inside your own program, open API, then Keys, click Add Key and copy the key straight away. It is shown only once.",
+    ],
+    sourceUrl: "https://docs.bfl.ai/quick_start/get_started",
+  },
+
   whatItIs: [
     "An image and editing model family from Black Forest Labs, the German lab founded by the researchers behind Stable Diffusion. The FLUX.2 line is `[max]`, `[pro]`, `[flex]`, `[dev]` and `[klein]`, and a newer FLUX 3 family (including FLUX 3 Image and a small open-weight Klein model) has started to arrive alongside it. Two are **open-weight** — the model file itself is published, so you can run it yourself, which no closed rival allows. The rest sit behind a paid **API**, a way for programs to talk to each other without a person clicking.",
     "Its pitch against Midjourney: legible text inside images, and tight instruction-following. BFL says typography, infographics and UI mockups \"now work reliably\", and that it holds a character consistent across up to ten reference images.",
@@ -41,6 +53,14 @@ export const fluxTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // bfl.ai/legal/privacy-policy (Last Revised on August 1, 2026), live in Chrome, read on 2026-12-20.
+  privacySummary:
+    `Black Forest Labs' privacy policy, last revised on 1 August 2026, says it may use your prompts, the images you upload and the outputs to train and improve its AI models. To object, the policy says to email its privacy address with the subject line Training Opt Out and your account details. If you use FLUX inside another company's app, that company's policy applies instead. The open-weight models, run on your own computer, send nothing to anyone.`,
+
+  // bfl.ai/pricing and docs.bfl.ai/account_management/credits_billing, live in Chrome, read on 2026-12-20.
+  planAdvice:
+    `There are no plans to choose between. Black Forest Labs' pricing page says pay as you go, with no subscriptions and no seat fees, and its quick start suggests a small first top-up to try different models. Automatic top-up exists, and it only runs if you switch it on yourself, so leave it off while you learn. If you want a free start or a monthly plan, that comes from a third-party app such as Krea or Freepik, not from Black Forest Labs.`,
 
   triad: {
     bestAt: [
@@ -86,7 +106,7 @@ export const fluxTutorial: PlatformTutorialData = {
 
   pitfalls: [
     "**It is not a website you log into.** There is no consumer FLUX app the way there is a Midjourney — BFL runs a developer dashboard with a playground, billed against prepaid credit. A free browser tool with a gallery means a third-party product with FLUX inside.",
-    "**Confusing the generations.** FLUX.1, FLUX.2 and FLUX 3 are different things; FLUX 3 is a combined image, video and audio model, not a successor to the image line. Check the release notes when what you read doesn't match what you see.",
+    "**Confusing the generations.** FLUX.1, FLUX.2 and FLUX 3 are different things. Black Forest Labs' docs describe FLUX 3 as its latest family, covering image, video and audio through one API, while FLUX.2 models are still sold beside it. Check the release notes when what you read doesn't match what you see.",
   ],
 
   whereToNext: [
