@@ -13,6 +13,18 @@ export const nanonetsTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload documents — or forward them from an email inbox — and Nanonets reads them, showing the fields it found beside the page it read them from. You check each field, fix what it got wrong, and approve. What you approve feeds back in, so the next batch arrives needing fewer corrections than the last.",
 
+  // Nanonets docs, Create Account and pre-built model pages, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to app.nanonets.com and click \"Don't have an account? Sign up\".",
+      "Sign up with Google, or enter a work email and a password and click \"Create free account\", then verify your email.",
+      "Pick the pre-built model card that matches your document type, such as invoices, and click \"Add files\".",
+      "Click a processed document to see the extracted fields beside the page, correct any field that is wrong, and save.",
+      "Click \"Approve\" on each document you have checked. Nanonets' docs say the model learns only from approved files.",
+    ],
+    sourceUrl: "https://docs.nanonets.com/docs/create-account",
+  },
+
   whatItIs: [
     "Nanonets pulls structured data out of documents that arrive as files — supplier invoices, purchase orders, bank statements, delivery notes, identity documents — and hands the result to the software you keep records in, so nobody retypes it.",
     "It is built for the back office rather than the desk. The people it is designed for handle the same kind of document hundreds of times a month and want that handling to stop being somebody's afternoon.",
@@ -39,7 +51,7 @@ export const nanonetsTutorial: PlatformTutorialData = {
       items: [
         "**SOC 2** (an audit of how a company handles customer data) — Nanonets states it is SOC 2 compliant and ISO/IEC 27001 certified, with Type I and Type II reports available on request.",
         "AES-256 encryption at rest and 256-bit encryption in transit.",
-        "All customer data stored in the USA. Data residency elsewhere, private-cloud or on-premises deployment, and single sign-on sit in the Enterprise tier.",
+        "Nanonets' pages disagree on where data sits. The security policy page says all customer data is stored in the USA, while the privacy policy effective July 22, 2026 says its servers are located in the United States, the EU and India. Ask which applies to your account if location matters. Data residency choices, private-cloud or on-premises deployment, and single sign-on sit in the Enterprise tier.",
         "Deletion on written request to dpo@nanonets.com, completed within 30 days.",
         "Where an extraction is personalised to your account, the privacy policy states it exists solely to serve you and is never used to serve another customer.",
       ],
@@ -58,6 +70,14 @@ export const nanonetsTutorial: PlatformTutorialData = {
       text: "One asymmetry beginners miss: under **GDPR** (European privacy law governing what companies may do with your data), if you upload an invoice containing a supplier's employee's name and bank details, you are usually the party answerable for it, not the tool. Nanonets publishes access and erasure rights for its own users; it does not carry your obligation for the people inside the documents.",
     },
   ],
+
+  // Nanonets privacy policy (effective July 22, 2026), terms, security policy and subprocessor pages, read live on 2026-12-20.
+  privacySummary:
+    `You upload whole business documents here, so this matters more than with a chat tool. Nanonets says it is SOC 2 compliant and ISO/IEC 27001 certified and encrypts data at rest and in transit. Its terms let it use Derived Data for its own business purposes, including improving its products, and its strongest no-training wording covers only data that arrives through Google or Microsoft connections. Its pages disagree on location: the privacy policy names servers in the United States, the EU and India, while the security policy page says all customer data is stored in the USA. Deletion is by written request.`,
+
+  // Nanonets pricing page and terms, read live on 2026-12-20.
+  planAdvice:
+    `Start on Starter: it begins with free credits and no card, and Nanonets says credits never expire, so you can run real documents before paying. You pay per block run, with simple steps costing less than AI steps, and a typical document runs several blocks. Stay on Starter while a small team and email or cloud-folder imports are enough. Growth and Enterprise are arranged with sales and add accounting-system integrations, single sign-on and data residency choices. The terms say fees are non-refundable, so buy credits in small amounts until you know your volume.`,
 
   triad: {
     bestAt: [

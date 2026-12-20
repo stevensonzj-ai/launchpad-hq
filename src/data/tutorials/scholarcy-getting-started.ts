@@ -12,6 +12,18 @@ export const scholarcyTutorial: PlatformTutorialData = {
   howItWorks:
     "You drag a PDF onto the page, paste a link, or click a browser button while a paper is open. Scholarcy reads the document and hands back a card: the main finding, the key claims, the numbers, the references. You scroll it, jump to the bit you want, and swap the summary to a different level of detail.",
 
+  // Scholarcy getting started guide (import page) and pricing page, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "To try it without paying, open the free Article Summarizer at library.scholarcy.com/try and add one paper.",
+      "For the full Library, sign up at library.scholarcy.com/signup. Paid plans start with a one-week free trial that bills when it ends.",
+      "On your Libraries page, open a Library and drop files into the import area, or click the purple \"Click to import\" button.",
+      "In the Import popup choose a source: paste the link of an open-access article, connect Dropbox, Google Drive, OneDrive or Zotero, or drag in files. Then click \"Upload\".",
+      "Optional: install the Scholarcy browser extension for Chrome, Edge or Firefox, open a paper, and click \"Save to library\" once the flashcard has loaded.",
+    ],
+    sourceUrl: "https://help.scholarcy.com/guide/import",
+  },
+
   whatItIs: [
     "Scholarcy is a summarizer built specifically for academic papers. You give it a paper; it gives you back a **Summary Flashcard** (Scholarcy's name for the card it builds — one paper, one card, split into sections you can jump between).",
     "It is not a chatbot. There is no message box and nothing to write — you import a document and pick from a short list of menus. That makes it far narrower than a general AI assistant, and far quicker at the one thing it does.",
@@ -20,7 +32,7 @@ export const scholarcyTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "The free tool needs no card, and its entry link goes to a try page rather than a signup page, so you should be able to drop a PDF in and see what comes out before deciding anything — though you may be asked to sign up after the first one. Scholarcy Plus is a **monthly or yearly subscription**, and starts with a one-week free trial that bills automatically at the end unless you cancel. Scholarcy's terms say it does not refund subscription fees unless legally required, so cancel before the week is up if you are only testing.",
-    "**How much you get free is stated differently on Scholarcy's own pricing page, so verify it in the app before you plan around it.** The pricing comparison table gives a flat total of summaries while the FAQ further down that same page gives a daily cap, and on 15 September 2026 the Article Summarizer page's own table gave a third figure. The vendor's pages disagree with each other, so take the free tier as small — enough to evaluate the tool and not enough to run a literature review through — and confirm the current number once you are in.",
+    "**How much you get free is stated differently on Scholarcy's own pricing page, so verify it in the app before you plan around it.** On 20 December 2026 the plan card gives a flat total of summaries while the FAQ further down that same page gives a daily cap, and on 15 September 2026 the Article Summarizer page's own table gave a third figure. The vendor's pages disagree with each other, so take the free tier as small — enough to evaluate the tool and not enough to run a literature review through — and confirm the current number once you are in.",
     "File size caps at **11MB on a free account and 50MB on a paid one**. Scholarcy is built for one paper or one book chapter at a time, not whole books — its own example is a 400-page textbook reduced to a 400-word summary, one word per page. Split anything long into chapters before you upload.",
     "**Language support is partial in a way that matters.** Scholarcy says it summarizes articles in most European languages but does not publish the list, so whether yours is covered is something you will have to test with one paper. Only some of the output stays in the original either way: the highlights, the summary, the comparative analysis and the full text come back in the paper's own language, while the plain-language Synopsis and every enhanced summary mode are **rewritten in English** regardless of what you uploaded, because of the outside services Scholarcy routes them through. If you are reading a Spanish or German paper and want a Spanish or German summary, the most readable outputs will not be.",
   ],
@@ -28,7 +40,7 @@ export const scholarcyTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "What happens to your PDF is the question worth asking here, and Scholarcy answers it concretely: its FAQ states it never stores imported documents for long-term use and deletes the PDF once the flashcard is built, and it says it stores data on third-party servers in Europe. Its privacy policy — effective 1 January 2020, last revised 7 February 2024 — is the version in force today.",
+      text: "What happens to your PDF is the question worth asking here, and Scholarcy answers it concretely: its FAQ states it never stores imported documents for long-term use and deletes the file once it is processed, and its privacy policy says it stores data on third-party servers within the EEA. That policy, effective 1 January 2020 and last revised 7 February 2024, was still the version in force on 20 December 2026. The terms of service now say Scholarcy is operated by Everway Opco Limited, a company registered in Northern Ireland, while the privacy policy's footer still names Scholarcy Limited.",
     },
     {
       kind: "list",
@@ -37,7 +49,7 @@ export const scholarcyTutorial: PlatformTutorialData = {
         "The browser extension reads the text or the URL of the page you are on; that is how it produces a summary, so while it is active it sees what you are reading.",
         "The Chrome Web Store listing discloses that the extension handles location and website content, and states the data is not sold to third parties or used for unrelated purposes.",
         "Parts of the summary are generated by outside services Scholarcy does not own, so your text does not stay inside Scholarcy alone.",
-        "Neither the terms of service nor the privacy policy says whether your uploads are used to improve the service or to train AI models. When we re-read the privacy policy on 29 October 2026 it had no AI-training statement at all, which is not the same as a promise that they are not used, so treat silence as silence.",
+        "Neither the terms of service nor the privacy policy says whether your uploads are used to improve the service or to train AI models. When we re-read the privacy policy on 29 October 2026 it had no AI-training statement at all, and a second read on 20 December 2026 found the same. That is not the same as a promise that they are not used, so treat silence as silence.",
         "Scholarcy says it uses \"end-to-end encryption methods\" but does not define what that covers; it is not the same claim as end-to-end encrypted messaging and should not be read as one.",
       ],
     },
@@ -46,6 +58,14 @@ export const scholarcyTutorial: PlatformTutorialData = {
       text: "Uploading a paywalled paper you legitimately have access to is fine by Scholarcy's account: it describes itself as a summarizing and management tool rather than a distribution service and does not keep the PDF. What you may do with the result is narrower than people assume — the terms grant you a perpetual, royalty-free licence over the output **for personal use only** and bar commercial distribution, and your library's or publisher's own licence still governs the source paper.",
     },
   ],
+
+  // Scholarcy privacy policy (last revised February 7, 2024), FAQ, terms of service and security page, read live on 2026-12-20.
+  privacySummary:
+    `Scholarcy's FAQ says imported files are deleted once they are processed and never stored long term, and its privacy policy says data is kept on third-party servers within the EEA. Neither the privacy policy, last revised February 7, 2024, nor the terms says whether uploads are used to train AI, and the FAQ says some summary modes go through third-party services. The terms now name Everway Opco Limited, a Northern Ireland company, as the operator. Deleting your Library account removes your log-in details and summaries, though invoice records are kept for legal reasons.`,
+
+  // Scholarcy pricing page, its FAQ and the terms of service, read live on 2026-12-20.
+  planAdvice:
+    `Start with the free Article Summarizer to see whether the flashcards suit how you read. Its allowance is small, and Scholarcy's pricing page states it two different ways: a flat total on the plan card and a daily cap in the FAQ. The paid Library, Scholarcy Plus, is billed monthly or yearly and starts with a one-week free trial that bills automatically. Paying adds unlimited summaries, saved flashcards, collections, bulk export and the Literature Matrix. The terms say subscription fees are not refunded unless the law requires it, so cancel inside the trial if you are only testing. Cancelling keeps your existing summaries.`,
 
   triad: {
     bestAt: [
