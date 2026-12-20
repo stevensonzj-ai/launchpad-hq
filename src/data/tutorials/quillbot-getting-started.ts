@@ -13,6 +13,19 @@ export const quillbotTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste your own writing into the box on the left, pick a tool, such as one that rewords it or checks its grammar, and click its button. A reworked version appears alongside it. You keep the changes you like, adjust a setting, and run it again until it says what you meant and still sounds like you.",
 
+  // QuillBot help centre: How to use the Quillbot Paraphraser (updated about six months before the read); How do I use Quillbot for free; plans page for the free modes. Read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to quillbot.com and open the Paraphraser. QuillBot's help centre says you can go to the website and start typing.",
+      "Type or paste your own text into the left-hand box, or upload a DOCX or TXT file.",
+      "Choose a mode. The plans page lists Standard and Fluency as the two modes on the free tier.",
+      "Click Paraphrase. The rewrite appears in the right-hand box with the changed words highlighted.",
+      "Click Rephrase for another version, and repeat until it says what you meant.",
+      "Copy the result, or use Export to download it.",
+    ],
+    sourceUrl: "https://help.quillbot.com/hc/en-us/articles/35854222679319-How-to-use-the-Quillbot-Paraphraser",
+  },
+
   whatItIs: [
     "QuillBot is a collection of writing tools on one website. Its best known is the Paraphraser, which rewords text you give it; around it sit a grammar checker, a summarizer, a translator, a citation generator, a plagiarism checker, an AI detector (a tool that estimates how likely it is that a piece of text was written by AI) and a \"Humanizer\" that smooths stiff, machine-sounding drafts. Unlike a chatbot, almost everything here starts from text you already have rather than a blank page.",
     "It is aimed squarely at students and people who write for work. QuillBot is a business of Learneo, Inc., and it follows you out of its own website: there are add-ons for the Chrome, Edge and Safari browsers and for Microsoft Word, plus apps for iOS, Android, Windows and macOS.",
@@ -21,7 +34,7 @@ export const quillbotTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "There is a free plan, and QuillBot's own grammar-checker and paraphraser pages say you can start without signing up. The plans page lists word limits on free paraphrasing and summarizing. Several modes and tools inside the site carry a Premium label, so you will meet those as you click around rather than all at once.",
-    "If you do pay, Premium is currently listed at {{price:quillbot:Premium}}, meaning you are charged for the year up front. QuillBot's plans page does not publish a month-to-month price. Its FAQ says you can pause a subscription from your Account page instead of cancelling it, and you are not billed while it is paused.",
+    "If you do pay, Premium is currently listed at {{price:quillbot:Premium}}, meaning you are charged for the year up front. QuillBot's help centre also lists monthly and quarterly billing, and the plans page shows a monthly price once you untick Pay annually. Its FAQ says you can pause a subscription from your Account page instead of cancelling it, and you are not billed while it is paused.",
     "Whether you are **allowed** to use it is your school's or employer's call, not QuillBot's. QuillBot's own Humanizer page tells you to disclose AI use according to your institution's or employer's policies, and its help centre says that rewording a source without citing it can still count as plagiarism. Check the rule that applies to you before you hand anything in.",
     "The browser add-on works on nearly all websites without signing in, according to QuillBot's help centre. Google Docs is the exception: there you have to be signed in to a QuillBot account before it switches on.",
   ],
@@ -41,6 +54,14 @@ export const quillbotTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // quillbot.com/trust-center. Read live on 2026-12-20.
+  privacySummary:
+    `QuillBot's Trust Center says it uses the text you enter both to run the tools and for training to improve its services, and that storing your text is on by default for everyone. The two opt-outs it documents are in the browser extension (version 4.37.0 or later) under View All Settings, Data and Privacy: one stops storage, and one, for account holders, stops your text being used to train its models. Text from Team Plan users is not used for training. QuillBot says it does not let outside providers train on your data, does not sell it, and that you keep the rights to your writing.`,
+
+  // quillbot.com/premium (including the Pay annually toggle) and help centre articles on price and pausing. Read live on 2026-12-20.
+  planAdvice:
+    `The free tier covers short paraphrases in two modes, basic grammar fixes, basic summaries and limited use of the Humanizer and AI Detector. Premium removes the paraphrasing cap, opens the other modes and custom modes, and adds advanced grammar suggestions, longer summaries and a plagiarism checker with a monthly word allowance. QuillBot's help centre lists monthly, quarterly and annual billing; the plans page shows the annual rate until you untick Pay annually. Take a month first if you are unsure, and remember you can pause a subscription from your account page instead of cancelling. The Team Plan is for organisations.`,
 
   triad: {
     bestAt: [

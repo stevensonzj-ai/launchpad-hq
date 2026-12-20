@@ -14,12 +14,25 @@ export const copyAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You either pick a template — fill in a product and an audience, get several variations back — or chat with it like a general assistant to draft and refine. Either way you read what comes back, ask for another pass or a different angle, and then edit the result yourself before it goes anywhere.",
 
+  // Copy.ai help centre (now at support.fullcast.com/copy-ai), Getting Started With Chat and Pricing articles, plus login.copy.ai. Read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to copy.ai and sign up or log in. The login page offers email, Google or Microsoft. Copy.ai's help centre says there is no longer a free plan, so expect to choose a paid plan.",
+      "Inside your Teamspace (Copy.ai's name for your workspace), click the + button in the left bar or New chat on the home page. This opens a chat project, which keeps that conversation's history.",
+      "Name the project at the top left so you can find it again under Projects.",
+      "Pick a language model from the dropdown at the top right, or leave the default. You can change it during the conversation.",
+      "Type your request and press Enter. To start from a ready-made request, click Prompts at the bottom left.",
+      "Read the draft, ask for another pass, then edit it yourself before you use it anywhere.",
+    ],
+    sourceUrl: "https://support.fullcast.com/copy-ai/docs/getting-started-with-chat",
+  },
+
   whatItIs: [
     "Copy.ai is an **AI writing tool** built for marketing content. At its core is a chat interface plus a big library of **templates** — ad copy, email subject lines, social captions, product descriptions, blog outlines — and a **Brand Voice** feature that learns your style. (It's since grown into a broader \"go-to-market\" platform with multi-step workflows, but for getting started, it's the chat-and-templates writing assistant.) It runs on **multiple underlying AI models**, which you can switch between depending on the task, and is aimed at marketers, small businesses, and creators who produce a lot of short-form copy.",
   ],
 
   beforeYouStart: [
-    "Copy.ai's public pricing page (copy.ai/prices, as of 2026-10-14) lists no free plan. Self-serve Chat is a monthly plan, cheaper billed annually; team Growth costs far more. Treat any leftover claims of a free word allowance elsewhere as stale until you see them on that page.",
+    "Copy.ai's public pricing page (copy.ai/prices, read 2026-12-20) lists no free plan, and its help centre says the free plan was retired. The self-serve plan is called Chat, cheaper billed annually; the pricing page also lists larger plans such as Growth, while the help centre lists an Agents plan instead. Treat any claim of a free word allowance elsewhere as stale.",
     "It writes text only — no images, no publishing/scheduling — so it's one piece of a content stack, not the whole thing.",
     "Go in expecting to **edit** everything it produces; the getting-started skill is prompting well and then rewriting, not publishing raw output.",
   ],
@@ -27,7 +40,7 @@ export const copyAiTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "On data, it's reassuring: Copy.ai states it **does not use your content to train its models**, it's SOC 2 compliant, and it offers data agreements for business accounts. (Free-tier data may be retained a bit longer than paid.)",
+      text: "On data, Copy.ai's help centre says Chat uses its AI models **without any of your data being used to train those models**, and that the company is SOC 2 Type 2 compliant. Its privacy notice (last updated November 27, 2023) does not mention model training either way.",
     },
     {
       kind: "list",
@@ -43,6 +56,14 @@ export const copyAiTutorial: PlatformTutorialData = {
       text: "Don't paste confidential client data, unreleased plans, or personal information into prompts you don't have the rights to use — good practice with any cloud AI tool.",
     },
   ],
+
+  // Copy.ai help centre (Chat article and Getting Started With Chat), privacy notice dated November 27, 2023. Read live on 2026-12-20.
+  privacySummary:
+    `Copy.ai's help centre says Chat uses outside AI models "without any of your data being used to train those models" and that the company is SOC 2 Type 2 compliant. Its privacy notice, last updated November 27, 2023, says nothing either way about model training, and says data is stored in the US and the EU. A file you attach in Chat is saved to your Teamspace's Infobase, where the AI can draw on it in later chats as well, so attach only what the whole workspace should be able to use.`,
+
+  // copy.ai/prices, help centre Pricing article, terms dated October 12th 2023. Read live on 2026-12-20.
+  planAdvice:
+    `There is no free plan to try it on: Copy.ai's help centre says the free plan was retired. The self-serve plan on copy.ai/prices is called Chat, sold monthly or annually with a handful of seats. The help centre also lists an Agents plan that adds workflow credits. Larger plans appear on the pricing page, and some of them go through sales. For short marketing drafts, Chat is the one to look at, and monthly billing is the safer first step: the terms (last updated October 12th 2023) allow a refund only within five calendar days of the first purchase.`,
 
   triad: {
     bestAt: [
