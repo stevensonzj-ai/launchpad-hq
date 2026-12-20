@@ -13,6 +13,19 @@ export const perplexityCometTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Comet and browse the web as you would in any other browser. When you want help, you open the assistant panel beside the page and type a request in plain words. It reads the page you're on and answers, or clicks and types on the page itself while you watch, stopping to ask before anything important.",
 
+  // Comet help centre: Getting Started with Comet: Set Up; Do I need a Perplexity account to use Comet?; Log in to Perplexity; Comet Assistant Privacy & Data Use. Read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to perplexity.ai/comet and download the installer; the page suggests the Mac or Windows version for you.",
+      "Run the installer and open Comet.",
+      "Sign in to a Perplexity account when asked, with Google, Apple or email. The setup guide lists this as a step; a separate help article says you can skip it and still browse and try basic AI features, and that signing in adds saved chats, sync and higher limits.",
+      "Import bookmarks and settings from your old browser if you want them.",
+      "Before you use the assistant on sites where you are logged in, open Settings, then Privacy and security, then Comet Assistant, and block the sites it should never touch.",
+      "Open an article you trust, open the assistant panel and ask for a summary.",
+    ],
+    sourceUrl: "https://www.perplexity.ai/help-center/comet/en/articles/11583745-getting-started-with-comet-set-up",
+  },
+
   whatItIs: [
     "Comet is a web browser made by Perplexity, the company behind the Perplexity AI search app (which has its own page on this site). It looks and behaves like Chrome — Perplexity's help centre says most Chrome extensions (add-ons) work in it — but every page you open has an assistant beside it that can read that page, summarise it, compare it with your other open tabs, and draft replies from it.",
     "The bigger difference is that the assistant can also act. Comet works as an agent (AI that takes actions on its own rather than only answering): Perplexity's own guide describes it comparing products and going through to checkout, searching your inbox once you connect Gmail, and moving meetings on your calendar. That ability is the reason to choose Comet over a chatbot in a separate tab, and it is also the reason this page spends more time than usual on safety.",
@@ -20,8 +33,8 @@ export const perplexityCometTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "You can start for nothing. Perplexity says it will always provide a free version, and that the free version includes Comet. It also sells paid plans — Pro at {{price:perplexity-comet:Pro}} and Max at {{price:perplexity-comet:Max}} — but Perplexity's public pages, as checked for this guide, don't spell out what either adds inside the browser, so download the free version and see whether you hit a wall before paying for anything.",
-    "Comet is something you install, not a website. Perplexity lists it for Mac, Windows, iPhone and Android; Linux isn't on that list. Perplexity's setup guide has you sign in to a Perplexity account the first time you open it, so expect to create one if you don't have one.",
+    "You can start for nothing. Perplexity says it will always provide a free version, and that the free version includes Comet. It also sells paid plans — Pro at {{price:perplexity-comet:Pro}} and Max at {{price:perplexity-comet:Max}} — and Perplexity's pricing table (read 2026-12-20) ticks the Comet Assistant for every plan and holds back only more advanced assistant models, for Max. So download the free version and see whether you hit a wall before paying for anything.",
+    "Comet is something you install, not a website. Perplexity lists it for Mac, Windows, iPhone and Android; Linux isn't on that list. Perplexity's setup guide has you sign in to a Perplexity account the first time you open it, though a separate help article says an account is not required to browse and try basic AI features; signing in adds saved chats, sync and higher limits.",
     "Moving over is quick. Comet can bring in your bookmarks, history and saved passwords from the browser you use now (Settings → import bookmarks and settings), and you don't have to make it your default browser to try it — running it alongside your current one is a sensible way to start.",
     "The assistant becomes most powerful, and most risky, on sites where you're already logged in — your email, calendar, shopping accounts. Read the security section below before you connect any of those.",
   ],
@@ -56,9 +69,17 @@ export const perplexityCometTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On what leaves your computer, Perplexity's help centre says the assistant doesn't upload your browsing history, cookies, saved passwords or local files by default, and sends page content to Perplexity only when a request needs it — asking it to summarise the tab you're on, for example. When it does, Perplexity says that context is kept for up to 30 days and then deleted automatically; those conversations appear as 'Temporary threads' in your Perplexity library, where you can delete them sooner. It also says it doesn't sell this data.",
+      text: "On what leaves your computer, Perplexity's help centre says the assistant doesn't upload your browsing history, cookies, saved passwords or local files by default, and sends page content to Perplexity only when a request needs it — asking it to summarise the tab you're on, for example. When it does, Perplexity says that context is kept for up to 30 days and then deleted automatically; those sessions are marked 'Temporary Session' in your Perplexity library, where you can delete them sooner. It also says it doesn't sell this data. Separately, Perplexity's help centre says AI data retention, its name for letting your activity be used to train its models, is on by default for Free, Pro and Max accounts; the switch is under Settings, then Preferences.",
     },
   ],
+
+  // Comet help centre article Comet Assistant Privacy & Data Use; Perplexity help article Data Collection at Perplexity. Read live on 2026-12-20.
+  privacySummary:
+    `Perplexity's help centre says Comet's assistant does not upload your browsing history, cookies, passwords or local files by default, and sends page content only when a request needs it. That context is kept for up to 30 days and then deleted. Separately, Perplexity's data page says AI data retention is on by default for Free, Pro and Max accounts, which lets your activity be used to train its models; turn it off under Settings, Preferences, AI data retention. Opting out covers only what you do afterwards. Perplexity says it does not sell your data. The bigger risk is still hidden instructions in web pages, covered in the security section.`,
+
+  // perplexity.ai/comet FAQ and perplexity.ai/hub/pricing comparison table. Read live on 2026-12-20.
+  planAdvice:
+    `Comet is free, and Perplexity says no paid tier is needed for its core AI browsing features. On Perplexity's pricing table the Comet Assistant is ticked for Free, Pro and Max, and the only Comet line held back for a paid plan is more advanced models powering the assistant, which is ticked for Max alone. Pro mainly raises limits on Perplexity's answer engine and adds its other tools, so it changes little inside the browser. Use the free version signed in, and pay only if you want Pro or Max for Perplexity itself.`,
 
   triad: {
     bestAt: [

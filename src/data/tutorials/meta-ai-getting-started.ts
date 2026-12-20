@@ -13,6 +13,18 @@ export const metaAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a chat with Meta AI, either in its own app, at meta.ai, or inside an app you already use, and type a message (this is your **prompt** — the message you type). It answers in plain language, and you reply to steer it: shorter, different, try again.",
 
+  // Meta Help Center: How to start a chat with Meta AI; Create or edit your Meta AI and Vibes profile; Have an incognito chat with Meta AI. Read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Meta says the Meta AI app and website are not yet available everywhere. If you have them, install the Meta AI app or go to meta.ai.",
+      "Log in with a Meta account. If you don't have one, Meta's help page says you can create it with Facebook, Instagram, an email address or a phone number.",
+      "Choose a Meta AI username when asked. Meta says your Meta AI profile is publicly visible, so pick a name you are happy for strangers to see.",
+      "Tap Ask Meta AI, type your prompt, choose a mode (Instant, Thinking or Shopping) and tap Submit.",
+      "For anything personal, open the Menu at the top left and tap Incognito chat first, if your app has it.",
+    ],
+    sourceUrl: "https://www.meta.com/help/artificial-intelligence/943942350800511/",
+  },
+
   whatItIs: [
     "Meta AI is the AI assistant made by Meta, the company behind Facebook, Instagram, WhatsApp and Messenger. It answers questions, writes and rewrites text, makes and edits images, and can look at a photo you show it.",
     "What sets it apart is where it lives. Besides its own app (iPhone, Android, and a Mac version in beta) and the website at meta.ai, it is built into the search bars and chats of Meta's own apps, and it is the assistant inside Meta's AI glasses. If you already use WhatsApp or Instagram, you may have Meta AI on your phone without ever installing anything.",
@@ -22,7 +34,7 @@ export const metaAiTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "It is free. Meta's own page says Meta AI is free for everyday use, that it is testing usage limits, and that a paid subscription gives you more.",
-    "You can start in two places, and which one you pick decides which account it's tied to. Inside WhatsApp, Instagram, Messenger or Facebook, Meta AI uses the account you are already signed in to. For the standalone app or meta.ai, you sign in when you open it; Meta's public pages we could read don't spell out whether that requires a Facebook or Instagram account, so check the sign-in screen for your options.",
+    "You can start in two places, and which one you pick decides which account it's tied to. Inside WhatsApp, Instagram, Messenger or Facebook, Meta AI uses the account you are already signed in to. For the standalone app or meta.ai, you log in with a Meta account; Meta's help page says you can create one with Facebook, Instagram, an email address or a phone number, and you then choose a Meta AI username that is publicly visible.",
     "If your Facebook and Instagram accounts are linked in Meta's account settings, Meta AI can draw on both, including your profile details and what you engage with, to tailor its answers. Meta says these personalized answers are currently available only in the US and Canada.",
     "Features roll out unevenly. Meta's announcements repeatedly say new abilities start in the US and reach \"more countries\" later, and the app listing warns some features are limited to certain countries and languages, so a feature you read about may not be on your phone yet.",
     "If you own Meta's AI glasses, the Meta AI app is also their required companion app, so you may already have it installed for that reason.",
@@ -39,7 +51,7 @@ export const metaAiTutorial: PlatformTutorialData = {
       items: [
         "Conversations about religion, sexual orientation, politics, health, racial or ethnic origin, philosophical beliefs or trade-union membership are not used to show you ads, per the same October 2025 announcement. They are not excluded from everything else.",
         "Your accounts only share this with each other if they are linked in Meta's account settings. Meta's example: a WhatsApp account you have not linked won't feed your Facebook or Instagram experience.",
-        "Incognito Chat, announced 13 May 2026 for WhatsApp and the Meta AI app and rolling out over the coming months, is a private mode Meta says it cannot see, where conversations are not saved and messages disappear by default. If you have it, use it for anything personal.",
+        "Incognito chat, announced 13 May 2026 for WhatsApp and the Meta AI app, is a private mode Meta says it cannot access, where conversations are not saved once you leave. In the Meta AI app it is under Menu, then Incognito chat; Meta notes the app's features are not available everywhere yet. If you have it, use it for anything personal.",
       ],
     },
     {
@@ -56,6 +68,14 @@ export const metaAiTutorial: PlatformTutorialData = {
       text: "And watch the Share button. The app has a public Discover feed of other people's AI chats. Meta says nothing goes there unless you choose to post it, so read what you are sharing before you tap it.",
     },
   ],
+
+  // Meta Help Center (start a chat, incognito chat, manage your information) and Privacy Center page How Meta uses information for generative AI models. Read live on 2026-12-20.
+  privacySummary:
+    `Meta's help page says it uses your interactions with its AIs to improve AI at Meta and may share messages with select partners, and its Privacy Center lists your interactions with AI features among its training sources. Neither page describes a switch to turn that off. Meta says it does not train on private messages with friends and family unless someone in the chat shares them with its AI. Incognito chat is the exception: Meta says only you can see it, Meta can't access it, and it isn't saved once you leave. To clear ordinary chats in the app, go to Menu, Settings, the data privacy section, then Manage your information, where you can export your information or delete all chats and media.`,
+
+  // Meta Help Center: Manage AI usage for your Meta One plan; About Meta One Premium plans. Read live on 2026-12-20.
+  planAdvice:
+    `Meta AI is free for everyday use, with a free daily limit on its advanced features that refreshes by itself. Meta is testing paid plans called Meta One in limited areas: Meta One Core and Meta One Premium both give more AI usage than free, and Premium adds a larger monthly allowance for advanced image and video models across Meta's apps. If you don't see them, they have not reached you. Wait for the free limit to refresh unless you hit it most days making images or video. Paid allowances reset each billing cycle, do not roll over, and are shared across the profiles linked in your Accounts Center. Meta One Premium is for adults only.`,
 
   triad: {
     bestAt: [

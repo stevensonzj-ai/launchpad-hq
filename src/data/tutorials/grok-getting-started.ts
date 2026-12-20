@@ -14,14 +14,26 @@ export const grokTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in at grok.com or the phone app, type a question into a box, and read the answer. If it is about something current, Grok searches the web and X before replying, then shows you the links it used.",
 
+  // SpaceXSI consumer FAQ (spacexsi.com/legal/faq) and grok.com/help. Read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to grok.com or install the Grok app and sign in. Grok's help pages mention signing in with an X account, Apple, Google or email.",
+      "Decide about training before your first real question. On grok.com open Settings, then Data, and switch off Improve the Model; in the app it is Settings, then Data Controls. The switch applies to new conversations.",
+      "Type a question about something that happened today, and open the links it shows with the answer.",
+      "For a one-off sensitive question, tap the ghost icon to start a Private Chat, which is not saved to your history.",
+      "If you reach the free limit, wait for it to refill before deciding whether to pay.",
+    ],
+    sourceUrl: "https://spacexsi.com/legal/faq",
+  },
+
   whatItIs: [
-    "Grok is a general-purpose AI assistant from the company that also owns X (formerly Twitter). You can chat, have it write and edit text, explain code, make images in the same box, or talk to it out loud in voice mode, which is included free.",
+    "Grok is a general-purpose AI assistant from SpaceX Super Intelligence (SpaceXSI); the old x.ai address now leads to its site, and its FAQ describes it as a separate company from X Corp., which runs X (formerly Twitter). You can chat, have it write and edit text, explain code, make images in the same box, or talk to it out loud in voice mode, which is included free.",
     "The reason to pick it over other chatbots is its wiring into X: most assistants search the open web, while Grok also reads live X posts — which is the mechanism behind \"what are people actually saying about this\" and the one source a web-search assistant cannot reach.",
     "The reason to be careful is the same reason: when Grok says \"people are saying,\" it is summarising an argumentative social network, not verified reporting. Its edge is speed and pulse, not accuracy — loud does not mean true.",
   ],
 
   beforeYouStart: [
-    "It costs nothing to start — a real free tier, not a trial that dies in a week. Sign-in is by X account or email, so an X login is the fastest way in.",
+    "It costs nothing to start — a real free tier, not a trial that dies in a week. Grok's help pages mention signing in with an X account, Apple, Google or email.",
     "**The free tier works on a usage pool:** you get an allowance, spend it, and it refills on its own schedule. The exact numbers change often, so treat the mechanism as the durable fact — you will hit a wall, and the wall lifts by itself.",
     "A few questions and some writing a day costs nothing. You'll feel the limits if you run long research sessions, lean on it daily for work, or make a lot of images — image generation burns an allowance far faster than chatting. Grok is a standalone app (web/iOS/Android). Since 12 October 2026, new customers sign up through **The X Subscription** — not only as an X Premium+ perk — and existing SuperGrok plans continue for current subscribers unless they switch. Beyond the free plan, The X Subscription runs from Plus at {{price:grok:Plus}} up through Premium, Super and Ultra, each with more usage. Grok Bot is a separate product and a separate catalog page.",
     "First step: go to grok.com, sign in, and ask it something that happened today.",
@@ -42,6 +54,14 @@ export const grokTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // SpaceXSI consumer FAQ (spacexsi.com/legal/faq; x.ai now redirects to spacexsi.com). Read live on 2026-12-20.
+  privacySummary:
+    `Grok is now run by SpaceX Super Intelligence LLC (SpaceXSI), which its consumer FAQ describes as a separate company from X Corp. The FAQ says your interactions may be used to train Grok and that you control this: Settings, Data, Improve the Model on grok.com, or Settings, Data Controls in the app. The switch covers new conversations only, and feedback you volunteer may still be used. Private Chat (the ghost icon) is not saved to your history, is not used for training and is deleted within 30 days. The FAQ sets the minimum age at 13, with a parent's permission needed from 13 to 17.`,
+
+  // grok.com/pricing and grok.com/help. Read live on 2026-12-20.
+  planAdvice:
+    `Start on Free, which the pricing page describes as limited chat, limited Grok Build (the coding tool) and limited images, with no video. Paid plans are one subscription covering Grok Chat, Grok Build and X benefits: Plus first, then Premium, Super and Ultra, each with a bigger share of one weekly usage pool. Premium is the first plan whose list names Grok Bot and videos. When a paid pool runs out, paid features pause until it refills and the free limits still apply, so move to Plus only after hitting the free wall several days running. Cancel at least 24 hours before renewal; Apple purchases are refunded through Apple.`,
 
   triad: {
     bestAt: [
