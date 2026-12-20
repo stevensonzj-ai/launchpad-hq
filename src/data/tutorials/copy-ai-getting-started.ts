@@ -32,7 +32,7 @@ export const copyAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Copy.ai's public pricing page (copy.ai/prices, read 2026-12-20) lists no free plan, and its help centre says the free plan was retired. The self-serve plan is called Chat, cheaper billed annually; the help centre also lists an Agents plan, and larger plans go through sales. Treat any claim of a free word allowance elsewhere as stale.",
+    "Copy.ai's public pricing page (copy.ai/prices, read 2026-12-20) lists no free plan, and its help centre says the free plan was retired. The self-serve plan is called Chat, cheaper billed annually; the pricing page also lists larger plans such as Growth, while the help centre lists an Agents plan instead. Treat any claim of a free word allowance elsewhere as stale.",
     "It writes text only — no images, no publishing/scheduling — so it's one piece of a content stack, not the whole thing.",
     "Go in expecting to **edit** everything it produces; the getting-started skill is prompting well and then rewriting, not publishing raw output.",
   ],
@@ -63,7 +63,7 @@ export const copyAiTutorial: PlatformTutorialData = {
 
   // copy.ai/prices, help centre Pricing article, terms dated October 12th 2023. Read live on 2026-12-20.
   planAdvice:
-    `There is no free plan to try it on: Copy.ai's help centre says the free plan was retired. The self-serve plan on copy.ai/prices is called Chat, sold monthly or annually with a handful of seats. The help centre also lists an Agents plan that adds workflow credits, and larger plans go through sales. For short marketing drafts, Chat is the one to look at, and monthly billing is the safer first step: the terms (last updated October 12th 2023) allow a refund only within five calendar days of the first purchase.`,
+    `There is no free plan to try it on: Copy.ai's help centre says the free plan was retired. The self-serve plan on copy.ai/prices is called Chat, sold monthly or annually with a handful of seats. The help centre also lists an Agents plan that adds workflow credits. Larger plans appear on the pricing page, and some of them go through sales. For short marketing drafts, Chat is the one to look at, and monthly billing is the safer first step: the terms (last updated October 12th 2023) allow a refund only within five calendar days of the first purchase.`,
 
   triad: {
     bestAt: [

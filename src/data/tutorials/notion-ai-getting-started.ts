@@ -63,7 +63,7 @@ export const notionAiTutorial: PlatformTutorialData = {
 
   // notion.com/pricing (FAQ updated 2026-12-18) and help page Try Notion AI on Free and Plus plans. Read live on 2026-12-20.
   planAdvice:
-    `Free and Plus include only a limited trial of Notion AI; when it runs out you are asked to move to Business or Enterprise. Business is the plan that lists Notion Agent, Custom Agents, the Notetaker and Enterprise Search, with two monthly credit allowances per seat: Standard credits for work where Notion picks the model, and Select credits for when you pick it yourself. Admins can buy more credits. If you use Notion alone for notes, spend the trial finding out whether the AI earns a Business seat before you pay, because Plus does not unlock it. Only a workspace owner can upgrade, and only on desktop.`,
+    `Free and Plus include only a limited trial of Notion AI; when it runs out you are asked to move to Business or Enterprise. Business is the plan that lists Notion Agent, Custom Agents, the Notetaker and Enterprise Search, with two monthly credit allowances per seat: Standard credits for work where Notion picks the model, and Select credits for when you pick it yourself. Admins can buy more credits. If you use Notion alone for notes, spend the trial finding out whether the AI earns a Business seat before you pay, because Plus does not unlock it. Only a workspace owner can upgrade; Notion's trial help page says to do it on desktop, while its upgrade help page says desktop or web.`,
 
   triad: {
     bestAt: [
