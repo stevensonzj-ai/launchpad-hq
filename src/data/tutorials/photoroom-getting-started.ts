@@ -12,6 +12,19 @@ export const photoroomTutorial: PlatformTutorialData = {
   howItWorks:
     "You drop a photo of a product into the editor and Photoroom cuts the object away from its background in a second or two. From there you pick a backdrop from a list or type a description of the scene you want, look at what comes back, and keep re-describing until it fits.",
 
+  // help.photoroom.com/en/articles/5296952-create-a-new-photoroom-account, live in Chrome, read on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "On a phone, install Photoroom from the App Store or Play Store. On a computer, go to app.photoroom.com and select Sign in.",
+      "Create an account with Google, Facebook, Apple or an email address. With email you are sent a code, not asked for a password.",
+      "On iPhone and iPad the first-run screens may offer a subscription. Photoroom's help centre says to keep selecting Continue until you reach the payment schedule, then select the X in the top corner to stay on the Free plan.",
+      "Upload a product photo and let Photoroom remove the background.",
+      "Before your first real upload, find the switch named Improve model for everyone and turn it off if you do not want your images used for training. The Security section below says where it is.",
+      "Export the result. Each saved image counts against your export allowance.",
+    ],
+    sourceUrl: "https://help.photoroom.com/en/articles/5296952-create-a-new-photoroom-account",
+  },
+
   whatItIs: [
     "Photoroom is a photo editor built around one trick — separating a product from what it was photographed against — and around what comes next: a plain backdrop, a generated scene, better lighting, a straighter crop.",
     "It is built for people who sell things, not photographers. Its customer stories are Depop, Decathlon and Palm Angels, and its tools are named product staging, virtual try-on, ghost mannequin, listing images.",
@@ -24,7 +37,7 @@ export const photoroomTutorial: PlatformTutorialData = {
     "Free accounts currently have weekly and monthly export caps, counted across anything that produces a file — downloads, camera-roll saves, shares. Editing is not what runs out; saving is.",
     "Free export resolution depends on which Photoroom you use: the vendor documents a 750 × 550 pixel ceiling on the iPhone, iPad and Android apps against 2000 × 2000 in the browser. Those figures were last revised in August 2025, so treat them as the published position rather than a guarantee about today.",
     "Generative tools run on **credits** (the platform's unit of spend — each thing you make costs some); background removal, retouch, preset shadows, expand, resize and the image enhancer do not, listed by the vendor as unmetered under fair use. Free accounts get some credits, but Photoroom does not publish how many — its help centre says only \"a low limit,\" and the pricing comparison table has no free column at all.",
-    "Paying starts at Pro, **billed yearly**, with a much larger allowance of AI credits and exports. Max and Ultra are higher yearly billed tiers. You move up for volume and for the commercial licence, not for better background removal — that is the same tool the free plan already gives you.",
+    "Paying starts at Pro, with a much larger allowance of AI credits and exports. Max and Ultra are the higher tiers. The pricing page shows yearly billing first, with a Monthly option beside it, so check which one is selected before you pay. You move up for volume and for the commercial licence, not for better background removal — that is the same tool the free plan already gives you.",
   ],
 
   security: [
@@ -37,6 +50,14 @@ export const photoroomTutorial: PlatformTutorialData = {
     { kind: 'text', text: "The terms also make you warrant you hold every right and consent needed for anything in an image you upload, naming likenesses specifically — a friend's hand holding your product is a consent question here, not just a courtesy." },
     { kind: 'text', text: "Photoroom is a French company, its privacy policy is written to European rules naming the CNIL as its supervising authority, and it publishes retention periods per category of data, so access and deletion rights are exercisable." },
   ],
+
+  // photoroom.com/legal/privacy, live in Chrome, read on 2026-12-20.
+  privacySummary:
+    `Photoroom's privacy policy says it uses the images you upload to improve, train and develop its products and models, and that the images used for training are selected without your name, contact details or location. You can opt out at any time in your account settings, but the policy says the opt-out has no retroactive effect on processing already carried out, so switch it off early. Photoroom is a French company working under European data rules, and the policy says personal data may be transferred outside the European Economic Area.`,
+
+  // photoroom.com/pricing, photoroom.com/legal/terms-and-conditions (Effective date: July 29, 2026) and help article 6976012-what-are-photoroom-s-plans, live in Chrome, read on 2026-12-20.
+  planAdvice:
+    `The Free plan is for deciding whether you like the tool: Photoroom's terms and help centre both limit it to personal, non-commercial use, with lower AI credit and export limits. If you sell anything, you need a paid plan for the licence. Pro covers AI backgrounds and fashion models for a small shop. Max adds video for ads and product pages and a Shopify connection. Ultra adds the highest-resolution output and more room for heavy use. The help centre says Pro and Max yearly plans include a free trial, so you can test before the first charge, and it is worth setting a reminder to cancel if it is not for you.`,
 
   triad: {
     bestAt: [
