@@ -13,6 +13,17 @@ export const trinkaAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste or type your text into Trinka's web editor and it underlines problems as you go. Click an underline and you get the suggested fix plus a short reason; accept it or ignore it. Keep editing and it keeps rechecking, then you copy the cleaned-up text back out or download the file.",
 
+  // Trinka user manual (trinka.ai/user-manual), read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to trinka.ai, select 'Start for Free' and register. That puts you on the free Basic plan.",
+      "You land on 'My Drive'. Upload a file, or use the plus button to start a new one and paste your text.",
+      "Choose the language, the document type and a style guide, then select 'Save and proceed'.",
+      "Suggestions appear as cards on the right. Accept or reject each one. The check that runs by default is Grammar.",
+    ],
+    sourceUrl: "https://www.trinka.ai/user-manual",
+  },
+
   whatItIs: [
     "Trinka is a grammar and style checker built specifically for academic and technical writing, from Crimson AI — the company behind the research-editing service Enago.",
     "What separates it from a general checker is as much what it leaves alone as what it catches. It is tuned not to \"fix\" field-specific terminology, the passive voice of a methods section, or the hedged phrasing research writing uses deliberately — and it checks things a general tool never looks at: style-guide conventions, consistency across a whole document, and whether a manuscript carries the declarations a journal will ask for.",
@@ -39,12 +50,21 @@ export const trinkaAiTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Worth knowing before you paste a manuscript in",
       items: [
+        "Free-plan text is also kept for longer. The terms of service say free-plan data is retained for one year, while the pricing table shows documents on Premium and Premium Plus being deleted automatically after 90 days.",
         "Paid does not mean deleted straight away — Trinka's Trust Center says Premium users' processed documents are cleared from its servers every 90 days.",
         "Deletion immediately after processing is a feature of the separate, much pricier Confidential Data plan, not of an ordinary paid account.",
         "The commitments above live on the pricing page, the Trust Center and the terms of service (last updated 15 April 2024). The privacy policy itself still carries an effective date of 1 January 2021 and does not spell out the plan-by-plan training and deletion rules.",
       ],
     },
   ],
+
+  // trinka.ai/pricing table, terms of service (updated 15 April 2024) and Trust Center, read live on 2026-12-20.
+  privacySummary:
+    `On the free Basic plan your text is used to train Trinka's AI and is kept for a year, according to its terms of service. The paid plans are marked on the pricing table as not used for AI training, with documents deleted automatically after a set period on Premium and Premium Plus, and straight after processing on the Confidential Data plan. Trinka's Trust Center lists independent security audits.`,
+
+  // trinka.ai/pricing plan table and FAQ, read live on 2026-12-20.
+  planAdvice:
+    `Stay on Basic while you find out whether Trinka's suggestions suit your field: it is free, needs no card and does not expire, but it stops working when the monthly allowance runs out. Pay for Premium if you need more than the lighter grammar mode and standard paraphraser that Basic includes, or if you do not want an unpublished manuscript used for training. Premium Plus and the Confidential Data plan sit above it. Trinka's FAQ says payments are not refunded, so start with a monthly term.`,
 
   triad: {
     bestAt: [

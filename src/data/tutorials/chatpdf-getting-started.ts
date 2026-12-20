@@ -13,8 +13,20 @@ export const chatpdfTutorial: PlatformTutorialData = {
   howItWorks:
     "You drag a PDF onto the page, and it opens next to a chat box. You type a question about the document and the answer comes back marked with the page numbers it drew on. You keep asking follow-ups in the same conversation.",
 
+  // chatpdf.com home page and its FAQ, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Open chatpdf.com. You do not need an account to start.",
+      "Drop a file onto the upload box, or select upload and choose one. PDF, Word, PowerPoint, Markdown and plain text files are accepted.",
+      "Type a question in the chat box beside the document.",
+      "Click a citation in the answer to jump to the place in the document it came from.",
+      "Sign up for a free account if you want your chat history saved, or want to chat with several files in one folder.",
+    ],
+    sourceUrl: "https://www.chatpdf.com/",
+  },
+
   whatItIs: [
-    "ChatPDF is a single-purpose website from ChatPDF GmbH, a small German company: you give it one document, you ask it questions about that document, and it does nothing else.",
+    "ChatPDF is a website from ChatPDF GmbH, a small German company, built around one job: you give it a document and you ask it questions about that document. The site has since added side tools (a writer, an AI detector, flashcards, slides, and chat with a YouTube video or a web page), but the document chat is still the first thing on the page.",
     "That narrowness is the whole appeal — there is nothing to set up, no library to build first, and no developer step between you and an answer.",
     "It is a reading tool, not a PDF editor. It never changes the file you gave it, and it cannot fill in a form, sign anything, or hand you back a new version.",
   ],
@@ -22,7 +34,7 @@ export const chatpdfTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "You can try it without signing up. ChatPDF's FAQ says the service \"requires no account to get started,\" and the upload box is the first thing on the homepage. A free account adds saved history and the folders that let you chat with several files at once.",
     "**The free plan caps how many documents you can analyse each day.** It counts documents, not questions, and nothing on the site states a limit on how many questions each document will take.",
-    "The paid plan is sold monthly or yearly. The website publishes no pricing page at all — the only published figure is on ChatPDF GmbH's own App Store listing for its mobile app — so what you meet at checkout on the web may differ from that one.",
+    "The paid plan is called ChatPDF Plus; the FAQ says it removes the daily document cap and adds more advanced features. The website still has no pricing page (the address returns a not-found page), so you see the price only when you choose Plus inside the site or in the mobile app's store listing.",
     "Files have an outer limit of 2,000 pages or 32 MB each, a figure that appears only in ChatPDF's developer documentation. The website states no separate limit for free uploads, so treat that number as a ceiling rather than a promise.",
   ],
 
@@ -46,6 +58,14 @@ export const chatpdfTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // chatpdf.com FAQ, privacy policy (last updated January 05, 2023) and terms of service (last updated February 7, 2024), read live on 2026-12-20.
+  privacySummary:
+    `ChatPDF's FAQ says documents are encrypted in transit and in storage, held with a storage provider that has an independent security audit, and can be deleted by you at any time. Its privacy policy, last updated in January 2023, does not mention uploaded documents, so it sets no retention period for them and does not say whether they are used to improve the service. The terms ask you to confirm that what you upload is not confidential, and say the service is not built for health-privacy rules such as HIPAA.`,
+
+  // chatpdf.com FAQ and terms of service, read live on 2026-12-20.
+  planAdvice:
+    `Start without an account, then make a free one if you want saved history and folders. The free plan caps how many documents you can analyse each day, and ChatPDF Plus removes that cap. Decide only after you have hit the daily cap more than once, because the terms say purchases are non-refundable and a cancellation takes effect at the end of the paid term.`,
 
   triad: {
     bestAt: [
