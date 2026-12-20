@@ -64,7 +64,7 @@ export const pabblyConnectTutorial: PlatformTutorialData = {
 
   // pabbly.com/connect plan section, read live in Chrome, read on 2026-12-19.
   planAdvice:
-    `Start on the free plan. It needs no card and allows unlimited workflows of two steps each. The paid subscription plans raise the task allowance and allow longer workflows. Pabbly also sells three one-time plans: Standard Lifetime, Ultimate Lifetime and Ultimate Plus Lifetime. Try a subscription for a month before you buy one of those, so you know your real task volume. Pabbly's page promises a full refund on a plan within its money-back window, and says AI credit purchases are not refundable.`,
+    `Start on the free plan. It needs no card and allows up to two workflows of two steps each. The paid subscription plans raise the task allowance and allow longer workflows. Pabbly also sells three one-time plans: Standard Lifetime, Ultimate Lifetime and Ultimate Plus Lifetime. Try a subscription for a month before you buy one of those, so you know your real task volume. Pabbly's page promises a full refund on a plan within its money-back window, and says AI credit purchases are not refundable.`,
 
   triad: {
     bestAt: [

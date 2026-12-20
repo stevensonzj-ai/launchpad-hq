@@ -117,7 +117,7 @@ export const trayAiTutorial: PlatformTutorialData = {
       whatItDoes:
         "Instead of handing an agent direct credentials, the agent calls a tool Tray exposes on its behalf, with a rule about which tool, which credential and which data it may reach.",
       whyHere:
-        "The agent never holds the credential, and each tool it may call is permissioned separately. Note this sits in the Agent Development add-on rather than the base plans, so it is a purchase decision, not a switch you flip.",
+        "The agent never holds the credential, and each tool it may call is permissioned separately. Note that Tray's pricing page lists the MCP Gateway on Team and Enterprise, not on Free or Pro, so it is a plan decision, not a switch you flip.",
     },
   ],
 

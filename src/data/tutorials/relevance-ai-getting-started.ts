@@ -17,7 +17,7 @@ export const relevanceAiTutorial: PlatformTutorialData = {
   // relevanceai.com/docs/get-started/quick-start-guide, read live in Chrome, read on 2026-12-19.
   firstSteps: {
     steps: [
-      "Log in to Relevance AI. The quick start says to sign up for free if you have no account yet.",
+      "Log in to Relevance AI. The quick start says to sign up if you have no account yet.",
       "Click Agents in the left sidebar, then + Create Agent.",
       "Select Invent and describe what the agent should do, the output you expect and the integrations it should use.",
       "Review the generated agent, and connect the integrations its tools need.",
@@ -34,7 +34,7 @@ export const relevanceAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "**What you can buy is unclear from the outside.** Relevance's public pricing page shows only an Enterprise plan with custom pricing and a \"Talk to sales\" button, and its FAQ says to talk to the sales team to get started. Its docs point the other way: the quick start says to \"sign up for free\", and the billing page describes Pro and Team plans paid by credit card. In September 2026 the docs said the Free plan was retired and closed to new signups; that line is no longer on the page. Create an account to see what you are offered, and confirm with sales whether a self-serve plan is available before planning around one.",
+    "**What you can buy is unclear from the outside.** Relevance's public pricing page shows only an Enterprise plan with custom pricing and a \"Talk to sales\" button, and its FAQ says to talk to the sales team to get started. Its docs point the other way: the quick start says to \"sign up\", and the billing page describes Pro and Team plans paid by credit card. Relevance's docs pricing page still says \"The Free plan is retired for new signups and existing accounts\" and lists paid Pro and Team plans. Create an account to see what you are offered, and confirm with sales whether a self-serve plan is available before planning around one.",
     'Two separate meters run while you work, and Relevance\'s word for one of them is confusing. **Actions** are counted each time one of your agent\'s tools runs — so "action" here means a unit of spend, not the "then" half of an automation the way most tools use it. **Vendor Credits** are the AI model bill itself, passed through with no markup. Plans come with an allowance of both — on Enterprise, a custom one agreed with sales; run out of either and you buy top-ups rather than being cut off. Unused Actions from a top-up carry forward; the ones included with your plan reset when it renews.',
     "You choose where your data physically lives when you sign up — US (N. Virginia), EU (London) or AU (Sydney) — and the docs say that choice cannot be changed afterwards without contacting support. If you have any obligation to keep data in a particular region, decide before you click.",
     "If you already pay for an AI service of your own, you can plug your own key in and skip the Vendor Credits meter entirely. The docs list this as available on every tier. It does not help with Actions, which are charged either way.",
@@ -66,7 +66,7 @@ export const relevanceAiTutorial: PlatformTutorialData = {
 
   // relevanceai.com/pricing and relevanceai.com/docs/admin/subscriptions/plans, both read live in Chrome, read on 2026-12-19.
   planAdvice:
-    `Relevance's pages disagree, so check before you plan. The pricing page shows one plan, Enterprise, with a Talk to sales button, and its FAQ says to talk to sales to get started. The docs quick start says to sign up for free, and the docs billing page describes Pro and Team plans paid by credit card. Create an account to see what it offers you, and confirm the cost with sales before you build anything you rely on. Two meters run: Actions, counted each time a tool runs, and Vendor Credits for the AI model. On Pro and Team, included Actions reset at renewal and top-ups carry over.`,
+    `Relevance's pages disagree, so check before you plan. The pricing page shows one plan, Enterprise, with a Talk to sales button, and its FAQ says to talk to sales to get started. The docs quick start says to sign up, and the docs billing page describes Pro and Team plans paid by credit card. Create an account to see what it offers you, and confirm the cost with sales before you build anything you rely on. Two meters run: Actions, counted each time a tool runs, and Vendor Credits for the AI model. On Pro and Team, included Actions reset at renewal and top-ups carry over.`,
 
   triad: {
     bestAt: [
