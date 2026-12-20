@@ -5,27 +5,39 @@ export const trayAiTutorial: PlatformTutorialData = {
   platformSlug: "tray-ai",
   title: "Getting Started with Tray.ai",
   tagline:
-    "Enterprise-grade automation you can try on your own for 30 days — but buying it still means a quote and an annual contract.",
+    "Enterprise-grade automation with a free plan you can start on your own, and usage-based pricing above it.",
   archetype: "recipes",
   lastReviewedAt: "2026-10-29",
   changelogUrl: "https://tray.ai/documentation/releases",
-  accessTier: "PREMIUM",
+  accessTier: "FREE",
 
   howItWorks:
     'Tray\'s own walkthrough describes a browser canvas. You pick a **trigger** (the "when" — the event that starts an automation), then add steps underneath it, each one an app you have been given permission to use. You run the whole chain by hand and read what each step received, before you let it run on its own.',
 
+  // tray.ai/signup, read live in Chrome, and tray.ai/documentation/platform/introduction/getting-started/quickstart read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Go to tray.ai and click Start for free.",
+      "Enter your first name, last name and email. No credit card is needed.",
+      "Open the invite email, which Tray says arrives in a minute or two, and set up your workspace.",
+      "Follow Tray's Quickstart: install and run its template, which adds Typeform survey responses to Google Sheets.",
+      "Read what each step received before you build your own workflow.",
+    ],
+    sourceUrl: "https://tray.ai/documentation/platform/introduction/getting-started/quickstart",
+  },
+
   whatItIs: [
     "Tray.ai is the automation platform a company buys, not the one a person signs up for. It connects the systems a business runs on — Salesforce, NetSuite, Workday, Slack, a data warehouse — and keeps data moving between them without anyone copying it across by hand.",
-    'There is no free plan, but there is now a free trial you start yourself: Tray\'s trial page offers 30 days with "No card, no call, no qualification form." Buying is a different story. The three automation plans on the pricing page (Pro, Team and Enterprise) are each "Sized to your needs", with a "Get a clear quote" button instead of a price. Tray says pricing is based on usage, measured in Tasks (one step a workflow performs), and the starting price its FAQ names is for its entry edition, not these plans. If all you want is a personal automation that keeps running after a month, Zapier, Make or n8n are in the same category on this site and have free plans to fall back on.',
+    "Tray now has a free plan you start yourself. Its pricing page lists Tray Free, Tray Pro, Tray Team and Tray Enterprise. Tray Free has no time limit and needs no credit card, and it comes with a starter credit granted once, not a monthly allowance. Pro has a published monthly price, Team is bought through sales, and Enterprise is priced with Tray's team. Usage is one balance that pays for Tasks (one step a workflow runs), AI-built apps and document AI pages. If all you want is a small personal automation, Zapier, Make or n8n in the same category on this site are simpler places to start.",
     "The company renamed itself from Tray.io to Tray.ai in July 2024 and rebuilt its story around AI. Alongside the classic automation builder it now sells **Merlin** for building AI **agents** (AI that takes actions on its own rather than only answering). The platform is actively maintained — its public release notes show updates through 9 September 2026.",
-    'Its public connector directory says "474+ pre-built connectors" while its homepage and pricing page say "700+ apps," so treat the exact number as approximate; either way the list covers the enterprise systems a small tool usually skips.',
+    "Tray's sign-up page says it reaches \"12,000+ apps, databases, APIs, and services\". Counts like this depend on how they are counted, so check the connector directory for the systems you need.",
   ],
 
   beforeYouStart: [
-    "**You can start the trial yourself; you cannot finish the purchase yourself.** That is the single fact to plan around. The trial is self-serve, but staying on after it means a quote built from your expected usage and a contract, not a card on a checkout page.",
-    'The trial lasts 30 days. Tray\'s trial page asks for a first and last name, a **work email** (required — that is where the invite goes) and, optionally, a company, then emails an invite to set up your own workspace with the full connector library and a usage allowance big enough for real testing. A personal email address will not do, so it is easiest for someone trying Tray on behalf of an employer.',
-    "Tray's Master Subscription Agreement, last updated 28 January 2025 and in force today, is built around a negotiated Order Form and subscription terms that renew automatically for successive one-year periods unless either side gives 30 days' notice. This is an annual commitment with a contract behind it, not a monthly charge you cancel in a settings screen.",
-    "If you are reading this to learn automation rather than to buy it for an employer, the concepts transfer completely. Triggers, steps, testing a run before switching it on — build those on a platform you can open right now, and come back to Tray when a company hands you a login. Our Workflow & Automation category has the self-serve options.",
+    "**You can start for free yourself; the bigger plans still go through sales.** Tray Free and Tray Pro start from the sign-up page. Team is bought through sales, and Enterprise is priced with Tray's team.",
+    "Signing up takes a first name, a last name and an email address. Tray's sign-up page says your invite arrives in a minute or two, with your own workspace and no credit card. The starter credit is granted once. Tray's pricing FAQ says that when it is used up you buy a top-up or move to Pro, and that usage is capped at what you are entitled to, so nothing runs past it.",
+    "Read the contract before a sales-bought plan. Tray links its Master Subscription Agreement from the pricing page. Ask what term and renewal a Team or Enterprise order commits you to before anyone signs.",
+    "If you are here to learn automation and not to buy it for an employer, the concepts transfer completely: triggers, steps, testing a run before switching it on. Tray Free lets you practise them, but its starter credit does not refill, so a simpler tool in our Workflow & Automation category may suit a long learning period better.",
     "Tray's documentation and connector directory are public and need no account, so you can read exactly what a given integration does before you ever speak to anyone.",
   ],
 
@@ -45,6 +57,14 @@ export const trayAiTutorial: PlatformTutorialData = {
     },
   ],
 
+  // tray.ai/trust and tray.ai/legal/privacy-policy (last updated 2024-10-08, read live in Chrome) and tray.ai/pricing, read live in Chrome, read on 2026-12-19.
+  privacySummary:
+    `Tray's trust page says "Tray never trains on your data" and that AI providers do not retain prompts or responses after processing. It says all data is encrypted at rest and in transit, and that log retention can be set from 30 days down to 24 hours or turned off. The pricing page lists a choice of data residency in the US, EU or APAC, and HIPAA, on the Enterprise plan. Tray's privacy policy was last updated on 8 October 2024. In a company workspace, an administrator decides which connectors you may use and can read the logs.`,
+
+  // tray.ai/pricing (plan cards and FAQ), read live in Chrome, read on 2026-12-19.
+  planAdvice:
+    `Tray's pricing page lists Tray Free, Tray Pro, Tray Team and Tray Enterprise. Tray Free has no time limit and needs no credit card. It comes with a starter credit that is granted once, and when that is used up you buy a top-up or move to Pro. Pro has a published monthly price with usage included each month. Team is bought through sales and adds single sign-on, log streaming and log masking. Enterprise is priced with Tray's team. Tray's FAQ says usage is capped at what you are entitled to, so there is no surprise bill. Start on Tray Free and note how many Tasks your own workflow uses before you pay.`,
+
   triad: {
     bestAt: [
       "Connecting the systems a company actually runs on — the CRM, the finance system, the HR system, the data warehouse — where the integration has to survive staff turnover and an audit.",
@@ -53,12 +73,12 @@ export const trayAiTutorial: PlatformTutorialData = {
     ],
     okayAt: [
       "A single person automating their own work. It will do it, but you are paying for governance machinery you have no use for.",
-      "Getting started quickly. The trial is minutes away, but the gap between \"this works\" and \"we can keep using it\" is a usage estimate, a quote and a contract.",
+      "Getting started quickly. Tray Free is minutes away, but the product assumes workspaces, environments and approvals, so a first build takes longer than on a consumer tool.",
     ],
     avoid: [
-      "Learning automation from scratch on your own schedule. The trial's 30 days tick down whether or not you have time that week, and there is nothing free to fall back on afterwards.",
-      "Assuming the compliance features come with the plan. Tray's pricing page lists HIPAA, single sign-on, regional hosting, 30-day log retention and 180-day insights as **add-ons** you can buy on Team; only Enterprise includes HIPAA, single sign-on and regional hosting.",
-      "Anything you need to keep running after the trial. There is no free tier underneath to fall back to, so whatever you build stops when the trial does unless a purchase is already in motion.",
+      "Learning slowly on a credit that never refills. Tray Free's starter credit is granted once, and every test run draws on it.",
+      "Assuming the compliance features come with every plan. Tray's pricing page puts single sign-on, log streaming and log masking on Team, and data residency in the US, EU or APAC and HIPAA on Enterprise.",
+      "Leaving something important running on Tray Free. The pricing page gives it only 24 hours of history, and when the starter credit is used up nothing more runs until you top up or move to Pro.",
     ],
   },
 
@@ -97,15 +117,15 @@ export const trayAiTutorial: PlatformTutorialData = {
       whatItDoes:
         "Instead of handing an agent direct credentials, the agent calls a tool Tray exposes on its behalf, with a rule about which tool, which credential and which data it may reach.",
       whyHere:
-        "The agent never holds the credential, and each tool it may call is permissioned separately. Note this sits in the Agent Development add-on rather than the base plans, so it is a purchase decision, not a switch you flip.",
+        "The agent never holds the credential, and each tool it may call is permissioned separately. Note that Tray's pricing page lists the MCP Gateway on Team and Enterprise, not on Free or Pro, so it is a plan decision, not a switch you flip.",
     },
   ],
 
   pitfalls: [
-    "**Use the trial to measure, not just to explore.** Tray's pricing FAQ says to run your own workflows during the trial \"to see how many Tasks they use, so your plan is sized on real usage.\" Build the automation you actually mean to buy for, run it on realistic volumes, and note its Task count before the 30 days are up.",
-    "**Beyond the entry price, the plans themselves are quoted — by design.** Go into the sales conversation with the shape of your usage already written down — which systems, how many people building, how often things run — or the quote will be built from someone else's assumptions.",
+    "**Use Tray Free to measure, not just to explore.** Tray's pricing FAQ says it lets you run your own workflows before you buy. Build the automation you actually mean to pay for, run it on realistic volumes, and note how many Tasks it uses.",
+    "**Team and Enterprise are sales conversations.** Go in with the shape of your usage already written down (which systems, how many people building, how often things run), or the quote will be built from someone else's assumptions.",
     '**You will probably not be the person who owns the connections.** In most Tray installations an admin creates and holds the credentials, so "connect my Gmail" is a request you file rather than a button you press. Find out who that person is on day one.',
-    "**Log retention is shorter than you would guess.** The pricing page lists 7-day log retention on Pro and Team, and an insights window of 7 days on Pro and 30 on Team. If your automation fails quietly and nobody looks for three weeks, on the lower tiers the evidence may already be gone.",
+    "**History is shorter than you would guess.** The pricing page lists 24 hours of history on Tray Free, 7 days on Pro, 90 days on Team and 180 days on Enterprise. If your automation fails quietly and nobody looks for three weeks, on the lower plans the evidence is already gone.",
     "**Don't judge it against Zapier on first impressions.** Tray asks more of you up front — expression queries, environments, approvals — and pays it back on the kind of integration that has to survive an audit. On a two-app automation that trade is simply a bad deal.",
   ],
 

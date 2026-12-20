@@ -14,6 +14,19 @@ export const n8nTutorial: PlatformTutorialData = {
   howItWorks:
     "You build on a canvas. You drop down a **trigger** — the \"when,\" like a set time, a new email, or a form being filled in — then chain **actions** after it: send this, save that, look this up. You can run the whole chain with your real data before you ever turn it on.",
 
+  // docs.n8n.io/try-it-out/quickstart (stored copy 2026-12-19) read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Start a free n8n Cloud trial. The pricing page says it needs no credit card.",
+      "Log in and select New chat in the left menu. Describe the workflow you want and send it.",
+      "Approve the Assistant's requests with Allow once, and let it run a test.",
+      "To build by hand instead, select Personal, then Create workflow, then Add first step, and choose a trigger such as On a schedule.",
+      "Select + to add each next step.",
+      "Select Execute to test the workflow, then Publish in the canvas header.",
+    ],
+    sourceUrl: "https://docs.n8n.io/try-it-out/quickstart/",
+  },
+
   whatItIs: [
     "A workflow automation tool: you build chains of steps that run without you, connecting apps you already use. It ships with hundreds of prebuilt connections and a library of ready-made workflows to adapt.",
     "It's noticeably more capable than Zapier or Make, and noticeably harder to learn. Both are true.",
@@ -42,6 +55,14 @@ export const n8nTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // docs.n8n.io/privacy-and-security (stored copy 2026-12-18) read on 2026-12-19.
+  privacySummary:
+    `n8n's privacy docs list the data that flows through your workflows among the things n8n does not collect. Telemetry about how you use the product is on by default. If you self-host you can turn it off with a setting, and the docs say it cannot be switched off on n8n Cloud. On Cloud, execution data is stored under the retention rules for your plan. The AI Assistant sends workflow structure and settings to AI services, not your credentials or output data, and the docs say that data is not used to train those services' models. If you delete your Cloud account, n8n says it deletes your data the same day and removes it from backups within 90 days.`,
+
+  // n8n.io/pricing (stored copy 2026-12-19) read on 2026-12-19.
+  planAdvice:
+    `n8n Cloud has no free plan. Its plans are Starter, Pro and Enterprise, and you can try it first on a free trial with no card. An execution is one run of a whole workflow, however many steps it has. Start on Starter, and move to Pro when you need more executions or more shared projects. The free route is the self-hosted Community Edition, which you install and maintain yourself. Monthly plans can be cancelled at any time and end with the billing cycle, and n8n gives no pro-rata refunds.`,
 
   triad: {
     bestAt: [

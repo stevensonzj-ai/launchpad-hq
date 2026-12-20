@@ -13,6 +13,18 @@ export const microsoftPowerAutomateTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in at make.powerautomate.com and open the flow designer. You choose a **trigger** — the \"when\", the event that starts an automation — then add the steps that should follow, picking each from a menu and filling in its boxes. Nothing runs until you test it with real data and switch it on.",
 
+  // learn.microsoft.com/en-us/power-automate/getting-started (last updated 2026-09-16), read live in Chrome, read on 2026-12-19.
+  firstSteps: {
+    steps: [
+      "Sign in at make.powerautomate.com with a work or school Microsoft account.",
+      "Check you are in the right environment before you build. Microsoft says flows cannot easily be moved between environments.",
+      "In the left navigation pane, select Templates to search ready-made flows, or Create to start from a template or build your own.",
+      "Sign in to each app the flow connects to when it asks.",
+      "Open My flows to view or edit the flow, and test it on real data before you leave it on.",
+    ],
+    sourceUrl: "https://learn.microsoft.com/en-us/power-automate/getting-started",
+  },
+
   whatItIs: [
     "Power Automate is Microsoft's tool for making the apps at work hand things to each other without you in the middle. It watches for something — an email arriving, a form being submitted, a file landing in a folder — and then does the next thing itself.",
     "What separates it from the other automation platforms is where it comes from: it is part of Microsoft 365, so for a great many office workers it is already paid for and already sitting in the app launcher next to Outlook and Teams, rather than being something you go out and buy.",
@@ -41,6 +53,14 @@ export const microsoftPowerAutomateTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // learn.microsoft.com/en-us/power-platform/faqs-copilot-data-security-privacy, read live in Chrome, read on 2026-12-19.
+  privacySummary:
+    `A flow you build on a work account lives inside your organisation's Microsoft tenant, where administrators can see it and set its rules. Microsoft's Copilot data FAQ for Power Platform says Microsoft does not use your customer data to train Copilot or its AI features unless you give consent. It also says Microsoft's AI models are not trained on your tenant data or your prompts unless your tenant admin has opted in to sharing data. Copilot follows your existing permissions, so its answers are based only on data you can already access.`,
+
+  // microsoft.com/en-us/power-platform/products/power-automate/pricing, read live in Chrome, read on 2026-12-19.
+  planAdvice:
+    `If your employer gives you Microsoft 365, start with what that licence already includes and build on the standard connectors. Microsoft's pricing page lists a Power Automate free trial that lasts 30 days, Power Automate Premium for each user, and Power Automate Process and Hosted Process for unattended automation. The paid plans are marked as paid yearly. You need Premium only when a flow needs a premium connector or desktop flows. Your organisation buys it, so ask IT before you plan around it.`,
 
   triad: {
     bestAt: [
