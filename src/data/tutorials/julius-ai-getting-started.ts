@@ -13,28 +13,40 @@ export const juliusAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You drag a spreadsheet into the chat window, then type a question about it the way you'd ask a colleague. Julius works for a moment and answers in the chat — a number, a table, a chart. You read it, ask a follow-up to narrow it down or redraw it, and keep going until it is the answer you wanted.",
 
+  // Julius docs, 'Getting Started' (julius.ai/docs/get-started/quickstart), read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Sign up at julius.ai to start on the free plan.",
+      "Click the + icon or drag a file into the conversation window. Julius accepts CSV, Excel, JSON, PDF and image files, among others.",
+      "Ask a question about the data in plain language, for example the average of one column grouped by another.",
+      "Ask for a chart by describing what you want to see, such as a bar plot of sales by category.",
+      "Ask Julius to export the result as CSV or Excel, and use the download link that appears in the chat.",
+    ],
+    sourceUrl: "https://julius.ai/docs/get-started/quickstart",
+  },
+
   whatItIs: [
-    "Julius is a chat window pointed at your own files — a spreadsheet, an export, a PDF — rather than at the open internet.",
+    "Julius is a chat window pointed at your own files — a spreadsheet, an export, a PDF — rather than at the open internet. It now also sells itself as a wider workspace that makes presentations, reports, websites, images and video; the file-and-question job is what this guide covers.",
     "What separates it from a general chatbot is that it doesn't estimate your numbers. It writes a short computer program, runs it on your file on Julius's servers, and reports back what the program returned. The tables, charts and statistics come out of an actual calculation.",
     "That makes it a fit for the \"I have a file and a question\" job — sales by region, which survey answers cluster together, what a trend actually looks like — for people who would otherwise be losing an afternoon to pivot tables. The programs it writes are in Python or R, the two languages analysts use for this work, and you can read them.",
   ],
 
   beforeYouStart: [
-    "Free to use after a sign-up at julius.ai. The free plan currently runs on a small **daily allowance of credits** (the platform's unit of spend — each thing you do costs some), plus a one-off welcome bonus of credits when you join. The daily allowance refills each day and does not accumulate, and when it runs out it simply stops until the next day — Julius does not sell top-up credits, and its billing documentation does not spell out what you see when you hit the end. That is enough to explore a file and answer a few questions, not enough to work through an afternoon of analysis.",
+    "Free to use after a sign-up at julius.ai. The free plan currently runs on a small **daily allowance of credits** (the platform's unit of spend — each thing you do costs some), plus a one-off welcome bonus of credits when you join. The daily allowance refills each day and does not accumulate, and when it runs out it simply stops until the next day. Julius does not sell top-up credits, so the only way to get more is a paid plan. That is enough to explore a file and answer a few questions, not enough to work through an afternoon of analysis.",
     "The free plan runs only Julius's smallest **model** (the AI \"brain\" that does the actual thinking) — Julius 1.2 Lite, which Julius's own model documentation scopes to \"quick answers to simple questions.\" Every larger Julius model and every outside model on the selector is paid, starting with the Plus plan. If your first answers feel shallow, that is the likeliest reason, and it isn't your question.",
     "**Your uploaded files do not stay.** On a free account they are deleted after one hour of inactivity; on a paid account they last up to seven days. Re-uploading at the start of a session is normal, and nothing here is storage — keep your own copy of anything you care about.",
-    "Julius runs each analysis inside a temporary computer it spins up for your chat, with 8GB of working memory on every plan. That covers most spreadsheets, but a file with millions of rows can exhaust it. Julius publishes no row limit and no file-size cap — its FAQ says there is \"no limit enforced by us\" and points at that memory as the practical ceiling — so there is no number to plan against, only the ceiling. A 32GB \"Memory Boost\" option exists as a Pro-plan upgrade, and Julius's FAQ separately describes the sandbox as having 32GB, which its own container documentation contradicts; the two vendor pages genuinely disagree, so assume 8GB unless you are paying for the upgrade.",
+    "Julius runs each analysis inside a temporary computer it spins up for your chat, which shuts down after an hour of inactivity. Its working memory depends on the plan: the pricing page lists more memory on Plus and more again on Pro, and gives no figure for Free. Julius publishes no row limit and no file-size cap — its FAQ says there is \"no limit enforced by us\" and points at the sandbox's memory as the practical ceiling — so a file with millions of rows can simply fail to fit.",
     "Connecting a real database — Postgres, Snowflake, BigQuery — is a paid feature. Free accounts can upload files directly or pull them from Google Drive, OneDrive and SharePoint.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Julius's stated position is unusually clear for a tool you feed real files to. Its data-security documentation says \"Your data is not used to train any models, internally or externally,\" and its terms say Julius \"contractually restricts the AI Providers from using User Generated Content for training or otherwise improving such AI Provider's services for general use.\" All data is stored and processed in the United States. The privacy policy was last updated 1 July 2026 and the terms 6 March 2026; both govern today.",
+      text: "Julius's position on your data changed in October 2026, and this guide used to say the opposite. Its documentation now says Julius does not build its own AI models, and that its terms and privacy policy permit it to share user content, including prompts, uploaded files and outputs, with AI technology providers to help evaluate, improve and develop their models. The privacy policy (last updated 21 October 2026) says personal information is not used to train Julius's own models, and gives one way out: email Julius to opt out of having your content shared with AI technology providers. Julius is based in the United States, and the policy says data may be stored and accessed there.",
     },
     {
       kind: "text",
-      text: "The same terms then take a broad licence to what you upload. By making content available through the service you grant Julius \"a worldwide, irrevocable, perpetual, non-exclusive, transferable, royalty free license, with the right to sublicense, to use, access, view, copy, adapt, modify, distribute, license, sell, transfer\" it — and the clause is not worded as applying only to things you choose to share publicly. The no-training commitment and that licence sit awkwardly together, and the terms are the document that binds. Read them yourself before a file matters.",
+      text: "The terms (last updated 20 October 2026) back that up with a broad licence. By making content available through the service you grant Julius \"a worldwide, irrevocable, perpetual, non-exclusive, transferable, royalty free license, with the right to sublicense, to use, access, view, copy, adapt, modify, distribute, license, sell, transfer\" it, for any lawful purpose, and the clause now names sharing it with third-party AI technology providers to develop and improve AI models. Read them yourself before a file matters.",
     },
     {
       kind: "list",
@@ -48,9 +60,17 @@ export const juliusAiTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "On the other side of the ledger: the terms say \"You exclusively own all right, title, and interest in and to the AI Content,\" so the charts, tables and reports you get out are yours. Julius's FAQ says that when you delete data in the app \"it is completely erased from our servers,\" and deleting your account is self-serve from account settings.",
+      text: "On the other side of the ledger: the terms say \"You exclusively own all right, title, and interest in and to the AI Content,\" so the charts, tables and reports you get out are yours. You can delete files one at a time from the My Files page, and deleting your account is permanent. Julius's documentation adds that this does not mean every backup is erased at once, and it publishes no deadline for that.",
     },
   ],
+
+  // julius.ai/privacy-policy (last updated October 21, 2026), julius.ai/tos.html (last updated October 20, 2026) and the docs page 'Privacy and Data Security', read live on 2026-12-20.
+  privacySummary:
+    `Julius's terms and privacy policy, both updated in October 2026, allow it to share your prompts, uploaded files and outputs with AI technology providers to help evaluate, improve and develop their models. You can opt out of that sharing only by emailing Julius. The privacy policy says personal information is not used to train Julius's own models. Do not upload files that identify other people until you have opted out and read the terms.`,
+
+  // julius.ai/pricing plan cards and comparison table, and the docs page 'Understanding credits', read live on 2026-12-20.
+  planAdvice:
+    `Use the free plan to test one real file: it gives a small daily credit allowance and Julius's lightest model. Pay for Plus when the daily allowance or the lightest model holds you back, or when you need a database connection. Pro adds more credits and more memory for large files, and Business is for teams sharing one credit pool. Credits cannot be topped up and unused monthly credits expire, so choose the smallest plan that covers a normal month.`,
 
   triad: {
     bestAt: [
@@ -65,7 +85,7 @@ export const juliusAiTutorial: PlatformTutorialData = {
     ],
     avoid: [
       "Treating a number as checked just because a program produced it. Julius decides which program to write from your wording — a correct calculation run on the wrong column, or on rows it quietly dropped while tidying, comes back as a confident figure with no error message anywhere.",
-      "Building anything that needs to still exist next month. Julius has already sunset its Notebooks and Custom Agents features, and its file storage is designed to expire rather than to archive. It is a tool for a working session, not a system of record.",
+      "Building anything that needs to still exist next month. Julius has already sunset its Custom Agents feature, and its temporary working files are designed to expire rather than to archive. It is a tool for a working session, not a system of record.",
     ],
   },
 
@@ -73,7 +93,7 @@ export const juliusAiTutorial: PlatformTutorialData = {
     {
       title: "Get a file in front of it first",
       whatItDoes:
-        "Click the paperclip in the chat bar, or drag a spreadsheet straight onto the conversation. Julius reads it and tells you what columns it found before you've asked anything.",
+        "Click the + icon in the chat bar, or drag a spreadsheet straight onto the conversation. Julius reads it and tells you what columns it found before you've asked anything.",
       whyHere:
         "With no file attached you are driving Julius's smallest model as a plain chatbot, which the free tiers built for that job do better — the file is the entire reason to be here.",
       tweak:
@@ -118,7 +138,7 @@ export const juliusAiTutorial: PlatformTutorialData = {
 
   pitfalls: [
     "Credits drain unevenly. Cost depends on what a request sets off — running code, searching the web, building a deck — so a handful of ambitious asks can clear a free day's allowance while a dozen simple questions wouldn't dent it.",
-    "A new chat appears to start a fresh sandbox, so a second conversation won't have your file or anything you built from it. Julius's container documentation implies one temporary computer per conversation without quite saying so, but stay in one chat while you're working on one dataset.",
+    "Stay in one chat while you work on one dataset. Julius runs your work in a temporary container that shuts down after an hour of inactivity, and on the free plan the files inside it go with it, so a long break or a fresh conversation can mean uploading again.",
     "Asking for the conclusion instead of the calculation. \"Is this trend real?\" gets an opinion. \"Compare these two groups with an appropriate statistical test, tell me which test you used, and say how confident the result is\" gets something you can check.",
     "Julius's plan table marks presentations, images, videos and website-building as \"Limited\" on the free plan without ever saying limited to what. You find out by running into it.",
   ],

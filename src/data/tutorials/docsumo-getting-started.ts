@@ -13,6 +13,18 @@ export const docsumoTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in, pick the kind of document you are handling, and upload a file. Docsumo reads it and shows you the values it found next to the page it found them on. You click through each one, fix anything wrong, approve it, and the finished data goes out to a spreadsheet or another system.",
 
+  // Docsumo knowledge base, 'How to Use Docsumo: Explained in 2 Minutes', and docsumo.com/pricing, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Sign up at docsumo.com. The Pay As You Go plan needs no card.",
+      "After you log in you land on the Document Types page. Select 'Add Document Type' and choose a pre-trained type that matches your paperwork, or create a custom one.",
+      "Name the type and upload your first document.",
+      "Review the list of fields Docsumo suggests, add or remove fields, then select 'Run Test' and 'Save'.",
+      "Open the processed document, check each extracted value against the page, correct anything wrong and approve it.",
+    ],
+    sourceUrl: "https://support.docsumo.com/docs/how-to-use-docsumo-explained-in-2-minutes",
+  },
+
   whatItIs: [
     "Docsumo is a business tool for pulling structured data out of large numbers of documents — invoices, bank statements, utility bills, pay slips, ACORD insurance forms, W-9s, bills of lading — and pushing that data into whatever system needs it next.",
     "It is aimed at teams handling the same document type over and over; lending and banking, insurance, healthcare, logistics and accounts payable are the sectors Docsumo names on its own solution pages.",
@@ -21,11 +33,11 @@ export const docsumoTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "You can start without talking to anyone. Signing up at `app.docsumo.com` currently gets you a trial of about 1,000 pages inside a 14-day window, with ten user seats. The pricing page does not say whether a card is required at signup, so expect to find that out at the form.",
-    "After the trial, there is no published price. Both paid plans — Business and Enterprise — say \"Talk to us\", so continuing means a sales conversation and a quote based on your volume and document types. If you are one person with a stack of PDFs rather than a team with a repeating process, **Acrobat AI Assistant** on this site is the gentler starting point and ends in a price you can see.",
+    "You can start without talking to anyone. Docsumo's pricing page now opens with a Pay As You Go plan: no card, no subscription, one user, and a starting batch of free credits that expire after about a month.",
+    "Usage is counted in **credits** (the platform's unit of spend). Each page processed uses credits, and so do the AI and code steps in a workflow; human review and building workflows are free. A page uses the same number of credits on every plan, and the plan sets what a credit costs. The paid plans are Team, Business and Enterprise: Team and Business publish a monthly price and take a card, and Enterprise is priced with sales. If you are one person with a stack of PDFs rather than a team with a repeating process, **Acrobat AI Assistant** on this site is the gentler starting point.",
     "Bring the documents you actually receive, not a tidy sample: a clean demo invoice tells you nothing about your scans, your layouts and your suppliers' formatting.",
-    "Extraction currently stops after the first 20 pages of a file on the documented upload routes — browser, email and programmatic. Longer files still upload and process; only the first 20 pages get read. Files are capped at around 25 MB. Docsumo's lending pages advertise 200-page financial documents, so higher limits may exist on paid plans — worth asking before you assume either number.",
-    "It expects a repeated shape. Around 50 common document types come pre-trained; for anything else you teach it yourself from a sample set, which Docsumo puts at about 20 examples.",
+    "Extraction stops after the first 20 pages of a file on the documented upload routes (browser, email and programmatic). Longer files still upload and process; only the first 20 pages get read. Files are capped at around 25 MB, and spreadsheet uploads are accepted only for a few financial document types.",
+    "It expects a repeated shape. More than 50 common document types come pre-trained; for anything else you create a custom type, and Docsumo's knowledge base says its automatic training starts once ten documents have been uploaded and annotated.",
   ],
 
   security: [
@@ -37,31 +49,39 @@ export const docsumoTutorial: PlatformTutorialData = {
       kind: "list",
       label: "What Docsumo says it holds",
       items: [
-        "SOC 2 (an audit of how a company handles customer data) — Docsumo says it certified to Type I in September 2021 and to Type II roughly six months later.",
-        "GDPR (European privacy law governing what companies may do with your data) — its privacy policy says data is stored in accordance with it, and its published list of outside companies it relies on shows hosting regions in the US, EU, UK, Australia and India.",
+        "SOC 2 Type 2 (an audit of how a company handles customer data) and ISO/IEC 27001:2022. Docsumo's security page says it received its first SOC 2 report in 2021 and was first ISO-certified in July 2023.",
+        "GDPR (European privacy law governing what companies may do with your data): the security page says Docsumo acts as the processor for the documents you upload, runs on AWS and Google Cloud, and can keep data in the EU (Frankfurt) or the UK (London). The pricing page lists the choice of data region under Enterprise.",
       ],
     },
     {
       kind: "text",
-      text: "The passage worth reading yourself is in the privacy policy, last updated January 2024: uploaded documents are \"retained and used for further research, development and training of the artificial intelligence.\" A 2025 company blog post about the SOC 2 audit says the opposite — that collected data \"is not used by the platform in any way.\" A blog post does not override a privacy policy. If your files carry other people's financial details, get that contradiction resolved in writing before you upload anything real.",
+      text: "The training position has changed, and for the better. The privacy policy dated 19 October 2026 says customer data is not used to train shared or third-party models. It replaces the January 2024 wording this guide used to quote, which allowed uploaded documents to be kept for research and AI training. The one kind of learning that remains is inside your own account: the service can learn from your reviewers' corrections to improve results for you, and the policy says you can pause that automatic training at any time.",
     },
     {
       kind: "text",
-      text: "The same public list of outside providers names Anthropic and OpenAI alongside AWS, Google Cloud, MongoDB and Cloudflare, so document content can leave Docsumo's own systems and reach third-party AI services. Deletion is by written request to `privacy@docsumo.com`, which the policy says is actioned within 30 days, with account data removed at the latest two months after an account closes.",
+      text: "Docsumo's security page names Anthropic and OpenAI as the AI model providers that read your documents, alongside AWS and Google Cloud for hosting, so document content does leave Docsumo's own systems; the page says each provider is bound by confidentiality and data protection terms. You can delete documents in the app or through the API at any time, a written request to Docsumo's privacy address is actioned within 30 days, and the policy says customer data is deleted automatically when your agreement ends, with account data removed or anonymised within 60 days of the account closing.",
     },
   ],
+
+  // docsumo.com/privacy-policy (last updated 19 October 2026) and docsumo.com/security (last reviewed September 25, 2026), read live on 2026-12-20.
+  privacySummary:
+    `Docsumo's privacy policy, dated 19 October 2026, says the documents you upload are not used to train shared or third-party AI models. They are read by AI models from outside providers that Docsumo names on its security page, under data protection terms. The service can learn from your own reviewers' corrections inside your account, and you can pause that. You can delete documents in the app at any time, and everything is deleted when your agreement ends.`,
+
+  // docsumo.com/pricing plan cards, rate card and comparison table, read live on 2026-12-20.
+  planAdvice:
+    `Start on Pay As You Go: it needs no card, and its free credits are enough to test your own documents. Move to Team when a workflow is going live and you need validation rules, integrations and more than one user, and to Business when several documents in one file have to agree with each other. Enterprise adds single sign-on, a HIPAA agreement and a choice of data region. Work out your monthly page count first, because every plan charges by the page.`,
 
   triad: {
     bestAt: [
       "High-volume, repetitive paperwork where the same handful of fields matter every single time.",
-      "Producing data another system can swallow. Docsumo names business systems it syncs into — NetSuite, SAP, Encompass, Epic, Guidewire — and offers spreadsheet downloads and automatic hand-off to other software.",
+      "Producing data another system can swallow: spreadsheet and JSON downloads, an API and webhooks on every plan, and pre-built integrations from the Team plan up.",
       "Work where a person has to be accountable for the numbers — the click-to-source check turns verifying a value into a glance instead of a re-read.",
       "Document types it already knows, so common paperwork works on day one.",
     ],
     okayAt: [
       "Document types Docsumo has never seen, until you have taught it one from your own samples.",
       "Poor scans. It straightens page orientation for you and says higher-resolution images extract more accurately, which is a polite way of saying a phone photo of a creased receipt is the hard case.",
-      "Spreadsheets and other already-digital files: `.xlsx` and `.xls` upload alongside PDFs, JPGs, PNGs and TIFFs, though the platform's centre of gravity is clearly scanned paperwork.",
+      "Spreadsheets and other already-digital files: spreadsheet uploads are accepted only for a few financial document types (profit and loss, rent roll, balance sheet), and the platform's centre of gravity is clearly scanned paperwork.",
     ],
     avoid: [
       "Treating a high confidence score as a signature. It is the software's own estimate of its own reading — a prompt to look, never a substitute for looking.",
@@ -76,7 +96,7 @@ export const docsumoTutorial: PlatformTutorialData = {
       whatItDoes:
         "You upload the worst-quality document you genuinely receive rather than a clean sample, then check every extracted field against the page before approving anything.",
       whyHere:
-        "The trial's pages are capped, so what you spend them on decides what you learn — and because extraction quality tracks scan quality here, a clean sample answers a question you never had.",
+        "The free credits are a fixed batch that expires, so what you spend them on decides what you learn — and because extraction quality tracks scan quality here, a clean sample answers a question you never had.",
       tweak:
         "Then run the same document type at its best quality and note the gap. That gap is your review workload, forever.",
     },
@@ -92,36 +112,36 @@ export const docsumoTutorial: PlatformTutorialData = {
     {
       title: "Teach it one document type it does not know",
       whatItDoes:
-        "You pick one form Docsumo has no pre-trained type for, gather twenty real examples of it, and train a custom type on them before deciding whether the tool fits.",
+        "You pick one form Docsumo has no pre-trained type for, gather a first batch of real examples of it (the knowledge base starts automatic training at ten annotated documents), and train a custom type on them before deciding whether the tool fits.",
       whyHere:
-        "Twenty examples is the cheapest test of whether your non-standard paperwork is reachable at all — and if you cannot find twenty, you have learned something about whether it is worth automating.",
+        "A small batch of examples is the cheapest test of whether your non-standard paperwork is reachable at all — and if you cannot find that many, you have learned something about whether it is worth automating.",
       tweak:
-        "Do this in week one. If it needs correcting, you want the correcting to happen while pages are still free.",
+        "Do this early. Test runs and re-runs use credits like live runs, so you want the correcting to happen while the free credits last.",
     },
     {
       title: "Send the output somewhere real",
       whatItDoes:
         "You process ten documents and approve them, then export the results in the format your team would really use and check that the columns line up with what the receiving system expects.",
       whyHere:
-        "Extraction accuracy is the half everyone tests; the export shape is the half that breaks integrations later, and both export routes are on the trial plan, so this is checkable before any sales conversation happens.",
+        "Extraction accuracy is the half everyone tests; the export shape is the half that breaks integrations later, and the API and webhooks are on the Pay As You Go plan, so this is checkable before you pay for anything.",
       tweak:
-        "Try the email route too — Docsumo accepts documents as email attachments, with a total email size limit of around 25 MB.",
+        "On the Team plan, try the email route too. Docsumo accepts documents as email attachments, with a total email size limit of around 25 MB.",
     },
     {
-      title: "Get the quote inside the trial window",
+      title: "Price your real month before you pick a plan",
       whatItDoes:
-        "In the first few days you send Docsumo your monthly page volume and document types, asking for a written quote alongside written answers on document retention and training.",
+        "Count the pages you process in a normal month (a three-page invoice is three pages) and put that number into the estimator on Docsumo's pricing page, choosing standard or advanced extraction.",
       whyHere:
-        "Because the price only exists as a quote (see Before you start), the 14-day window is also your negotiating window — and asking in week two means deciding with the trial already expiring.",
+        "The estimator picks the cheapest plan that has the features you need from your page count, which turns a credit price into a monthly figure you can compare with what the work costs you now.",
     },
   ],
 
   pitfalls: [
-    "The accuracy headline is a vendor claim, and Docsumo's own pages do not agree with each other about it — its custom-model feature page says 90%+, its product and lending pages say 95%+. Treat either as marketing. The missing percent is not spread evenly, either: it clusters on your worst scans and your oddest layouts.",
+    "The accuracy headline is a vendor claim. Docsumo's knowledge base talks about reaching 95 percent and above, and that is a target you tune toward on your own documents, not a starting point. The missing percent is not spread evenly, either: it clusters on your worst scans and your oddest layouts.",
     "Unreviewed output is the expensive failure mode. The design routes low-confidence items to a person and lets the rest flow, which means a value the software was confident about and wrong about goes straight through — into a spreadsheet, an underwriting file, a payment run — with nobody having looked at it.",
-    "Setup is front-loaded and easy to under-budget in a 14-day window. You define a document type, choose or auto-detect its fields, run a test, correct the results, save, and only then process at volume. Teams routinely spend the whole trial building and never reach the accuracy question they started for.",
-    "The privacy policy is dated January 2024 while the product has visibly moved on — it is now described in terms of AI agents, and the model APIs on its provider list did not exist in that form when the policy was written. A document that old may not describe what happens to your files today; ask rather than assume.",
-    "The trial's ten seats invite you to hand accounts around. Docsumo describes the software adapting to reviewer corrections, so the people you invite are also the people shaping how it reads your documents. Decide who is allowed to approve before you invite anyone.",
+    "Setup is front-loaded and easy to under-budget. You define a document type, choose or auto-detect its fields, run a test, correct the results, save, and only then process at volume. Test runs use credits too, so it is possible to spend the free batch building and never reach the accuracy question you started with.",
+    "Credits on Pay As You Go do not keep. The pricing page says both the free starting credits and any you buy expire about a month after you get them, so buy for the month ahead, not for the year.",
+    "Seats are split into builders and reviewers on the paid plans, and Pay As You Go is a single user. Docsumo's privacy policy describes the service learning from reviewer corrections, so the people you invite are also the people shaping how it reads your documents. Decide who is allowed to approve before you invite anyone.",
   ],
 
   whereToNext: [
