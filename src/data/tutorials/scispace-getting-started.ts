@@ -13,6 +13,18 @@ export const scispaceTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload a paper as a PDF, or search for one, and a chat box appears alongside it. You type a question about the paper and the answer comes back with small numbered links you click to jump to the sentence it came from. Highlight any passage to get a plainer version of it.",
 
+  // SciSpace Chat with PDF page and its FAQ, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to scispace.com and click \"Sign up for free\".",
+      "Open Chat with PDF and click \"Upload PDFs\", or pick \"Try a sample pdf\". Files can be up to 100 MB each.",
+      "Type a question about the paper in the chat box and press Enter.",
+      "Click a citation in the answer to jump to the passage it came from.",
+      "Highlight a confusing passage in the PDF to get a plainer explanation of it.",
+    ],
+    sourceUrl: "https://scispace.com/chat-pdf",
+  },
+
   whatItIs: [
     "SciSpace is an AI research assistant built around reading papers. You either point it at a PDF you already have and ask questions about it, or search its index of published papers and pull what each one found into a side-by-side table.",
     "You will meet two old names. It was **Typeset.io** until 2022 — typeset.io still redirects here — and its in-paper reading assistant was called **Copilot** before it became **Chat with PDF**. Tutorials and reviews written even a year ago use menu names that no longer exist, so check a walkthrough's date before you conclude a feature was removed.",
@@ -20,10 +32,10 @@ export const scispaceTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Signing up is free and takes no card. The **Basic** plan is the free tier at scispace.com, and it is where everyone starts.",
-    "The free ceiling is worth understanding before you invest an afternoon in it. Basic includes **a small monthly credit allowance** for SciSpace Agent tasks — *credits* are the platform's unit of spend, each thing you run costs some — and unused ones expire at the end of each billing cycle rather than rolling over. An **agent** here means AI that goes off and takes actions on its own rather than only answering. Separately, SciSpace's plan table marks chats with PDFs, paraphraser outputs, citation generations, topic searches and AI detections as \"Limited\" on Basic without publishing the numbers behind that word — while its individual feature pages describe several of those same tools as simply \"free\". The two do not agree, SciSpace does not reconcile them anywhere public, and there is no documented reset schedule for those caps the way there is for the monthly credits — so you will most likely find out where they sit by reaching one.",
-    "**Exports are the one hard wall on the free plan.** Basic is listed as \"No Exports allowed\" — no CSV, Excel, BIB, RIS or XML out of any tool, including the comparison table you just spent an hour building. Anything you want to keep has to be copied out by hand until you pay.",
-    "Paying for **Premium** (cheaper if billed annually) turns the \"Limited\" rows into unlimited ones. **Deep Review** — the deeper literature-analysis mode most reviews write about — sat on the pricier **Advanced** plan rather than on Premium, in the most recent plan table we were able to read, which dates from January 2026; SciSpace's live table is drawn by the browser and its own Deep Review help article names no plan at all. Treat the per-tier rows as current in shape, check the numbers on the pricing page before you pay, and confirm which tier Deep Review is on before upgrading for it specifically.",
+    "Signing up is free. SciSpace's credit guide calls the free tier **Basic**, though the pricing page now shows only the paid plans.",
+    "The free ceiling is worth understanding before you invest an afternoon in it. Basic includes **a small monthly credit allowance** for SciSpace Agent tasks. *Credits* are the platform's unit of spend, each thing you run costs some, and the pricing FAQ says monthly credits reset at the start of each billing cycle rather than rolling over. An **agent** here means AI that goes off and takes actions on its own rather than only answering. SciSpace's credit guide says stand-alone tools outside the Agent do not consume credits, and its Chat with PDF page says that tool is free to use. SciSpace does not publish where the free limits on its other stand-alone tools sit, so you will most likely find out by reaching one.",
+    "**Check what you can take out before you build anything big.** The pricing page lists unlimited file downloads as a Premium feature, and SciSpace does not publish what the free tier allows. Test one export early, before you spend an hour on a comparison table you may not be able to download.",
+    "The paid plans are **Premium**, **Advanced** and **Max**, each cheaper billed yearly, plus Enterprise for organisations. Premium's card lists unlimited use of the stand-alone tools on the lighter model, with Deep Research and systematic review access. Advanced adds the stronger models, citation-verified reports and agent-made slides and figures. Max adds the top model and the most parallel agent chats. The pricing page offers a full refund only within the first 24 hours.",
   ],
 
   security: [
@@ -33,7 +45,7 @@ export const scispaceTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "The policy says less. SciSpace's privacy policy — effective **10 April 2024**, and still the version in force today — does not carry that no-training promise for the platform as a whole. It describes using data to \"research, develop and improve our AI models\" in the context of its synthetic audio and video features, and it names advertising partners and data brokers among the categories of party it shares personal data with. We could not find anywhere SciSpace reconciles the two, and where a feature page and a policy differ the policy is the one you would be held to, so read the no-training line as scoped to Chat with PDF specifically rather than to your whole account.",
+      text: "The policy says less. SciSpace's privacy policy, effective **23 November 2026**, does not carry that no-training promise for the platform as a whole. Its only no-training sentence covers content sent through the SciSpace API. It lists AI model providers that process prompts and content to generate results, describes using recordings to \"research, develop and improve our AI models\" in the context of its synthetic audio and video features, and names advertising partners and data brokers among the categories of party it shares personal data with. We could not find anywhere SciSpace reconciles the two, and where a feature page and a policy differ the policy is the one you would be held to, so read the no-training line as scoped to Chat with PDF specifically rather than to your whole account.",
     },
     {
       kind: "list",
@@ -50,6 +62,14 @@ export const scispaceTutorial: PlatformTutorialData = {
     },
   ],
 
+  // SciSpace Chat with PDF page and privacy policy (effective 23 November 2026), read live on 2026-12-20.
+  privacySummary:
+    `SciSpace's Chat with PDF page says uploaded files are encrypted, never used for model training, private to your account, purged after 30 days of inactivity and deletable at any time. Its privacy policy, effective 23 November 2026, is narrower: the only no-training sentence covers content sent through its API, and the policy lists AI model providers, advertising partners and data brokers among the parties it shares personal data with. Treat the no-training promise as covering Chat with PDF only, and keep unpublished manuscripts out.`,
+
+  // SciSpace pricing page, pricing FAQ and credit guide, read live on 2026-12-20.
+  planAdvice:
+    `Start on the free tier, which SciSpace's credit guide calls Basic: Chat with PDF is free to use, and you get a small monthly credit allowance for the Agent. Premium is the step for regular use, with unlimited use of the stand-alone tools on the lighter model plus Deep Research. Advanced adds the stronger models and citation-verified reports, and Max is for heavy parallel agent work. Pay when you keep hitting free limits, and note the refund window is only the first 24 hours.`,
+
   triad: {
     bestAt: [
       "Getting oriented fast in a paper you did not choose — what it did, what it found, and what it quietly did not test",
@@ -59,13 +79,13 @@ export const scispaceTutorial: PlatformTutorialData = {
     ],
     okayAt: [
       "Scanned and photocopied PDFs. It has to read the text off the image first, and SciSpace puts that at 90%+ accuracy, rising to 98% on clean high-resolution scans — its own figures, which we found no independent test of, and which still leave a real margin on an old scan",
-      "Telling you how much it actually has. SciSpace's homepage currently claims **280M+ papers** while its own Literature Review page claims **200M+**, both checked on the same day. That is a wide gap for one product, neither figure is dated, and either is better taken as a rough order of magnitude than quoted",
+      "The Agent on the free tier. The example requests in SciSpace's own credit guide each cost a sizeable share of the Basic allowance, so the free allowance covers only a handful of runs",
       "Writing. There is an AI Writer and a paraphraser, but this is where the tool and your institution's rules on AI-assisted work meet, and the rules win",
     ],
     avoid: [
-      "Taking a number out of an extracted comparison table as though it were the paper's number. SciSpace's own guidance for its writing tools is \"verify every citation against the source\" — that applies just as hard to a value it lifted out of a results table, where a units error or a pulled-from-the-wrong-row error looks identical to a correct answer",
-      "Using the AI detector to establish that someone used AI. SciSpace's own help page says manual verification is recommended for a final judgement, and that human writing containing \"excessive AI-like structures\" can be flagged",
-      "Assuming its search is complete. SciSpace's published benchmark claims Deep Review returns more *relevant* papers per query than Elicit or Consensus — that is a relevance claim, not a coverage one. Nothing the vendor publishes says it finds everything, and a review you will have to defend still needs a database search behind it",
+      "Taking a number out of an extracted comparison table as though it were the paper's number. A units error or a pulled-from-the-wrong-row error looks identical to a correct answer, so check the value against the paper",
+      "Using the AI detector to establish that someone used AI. Detectors flag human writing too, and a flag is not evidence",
+      "Assuming its search is complete. Nothing on the SciSpace pages read for this guide says it finds everything, and a review you will have to defend still needs a database search behind it",
     ],
   },
 
@@ -75,7 +95,7 @@ export const scispaceTutorial: PlatformTutorialData = {
       prompt:
         "What did this paper actually measure, how many participants or samples, and what was the single main result? Quote the sentence each part of your answer comes from.",
       whyHere:
-        "SciSpace publishes both halves of this: a long paper is split into chunks for it automatically, with no length limit on the text itself, and the answer is written from the chunks nearest your question. Aim, not length, is what you control — a question pointed at one thing matches one passage, while \"summarise this\" matches everything and averages it.",
+        "SciSpace's Chat with PDF page says there are no token limits and that longer PDFs are chunked automatically. Aim, not length, is what you control: a question pointed at one thing matches one passage, while \"summarise this\" matches everything and averages it.",
       tweak:
         "Ask the same question again with \"and what did it not test?\" appended. The gaps are usually in the limitations section nobody reads.",
     },
@@ -93,7 +113,7 @@ export const scispaceTutorial: PlatformTutorialData = {
       prompt:
         "Explain the main results table row by row in plain language. For each row, say what was compared, what the number means, and whether the difference is one the authors themselves call significant.",
       whyHere:
-        "SciSpace names equations and tables as things you can select and have explained, not just prose — its own FAQ calls this out for maths, physics and chemistry papers.",
+        "SciSpace's Chat with PDF page lists explanations for maths, equations, tables and figures among its features, not just prose.",
       tweak:
         "Then open the table yourself and check two rows against what it said. Two is enough to tell you how much to trust the rest.",
     },
@@ -111,7 +131,7 @@ export const scispaceTutorial: PlatformTutorialData = {
       whatItDoes:
         "From a set of results or your own uploaded PDFs, add columns for the things you care about — sample size, method, outcome, limitations — and let it fill the grid across every paper at once.",
       whyHere:
-        "The column cap is the free plan's real shape: Basic stops at 5 columns including the ones SciSpace suggests for you, Premium goes to 50. Five is enough to learn whether the extraction is trustworthy on your topic and not enough to finish a review, which is a useful thing to discover in twenty minutes rather than at the end.",
+        "A handful of columns is enough to learn whether the extraction is trustworthy on your topic, which is a useful thing to discover in twenty minutes rather than at the end. SciSpace does not publish how many columns the free tier allows, so start small.",
       tweak:
         "Make one column \"page number for this claim\". It costs you a column and turns the table into something you can check.",
     },
@@ -120,9 +140,9 @@ export const scispaceTutorial: PlatformTutorialData = {
   pitfalls: [
     "PDFs only, 100 MB each. SciSpace says Word, PowerPoint and video support is planned but not here, so a slide deck or a `.docx` has to be converted before it will go in.",
     "It answers from the document in front of it, not from the field. Ask about a section your paper does not have and you can still get back something that reads like an answer.",
-    "Credits drain faster than the allowance sounds. SciSpace's own help page explains that one Agent run fans out into dozens of sub-tasks and shows a user spending nearly a month's allowance on two runs — so the Agent is the thing to spend deliberately, while Chat with PDF and Literature Review do not draw on credits at all.",
-    "Free answers come from SciSpace's standard AI engine; the higher-quality one is a paid unlock listed on the plan table. If an answer feels shallower than the paper deserves, the plan is a likelier cause than the paper.",
-    "The paraphraser's limit on how much text it will take per run sits behind a collapsed FAQ we could not read, so you may need to check that one once you are signed in.",
+    "Credits drain faster than the allowance sounds. The example requests in SciSpace's credit guide each cost a sizeable share of the free allowance, and when credits run out mid-task the work pauses and asks you to upgrade. So the Agent is the thing to spend deliberately; the credit guide says stand-alone tools outside the Agent do not consume credits.",
+    "Model quality is tied to the plan. The pricing page puts the Lite model on Premium and the Pro and Expert models on Advanced, so if an answer feels shallower than the paper deserves, the plan is a likelier cause than the paper.",
+    "Refunds are a one-day window. The pricing page offers a full refund only in the first 24 hours after you pay, and its FAQ says credits are not refundable.",
   ],
 
   whereToNext: [
