@@ -13,6 +13,18 @@ export const aivaTutorial: PlatformTutorialData = {
   howItWorks:
     "You pick a musical style from a list, set a few things like key, tempo and how long the track should be, then press create. AIVA hands back finished instrumental tracks you can play straight away. You keep the ones you like, adjust them in a built-in editor, and download the file.",
 
+  // AIVA homepage and its pricing section, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to aiva.ai and choose Create a free account. AIVA's pricing section says no credit card is required.",
+      "Pick a style from the preset library. AIVA says it has more than 250.",
+      "Set the basics, such as key, tempo and length, then create.",
+      "Listen to the tracks it makes and open the one you like in the editor.",
+      "Download it as MP3 or MIDI. On the free plan, AIVA's pricing section says AIVA owns the copyright, you must credit AIVA, and you cannot earn money from the track.",
+    ],
+    sourceUrl: "https://www.aiva.ai/",
+  },
+
   whatItIs: [
     "AIVA is an AI composer for instrumental background music — soundtrack-style pieces for videos, games and podcasts, rather than songs with singing.",
     "It works differently from the AI music tools that have had the most attention. Instead of describing a song in a sentence, you choose from a library of more than 250 preset styles and adjust musical settings. The one text box it does have takes a **prompt** (the message you type) that shapes the chord progression — the sequence of chords underneath a piece.",
@@ -45,6 +57,14 @@ export const aivaTutorial: PlatformTutorialData = {
       text: "For ordinary use this is low-stakes: there is no personal information in a chord progression. The gap here is about your material, not about you.",
     },
   ],
+
+  // AIVA Privacy Policy (effective March 11, 2019) and End User License Agreement, read live on 2026-12-21.
+  privacySummary:
+    `AIVA's privacy policy is dated March 11, 2019 and covers ordinary website and payment data. It says nothing about the music you generate or about audio and MIDI files you upload as an influence. So there is no written promise about what happens to an uploaded file. Keep unreleased work of your own, and other people's copyrighted music, out of the upload box. For ordinary use the risk is low, because a style choice and a tempo say nothing personal about you.`,
+
+  // AIVA homepage pricing section, read live on 2026-12-21.
+  planAdvice:
+    `Choose by what the music is for. Free is for non-commercial use: AIVA keeps the copyright, you credit AIVA, and there are a few downloads a month. Standard is for creators who want to earn money on YouTube, Twitch, TikTok and Instagram only. AIVA still owns the copyright, but you no longer need to credit it. Pro is the only plan where you own the copyright and can use the music anywhere, and it adds every file format. If a client or a business is involved, Pro is the safe plan. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

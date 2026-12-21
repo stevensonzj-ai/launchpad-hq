@@ -14,6 +14,18 @@ export const udioTutorial: PlatformTutorialData = {
   howItWorks:
     "You describe a song — genre, mood, instruments, the feeling you're after — and Udio plays back audio it made from that. You can supply your own words or let it write them. It builds short pieces first; you extend the ones you like and redo the parts you don't.",
 
+  // Udio Terms of Service (last revised November 12, 2025) and Udio Help Center, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to udio.com and sign up. The free tier needs no card.",
+      "Type one sentence in the prompt box describing the genre, the mood and the instruments.",
+      "Write your own lyrics or let Udio write them, then generate. Udio makes songs in pairs.",
+      "Extend the version you like, and regenerate any section that is weak.",
+      "Remember the limits before you get attached. Udio's terms say you may not download your songs or post them on streaming and social platforms, and that use is personal and non-commercial.",
+    ],
+    sourceUrl: "https://www.udio.com/terms-of-service",
+  },
+
   whatItIs: [
     "A text-to-music generator: describe a song in plain English, get a finished-sounding recording with vocals, instruments and structure. No instrument, no studio, no music theory.",
     "It's built around editing rather than rolling dice: once something is close, you extend it, regenerate a weak section, or restyle it, rather than starting over.",
@@ -47,6 +59,14 @@ export const udioTutorial: PlatformTutorialData = {
       text: "Uploading your own audio is paid-only, and Udio requires that you own what you upload. Under the terms, uploading grants Udio a broad, worldwide, perpetual and irrevocable licence to use, store and modify it, including to train its AI — and what you type and what comes back can be used for training too.",
     },
   ],
+
+  // Udio Terms of Service (last revised November 12, 2025), read live on 2026-12-21.
+  privacySummary:
+    `Udio's terms say it may use what you type or upload, and what it generates for you, to train and improve its AI. They also say you may not download your songs or share them on streaming or social platforms, and that use is personal and non-commercial. By default other users can remix and extend your songs, and you change that one song at a time. Treat anything you make here as visible to others and as material Udio can learn from. Do not upload audio you do not own.`,
+
+  // Udio Help Center, changes associated with the Universal Music Group partnership, read live on 2026-12-21. The pricing page was not re-read that day.
+  planAdvice:
+    `Stay on the free tier unless you are sure. Paying buys more credits and more songs at once on the Standard and Pro plans. It does not buy downloads: Udio's help centre says downloading of audio, video and stems has been disabled since its partnership with Universal Music Group. If you need a file you can keep, publish or sell, a paid Udio plan will not give you one today, so check the terms again before you subscribe. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

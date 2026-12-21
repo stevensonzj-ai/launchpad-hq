@@ -14,6 +14,18 @@ export const openevidenceTutorial: PlatformTutorialData = {
   howItWorks:
     "You ask a clinical question in plain language — on the web or in the app. OpenEvidence searches peer-reviewed medical literature and guidelines and writes an answer with citations you can open and check. You pick how deep it goes: a quick answer in seconds, or a longer structured report that can take five minutes or more.",
 
+  // OpenEvidence user guide (models page), terms of use and privacy policy, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Open openevidence.com and choose Sign Up. This is for healthcare professionals. The terms say it is not intended for patients.",
+      "Give your professional details. OpenEvidence's terms say registration asks for your profession, specialty and a licensing number, which it may try to verify.",
+      "Ask one clinical question in plain language, with no patient names or other identifying details.",
+      "Use the model selector to pick how deep the answer goes. Osler is the fast default, and the user guide says all three models are free for verified clinicians.",
+      "Open the cited sources and read them before you rely on the answer.",
+    ],
+    sourceUrl: "https://www.openevidence.com/user-guide/models",
+  },
+
   whatItIs: [
     "OpenEvidence is an AI tool for clinicians. Its terms say it is for physicians and other healthcare professionals and is not intended for use by patients or other consumers. Its user guide describes evidence-based answers to clinical questions, grounded in peer-reviewed literature, where every answer cites its sources. Typical uses it lists include quick consults, differential diagnosis, treatment options, drug information and guideline summaries.",
     "It has content agreements with major publishers: OpenEvidence's about page names NEJM, JAMA, Nature, NCCN and Cochrane. Its user guide describes three answer models — **Osler**, the fast default; **Sackett**, more thorough and may ask clarifying questions; and **Snow**, a comprehensive structured report (this replaced the older DeepConsult feature). An **EvidenceGrade** on each answer rates the strength of the evidence behind it.",
@@ -47,6 +59,14 @@ export const openevidenceTutorial: PlatformTutorialData = {
       text: "OpenEvidence's terms say it is for educational and informational purposes, is not a diagnostic service, and does not replace the clinical judgment of a qualified professional. Its acceptable use policy requires a professional to review content before it's shared with a patient, and to follow your institution's AI policies.",
     },
   ],
+
+  // OpenEvidence Privacy Policy: Medical Professionals (last updated September 17, 2026) and Terms of Use (last updated September 17, 2026), read live on 2026-12-21.
+  privacySummary:
+    `OpenEvidence's privacy policy opens with three promises: your raw queries are confidential, it does not train AI models on protected health information, and it secures protected health information in compliance with HIPAA. A notice on its site says it shares limited information with third parties to measure its own advertising, that it does not sell or share your searches, and that you can opt out of that sharing. You are still responsible for what you type, so leave out anything that could identify a patient unless your organisation has approved OpenEvidence for that. It now also offers tools that record visits and call or message patients, and those need your organisation's approval and the patient's consent.`,
+
+  // OpenEvidence user guide, models page, read live on 2026-12-21.
+  planAdvice:
+    `There is no paid plan to choose. OpenEvidence's user guide says all three answer models are available to verified clinicians with unlimited usage at no cost, and the service is paid for by advertising. The real question is whether you qualify: it is for healthcare professionals, and the terms say it is not available in the EU, the UK or the EEA. If you are a patient, this is not for you.`,
 
   triad: {
     bestAt: [
