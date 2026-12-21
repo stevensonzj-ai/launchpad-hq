@@ -13,6 +13,18 @@ export const connectedPapersTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste a paper's title or web link into the search box on the homepage and press enter. After a few seconds a page of circles appears, each one a related paper. You drag and zoom around it, click any circle to read that paper's summary, and start a new map from anything you find.",
 
+  // Connected Papers home page, sign-in page and About page, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Open connectedpapers.com and click \"Log in\", then continue with your email, with Google, or with your institution.",
+      "Enter a paper you already know in the search box and build a graph from it.",
+      "Explore the graph. Papers are arranged by similarity, and the About page says plainly that this is not a citation tree.",
+      "Open the Prior Works and Derivative Works views to find the foundational papers and the later reviews.",
+      "Add useful papers to your Saved Papers list, and build a new graph from any paper that looks important.",
+    ],
+    sourceUrl: "https://www.connectedpapers.com/about",
+  },
+
   whatItIs: [
     "Connected Papers is a visual map-maker for academic literature. You give it one paper you already care about, and it draws you the cluster of papers around it.",
     "It is not a chatbot and it does not summarise anything for you — there is no message box. The only thing you type is a paper's title, its web address, or its **DOI** (the permanent ID code printed on most published papers).",
@@ -21,9 +33,9 @@ export const connectedPapersTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "You need one paper to start from. Connected Papers has no browse mode and no topic search — type a subject like `machine learning` and it will look for a paper with that phrase in its title, not a field to explore. Find one paper first, anywhere, then come here.",
-    "**Log in before you start clicking.** Without an account you get only a small monthly allowance of graphs; a free account raises it. The counter runs on the calendar month and resets on the 1st, and it counts distinct starting papers — reopening a map you already built shouldn't cost you another one, and the three example graphs on the homepage are free.",
-    "Paying is an unusually small decision here. The Academic plan — which covers students, university researchers, non-profits and personal use — is billed yearly or quarterly; there is no month-to-month option. Prices are set per country, so check the figure for yours on the pricing page. Most people never need it: the free account's monthly allowance is a lot of maps.",
-    "If you are on a university network, look at the top of the homepage before you pay anything. Connected Papers grants premium access by institutional IP address, and says it shows a line naming the institution providing it when that applies. There is also a scholarship program at `scholarships@connectedpapers.com` for researchers who genuinely cannot afford a subscription.",
+    "**Log in before you start clicking.** The sign-in page offers email, Google or your institution. The Free plan gives you a small number of graphs each month with every feature included, and Connected Papers' pricing FAQ says that is enough for most of its users. The paid plans remove the monthly cap.",
+    "Paying is a small decision here. The Academic plan, for academics, non-profits and personal use, and the Business plan, for commercial work, both remove the monthly cap and are otherwise the same. Each is billed yearly or quarterly; there is no month-to-month option. Payment runs through PayPro Global, so that is the name that appears on your card statement. The terms allow no refunds except where an individual subscription overlaps with access from a group or institution.",
+    "If you are at a university, check whether it already pays before you do. Connected Papers sells an Academic Library plan that is open to all students and staff, with email, IP address and single sign-on access options, and the sign-in page has a \"Continue with Your Institution\" button. There is also a scholarship programme, requested by email, for researchers who cannot afford a subscription.",
   ],
 
   security: [
@@ -37,6 +49,7 @@ export const connectedPapersTutorial: PlatformTutorialData = {
       items: [
         "Your username, email address and password, if you make an account",
         "The papers you add to your Saved Papers list",
+        "Your search queries, plus clicks and page views gathered through third-party analytics tools",
         "Your graph history — which papers you have started maps from",
       ],
     },
@@ -45,6 +58,14 @@ export const connectedPapersTutorial: PlatformTutorialData = {
       text: "Connected Papers says it stores this in Microsoft Azure, sends no marketing messages, does not share your details with third parties for marketing, and gives you the standard European data rights — access, correction, deletion, restriction, objection and portability. Its terms of service are dated 2023-02-21; the privacy policy shows no revision date at all, so read both as the version being served today rather than one that was recently reviewed.",
     },
   ],
+
+  // Connected Papers privacy policy (undated) and terms (last updated 2023-02-21), read live on 2026-12-20.
+  privacySummary:
+    `This is a low-risk tool: you search for published papers and upload nothing. Connected Papers' privacy policy says it collects your username, email and password if you make an account, your search queries and the papers you save, and that it uses third-party analytics. It says data is stored in Microsoft Azure, that it sends no marketing messages and does not share your details for marketing, and that you have the standard GDPR rights. The policy shows no date, and the terms were last updated on 2023-02-21.`,
+
+  // Connected Papers pricing page (individual and group tabs), pricing FAQ and terms, read live on 2026-12-20.
+  planAdvice:
+    `Start on Free: it includes every feature and a small number of graphs each month, which the vendor says is enough for most users. Pay only if you keep hitting the monthly cap. Academic is for students, researchers, non-profits and personal use, and Business is for commercial work; both give unlimited graphs. Billing is yearly or quarterly, with automatic renewal you can cancel in settings, and the terms give no refunds apart from overlap with an institutional subscription. Group plans add seats on one invoice, and universities can buy library-wide access.`,
 
   triad: {
     bestAt: [

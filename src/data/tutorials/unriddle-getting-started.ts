@@ -13,6 +13,18 @@ export const unriddleTutorial: PlatformTutorialData = {
   howItWorks:
     "You upload your PDFs into a folder, then type a question in a panel beside them. The answer comes back with small numbered markers in it, each pointing at the source behind it. You go on asking, add more files, and write your own notes in the same window.",
 
+  // Anara docs, Quickstart, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to anara.com and sign up with Google, Apple, Microsoft or your email address. Anara creates a workspace for you automatically.",
+      "In the sidebar click \"Create\", then \"Upload file\", or drag a file into the window, and wait while Anara extracts the text.",
+      "Open the file, type a question in the chat on the right and press Enter.",
+      "Click a numbered citation in the answer to jump to the passage it came from.",
+      "Put related papers in a folder and ask your question from the folder to search across all of them.",
+    ],
+    sourceUrl: "https://docs.anara.com/guides/quickstart",
+  },
+
   whatItIs: [
     "Unriddle is a research workspace for reading papers. The company renamed it **Anara** in 2025 — unriddle.ai now redirects to anara.com — so the name on the site will not match the name that brought you here.",
     "The real alternative is attaching a PDF to a general chatbot, and the difference is that this keeps a library. Your papers stay uploaded between sessions, and a question can be aimed at a whole folder rather than one file.",
@@ -21,20 +33,20 @@ export const unriddleTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "The free plan needs no card, and its allowance refreshes **daily** rather than monthly — the help centre says free limits reset on a rolling daily basis. That makes the free tier genuinely usable for a reading week rather than a one-time trial.",
+    "The free plan needs no card, and its allowance refreshes **daily** rather than monthly: Anara's docs say Free has a daily allowance and paid plans a weekly one. That makes the free tier usable for a reading week rather than a one-time trial.",
     "**One cap will decide whether this works for you: a single upload on the free plan is limited to 20MB or 120 pages.** A journal article fits with room to spare. A thesis, a textbook chapter set, or a scanned course reader often will not, and the limit is per file rather than per month, so it does not go away by waiting.",
     "Free connects to Zotero and Mendeley — the reference managers most students already keep their PDFs in — so an existing library can come across without re-uploading anything. The academic-database connectors start on the Plus plan, and cloud-storage connectors on the higher Pro plan. Most people reading this will not need either.",
-    "When you run out, the tool stops rather than getting quietly worse: new questions, AI edits and file imports pause, while reading, annotating and every answer you have already received keep working. Buying extra credits (the platform's unit of spend) is a paid-plan option only, and the help centre says support cannot raise a free limit.",
+    "When you run out, the tool stops rather than getting quietly worse: Anara's docs say new AI requests and imports can be blocked while your saved work stays accessible, and that the notice tells you whether waiting for the reset will restore access. Buying extra credits (the platform's unit of spend) is a paid-plan option only; free workspaces have to upgrade first.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Anara's security page is unusually specific for a product this size: encryption in transit and at rest, SOC 2 Type II certification (an audit of how a company handles customer data), and a flat statement that it never uses your documents or chats to train AI, in any form, on any account rather than as a setting you have to find.",
+      text: "Anara's security page is specific for a product this size: encryption in transit and at rest, certification to ISO/IEC 27001:2022, and a statement that it sends only the passages relevant to your question to the AI provider, under zero-data-retention terms. It also says its SOC 2 Type II examination (an audit of how a company handles customer data) is in progress, not finished, and that uploaded files are stored in the United States.",
     },
     {
       kind: "text",
-      text: "Where that promise is written down matters more than the promise. It appears on the security page. The binding privacy policy's own explicit no-training sentence is scoped to a narrower case, and the policy separately lists AI providers among the companies your text is passed to — Anara says those providers keep nothing after answering. So the strong version is a vendor statement rather than a clause you could point a supervisor at, which is the right way to weigh it if the answer matters institutionally.",
+      text: "What the pages do not say matters as much. When read on 20 December 2026 the security page had no sentence promising that your documents or chats are never used to train AI. The binding privacy policy lists \"internal quality control and model training purposes\" among its uses of personal information, and its one explicit no-training sentence is scoped to data that comes from Google Workspace connections. If the answer matters to a supervisor or an institution, ask Anara in writing before you build a library.",
     },
     {
       kind: "list",
@@ -45,6 +57,14 @@ export const unriddleTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Anara security page, privacy policy and terms, read live on 2026-12-20.
+  privacySummary:
+    `Anara's security page says it is certified to ISO/IEC 27001:2022 and that its SOC 2 Type II examination is still in progress. It says only the passages relevant to your question go to the AI provider, under zero-data-retention terms, and that files are stored in the United States. Read the privacy policy before uploading unpublished work: it lists internal quality control and model training among the purposes personal information may be used for, and its explicit no-training sentence covers only data from Google Workspace connections. The security page read on 20 December 2026 carries no blanket promise that your documents are never used for training. You can delete files or a whole workspace in settings.`,
+
+  // Anara pricing page, usage and billing docs, and terms, read live on 2026-12-20.
+  planAdvice:
+    `Free is enough to test it on real papers: it has a daily allowance, a per-file size cap and the Zotero and Mendeley connectors. Plus moves you to a larger weekly allowance, bigger files, science-database connectors, folder collaborators and the option to buy credits. Pro is the step for scanned documents, since text recognition and figure understanding start there, along with cloud-storage connectors and a choice of models. The two Max plans multiply Pro's usage and add Deep Search, and Enterprise is where the health-records agreement and single sign-on sit. Yearly billing costs less per month. The terms say fees are non-refundable, though the docs say support can review a charge.`,
 
   triad: {
     bestAt: [
@@ -59,7 +79,7 @@ export const unriddleTutorial: PlatformTutorialData = {
       "Writing prose. The editor is real and it cites as it goes, but this is a reading tool before it is a writing tool",
     ],
     avoid: [
-      "Patient-identifiable or clinical material on any plan below Enterprise. The security page says the company is compliant with US health-privacy law, but the additional agreement that actually covers patient records is offered to Enterprise customers only.",
+      "Patient-identifiable or clinical material on any plan below Enterprise. The security page offers HIPAA support on request, and the agreement that actually covers patient records is available to Enterprise customers only.",
       "Routinely uploading paywalled PDFs from a university library subscription. The terms make you warrant you have the right to provide anything you upload, and a site licence to read a journal is not obviously a right to hand it to a third-party service.",
       "Group work on the free plan. Folder collaborators are listed from Plus upward and the free tier's description does not mention them, so a shared folder is not something to build a group project on without checking first.",
     ],
@@ -98,7 +118,7 @@ export const unriddleTutorial: PlatformTutorialData = {
       prompt:
         "Using only the papers in this folder, draft one paragraph of about 150 words summarising what this literature agrees on and where it is unsettled. Attach a citation to every claim, and do not make a claim you cannot cite.",
       whyHere:
-        "Anara offers around a dozen citation formats, including the ones supervisors actually ask for. It also tells you, in its own help centre, to check that each citation represents what the source says — take that instruction literally.",
+        "Anara lets you pick a citation format from a searchable catalog of styles and journals. Its own docs also say a citation beside a sentence does not by itself establish that the sentence is correct, so take that literally and open each one.",
       tweak:
         "Set your citation style in preferences before you start rather than reformatting afterwards.",
     },

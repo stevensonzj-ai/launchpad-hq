@@ -15,30 +15,50 @@ export const consensusTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a research question into one search box in plain English, the way you'd ask a colleague. You get back a written answer with a citation attached to each claim and the papers listed underneath. Hover or click a citation to see the passage it came from, then ask a follow-up to narrow it.",
 
+  // Consensus help centre: How to Create an Account, Understanding Effort Levels and The Consensus Meter, read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to consensus.app and click \"Sign up\".",
+      "Sign up with your email address (the name field is optional) or with Google, then enter the six-digit code Consensus emails you. It sends a new code each time you sign in.",
+      "Type a research question in plain English into the search bar. Phrase it as a yes-or-no question if you want the Consensus Meter.",
+      "Leave the effort selector next to the send button on Standard for a first search.",
+      "Open the citations in the answer to check the passage behind each claim.",
+    ],
+    sourceUrl: "https://help.consensus.app/en/articles/10042637-how-to-create-an-account",
+  },
+
   whatItIs: [
     "Consensus is a search engine for published science. It answers a question by finding papers and quoting them, rather than by writing from whatever it absorbed in training, and most of what it draws on has been **peer-reviewed** (checked by other scientists before a journal publishes it).",
-    "It searches a collection of roughly 220 million papers, assembled from Semantic Scholar, OpenAlex, PubMed and its own web crawl, and refreshed weekly. Consensus's current documentation says \"over 220 million\" while its older pages still say \"over 200 million\", so read that as an approximate size rather than a count. Consensus describes it as the second-largest research index in the world after Google Scholar.",
+    "It searches a collection that Consensus now puts at over 400 million papers, assembled from Semantic Scholar, OpenAlex, its own crawl of the scholarly web and publisher partnerships, and refreshed weekly. Some of its older help pages still give a figure half that size, so read the number as an approximate scale rather than a count.",
     "Ask a yes-or-no question and it adds the Consensus Meter: a tally of how the top papers it read came down — Yes, No, Possibly or Mixed — with the paper count behind each.",
     "It is deliberately narrow. It has nothing useful to say about news, markets, company documents, or any question whose evidence has not been published in a journal.",
   ],
 
   beforeYouStart: [
-    "Free to use once you create an account — Consensus advertises no trial you have to remember to cancel, though no public page says whether a card is requested at signup, so expect to check that yourself. The free plan gives you unlimited ordinary paper searches (the ranked list of papers, no AI answer) and then meters the AI work on top, with small monthly allowances of Pro messages, Deep reviews and Study Snapshots. No vendor page states whether the Consensus Meter rides on the unlimited search underneath or spends one of those Pro messages, so you may find it counts against your allowance once you are signed in.",
-    "**Consensus's own pages disagree about what the plans are.** Its help centre subscription table, checked 15 September 2026, lists Free, Pro and a pricier Deep plan. A marketing pricing page still live on the same site advertises a cheaper \"Premium\" tier with a different feature list. The help centre and the product documentation agree with each other, so treat those as current — but check the price on the checkout screen before you pay.",
+    "Free to use once you create an account: you sign up with an email address or Google and confirm a six-digit code sent to your inbox. Every plan has one monthly usage allowance shared across everything you do, including the research agent, paper search and data extraction. Consensus's help centre says a plain paper search uses the least of it, a Standard-effort answer more, and High effort more again; Max effort is for paid plans only. You can see what is left, and when it resets, under Settings > Usage.",
+    "The plans are Free, Pro and Deep for individuals, with Teams and Enterprise above them. They differ in how much usage you get, not in which features exist, and Pro and Deep let you switch on extra paid usage past the limit with a spending cap you set. Students and faculty with a school email, and US clinicians, can claim a discount.",
     "Paying is for people running literature reviews week after week. A student settling an argument or anyone checking a health claim they read online will rarely reach the monthly ceiling.",
-    "It runs in a browser. There is an app in the iOS App Store using the Consensus name, but it appears to be published under an individual's name rather than the company's, so use the website unless you can confirm otherwise.",
+    "It runs in a browser, and Consensus's privacy policy also covers its own mobile apps for iOS and Android and its browser extensions. You can also use Consensus from inside other AI tools: its help centre has setup guides for ChatGPT, Claude and Microsoft 365 Copilot.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Two Consensus documents say different things about what happens to material you upload. Its documentation says files you add to a Collection are \"private, not shared with anyone, and not used to train models,\" and its privacy policy (effective 18 August 2026) says it does not use your data to train large language models and does not sell it. Its terms of service (dated 25 June 2025) separately grant Consensus an \"irrevocable, non-exclusive, royalty-free, fully-paid, transferable, sub-licensable, perpetual\" licence to use \"User Materials.\" The terms are the binding document, so that licence is what you are agreeing to, whatever the friendlier page says.",
+      text: "Two Consensus documents say different things about what happens to material you upload. Its help centre says uploads are private and only accessible to you unless you share a Collection that includes them, and its privacy policy (last updated 9 December 2026) says your queries, content and uploaded files are never used to train AI models, whether its own or a third party's. Its terms of service (last updated 25 June 2025) separately grant Consensus an \"irrevocable, non-exclusive, royalty-free, fully-paid, transferable, sub-licensable, perpetual\" licence to use \"User Materials.\" The terms are the binding document, so that licence is what you are agreeing to, whatever the friendlier page says.",
     },
     {
       kind: "text",
-      text: "The privacy policy is unusually specific about where your text actually goes: to produce results, Consensus sends your queries and your uploaded documents to OpenAI, Anthropic, Google and Baseten under enterprise agreements. That is ordinary for a product of this kind, and it is worth knowing before you paste in anything you have not published.",
+      text: "The privacy policy is unusually specific about where your text actually goes: to produce results, Consensus sends your queries and your uploaded documents to models operated by OpenAI, Anthropic, Google and Baseten, which act as its service providers. It says it attaches no name, email or account identifier to that content, and that those providers may run their own safety checks and keep content briefly under their own terms. That is ordinary for a product of this kind, and it is worth knowing before you paste in anything you have not published.",
     },
   ],
+
+  // Consensus privacy policy (last updated December 9, 2026), terms of service (last updated June 25, 2025) and help centre upload article, read live on 2026-12-20.
+  privacySummary:
+    `Consensus's privacy policy, last updated 9 December 2026, says your queries, content and uploaded files are never used to train AI models, its own or anyone else's. To produce answers it sends your questions and uploads to models run by OpenAI, Anthropic, Google and Baseten, without your name, email or account identifier attached. Uploads are private unless you share a Collection that includes them. The terms of service are broader than those pages: they grant Consensus a perpetual, sub-licensable licence over User Materials, so keep unpublished work out unless you accept that.`,
+
+  // Consensus pricing page and help centre: Subscription Plans, Understanding Effort Levels and FAQs, read live on 2026-12-20.
+  planAdvice:
+    `Start on Free: every feature is there with limited monthly usage, which is enough to settle the occasional question. Usage is one shared allowance and deeper effort levels spend it faster, so most people run short only when they use High effort often. Pro expands the allowance for everyday research, and Deep gives the most for frequent literature reviews; both include Max effort and optional paid usage past the limit. Annual billing costs less than monthly. Students and faculty with a school email, and US clinicians, can claim a discount, and a university may already provide access, so check before paying. Refunds depend on your plan and location and are limited to a short window.`,
 
   triad: {
     bestAt: [
@@ -49,7 +69,7 @@ export const consensusTutorial: PlatformTutorialData = {
     ],
     okayAt: [
       "Very recent work — the index refreshes weekly, but journals and the aggregators it draws on lag publication themselves",
-      "Languages other than English — Consensus said in a 2024 changelog entry that it searches in around 100 of them, but its current documentation does not repeat the claim, so assume English is the best-supported until you have tested your own",
+      "Languages other than English — Settings has a language dropdown for AI answers and summaries; test a search in your own language before relying on it",
     ],
     avoid: [
       "Treating the Consensus Meter as a verdict. Consensus's own help pages say the meter is \"not a perfect reflection of all the science on a topic,\" that it \"will occasionally incorrectly classify results,\" and that it \"does not always account for details included in the original question.\"",
@@ -72,25 +92,25 @@ export const consensusTutorial: PlatformTutorialData = {
       whatItDoes:
         "Hover or click each citation in the written answer to open the passage in the paper it came from, then check that the passage really says what the sentence claims.",
       whyHere:
-        "Consensus's own limitations page concedes that the AI \"can misinterpret a paper and summarize it incorrectly\" — and a misreading looks exactly like a correct summary until you open the passage behind the link, which is one click away.",
+        "Consensus's own limitations page says \"AI can misinterpret research\" — and a misreading looks exactly like a correct summary until you open the passage behind the link, which is one click away.",
     },
     {
-      title: "Spend one Deep review deliberately",
+      title: "Spend one high-effort search deliberately",
       whatItDoes:
-        "Switch the search mode from Pro to Deep, then ask a question with two or three parts to it.",
+        "Use the effort selector next to the send button to switch from Standard to High, then ask a question with two or three parts to it.",
       whyHere:
-        "Pro and Deep are the same search box with a different budget behind them — up to twenty papers read in one pass, versus fifty to a hundred across as many as twenty searches run in parallel. Deep is the mode that finds the paper your first phrasing missed.",
+        "Effort levels are the same search box with a different budget behind them. Consensus's help centre says High runs multiple targeted searches and reads more full text than Standard, and that it uses more of your monthly allowance. It is the setting that finds the paper your first phrasing missed, at a cost you can watch under Settings > Usage.",
       tweak:
-        "Ask the same question in both modes back to back and compare which papers only Deep surfaced.",
+        "Ask the same question at both levels back to back and compare which papers only High surfaced.",
     },
     {
-      title: "Turn the preprints off and re-run it",
+      title: "Filter by study design and re-run it",
       whatItDoes:
-        "Switch on \"Exclude preprints\" in the filters and run your question again.",
+        "Click the Filter button, open the study design filters, choose Include or Exclude for the kinds of study you care about, click \"Apply filter\" and run your question again.",
       whyHere:
-        "**Preprints** (papers posted publicly before peer review) are in the index and labelled as such, so this one toggle shows you how much of an answer is resting on work no journal has vetted yet.",
+        "Consensus's filters cover publication year, open access, journal rank, citation count and study design, so one pass shows you how much of an answer rests on weaker kinds of study.",
       tweak:
-        "The study-design filters are worth a look too — Consensus added 19 of them in July 2026, covering things like meta-analyses and randomised trials.",
+        "Try the open-access filter too if you want papers you can read in full.",
     },
     {
       title: "Ask it what it cannot see",
@@ -104,10 +124,10 @@ export const consensusTutorial: PlatformTutorialData = {
 
   pitfalls: [
     "**A tally of published papers is not a tally of the evidence.** Studies that find nothing are far less likely to be published in the first place, so a meter reading \"Yes — 9 of 11 papers\" is counting what reached a journal, not measuring what is true. Consensus's limitations page admits its coverage is incomplete, but it never names this particular gap, so holding it in mind is your job rather than the product's.",
-    "**Full text is uneven, and that shapes the answer.** Consensus has complete text for open-access papers and for publishers it has struck deals with — Wiley, Oxford University Press, SAGE, BMJ and JAMA among them — and only the abstract for everything else. An answer can lean on an abstract's headline finding while the caveats that qualify it sit behind a paywall.",
-    "**Retracted papers — work a journal has formally withdrawn — are badged, not hidden.** Consensus marks them with a RETRACTED badge and never uses them in AI answers, but they still appear in the paper list. If you are browsing the list rather than reading the written answer, check the badges before you cite anything.",
+    "**Full text is uneven, and that shapes the answer.** Consensus has complete text for open-access papers and for publishers it has partnerships with — Wiley, Taylor & Francis, Sage, Oxford University Press and BMJ Group among them — and only the abstract and indexed details for everything else. An answer can lean on an abstract's headline finding while the caveats that qualify it sit behind a paywall.",
+    "**Retracted papers — work a journal has formally withdrawn — are flagged, not hidden.** Consensus says papers identified as retracted are flagged and excluded from AI-generated analyses. If you are browsing a list of papers rather than reading the written answer, check for the flag before you cite anything.",
     "**\"Not enough evidence\" is a real answer here, and easy to misread.** Consensus says it will tell you when it cannot find sufficient relevant research rather than inventing a bridge, which is a genuine strength. But a beginner reads that as \"science has not looked at this\" when it usually means \"this phrasing did not retrieve it.\" Try the question a second way before you conclude anything.",
-    "**Medical mode is a different, much smaller collection.** Switching to it narrows you from the full 220-million-paper index to roughly 8 million papers plus around 50,000 clinical guidelines. That is the right trade for a clinical question and the wrong one for everything else — and it is easy to leave switched on by accident.",
+    "**Medical Mode is a different, much smaller collection.** Choosing it in the sources dropdown narrows you from the full index to roughly 8 million papers plus around 50,000 clinical guidelines from leading medical journals. That is the right trade for a clinical question and the wrong one for everything else — and it is easy to leave switched on by accident.",
   ],
 
   whereToNext: [
