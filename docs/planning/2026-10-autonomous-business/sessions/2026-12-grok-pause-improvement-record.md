@@ -28,7 +28,7 @@ Facts worth a second look:
 Left for Zach (not changed): catalog privacy level for SciSpace; catalog text
 for SciSpace, Canopy, Scite and ResearchRabbit.
 
-## Batch 20: meetings and notes guides (committed 2026-12-21, PR to follow)
+## PR 250: Overview rollout batch 20, meetings and notes guides (merged 2026-12-21)
 
 Guides: fathom, fireflies-ai, gong, otter, read-ai, tactiq, tldv,
 zoom-ai-companion. Each gained `firstSteps`, `privacySummary` and `planAdvice`.
@@ -52,7 +52,7 @@ Facts worth a second look:
 Left for Zach (not changed): Otter's catalog privacy level; catalog text for
 Fireflies, Tactiq and Zoom. Lines not re-read are listed in the session note.
 
-## Batch 21: voice and speech guides (committed 2026-12-21, PR to follow)
+## PR 251: Overview rollout batch 21, voice and speech guides (opened 2026-12-21)
 
 Guides: descript, dragon-medical-one, invideo-ai, inworld-ai, murf-ai,
 speak-language-ai, speechify, wispr-flow. Each gained `firstSteps`,
