@@ -14,6 +14,19 @@ export const inworldAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open Inworld's voice playground in a web browser, type or paste the words you want spoken, then either pick a ready-made voice or describe the voice you want in a sentence. Press play and the audio comes back in seconds. You reword the line, adjust the description, and generate again until it sounds right.",
 
+  // Inworld docs, "TTS Playground", and the Inworld Portal sign-up page, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to inworld.ai and select Get Started. Sign up with Google, Microsoft, GitHub or an email address.",
+      "In the Portal, select Text-to-Speech in the sidebar to open the TTS Playground.",
+      "Type or paste the text you want spoken, or pick one of the suggestion chips.",
+      "Open the voice dropdown on the right, filter by language, and press play next to a voice to preview it. Select one.",
+      "Click Generate. The audio plays automatically, and you can download the clip.",
+      "To make your own voice, click Create Voice and choose Clone (from a short recording you have the right to use) or Design (from a written description).",
+    ],
+    sourceUrl: "https://docs.inworld.ai/tts/tts-playground",
+  },
+
   whatItIs: [
     "Inworld AI turns typed words into spoken audio, and it is good at the part most tools are weakest at: sounding like someone talking rather than someone reading aloud. You write a line, pick or invent a voice, and get back speech for a video, a game or a podcast intro.",
     "If you have read about Inworld before, you probably read about something else. For years it sold a point-and-click studio for building talking game characters, and most of the articles and video tutorials still online describe that. The company now presents itself on its own homepage as \"a research lab and inference provider for realtime AI at consumer scale\" — voices, transcription and model routing, sold to developers. The old `studio.inworld.ai` address redirects to the new developer portal, and the old character guides redirect to a login screen. We found no vendor announcement retiring the character product, so what we can actually show you is the redirect rather than a shutdown notice — but treat anything you find about building Inworld characters as out of date.",
@@ -31,7 +44,7 @@ export const inworldAiTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Inworld's terms say it will not train its generally available models on material that is not publicly available, which is better than the default at several free AI services. What it does do is keep your content: its documentation states that a setting called Zero Data Retention \"stops us retaining content from that point forward\" — and that the setting is available only on Enterprise plans, with the controls visible but disabled on everything below.",
+      text: "Inworld's terms say it will not train its generally available models on material that is not publicly available, which is better than the default at several free AI services. What it does do is keep your content: its documentation states that a setting called Zero Data Retention \"stops us retaining content from that point forward\". Inworld's docs and pricing page now include that setting on the Developer plan and above (it was Enterprise-only when this guide was first written), so on the free plan and the two cheapest paid plans you cannot turn it on yourself.",
     },
     {
       kind: "list",
@@ -46,6 +59,14 @@ export const inworldAiTutorial: PlatformTutorialData = {
       text: "The good news on rights runs the other way. Inworld's terms assign you \"all of our right, title, and interest in Outputs,\" and the free plan's own column on the pricing table lists a commercial licence — audio you generate on the free tier is yours, including for paid work, which is not true of every free AI voice tool. Those terms also incorporate service-specific terms that we did not read.",
     },
   ],
+
+  // Inworld Terms of Service (effective June 11, 2025), docs "Zero data retention" and pricing page, read live on 2026-12-21.
+  privacySummary:
+    `Inworld's terms (effective June 11, 2025) say it will not train its generally available models on material that isn't public, with two exceptions: feedback you send, and material flagged for trust and safety review. Your text and audio are kept on Inworld's servers unless Zero Data Retention is on. Inworld's docs and pricing page put that setting on the Developer plan and above, where an owner or admin turns it on in the Data Retention tab of the Team page; it stops retention from then on and does not delete what was already collected. On the On-Demand plan and the two plans above it you cannot switch it on yourself. Only clone a voice you have the right to use.`,
+
+  // Inworld pricing page (plan cards and comparison table), read live on 2026-12-21.
+  planAdvice:
+    `Start on On-Demand, which costs nothing to open and includes a limited amount of speech to try; after that you pay for what you use. Inworld's comparison table marks audio downloads, instant voice cloning and a commercial licence as included on every plan, so you do not need to pay for those. The paid plans (Creator, Builder, Developer and Growth) each give monthly credits equal to their price and a lower rate per character, so choosing one is a volume decision. Two things do change by plan: the Playground accepts much longer text per request from Creator up, and Zero Data Retention starts at Developer. Enterprise is through sales. Check the Monthly and Yearly toggle.`,
 
   triad: {
     bestAt: [
@@ -111,9 +132,9 @@ export const inworldAiTutorial: PlatformTutorialData = {
   ],
 
   pitfalls: [
-    "Landing on inworld.ai and bouncing straight off. The homepage sells infrastructure and its two main buttons are \"Get started\" and \"Contact Sales\"; what you want is the TTS Playground inside the portal.",
+    "Landing on inworld.ai and bouncing straight off. The site sells infrastructure and the buttons in its header are \"Get Started\" and \"Talk to us\"; what you want is the TTS Playground inside the portal.",
     "Assuming the free minutes come back next month. The comparison table lists them as included with the plan rather than as a recurring credit, so budget them as a one-off.",
-    "Reading the documentation as a map of what you can click. Large parts of Inworld's docs now redirect to a login — its release notes among them — so \"the docs describe this\" and \"you will see this button\" are two different claims.",
+    "Reading the documentation as a map of what you can click. Nearly all of Inworld's docs are written for people calling the API; the TTS Playground page is the one that describes buttons you will actually see.",
     "Iterating on a long script. Every regeneration spends from the same small allowance, so settle the voice on one or two sentences first.",
     "Trusting a price you read in an announcement. Inworld publicised a more-than-50% price cut in June 2026 with per-character figures that do not match the on-demand rates on its own current pricing table. Check the table, not the news.",
   ],

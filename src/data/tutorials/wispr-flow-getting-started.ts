@@ -14,17 +14,30 @@ export const wisprFlowTutorial: PlatformTutorialData = {
   howItWorks:
     "You install Flow, then hold a shortcut key and speak. When you let go, your audio goes to Wispr's servers, is turned into text, tidied up — filler words removed, punctuation added — and pasted wherever your cursor is: an email, a chat box, a document. It needs an internet connection; transcription happens in the cloud.",
 
+  // Wispr Flow help centre, "Set up Wispr Flow for your first dictation", read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Download Flow from wisprflow.ai and install it. On a Mac, drag it into Applications; on Windows, run the installer.",
+      "Click Sign in via browser and use Google, Apple, Microsoft or an email address and password.",
+      "Answer the setup questions. On the Privacy screen, choose your data preference (see the privacy note below).",
+      "Grant microphone access, and on a Mac also Accessibility access, so Flow can type into other apps.",
+      "Test your microphone and the shortcut it shows you, then pick the languages you speak.",
+      "Hold the shortcut, speak, and release. Setup is finished when the Flow Hub opens; after that the shortcut works in any app.",
+    ],
+    sourceUrl: "https://docs.wisprflow.ai/articles/3152211871-setup-guide",
+  },
+
   whatItIs: [
     "Wispr Flow is dictation that works across your whole computer or phone rather than inside one app. Its help centre describes it as working in any app with a text box. You hold a key, speak naturally, and release; the cleaned-up text appears where you were typing.",
     "The cleanup is the point. Flow's **Smart Formatting**, on by default, removes filler words and fixes grammar, punctuation and capitalisation. It also understands spoken corrections — say \"coffee at 2, actually 3\" and Wispr's docs say you get \"coffee at 3\". Saying \"first… second…\" turns into a list. It won't fix a word it misheard, which is what the personal **dictionary** is for.",
     "Beyond plain dictation there are **snippets** (say a short trigger phrase and Flow inserts saved text, such as your email signature), **styles** that make your writing more formal or casual depending on the kind of app, and **Command Mode**, which edits selected text by voice — for example \"make this shorter\". Wispr's docs say Command Mode needs a Pro plan or an active trial.",
-    "Flow runs on Mac (macOS 12 or later), Windows 10 and 11 (not Windows on ARM), iPhone (iOS 18.3 or later) and Android 13 or newer. iPad, Linux and Chromebooks are not supported. Wispr says it handles more than 100 languages, one language per dictation.",
+    "Flow runs on Mac (macOS 12 or later), Windows 10 and 11 on x64 processors, iPhone (iOS 18.3 or later), iPad through its own iPad app, Android 13 or newer, and Linux on x86_64 PCs. Chromebooks, virtual machines and remote desktops are not supported. Wispr says it handles more than 100 languages, and its setup guide says you can mix the languages you selected in one sentence.",
   ],
 
   beforeYouStart: [
     "**The free plan is a weekly word allowance.** Wispr's plans page lists a free plan with a weekly word cap on Mac and Windows. Phones get a smaller allowance, and the docs say individual accounts may differ.",
-    "**Pro removes the limit.** Pro is priced per user, costs less per month if you pay for the year, and Wispr's pricing page shows prices in your own currency; current prices are on its Launchpad page. Wispr's docs say new accounts get a 14-day Pro trial, and its pricing page offers students and educators with an education email a discount on Pro.",
-    "**Check your setup is supported.** Remote desktops, virtual machines and Windows on ARM laptops are not supported, and on a Mac you will need to grant both Microphone and Accessibility permissions so Flow can paste text into other apps.",
+    "**Pro removes the limit.** Pro is priced per user, costs less per month if you pay for the year, and Wispr's help centre says prices are set per currency; current prices are on its Launchpad page. Its trial page says trials normally run 14 days, start at desktop or web sign-in or when iPhone setup finishes, run longer for students and referrals, and are not given by default on Android. Student and educator discounts exist, but support confirms the terms case by case.",
+    "**Check your setup is supported.** Remote desktops, virtual machines and Chromebooks are not supported, Windows needs an x64 processor, and on a Mac you will need to grant both Microphone and Accessibility permissions so Flow can paste text into other apps.",
   ],
 
   gettingSetUpSafely: {
@@ -48,15 +61,23 @@ export const wisprFlowTutorial: PlatformTutorialData = {
       label: "Defaults to review in Settings → Data and Privacy:",
       items: [
         "**Model training is on by default** on Free and Pro. Wispr's security FAQ says the \"Improve the model for everyone\" setting can be turned off; it was previously called Privacy Mode. Even with it off, some metadata (such as which app you were in and word counts) is still sent.",
-        "**Cloud storage is on by default.** A separate setting stores your transcripts, audio and history on Wispr's servers. Turn it off if you don't want a history kept there.",
-        "**Context awareness is on by default.** To format text to suit the app, Flow reads the app name and website, nearby on-screen text and the text around your cursor. Wispr says it doesn't take screenshots and skips banking and financial apps and standard password fields — but custom or web-based password fields may still be read like normal text. On iPhone there is no switch for it.",
+        "**Dictation cloud storage is on by default** on desktop and iPhone. Wispr's data-sharing page says it stores your transcripts, audio and history on Wispr's servers for use across devices; its security overview says the switch doesn't currently change what Wispr stores, and that the model-improvement switch governs that. Turn both off if you don't want a history kept there. Android has no separate switch.",
+        "**Context awareness is on by default on Mac and Windows.** To format text to suit the app, Flow reads the app name and website, nearby on-screen text and the text around your cursor. Wispr's help page says screenshots are taken only if you also turn on a separate screen-capture option, which is off by default. Standard password fields are excluded, but custom or web-based password fields on a Mac may still be read like normal text.",
       ],
     },
     {
       kind: "text",
-      text: "Wispr says it holds SOC 2 Type II and ISO 27001 certifications for dictation and offers a click-through HIPAA agreement in settings, but its own docs suggest confirming with support before using it for health information. Until you have, don't dictate patient, client or financial details.",
+      text: "Wispr says it holds SOC 2 Type II and ISO 27001 certifications on every plan. For health information, its help centre says to turn both data switches off and have a Business Associate Agreement signed, which an admin does in the admin portal on Growth and Enterprise; signing one locks both switches off. Until that is in place, don't dictate patient, client or financial details.",
     },
   ],
+
+  // Wispr Flow help centre, "Manage data sharing, cloud storage and local history", "HIPAA Compliance & Healthcare Use", "Context Awareness" and "Security and privacy overview", read live on 2026-12-21.
+  privacySummary:
+    `Everything you dictate is processed on Wispr's servers. The switch that matters is Improve the model for everyone, under Settings, Data and Privacy. It lets Wispr use your dictation audio, transcripts and edits to improve its models; Wispr's help centre says it is on by default on Free and Pro, and locked off on Growth and Enterprise. Turning it off does not stop cloud processing, some details such as word count, app and website are still sent, and anything recorded while it was on stays shared. A second switch, Dictation cloud storage, is described on one help page as keeping your history on Wispr's servers and on another as not currently changing what is stored. Flow also reads nearby on-screen text to format what you say, on by default on Mac and Windows. Wispr says it does not sell your data. Turn model improvement off before dictating anything confidential.`,
+
+  // Wispr Flow pricing page and help centre "Flow plans and what's included" and trial article, read live on 2026-12-21.
+  planAdvice:
+    `Start on Free: dictation in any app with a weekly allowance, and the app shows the words you have left. Wispr's help centre says new desktop and iPhone sign-ins normally begin with a 14-day trial of Pro, longer for students and referrals, and that Android sign-in brings no default trial. Pro is the plan for one person who keeps hitting the weekly limit: unlimited dictation and unlimited Notetaker history. Growth and Enterprise are for organisations; they add single sign-on and admin controls, lock model training off for everyone, and are where an admin signs a HIPAA agreement for the organisation. Annual billing is cheaper per month than monthly, and prices are set per currency.`,
 
   triad: {
     bestAt: [

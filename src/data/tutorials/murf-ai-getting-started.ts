@@ -13,6 +13,19 @@ export const murfAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a project in your browser, type or paste your script into a text editor that splits it into paragraph-sized blocks, pick a voice from a list and press play. Murf reads it back in seconds. You then adjust the wording, the voice, the speed or the pauses and play it again until the read sounds right.",
 
+  // Murf help centre, "Signing Up", "Free Trial Features" and "Creating a voice-over in minutes!", read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to murf.ai and sign up with Google, Microsoft or Slack, or with an email address and password. No card is needed, and new accounts start on the Free Trial.",
+      "Create a new project from your workspace.",
+      "Type, paste or import your script. Murf splits it into voice blocks.",
+      "Browse the Voice Library and pick a voice by language, accent and style.",
+      "Adjust speaking rate, pitch, pauses or pronunciation, then preview one block or the whole project.",
+      "Render and export when it sounds right. Exporting needs a paid plan; on the Free Trial you can share a preview link instead.",
+    ],
+    sourceUrl: "https://help.murf.ai/exploring-the-voice-selector-menu",
+  },
+
   whatItIs: [
     "Murf AI is a browser-based text-to-speech studio: you give it written words, it gives back a recorded-sounding voice reading them aloud. It is made by Murf Inc., a San Francisco company, and has run since 2020.",
     "It is aimed at people producing narration in volume — e-learning modules, explainer videos, YouTube scripts, product demos, phone-system greetings — rather than one-off novelty clips. The editor also carries a timeline for images and video, so a narrated video can be assembled without leaving it.",
@@ -46,6 +59,14 @@ export const murfAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Murf security page, pricing page (Studio tab), Privacy Policy (dated November 3, 2023) and Terms of Service, read live on 2026-12-21.
+  privacySummary:
+    `Murf's security page says all customer data is stored and processed in the United States, on Amazon's cloud in Ohio. On training, the only public statement is on the pricing page, where No Training on your Data is listed as an Enterprise feature. Murf's privacy policy is dated November 3, 2023 and says nothing either way about using scripts or audio to train its systems. So on Free, Creator and Business, assume they may be used, and keep confidential or client-owned scripts out until you have asked Murf directly. For voice cloning, Murf's terms require the explicit written consent of the person whose voice it is.`,
+
+  // Murf pricing page, Studio tab, read live on 2026-12-21.
+  planAdvice:
+    `Start with the Free Trial to hear the voices; it needs no card, but it cannot download audio and carries no commercial rights. Creator is the plan for most individuals: unlimited downloads, commercial rights, every voice and one editor seat, with voice generation time sold as a yearly allowance. Business gives a larger allowance and adds the delivery controls (Emphasis, Variability and Say It My Way), transcription, the PowerPoint add-in and a business licence. Enterprise adds more editors, single sign-on, the no-training commitment and custom voice clones as an add-on, through sales. Murf's pricing page has three tabs, API, Dub and Studio; these plans are on the Studio tab. Yearly billing is cheaper per month than monthly.`,
 
   triad: {
     bestAt: [
