@@ -13,9 +13,21 @@ export const gongTutorial: PlatformTutorialData = {
   howItWorks:
     "Gong sits on your work calendar and records your sales calls. Afterwards you open a call in your browser and see the recording, a written transcript and a summary. A chat panel sits beside it: you type a question about what was said, read the answer, and keep asking follow-ups.",
 
+  // Gong help centre, "Welcome to Gong" (updated December 9, 2026), "Check your seats and permissions" and "Explore your Gong workspace", read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "You can't sign up yourself. Your employer buys Gong and a tech admin assigns you a seat, so sign in with the account your company gives you.",
+      "Click your profile avatar at the top right, choose \"My profile\", then \"Seats\" to see which Gong products you have. You can't change them yourself.",
+      "Get to know the workspace. The sidebar holds areas such as Conversations and Insights, and the homepage shows your recent and upcoming activity.",
+      "Open one of your recorded calls and read the transcript and summary.",
+      "Ask Gong Assistant about the account for your next meeting, the first step Gong's welcome page suggests for a sales rep. It needs a Gong Foundation seat.",
+    ],
+    sourceUrl: "https://help.gong.io/docs/getting-started-welcome-to-gong",
+  },
+
   whatItIs: [
     "Gong is a call-recording and analysis platform for sales teams. It captures the meetings and phone calls a company's reps run with customers, then analyses what was said across all of them.",
-    "Gong's core licence is called **Gong Foundation**, and your employer assigns you a seat on it. Specialised applications — Enable Essentials, Forecast Essentials, Gong Forecast, Gong Engage and Data Cloud — are bought separately on top of it.",
+    "Gong's core licence is called **Gong Foundation**, and your employer assigns you a seat on it. Specialised products are bought separately on top of it. Gong's welcome page (updated December 9, 2026) shows five: Engage, Forecast, Enable, Enrich and Data Cloud. Its plans page, last updated in January 2026, still lists Enable Essentials, Forecast Essentials, Gong Forecast, Gong Engage and Data Cloud, so the names your admin uses may be either set.",
     "The part a new user actually touches is **Gong Assistant**, the chat panel that answers questions about your calls, accounts and deals. Gong announced in March 2026 that it was renaming Ask Anything to Gong Assistant, but the change has not reached everywhere: the mobile help page still calls it \"Ask anything\" and still says it is available on any Gong plan, while the web pages say Gong Assistant requires a Gong Foundation seat. Gong has not reconciled the two, so what you see on your phone may not match the browser.",
     "Most of what Gong produces — call summaries, activity, deal signals — flows back into your **CRM** (the system a sales team keeps its customer records in), and that round-trip is usually why a company buys it.",
   ],
@@ -55,13 +67,21 @@ export const gongTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "Under European and UK privacy law your employer is the party responsible for the recordings; Gong acts on your company's instructions rather than on its own account. In practice that means a customer asking to be deleted from your records is handled by your admin, who has tools for exactly that — it is not something you can action from the chat panel. Gong deletes a company's data within 30 days of its contract ending.",
+      text: "Under European and UK privacy law your employer is the party responsible for the recordings; Gong acts on your company's instructions rather than on its own account. In practice that means a customer asking to be deleted from your records is handled by your admin, who has tools for exactly that. It is not something you can action from the chat panel. Gong's terms give a company 30 days after its contract ends to retrieve its data, after which Gong deletes it.",
     },
     {
       kind: "text",
-      text: "One question the public documents do not settle: whether your conversations are used to train Gong's own AI. Gong's terms permit it to use customer data to \"provide insights, recommendations and value analysis\" without addressing model training either way, and its privacy policy and help centre are silent on it. Gong's trust centre lists an Artificial Intelligence section, but its contents did not open without an account, so this page cannot say what those documents commit to. If it matters to you, ask your admin.",
+      text: "On whether your conversations are used to train Gong's AI, the public pages don't fully line up. Gong's trust page says \"your data is never used to train generative models.\" Its terms (last updated June 2026) permit it to use customer data to \"provide insights, recommendations and value analysis\" and don't mention model training either way. Gong's Trust Center offers a security, privacy and AI whitepaper to download. If it matters to you, ask your admin for that document.",
     },
   ],
+
+  // Gong trust page, Terms and Conditions (last updated June 2026) and help centre, read live on 2026-12-21.
+  privacySummary:
+    `Your employer, not you, controls a Gong account: an admin decides which calls are recorded and who can replay them, and your manager can review your calls. Gong's trust page says customer data is never used to train generative models; its terms (last updated June 2026) don't mention model training either way. The terms give a company 30 days after the contract ends to retrieve its data before Gong deletes it. The people you speak to are recorded too, and Gong's guidance leaves consent decisions to your company and its lawyers.`,
+
+  // Gong pricing page and help centre "Welcome to Gong", read live on 2026-12-21.
+  planAdvice:
+    `There is nothing for an individual to choose. Gong's pricing page publishes no prices, trial or self-serve plan, only per-user licences plus a platform fee quoted to your company. Every company on Gong has Gong Foundation, which includes captured calls and Gong Assistant, and may add products such as Engage, Forecast or Enable. To see what you have, open My profile and look under Seats, and ask your tech admin if something is missing. If you want to try AI meeting notes yourself this week, pick a tool with a free plan, such as Otter or Fathom.`,
 
   triad: {
     bestAt: [

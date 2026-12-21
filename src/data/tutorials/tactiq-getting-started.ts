@@ -14,17 +14,29 @@ export const tactiqTutorial: PlatformTutorialData = {
   howItWorks:
     "You install an add-on into your browser and join a call as usual. A panel opens beside the meeting and fills with the words as people speak. You can tag a line while it's happening. When the call ends the transcript is waiting in your account, where you can search it, share it, or ask it questions.",
 
+  // Tactiq help centre, "How to install the Tactiq extension", "How do I sign up for a Tactiq account?" and the desktop app article, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "On a computer, open Tactiq in the Chrome Web Store and select \"Add to Chrome\", or open it in Microsoft Edge Add-ons and select \"Get\".",
+      "Confirm with \"Add extension\", then follow the setup page that opens: pick the meeting platforms you use and select \"Continue\".",
+      "Create your account with \"Continue with Google\" or a magic link sent to your email, and use the same method each time you sign in.",
+      "Join a Google Meet call in that browser. The transcript panel fills in as people speak.",
+      "For calls in the Zoom, Teams or Slack desktop apps, download the Tactiq desktop app for Mac or Windows from Integrations in your Tactiq dashboard.",
+    ],
+    sourceUrl: "https://help.tactiq.io/en/articles/10066236",
+  },
+
   whatItIs: [
     "Tactiq is a meeting notetaker for Google Meet, Zoom and Microsoft Teams. It runs as a **browser extension** — a small add-on that lives inside Chrome or Edge — so the transcript builds up in a panel next to the call while you're in it, and lands in your Tactiq account when the call ends, alongside summaries and action items you can generate from it.",
     "**What makes it different from Otter and tl;dv,** both also on this site: those send a **bot** — a robot participant that joins the call and records it, visible in the attendee list. Tactiq doesn't. It transcribes from your own browser, and Tactiq's docs put it plainly: \"nothing joins the meeting as a separate participant.\" If your workplace blocks notetaker bots, or you'd rather not put one in front of a client, that is the whole reason to pick this one.",
-    "The flip side of the same design: Tactiq only captures meetings **you** are actually sitting in, in a browser. There's no calendar bot covering the meeting you skipped, and it can't attend on your behalf.",
+    "The flip side of the same design: Tactiq only captures meetings **you** are actually sitting in, either in a browser or, with its desktop app, in the Zoom, Teams or Slack desktop apps. There's no calendar bot covering the meeting you skipped, and it can't attend on your behalf.",
   ],
 
   beforeYouStart: [
     "**Free forever, no card.** You install the extension from the Chrome Web Store or Edge Add-ons, sign in, and join a meeting — there's nothing to configure on a Google Meet call. Start there rather than on Zoom, which needs a setting you may not control.",
     "The free plan currently gives you a monthly cap on **transcripts** and a smaller one on **AI credits** (Tactiq's unit of spend — each AI action on a meeting costs one). The shape here is unusual and worth knowing before you plan around it: the Pro plan, priced per user, lifts transcripts to unlimited but only **doubles the monthly AI credits**. Unlimited AI credits don't arrive until the Team plan, which costs more per user. So transcription is cheap to scale and AI is not.",
-    "**Zoom and Teams each have a prerequisite; Google Meet has none.** For Zoom you must join in Chrome or Edge, and Zoom's own automated captions have to be switched on in the host's account — if you're not the host, that's their setting, not yours. For Teams, use the browser or the browser-installed Teams app; the desktop Teams app isn't supported. There's also a Mac-only app, still labelled beta, for transcribing Zoom's desktop app.",
-    "Pick the language being spoken before the meeting starts. How many languages you can choose depends on the platform you're on — currently 60-plus on Google Meet, around 40 on Teams and around 30 on Zoom.",
+    "**Zoom has a prerequisite in the browser; Google Meet has none.** For Zoom in Chrome or Edge, Zoom's own automated captions have to be switched on in the host's account, and if you're not the host, that's their setting, not yours. Teams works in Chrome, Edge or the Teams web app. For the Zoom, Teams or Slack desktop apps, Tactiq's help centre now describes a separate desktop app for Mac and Windows that transcribes those calls without the browser extension.",
+    "Pick the language being spoken before the meeting starts. Tactiq's help centre says the extension supports more than 50 transcription languages, and that the list differs by meeting platform.",
   ],
 
   gettingSetUpSafely: {
@@ -32,7 +44,7 @@ export const tactiqTutorial: PlatformTutorialData = {
       "Install from tactiq.io/download — the vendor's own download page, which links to the Chrome Web Store and Edge Add-ons listings.",
     body: [
       "Install only from that page or from the store listing it links to. Search results for popular extensions attract copycats, and an extension that sits inside your meetings is a bad thing to get wrong.",
-      "The extension asks to read the page you're on so it can see the meeting. If you also install the Mac app for Zoom desktop, it asks for two more permissions — microphone and system audio — because that version captures sound directly rather than reading the call from a browser tab.",
+      "The extension asks to read the page you're on so it can see the meeting. The desktop app for Mac and Windows works differently: Tactiq's help centre says that once you're signed in it captures every Zoom, Teams or Slack call you join in those desktop apps, so install it only if you want that.",
       "Sign in with the same account you use for your meetings, so transcripts attach to the right calendar entries.",
     ],
     vendorDocsUrl:
@@ -54,6 +66,14 @@ export const tactiqTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Tactiq Privacy Policy (last updated May 9, 2026), Terms of Use (last updated June 6, 2019) and help centre articles on AI and on the chat notification, read live on 2026-12-21.
+  privacySummary:
+    `Tactiq's browser extension transcribes from your own browser, so nothing joins the call, and on the Free plan it always posts a chat message telling the meeting it is transcribing. For AI features, Tactiq's help centre says transcript text goes to Microsoft's Azure OpenAI service, which does not train on it and has content logging switched off. Tactiq's privacy policy was last updated on May 9, 2026; its Terms of Use still date from June 2019 and put the duty to get recording consent on you. A meeting you archive is deleted after 30 days unless you purge it sooner.`,
+
+  // Tactiq pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Start on Free, which Tactiq's pricing page says is free forever with no credit card. It caps transcripts and AI credits each month. Pro lifts transcripts to unlimited and lets you turn off the chat notification, but only raises the AI credits a little. Team is where AI credits become unlimited, so pick it over Pro if summaries and questions are what you use most. Business and Enterprise add single sign-on, data retention controls and admin features for larger companies. Teachers and students can apply for education pricing. Annual billing is cheaper than monthly.`,
 
   triad: {
     bestAt: [

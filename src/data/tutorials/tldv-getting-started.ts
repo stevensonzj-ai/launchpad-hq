@@ -12,17 +12,29 @@ export const tldvTutorial: PlatformTutorialData = {
   howItWorks:
     "You connect your calendar and your video-call app, and tl;dv sends a small bot that joins the meeting and records it. When the call ends you get a recording, a searchable transcript, and AI-written notes you can skim in a minute instead of rewatching an hour.",
 
+  // tl;dv help centre, "Auto-record" and "Calendar integration and why it matters", plus the pricing page, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to tldv.io and choose \"Start for Free\".",
+      "Connect your Google or Outlook calendar.",
+      "Open your personal preferences and, under Automations, find \"Auto-record calendar events\". Choose \"All meetings\", \"Selected meetings\" or \"No meetings\".",
+      "With \"Selected meetings\" you can limit recording to internal meetings, meetings you join, or titles and people you name. tl;dv says the internal and external condition isn't available to public email addresses such as Gmail.",
+      "Record one meeting with people who have agreed, then open it in your library to read the transcript and AI notes.",
+    ],
+    sourceUrl: "https://support.tldv.io/en/articles/14441473",
+  },
+
   whatItIs: [
     "An AI meeting notetaker for Zoom, Google Meet and Microsoft Teams: it records the call, writes up what was said, and lets you search every meeting you have recorded — or ask its AI a question across a whole set of them. For people who sit in a lot of calls and lose the details.",
     "**Why this over Otter,** also on this site: Otter is strongest on straight transcription, tl;dv leans on the *video* — clip a 60-second moment and send it, though free plans allow only a handful — and its free tier has no monthly minutes budget.",
-    "**Why this over Zoom's or Teams' own notetaker:** those cover only their own platform. tl;dv sits across all three, so meetings from different apps land in one library.",
+    "**Why this over Zoom's or Teams' own notetaker:** those cover only their own platform. tl;dv sits across all three, so meetings from different apps land in one library. Its desktop app can also record without a bot from your computer's audio on any platform, though tl;dv's help centre says that mode captures audio only.",
   ],
 
   beforeYouStart: [
     "**Free to start, no card:** sign up, connect Google Calendar or Outlook, and choose which meetings get recorded. The calendar connection is the one to think about.",
     "**The free tier's shape matters more than its numbers.** Recording and transcription are generous; what is rationed is the *AI*: your first handful of meetings get full AI notes, then automatic notes cover only the opening minutes, and cross-meeting questions have a small allowance. Recordings age out — archived after days, deleted after months.",
     "Record a couple of calls a week and want only the notes, and you won't pay. You hit the wall wanting full AI notes on *every* meeting, recordings kept long-term, or them pushed into a **CRM**, the system a sales team keeps its customer records in. Paid plans are priced per person and are cheaper billed annually; current prices are on its Launchpad page.",
-    "**First step:** connect your calendar, set auto-record to internal only, and record one with your own team. Don't point a bot at a customer on day one.",
+    "**First step:** connect your calendar, set auto-record to \"Selected meetings\" limited to internal meetings, and record one with your own team. tl;dv's help centre says the internal condition can't be used with a public address such as Gmail; in that case choose \"No meetings\" and add the bot by hand. Don't point a bot at a customer on day one.",
   ],
 
   security: [
@@ -43,13 +55,21 @@ export const tldvTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Where your meetings live afterwards",
       items: [
-        "tl;dv states it holds **SOC 2** Type II — an audit of how a company handles customer data — encrypts stored data, keeps its data centres in Europe, and does not train AI models on customer data.",
+        "tl;dv's pricing page shows GDPR and **SOC 2** badges (SOC 2 is an audit of how a company handles customer data). Its privacy policy says it does not use customer content, including recordings and transcripts, to train or improve generative AI models, that outside AI providers may not either, and that it hosts on Google Cloud and Amazon Web Services.",
         "Deleting a meeting in the app is described as a permanent wipe, not a hide.",
         "**Sharing rules can automatically make recordings visible to your team or whole organisation** based on things like the meeting title. Check those rules before you record anything you'd rather keep to yourself — a badly worded rule is how a 1:1 ends up org-wide.",
-        "Retention on the free plan is a few months, and free recordings generally can't be downloaded. Get a call you care about out while you can.",
+        "Free recordings are kept for a few months. tl;dv's help centre says you're told four weeks before deletion and can download them only in that window, so get a call you care about out while you can.",
       ],
     },
   ],
+
+  // tl;dv Privacy Policy and help centre articles "Auto-record", "Consent Collection" (September 24, 2026) and "What are the limits of the Free plan?", read live on 2026-12-21.
+  privacySummary:
+    `tl;dv's privacy policy says it does not use customer content, including recordings and transcripts, to train or improve generative AI models, and that the outside AI providers it uses may not either. Connecting a calendar shares every event's title, time and attendee emails, and with auto-record set to all meetings the bot joins calls even when you don't attend. Without a paid plan, the policy says recordings are kept for a few months only. Everyone on a call is recorded; tl;dv's Consent Collection setting can ask participants before the bot joins, and one decline blocks recording for that meeting.`,
+
+  // tl;dv pricing page and help centre "What are the limits of the Free plan?", read live on 2026-12-21.
+  planAdvice:
+    `Start on Free. tl;dv's pricing page lists unlimited recordings and transcription there, with the limits falling on the AI: full AI notes for only your first several meetings, a small number of AI questions, and recordings kept for a few months. Pro removes the AI limits for one person's meetings and adds downloads, custom note templates and integrations. Business is for teams that want AI reports across many meetings and coaching features, and Enterprise adds single sign-on and admin controls. Stay on Free if you only need recordings and transcripts; pay when you want AI notes on every meeting or need to keep recordings.`,
 
   triad: {
     bestAt: [
