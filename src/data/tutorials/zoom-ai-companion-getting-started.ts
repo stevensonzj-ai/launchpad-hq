@@ -11,18 +11,32 @@ export const zoomAiCompanionTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You're in a Zoom call. An AI icon sits in the meeting toolbar; the host clicks it to set the AI going, and everyone's icon changes colour while it runs. Mid-call you can type it a question without interrupting anyone. When the call ends, a write-up lands in your email and in the meeting chat.",
+    "You're in a Zoom call. A Zoom AI icon sits at the top right of the meeting window; the host uses it to start the AI, and everyone's icon changes colour while it runs. Mid-call you can type it a question without interrupting anyone. When the call ends, a write-up lands in your email and in the meeting chat.",
+
+  // Zoom Support, "Using Meeting Summary with AI" (updated 2026-11-23), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Check that you can use it. Zoom's help page lists licensed users on Zoom Workplace Pro and higher plans for Meeting summary, and an admin has to have enabled it for your account.",
+      "Start a meeting as the host in the Zoom desktop app.",
+      "In the top-right corner of the meeting window, hover over the Zoom AI icon.",
+      "Tick the \"Meeting summary\" checkbox and, if you want one, \"Generate transcript\".",
+      "Click \"Start Zoom AI\". Zoom says participants see the icon change colour while it runs.",
+      "After the meeting, look for the summary in your email or in the meeting's chat.",
+      "If you aren't the host, hover over the same icon and click \"Ask host to start Zoom AI\".",
+    ],
+    sourceUrl: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058013",
+  },
 
   whatItIs: [
     "Zoom's AI is the note-taking and summarising built into the Zoom app you already have. It writes up your meetings, answers questions while a call is still running, and drafts chat and email replies. Until recently all of it was branded **AI Companion**; Zoom began removing that name from Zoom Workplace in June 2026, so the settings are now labelled by what they do — meeting summary, chat compose — and searching your account settings for \"AI Companion\" may turn up nothing at all.",
     "**Why this rather than a separate notetaker:** there is no second vendor — nothing joins your call as a guest, no other company ends up holding your recordings, and nothing extra to buy if your employer already pays for Zoom.",
-    "**What is not included:** **ZoomMate** is a separate paid product that searches across your files and other apps and carries out multi-step tasks. It replaces the old Custom AI Companion add-on and is priced per user each month. Everything else on this page comes with the plan you already have.",
+    "**Where ZoomMate fits:** Zoom now sells its AI under the **ZoomMate** name. Its ZoomMate page lists a free ZoomMate Basic, described as limited features included with Workplace Basic, and a paid ZoomMate licence, priced per user and billed annually, that comes with monthly AI credits and adds agents, workflows across other apps and document creation. Zoom's help centre says those metered features need that licence and available credits. Meeting summary and in-meeting questions are listed separately from it.",
   ],
 
   beforeYouStart: [
     "**The first question isn't what it costs — it's whether your admin has switched it on.** These are account settings, not personal ones. Whoever runs your organisation's Zoom account enables them for everyone or for particular groups, and can lock the choice so an individual can't override it. If the icon isn't in your toolbar, there is no setting of your own that will summon it.",
     "Assuming it is on, the core features come with the plan rather than as an extra charge. Zoom's own comparison page says AI is included at no extra cost with paid Zoom Workplace plans, the cheapest being an annual Pro subscription. Zoom's support articles list Pro, Business and Enterprise as the plans that qualify for meeting summary, and don't list the free Basic plan.",
-    "The free plan isn't empty, but it is metered. Zoom's pricing page currently shows a small monthly allowance on free Basic — only a handful of meeting summaries, with similarly small limits on the other features. Zoom's help centre and its pricing page don't currently say the same thing about free access, so check what your own account actually offers before planning around it.",
+    "The free plan isn't empty, but it is metered. Zoom's pricing page marks AI notes, summary and chat on free Workplace Basic as limited, and its ZoomMate page describes that as a handful of hosted meetings a month. Zoom's help page for Meeting summary (updated November 23, 2026) still lists only paid plans, so the two don't say the same thing. Check what your own account actually offers before planning around it.",
     "**First step:** host one internal meeting, start the AI yourself, and read the write-up against your own memory of the call. Don't point it at a customer on day one.",
   ],
 
@@ -36,7 +50,7 @@ export const zoomAiCompanionTutorial: PlatformTutorialData = {
       label: "What Zoom says it does with what it hears",
       items: [
         "Zoom's Terms of Service — the binding document, not a blog post — states that Zoom does not use your audio, video, chat, screen sharing, attachments or other communications-like content to train Zoom's or third-party AI **models** (the AI \"brain\" that does the actual thinking). That wording was added in August 2023 after an earlier version of the terms was widely read as granting Zoom exactly those rights; the reversal was reported at the time and the commitment has been repeated on Zoom's own pages since.",
-        "Some answers are produced by outside model providers — Zoom names Anthropic, OpenAI and Perplexity — unless the account is configured to use only models Zoom runs itself. That is an account-level choice made by whoever administers the account, not by you.",
+        "Some answers are produced by outside model providers. Zoom's data-handling page (updated December 17, 2026) says those providers may not train on your data and keep none of it, apart from limited trust-and-safety exceptions. Which AI features are switched on is decided by whoever administers the account, not by you.",
         "Zoom offers a choice of which region the processing happens in, which is the kind of control that only exists on a business plan and only if someone has actually set it.",
       ],
     },
@@ -52,6 +66,14 @@ export const zoomAiCompanionTutorial: PlatformTutorialData = {
     },
   ],
 
+  // Zoom Support, "How Zoom AI features handle your data" (updated 2026-12-17) and "Using Meeting Summary with AI" (updated 2026-11-23), read live on 2026-12-21.
+  privacySummary:
+    `Zoom's data-handling page (updated December 17, 2026) says it does not use your audio, video, chat, screen sharing or attachments to train its own or third-party AI models, and that outside model providers keep none of your content apart from limited trust-and-safety exceptions. The settings belong to the account, so on a work account an admin decides which AI features run. Summaries go by email and to the meeting's chat, to the people the host chose to share with, and only the host or a co-host can start or stop one. The signal to participants is an icon changing colour, so say out loud that the AI is on.`,
+
+  // Zoom Workplace pricing page (zoom.us/pricing), ZoomMate page and Zoom Support "Using Meeting Summary with AI", read live on 2026-12-21.
+  planAdvice:
+    `If your employer already pays for Zoom Workplace, there is nothing to buy: Zoom's help page lists Meeting summary for licensed users on Pro and higher plans, once an admin enables it. On free Workplace Basic, Zoom's pricing page marks AI notes, summary and chat as limited, which is enough to try it on a few meetings you host. Pay for Workplace Pro if you host often and want a summary every time. The separate paid ZoomMate licence, with monthly AI credits, is only worth it if you want agents, workflows and document creation, not for meeting notes.`,
+
   triad: {
     bestAt: [
       "Recurring internal calls, where the write-up only has to be good enough to jog four people's memories.",
@@ -65,7 +87,7 @@ export const zoomAiCompanionTutorial: PlatformTutorialData = {
     ],
     avoid: [
       "Any meeting you're not hosting. Starting and stopping is a host and co-host control, so on someone else's call the most you can do is ask them.",
-      "Planning around ZoomMate outside North America right now — Zoom launched it there on 1 June 2026 and says EMEA and APAC are expected later, so you may read the marketing before you can buy the product.",
+      "Counting on the agent features without a ZoomMate licence. Zoom's help centre says the metered ones need that licence and available AI credits, so a colleague's demo may show things your account can't do.",
       "Assuming a summary means you also have a recording. Zoom keeps meeting summary and cloud recording as separate settings, so a call can end with a tidy write-up and no video to check it against.",
     ],
   },

@@ -14,10 +14,22 @@ export const fathomTutorial: PlatformTutorialData = {
   howItWorks:
     "You connect your Google or Microsoft calendar and install Fathom's desktop app. When a Zoom, Meet or Teams call starts, Fathom records it — usually with a visible \"Fathom Notetaker\" bot — then gives you a transcript, an AI summary and highlights you can clip and share. On a Mac there's also a newer bot-free mode.",
 
+  // Fathom help centre, "Quick Start Guide" (articles/276608), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to fathom.ai and sign up with your Google or Microsoft account.",
+      "Connect your Google or Microsoft calendar when asked. With a personal address such as Gmail, Fathom's quick-start guide says you need a meeting with a Zoom, Meet or Teams link on your calendar in the next seven days.",
+      "Download the desktop app for Windows or Mac, open it and log in.",
+      "In Settings, connect the meeting platforms you use and choose whether Fathom records and shares automatically. Leave automatic sharing off until you have seen what a recap contains.",
+      "Join your next meeting, or a test call, and check that the recording and summary appear in Fathom afterwards.",
+    ],
+    sourceUrl: "https://help.fathom.video/en/articles/276608",
+  },
+
   whatItIs: [
     "Fathom is an AI meeting assistant. Its homepage describes it as an AI notetaker that summarizes your meetings so you can focus on the conversation. It works with Zoom, Google Meet and Microsoft Teams, and its free plan includes unlimited recordings, storage and transcription, per its help centre.",
-    "Most people meet Fathom as a bot: a participant called \"Fathom Notetaker\" joins the call and records. Fathom's help centre says a newer bot-free mode is rolling out on Macs, which can capture just a transcript or audio without a bot. For Microsoft Teams, bot-free recording is so far only a limited Windows alpha, so expect the bot on Teams calls for now. Fathom records only while you are on the call and leaves when the meeting ends.",
-    "After the call you get a transcript in one of 38 languages, an AI summary using a meeting template, and highlights you can turn into short clips. Free includes limited use of **Ask Fathom**, a chat that answers questions about your calls; Fathom's pricing page says paid plans make it unlimited for your own calls, with unlimited lookback, and add AI action items, follow-up emails and CRM syncing. An iPhone app records in-person conversations.",
+    "Most people meet Fathom as a bot: a participant called \"Fathom Notetaker\" joins the call and records. There is also a bot-free mode. Fathom's pricing page lists bot-free capture as a beta on Mac, and its Microsoft Teams help page (edited December 16, 2026) says eligible users of the newer desktop app can capture Teams meetings without a bot on a supported Windows or Mac device, depending on account, device and capture mode. Expect the bot wherever bot-free capture isn't offered to you.",
+    "After the call you get a transcript in English or one of 38 other languages, an AI summary using a meeting template, and highlights you can turn into short clips. **Ask Fathom** is a chat that answers questions about your calls. On Free, Fathom's plan comparison (edited December 17, 2026) says questions about a single call work on your first few recorded calls each month, while questions across all your calls aren't capped. Premium removes the single-call cap and adds AI action items and follow-up emails. An iPhone app records in-person conversations.",
   ],
 
   beforeYouStart: [
@@ -30,7 +42,7 @@ export const fathomTutorial: PlatformTutorialData = {
     officialSource:
       "Sign up at fathom.ai and download the desktop app from fathom.video/download. Fathom's help centre warns about impostors posing as Fathom, so don't install anything from a link in an unexpected email.",
     body: [
-      "**Turn on consent requests.** Fathom has an opt-in setting, Auto Request Recording Consent, that emails guests 24 hours before an external, scheduled meeting — but only in some cases. Its help centre says that with the bot, you must be the host and there must be exactly one guest; in bot-free mode it covers scheduled external meetings, and on Zoom only if you have host rights. Same-day meetings get no email. If a guest declines, auto-record is switched off for that call — but if nobody replies, Fathom still records.",
+      "**Turn on consent requests.** Fathom's opt-in setting, Auto Request Recording Consent, emails the external attendees of scheduled calendar meetings, generally about 24 hours ahead. Its help centre (edited December 14, 2026) says that on Zoom the email only goes out if you are the host, that on Meet and Teams it can go out even when you are not, and that impromptu calls get none. If one attendee declines, auto-capture is switched off for that meeting, but if nobody replies, Fathom can still capture it.",
       "**Check who gets the notes.** Fathom's sharing guide says that if auto-share is turned on, notes go to everyone on the calendar invite, including people who didn't attend. Leave it off, or limit it, until you know what a recap contains.",
       "**Lock down links.** On Free and individual plans, recording links default to \"Anyone with the link can view\". Restrict sensitive recordings one by one, and remember a share can't be unsent, only revoked.",
       "**Run a test call.** Start a meeting on your own and confirm a recording and summary appear in Fathom afterwards.",
@@ -41,18 +53,26 @@ export const fathomTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Recording a meeting records other people. Fathom's help centre says there's no way to silently record — the bot is visible, Zoom shows a recording banner, and bot-free mode posts a notice in the chat — and it warns that recording without consent can be illegal in some places. Telling people at the start of the call is still on you.",
+      text: "Recording a meeting records other people. Fathom's help centre says you can't record without asking, and that getting consent is your responsibility. With the bot, people can see it in the participant list, and Zoom shows a recording banner. With bot-free capture nothing visible joins, so the notice depends on settings you or your admin turn on, such as the consent email or a message in the meeting chat. Telling people at the start of the call is still on you.",
     },
     {
       kind: "list",
       label: "What Fathom does with your recordings:",
       items: [
         "Fathom's privacy policy (updated August 16, 2026) says its outside AI providers, such as OpenAI, Anthropic and Google, may not train on your data — but Fathom may use de-identified meeting data to train its own models unless you opt out in your settings.",
-        "Fathom says it is SOC 2 Type II, GDPR and HIPAA compliant, and stores data in the US. A signed HIPAA agreement is an Enterprise feature.",
+        "Fathom says it is SOC 2 Type II, GDPR and HIPAA compliant, and stores data in the US. Its pricing page lists HIPAA compliance with a standard business associate agreement on Team and Business, and a custom one on Enterprise.",
         "Deleting a call can't be undone. Automatic retention policies are Enterprise-only.",
       ],
     },
   ],
+
+  // Fathom Privacy Policy (last updated August 16, 2026) and help centre "Is Fathom secure" and "Recording Notices and Consent" (edited December 14, 2026), read live on 2026-12-21.
+  privacySummary:
+    `Fathom's privacy policy (last updated August 16, 2026) says the outside AI providers it uses may not train on your data. Fathom itself may use de-identified customer data to improve its own models, and its help centre says you can opt out at any time in My Settings, with team admins able to opt out everyone in Organization Settings. Fathom says all data is stored in the United States and that it does not sell it. When you delete your account, its help centre says your recordings are removed, and backups follow a week later. Other people are in your recordings too, and Fathom says getting their consent is your responsibility.`,
+
+  // Fathom pricing page and help centre "Free vs. Premium for Individuals" (edited December 17, 2026), read live on 2026-12-21.
+  planAdvice:
+    `Start on Free, which Fathom's pricing page calls free forever. Recordings, storage and transcription aren't capped there; the monthly limits fall on the richer AI summaries and on questions about a single call. New accounts get a preview of Premium for the first 30 days, then drop back to Free unless you pay. Premium is for one person who wants every call summarised with any template, plus AI action items and follow-up emails. Team and Business are for two or more people, with a shared workspace on Team and CRM field sync and coaching on Business. Enterprise is billed annually only. Check the Monthly and Annually toggle before comparing.`,
 
   triad: {
     bestAt: [
@@ -61,7 +81,7 @@ export const fathomTutorial: PlatformTutorialData = {
       "Mac users who'd rather not have a bot in the call, via the bot-free mode as it rolls out.",
     ],
     okayAt: [
-      "Asking questions of your calls on Free. Ask Fathom is limited there; paid plans make it unlimited for your own calls.",
+      "Asking questions of a single call on Free. That works only on your first few calls each month; Premium removes the cap.",
       "Platforms beyond the big three. Fathom's help centre lists Chromebooks, Linux, iPads, webinars and breakout rooms as unsupported.",
     ],
     avoid: [

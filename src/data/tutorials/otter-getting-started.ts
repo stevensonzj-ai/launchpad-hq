@@ -14,13 +14,26 @@ export const otterTutorial: PlatformTutorialData = {
   howItWorks:
     "Otter works by **connecting once and then running on its own**. You link your calendar and grant access to your meeting tool; from then on its bot shows up as a participant in your scheduled calls, captures the audio, and turns it into a live transcript with speakers labelled. Afterwards you get a summary and a searchable record.",
 
+  // Otter help centre, "Otter Quick Start Guide", "Otter Notetaker Overview" and "Manage auto-share settings", read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Sign up at otter.ai. Otter's quick start guide recommends a work email, which unlocks its Workspace features.",
+      "Verify your email with the link Otter sends. You can't use Otter until you do.",
+      "Connect your Google or Microsoft calendar so Otter Notetaker can see your meetings.",
+      "On the home page, open the AI Notetaker settings and choose which meetings it joins. \"Meetings I manually select\" keeps it out of calls you didn't pick.",
+      "Check your auto-share setting before the first meeting. \"All event guests\" sends notes to everyone invited; \"Don't share\" keeps them private.",
+      "Optional: install the mobile app, or the desktop app for Mac and Windows, which records without a bot joining the call.",
+    ],
+    sourceUrl: "https://help.otter.ai/hc/en-us/articles/360049722894",
+  },
+
   whatItIs: [
     "Otter is a **meeting assistant**. You connect it to your calendar, and its bot joins your Zoom, Microsoft Teams, or Google Meet calls, transcribes everyone in real time, and produces a summary with action items you can search later. It's aimed at people who sit in a lot of meetings — students in lectures, salespeople on calls, anyone who'd rather pay attention than scramble to take notes.",
     "If you searched for what Otter is, or how it works: it is a transcription and notes tool, not a chatbot you paste a question into. You connect it once. From then on it joins the call, writes the transcript while people talk, and leaves you a summary you can search. Otter's pricing page lists Zoom, Microsoft Teams, and Google Meet as the meetings it joins.",
   ],
 
   beforeYouStart: [
-    "The **free Basic plan** gives you a limited monthly allowance of transcription minutes, a cap on how long any one conversation can be, and only a **handful of file uploads ever** (lifetime, not monthly). It's enough to test the quality and the meeting integration, but a couple of long meetings will exhaust it. **Pro**, a paid monthly plan that is cheaper billed annually, gives you a much larger allowance.",
+    "The **free Basic plan** gives you a limited monthly allowance of transcription minutes, a cap on how long any one conversation can be, and only a **handful of file uploads ever** (lifetime, not monthly). Otter's pricing page also limits Basic to your most recent conversations. It's enough to test the quality and the meeting integration, but a couple of long meetings will exhaust it. **Pro**, a paid monthly plan that is cheaper billed annually, gives you a much larger allowance.",
     "The single most important thing: **an AI bot joining a call to record it affects everyone on the call, not just you.** Handle consent before you turn it on (more below).",
     "Set up the calendar and meeting-tool connection first — that's the \"recipe\" that makes Otter run on its own.",
   ],
@@ -45,16 +58,25 @@ export const otterTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Where your meetings go",
       items: [
-        "Every recording and transcript is **uploaded to and stored in Otter's cloud** — nothing is processed locally, and it needs an internet connection.",
+        "Every recording and transcript is **uploaded to and stored in Otter's cloud**; its help centre says data is held on Amazon Web Services in the United States. The mobile and desktop apps can keep recording audio while you're offline, but the transcript is only made once the recording uploads.",
         "That means **don't** run it on conversations covered by confidentiality, legal privilege, HR sensitivity, or health information unless you've confirmed it's allowed. (HIPAA-grade handling is an enterprise-only add-on.)",
         "Anyone you share a transcript with can read everything that was said — check before forwarding.",
+        "Otter's privacy policy (effective June 16, 2026) says it trains its own AI on de-identified audio recordings and on transcriptions, which it notes may contain personal information.",
       ],
     },
     {
       kind: "text",
-      text: "As of **early 2026, Google Meet began flagging third-party notetaker bots** (Otter among them) as a potential security concern, and organizations on strict security settings can auto-eject the bot. If your workplace runs a locked-down Meet, test that Otter can actually join before you rely on it.",
+      text: "Google Meet can show a \"Potential risk\" warning when Otter Notetaker asks to join. Otter's help centre (October 29, 2026) says this is how Google now handles third-party notetakers in general, and that the host may have to admit Otter by hand. If your workplace runs a locked-down Meet, test that Otter can actually join before you rely on it.",
     },
   ],
+
+  // Otter Privacy Policy (effective June 16, 2026), help centre "Manage auto-share settings" (November 4, 2026) and pricing page, read live on 2026-12-21.
+  privacySummary:
+    `Otter's privacy policy (effective June 16, 2026) says it uses de-identified audio recordings, and transcriptions that may contain personal information, to train its own AI, and that it shares data with data-labelling providers for that work. Recordings are stored in Otter's cloud on Amazon Web Services in the United States. Check the auto-share setting too: "All event guests" sends your notes to everyone on the calendar invite. Everyone on a call is recorded, so tell them, and keep confidential, legal, HR or health conversations out unless you have clearance. HIPAA compliance is an Enterprise add-on.`,
+
+  // Otter pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Start on Basic, which Otter's pricing page calls free forever. It has a monthly cap on transcription minutes, a short limit per conversation, a lifetime cap on file imports, and it shows only your most recent conversations. Move to Pro when one of those caps bites, usually the per-conversation limit; Pro also adds more minutes, monthly imports and advanced search and export. Business is for teams that want unlimited meetings and longer recordings. Enterprise is sold through a demo and is where single sign-on and the HIPAA add-on sit. Annual billing is cheaper than monthly.`,
 
   triad: {
     bestAt: [
