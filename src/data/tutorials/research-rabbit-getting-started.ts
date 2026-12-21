@@ -12,17 +12,29 @@ export const researchRabbitTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You search for a paper you already trust and add it to your library. ResearchRabbit fans out from it, showing related papers as a list beside a map of dots and connecting lines. You skim, keep the ones worth keeping, and search again from the bigger set — each round widens the net.",
+    "You look up a paper you already trust and add it as a Seed, then click Grow. ResearchRabbit fans out from it, showing related papers as a list beside a map of dots and connecting lines. You skim, add the best ones as new Seeds, and the map rebuilds, so each round widens the net.",
+
+  // ResearchRabbit help centre, "How to use ResearchRabbit: a step-by-step guide" and "Sign up for ResearchRabbit", read live on 2026-12-20.
+  firstSteps: {
+    steps: [
+      "Go to researchrabbit.ai and click \"Sign Up\". Sign up with Google, or with an email address and password, and stick to one: the help centre says the two create separate accounts.",
+      "Verify your email with the code ResearchRabbit sends, then name your first project.",
+      "Click \"Start a new Search\" and add one or two papers you trust as Seeds, by title or by DOI.",
+      "Click \"Grow\". Recommended papers appear as a list and as dots on a map.",
+      "Add a relevant paper as a new Seed and watch the map update, then save what you want to keep to a Collection.",
+    ],
+    sourceUrl: "https://learn.researchrabbit.ai/en/articles/12439939-how-to-use-researchrabbit-a-step-by-step-guide",
+  },
 
   whatItIs: [
-    "ResearchRabbit is a discovery tool for academic literature. You give it a few papers you already know are relevant, and it recommends more by following **citations** (the earlier work a paper refers to, and the later work that refers back to it) across a database it currently describes as more than 310 million articles — a figure that has moved upward since its 2025 relaunch, so treat it as approximate.",
+    "ResearchRabbit is a discovery tool for academic literature. You give it a few papers you already know are relevant, and it recommends more by following **citations** (the earlier work a paper refers to, and the later work that refers back to it) across a database it currently describes as more than 320 million articles — a figure that has moved upward since its 2025 relaunch, so treat it as approximate.",
     "It is not a chatbot. There is no box to ask a question in, and it does not summarise papers or write anything for you — the vendor's help centre says ResearchRabbit \"does not use large language models to power its core recommendation algorithms.\" What it does instead is arithmetic on a citation network.",
     "Since May 2025 it has been owned by Litmaps, the New Zealand company behind the literature-mapping tool of the same name; ResearchRabbit's own site now carries a \"© 2026 Litmap Ltd\" footer. The product was rebuilt and relaunched in October 2025, and its paid tier arrived with that relaunch.",
   ],
 
   beforeYouStart: [
-    "Free to use after a sign-up at researchrabbit.ai — no card required. The pricing page currently lists the free plan as free forever, and the help centre explains the arrangement in the vendor's own words: \"We're able to offer the Free Tier thanks to the income we receive from subscribers to ResearchRabbit+.\" That is the company's own current wording for its commitment, not a guarantee anyone else is making — it is funded by paying users rather than by advertising.",
-    "**The free-tier ceiling that will actually stop you is the cap on seed articles** — seed articles being the papers you hand the tool to search out from. The free cap is generous for finding your way into a topic and tight for a full systematic review. ResearchRabbit+ (billed annually or month to month, with discount codes offered for 100-plus countries, so what you pay may differ) raises that cap several times over and adds advanced search filters, multiple projects and alerts. The free plan is also reported to cap you at a single project and a small number of authors per search, but the pricing table spells out only the seed-article limit, so treat the other two as likely rather than confirmed.",
+    "Free to use after a sign-up at researchrabbit.ai, with no card required. The pricing page currently lists the free plan as free forever, and the help centre explains the arrangement in the vendor's own words: \"Our small team operates thanks to the income we receive from RR+ subscriptions.\" That is the company's own current wording for its commitment, not a guarantee anyone else is making. It is funded by paying users rather than by advertising.",
+    "**The free-tier ceiling that will actually stop you is the cap on seed articles**, seed articles being the papers you hand the tool to search out from. The free cap is generous for finding your way into a topic and tight for a full systematic review. ResearchRabbit+ (billed annually or month to month, with discount codes offered for many countries, so what you pay may differ) raises that cap several times over and adds filters, alerts, two-way Zotero sync, risk flags on papers, as many projects as you need and a search history with no time limit. The help centre's comparison says the free plan covers a single project and keeps only your recent search history.",
     "Bring one paper you already trust — a title, or the link to it. The tool is only as good as what you seed it with, and starting from a bare keyword gives it far less to work from than starting from a paper.",
     "It only knows what its sources know. By the vendor's own account the catalogue comes from Semantic Scholar, Crossref and OpenAlex, reached through parent company Litmaps; a university library evaluation names a slightly different set and says the provenance of further sources is unclear. Either way it is strong on journal articles and conference papers, and thin on books, theses, government reports and other work that was never indexed as a journal article.",
   ],
@@ -44,16 +56,24 @@ export const researchRabbitTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "Two honest caveats. Your collection is a map of what you are working on, which is more revealing than it first looks; if the topic itself is confidential, keep it out of a shared collection. And we could not read ResearchRabbit's current privacy policy or terms — both are served through an embedded viewer that needs a live browser — so we cannot tell you their effective date or what they say about sharing your data, and whether your library or your activity feeds the recommendation models is not something we could confirm from its public pages either. The help centre states only that large language models do not power the core recommendations. Read the policy yourself at researchrabbit.ai before you put anything sensitive in.",
+      text: "Two honest caveats. Your collection is a map of what you are working on, which is more revealing than it first looks; if the topic itself is confidential, keep it out of a shared collection. And the vendor's two documents say different things about AI. Its help centre says \"We don't train AI models using your articles or notes\" and that it does not sell or expose them to third parties. Its Privacy Notice, last updated November 7, 2025 and written for parent company Litmap Limited, says it offers AI features through outside providers including Databricks and OpenAI, and that your input, output and personal information are shared with and processed by them. The notice also says its servers are in the United States. Both can be true, since sharing data for processing is not the same as training on it, but read the notice before you put sensitive notes in.",
     },
   ],
+
+  // ResearchRabbit help centre article "How ResearchRabbit uses your Data" and the Privacy Notice on researchrabbit.ai (last updated November 7, 2025), read live on 2026-12-20.
+  privacySummary:
+    `You do not paste text into ResearchRabbit, so what it holds is your account, your saved papers and your notes. Its help centre says it does not train AI models on your articles or notes and does not sell or expose them to third parties. Its Privacy Notice (last updated November 7, 2025) says it provides AI features through outside providers including Databricks and OpenAI, which process your input and personal information, and that its servers are in the United States. A collection shared by public link can be viewed by anyone who has the link.`,
+
+  // ResearchRabbit pricing page and help centre article "ResearchRabbit Free vs RR+", read live on 2026-12-20.
+  planAdvice:
+    `Start on the free plan. ResearchRabbit calls it free forever, and it includes search across the whole database, the live map, collections, notes, sharing and the Zotero importer. The limits you will feel are a cap on Seeds, a single project and a short search history. ResearchRabbit+ raises the Seed cap several times over and adds filters, alerts, two-way Zotero sync and risk flags on papers. Pay if you are doing a large literature review. If your university has a licence, signing up with your university email gives you ResearchRabbit+ automatically.`,
 
   triad: {
     bestAt: [
       "Finding papers a keyword search misses, by following citations outward from one you already have",
       "Getting oriented in an unfamiliar field quickly — the map shows which papers everything else hangs off",
       "Working backwards from a recent paper to the foundational ones it rests on",
-      "Keeping a growing reading list organised in collections and subcollections, with notes and colour labels",
+      "Keeping a growing reading list organised in collections, with notes and a Reading List for what you mean to read next",
       "Handing a reading list to a supervisor or co-author as a shared link",
     ],
     okayAt: [
@@ -72,45 +92,45 @@ export const researchRabbitTutorial: PlatformTutorialData = {
     {
       title: "Seed it with one paper you already trust",
       whatItDoes:
-        "Search for a paper by its exact title, add it to your library, and run a search from it. You get a list of recommendations down one side and a map beside it, where the horizontal axis is time, oldest to newest, and the vertical axis is how heavily a paper has been cited. Your own papers show as filled dots; recommendations show as hollow ones.",
+        "Click \"Start a new Search\", look up a paper by its exact title or its DOI, add it as a Seed, then click Grow. You get a list of recommendations down one side and a map beside it, where the horizontal axis is publication date, oldest to newest, and the vertical axis is citation count. Recommended papers show as hollow dots, and papers you have already saved take a colour.",
       whyHere:
-        "Connected Papers builds one graph per origin paper and hands it to you finished. ResearchRabbit instead keeps your seeds in a library you keep adding to, and re-runs the recommendations against the whole growing set — so the first seed you pick shapes every round after it, in a way it does not in a tool where you simply generate another graph.",
+        "Connected Papers builds one graph per origin paper and hands it to you finished. ResearchRabbit rebuilds the map each time you add or remove a Seed, so the first Seeds you pick shape every round after them.",
       tweak:
         "Add two or three seeds rather than one. The recommendations tighten noticeably once the tool can see what your papers have in common.",
     },
     {
       title: "Walk backwards, then forwards, from the same paper",
       whatItDoes:
-        "With a paper selected, switch between **Earlier Work** and **Later Work**. Earlier Work is that paper's own reference list — what it was built on. Later Work is everything published since that cites it. One paper, two opposite directions in time.",
+        "In the Grow tab, add the best-connected **Refs** of your Seeds to see what they were built on, then the best-connected **Cites** to see what came after. For a single paper, open a Rabbit-hole and choose Refs or Cites; your base map stays where you left it, and you can merge what you find back in as Seeds.",
       whyHere:
-        "The ranking behind these two views is arithmetic, not taste: the vendor's help centre says recommendations are calculated from the most influential articles in the local citation network, \"where influence comes from both the number and quality of citations.\" That makes a well-cited older paper's Later Work the fastest honest way to find out whether its conclusion actually survived — something a similarity-based map like Connected Papers, which does not separate direction at all, cannot tell you.",
+        "The ranking behind these views is arithmetic, not taste: the vendor's help centre says \"Influence comes from both the number and the quality of citations.\" That makes a well-cited older paper's Cites the fastest honest way to find out whether its conclusion actually survived, something a similarity-based map like Connected Papers, which does not separate direction at all, cannot tell you.",
       tweak:
-        "An empty Later Work usually means the paper is too recent to have been cited yet, not that it was ignored.",
+        "An empty Cites list usually means the paper is too recent to have been cited yet, not that it was ignored.",
     },
     {
       title: "Use Similar Work when the citation trail goes cold",
       whatItDoes:
-        "Switch to **Similar Work**. Unlike Earlier and Later Work, this view does not appear to follow citations at all — a reviewer who examined the rebuilt tool describes it as matching papers on their title and abstract, though the vendor does not spell out the method. Either way it can reach work in a neighbouring field that never cited yours and never will.",
+        "Open a paper and click **Similar**. The help centre says this shows papers that often appear in the same reference lists as the one you are looking at, so they are likely to cover the same topic even if they do not cite each other. The results open as a Rabbit-hole, and you can merge the useful ones back into your map as Seeds.",
       whyHere:
-        "Knowing which of the three views follows citations and which does not is the difference between using ResearchRabbit and clicking around it. Litmaps and Connected Papers both fold similarity into a single blended score; ResearchRabbit keeps the routes on separate buttons and makes you pick one — more work, and more control over what you are actually asking for.",
+        "Knowing which view follows direct citations and which follows shared reference lists is the difference between using ResearchRabbit and clicking around it. It keeps Similar, Cites and Refs on separate buttons and makes you pick one, which is more work and more control over what you are actually asking for.",
       tweak:
-        "If Earlier and Later Work keep returning the same clique of papers, that is the signal to switch to Similar Work.",
+        "If Refs and Cites keep returning the same clique of papers, that is the signal to switch to Similar.",
     },
     {
       title: "Pull your Zotero library in",
       whatItDoes:
-        "Under Profile, then Account Settings, then Preferences, link your Zotero account — it uses a one-time permission screen rather than a key you copy. Then use the Zotero button on the Library page to choose a Zotero collection, pick which articles come across, and say which ResearchRabbit collection they land in. It is a manual import you re-run when you want it, not a live sync, and it runs one way. To get papers back out to Zotero you export a citation file from ResearchRabbit and import it on the Zotero side.",
+        "Under Profile, then Account Settings, then Preferences, choose Link Zotero and accept the default permissions on Zotero's screen. Then use the Zotero button on the Library page to choose a Zotero collection, pick which articles come across, and say which ResearchRabbit collection they land in. This free importer is a manual import you re-run when you want it, and it runs one way. To get papers back out to Zotero you export a BibTeX or RIS file from ResearchRabbit and import it on the Zotero side.",
       whyHere:
-        "The vendor says a two-way sync is in development and has not given a shipping date; until it ships, whichever side you last edited is the side that is correct, and nothing tells you which that was.",
+        "Two-way sync now exists, but it is part of ResearchRabbit+. On the free importer nothing syncs back, so whichever side you last edited is the side that is correct, and nothing tells you which that was.",
       tweak:
         "Import one narrow Zotero collection rather than your whole library — the help centre warns that large Zotero libraries take a while to load.",
     },
     {
       title: "Save a collection and share the link",
       whatItDoes:
-        "Group what you have found into a collection, then share it, either with named collaborators or as a public link. Collections and subcollections, notes, stickers and colour labels are all on the free plan, and the pricing page puts no cap on how many you make.",
+        "Group what you have found into a collection, then share it, either by inviting named people as viewers or editors or with a public link that anyone holding it can view but not change. The pricing page lists unlimited collections and collaboration on the free tier.",
       whyHere:
-        "Someone opening your shared ResearchRabbit collection sees not just the list but the route — which papers you seeded and what came back. That is a different artefact from emailing a bibliography, and unlike the 50-seed search ceiling, it is the part of the product the free plan does not meter at all.",
+        "Sharing a collection is a different thing from emailing a bibliography: people you invite as editors can add to it. And unlike the seed ceiling, collections are a part of the product the free plan does not meter.",
     },
   ],
 
