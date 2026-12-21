@@ -12,6 +12,18 @@ export const kimiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open kimi.ai in a browser, sign in, and type what you want into one box — a question, or a whole job such as \"turn this report into slides.\" Kimi either answers in the chat or works through the task step by step, and you reply to correct or extend what it produced.",
 
+  // Kimi membership pricing page, read live on 2026-12-21. The sign-in screen and help centre were not re-read that day.
+  firstSteps: {
+    steps: [
+      "If you are outside mainland China, open kimi.ai, not kimi.com.",
+      "Sign in. The guide below explains the options, which include a Google account.",
+      "Type a question or a whole task into the one box, and attach a document if you want it read.",
+      "Pick the model and how hard it should think if the choice is shown above the box.",
+      "Read the result and reply to correct it. If Kimi says to wait, the free plan's limit has been reached for now.",
+    ],
+    sourceUrl: "https://www.kimi.ai/membership/pricing",
+  },
+
   whatItIs: [
     "Kimi is the AI assistant made by Moonshot AI, a company founded in Beijing. Its pitch is that one box does two jobs: ordinary chat, and agent work — an agent is AI that takes actions on its own rather than only answering — where Kimi plans a task and delivers a finished file, such as a slide deck, a document, a spreadsheet or a research report.",
     "Its home turf is volume. Moonshot's help centre says you can attach PDFs, Word, Excel and PowerPoint files, images, text and video, many at once in one conversation, and it has a mode called Agent Swarm that splits a big search or batch job across many helpers at once.",
@@ -34,6 +46,14 @@ export const kimiTutorial: PlatformTutorialData = {
     ] },
     { kind: 'text', text: "None of this makes ordinary use of Kimi unsafe. It does mean the decision about what to paste is yours to make before the first message, not after." },
   ],
+
+  // Kimi's terms and privacy policy as quoted in the security section below; they were not re-read on 2026-12-21.
+  privacySummary:
+    `Kimi is run by Moonshot AI, a company founded in Beijing. The security section below gives the detail from its terms and privacy policy: what you type and what Kimi produces can be used to train and improve the service unless you email Moonshot to opt out, and the opt-out does not reach back to what was already used. The policy also describes sharing an account identifier with advertising partners. We did not re-read those documents on December 21, 2026, so check the current versions. Do not upload identity documents, bank details or confidential work files.`,
+
+  // Kimi membership pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Start on Free and find its limits by using it. Kimi's pricing page lists five plans: Free, Plus, Pro, Max and Ultra, billed monthly or yearly. The paid plans add agent credits, with more on each step up, along with Deep Research, scheduled tasks, website deployment, Kimi Code and access to a faster version of its main model. If you only chat and read documents, Free or Plus is likely enough. The higher plans are for people who hand Kimi many long tasks at once. Check the Quick facts panel beside this page for prices this site has verified.`,
 
   triad: {
     bestAt: [

@@ -206,7 +206,7 @@ Facts worth a second look:
 Left for Zach (not changed): Beatoven's catalog status. Lines not re-read are
 listed in the session note.
 
-## PR 256: Overview rollout batch 25, Shopify, finance, education and game tools (opened 2026-12-24)
+## PR 256: Overview rollout batch 25, Shopify, finance, education and game tools (merged 2026-12-24)
 
 Guides: shopify-sidekick, ramp-intelligence, restb-ai, zillow-ai-zestimate,
 duolingo-max, magicschool, ludo-ai, meshy. Each gained `firstSteps`,
@@ -238,3 +238,35 @@ Facts worth a second look:
 
 Left for Zach (not changed): whether the Shopify entry should drop "Magic"
 from its name. Lines not re-read are listed in the session note.
+
+## PR 257: Overview rollout batch 26, the last eight guides (opened 2026-12-24)
+
+Guides: deepl, kimi, amazon-ergo, pipecat, jasper, semrush-ai, surfer-seo,
+writesonic-chatsonic. Each gained `firstSteps`, `privacySummary` and
+`planAdvice`. With batches 21 to 25 and the Mem retirement, this is the last
+batch of the rollout. Detail: `2026-12-21-claude-overview-batch-26.md`.
+
+Facts worth a second look:
+- Writesonic: the site could not be opened in the browser, so the pricing page
+  was read from a copy stored on Dec 20, 2026. That copy lists Essentials, Pro,
+  Scale and Enterprise (the guide named Starter, Basic and Growth), each
+  tracking any three AI assistants on the lower plans. Three guide lines were
+  rewritten from it. This needs a live read.
+- Pipecat: the docs site could not be opened in the browser either; the
+  quickstart was checked against a fetched copy with no date. No news was
+  found that Deepgram's purchase of Daily has closed.
+- Semrush: the pricing page now sells AI search tracking inside plans named
+  SEO, Starter, Pro+ and Advanced, plus Free and Enterprise. The standalone AI
+  Visibility Toolkit was not on that page.
+- Surfer: six plans now (AI Search Analytics, Standard, Pro, Peace of Mind,
+  Discovery, Enterprise). Trial and cancellation answers were collapsed and
+  not read.
+- DeepL: plans page now offers monthly as well as annual billing, a free trial
+  on Individual and Team, and Write Pro as an add-on (included in Business).
+- Amazon Ergo: the Bedrock model card now says knowledge cutoff June 2026 (it
+  said May 2026 on Dec 1).
+- Kimi, Jasper: no change found in the pricing pages read. Their terms and
+  privacy policies were not re-read; the privacy summaries say so.
+
+Left for Zach (not changed): nothing new. Lines not re-read are listed in the
+session note.

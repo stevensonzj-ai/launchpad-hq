@@ -14,6 +14,18 @@ export const amazonErgoTutorial: PlatformTutorialData = {
   howItWorks:
     "Amazon Ergo is a model you call from Amazon Bedrock, not a chat app you sign up for. You send text to an inference profile and get text back. It always reasons before it answers. The weights can be downloaded, and the default checkpoint is 626 GB.",
 
+  // Amazon Bedrock model card for Amazon Ergo-1.0, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Know what this is first: a model you call from code through Amazon Bedrock. There is no chat app to sign up for.",
+      "Sign in to an AWS account, or create one.",
+      "Open the Bedrock model card for Amazon Ergo-1.0 and copy the inference profile you will use, Global or US.",
+      "Send a short text request from your code or coding tool, with a generous output limit, because the model always reasons before it answers.",
+      "If you plan to point it at a code repository, give it a copy of the project, not the only copy.",
+    ],
+    sourceUrl: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  },
+
   whatItIs: [
     "Amazon Ergo (Ergo-1.0) is an open-weights model from Amazon Frontier Model Research for software engineering and agent work. Hosted use goes through Amazon Bedrock. There is no Ergo chat account. A different product, ErgoAI at joinergo.com, is a sales tool. Nothing on the Amazon pages read for this guide mentions it.",
     "The Bedrock model card says Ergo is available through two inference profiles only: global.amazon.ergo-1.0 (Global) and us.amazon.ergo-1.0 (US Geo). It also lists the foundation model ID amazon.ergo-1.0, and it says in-region inference is not supported. Sample code on that page uses the profile IDs. The card says the model takes text in and returns text. It cannot read a screenshot.",
@@ -23,7 +35,7 @@ export const amazonErgoTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "You need an AWS account. Ergo does not have its own signup or its own subscription. Token rates for Global and US cross-region inference are {{price:amazon-ergo:Global cross-region inference}} and {{price:amazon-ergo:US cross-region inference}}. Cache read, cache write, and the note that Flex and Batch match Standard for this model are on the Launchpad page, not typed here.",
     "Do not budget a Turbo rate. Amazon's announcement says Turbo is a limited preview and that its price will be announced later. Do not assume AWS Free Tier credits cover Ergo. The Ergo pages read on 2026-12-01 do not say that they do.",
-    "Official sources disagree on the knowledge cutoff. The Bedrock model card says May 2026. The Hugging Face card says June 2026. The announcement does not state a month. This guide does not pick one.",
+    "Official sources have not always agreed on the knowledge cutoff. On 1 December 2026 the Bedrock model card said May 2026 and the Hugging Face card said June 2026. The Bedrock model card read on 21 December 2026 says June 2026. The announcement does not state a month.",
   ],
 
   gettingSetUpSafely: {
@@ -50,6 +62,14 @@ export const amazonErgoTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Amazon Bedrock model card for Amazon Ergo-1.0, read live on 2026-12-21.
+  privacySummary:
+    `On Amazon Bedrock, the model card says Ergo runs with zero data retention and zero operator access, so your data is never accessed or used to train models. Your use is covered by your existing AWS agreement. That promise applies to Bedrock only. If you download the open weights and run them yourself, how the data is handled depends entirely on your own setup.`,
+
+  // Amazon Bedrock model card for Amazon Ergo-1.0, read live on 2026-12-21.
+  planAdvice:
+    `There is no subscription. You pay AWS for the tokens you use. The model card lists two ways in, a Global profile and a US profile, and the US one costs slightly more. It says the Standard, Flex and Batch service tiers are charged at the same rate for this model. Start with the Global profile unless you need processing kept in the United States. Running the downloaded weights yourself avoids token charges but needs data-centre hardware. Current rates are on its Launchpad page.`,
 
   triad: {
     bestAt: [
