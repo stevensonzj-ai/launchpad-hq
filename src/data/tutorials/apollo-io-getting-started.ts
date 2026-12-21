@@ -14,6 +14,18 @@ export const apolloIoTutorial: PlatformTutorialData = {
   howItWorks:
     "You filter Apollo's database by things like job title, industry and company size to find people who match your ideal customer. Seeing someone's verified email or phone number costs **credits** (Apollo's unit of spend). You save them to lists, then contact them through **sequences** — scheduled series of emails, calls and tasks — sent from your own connected mailbox.",
 
+  // Apollo Knowledge Base, Apollo Quick Start Guide (updated 17 December 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Sign up at apollo.io, with a work email address if you have one.",
+      "Launch Apollo and click People.",
+      "Click Show Filters, then More Filters, and add filters for job title, industry and company size.",
+      "Check the people you want to save, then click Add to list and Create new list. Apollo's guide suggests starting with a short list of ten to twenty-five people.",
+      "Watch your credits. Apollo's guide says adding a new contact with a verified email to a list uses one credit, and contacts you already saved cost nothing.",
+    ],
+    sourceUrl: "https://knowledge.apollo.io/hc/en-us/articles/4409127280781",
+  },
+
   whatItIs: [
     "Apollo.io is a sales prospecting platform. Its homepage describes a database of more than 240 million contacts and 30 million companies, which you search with filters to build lists of people likely to buy what you sell. It is aimed at salespeople, founders and recruiters doing **outbound** — reaching out to people who haven't contacted you first.",
     "Finding someone is free; getting their details is not. Apollo's knowledge base says clicking to access a verified email or a phone number for a new contact spends credits and saves them as a contact in your account. Many other actions also draw on credits, including enrichment (filling in missing details on contacts you upload), AI research and writing, and calls made through the built-in dialer.",
@@ -23,7 +35,7 @@ export const apolloIoTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**Sign up with a work email if you have one.** Apollo's pricing page says free accounts on a verified company email domain get a much higher monthly credit cap (an anti-abuse limit) than free accounts without one, such as a personal Gmail address, which get only a small allowance. Apollo recommends using an email with a valid company domain.",
     "**Credits don't roll over.** Apollo's pricing page says unused credits expire at the end of each billing cycle, including add-on credits you bought. Its credits page says an email is the cheapest thing to reveal per contact; phone numbers cost more, and Apollo doesn't refund credits for mobile numbers.",
-    "**Paid plans and trials.** The pricing page lists Free, Basic, Professional and a custom tier, and offers a 14-day trial of a paid plan; after a trial you can stay on Free with no time limit. Plan prices load dynamically on that page and we couldn't confirm them from an official source on review day, so check apollo.io/pricing for current figures. Free plans can connect Gmail mailboxes only.",
+    "**Paid plans and trials.** The pricing page lists Free, Basic, Professional and a custom tier, which Apollo's help centre calls Organization, and offers a 14-day trial of a paid plan; after a trial you can stay on Free with no time limit. Plan prices load dynamically on that page and we couldn't confirm them from an official source on review day, so check apollo.io/pricing for current figures. Free plans can connect Gmail mailboxes only.",
     "**Read the contract terms before paying.** Apollo's terms carry an automatic-renewal notice and say fees are non-cancellable and non-refundable; its pricing FAQ says cancellations take effect at the end of the term and downgrades take effect immediately with no refund.",
   ],
 
@@ -57,6 +69,14 @@ export const apolloIoTutorial: PlatformTutorialData = {
       text: "Apollo states it holds SOC 2 and ISO 27001 certifications. Connecting your mailbox and CRM gives Apollo access to them, so connect only the accounts you mean to use for outreach.",
     },
   ],
+
+  // Apollo Knowledge Base, How Data Sharing Works with Apollo's Living Contributor Network (updated 20 December 2026) and Apollo AI Overview (updated 24 November 2026), read live on 2026-12-21.
+  privacySummary:
+    `Read this before you connect anything. Apollo's help centre says that connecting a mailbox, a calendar or a CRM, or uploading a contact file, makes you a data contributor: Apollo uses what you contribute to verify and improve the business contact database it sells to all customers. The page says Apollo does not manually read the content of your emails. It says only the Organization plan can discuss opting out with an account manager, and that on Free, Basic and Professional the data sharing applies unless otherwise agreed with Apollo. On AI, Apollo's overview page says it does not allow your data to be used to improve or train third-party AI models.`,
+
+  // Apollo Knowledge Base, AI Assistant Overview (updated 3 December 2026) and Get a Free Trial of Apollo (updated 20 December 2026), read live on 2026-12-21. The pricing page's credit rules were not re-read that day.
+  planAdvice:
+    `Start on Free and build one small list. Apollo's help centre says free plans include only a few AI Assistant chats per billing cycle, and paid plans include unlimited chats and messages. The paid trial can be used once only, upgrading ends it, and trial credits do not carry over, so start it in a week when you have time to test. Help pages name four plans: Free, Basic, Professional and Organization. Pay when the monthly credits or the AI Assistant limit actually stop your work. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

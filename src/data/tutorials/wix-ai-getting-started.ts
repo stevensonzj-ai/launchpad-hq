@@ -13,6 +13,18 @@ export const wixAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of your business into a box on Wix's site. A whole site appears while you watch — pages, layout, wording, placeholder pictures. From there you either drag things around by hand or type another request into a chat panel and watch the page change. You repeat that until it looks right, then publish.",
 
+  // Wix Help Center, Working With Aria and The Difference between Wix Editor and Wix Harmony, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Sign up at wix.com and start a new site. No card is needed.",
+      "Check which editor you are in. Wix's help centre says the Harmony editor has an Ask Aria button at the bottom, and the classic Wix Editor has no free-flowing chat.",
+      "In Harmony, click Ask Aria at the bottom right of the editor.",
+      "Type what you want, or speak it. You can add files and images, and point Aria at a specific element on the page.",
+      "Read what Aria changed before you publish. Wix says it may produce unexpected or inaccurate results and should always be reviewed.",
+    ],
+    sourceUrl: "https://support.wix.com/en/article/wix-harmony-editor-the-difference-between-wix-editor-and-wix-harmony",
+  },
+
   whatItIs: [
     "**Wix AI** is a label, not a product — Wix sells nothing under that exact name. What it covers is a cluster of AI features inside the Wix website builder: a generator that builds a whole site from a paragraph you write, an assistant called **Aria** that redesigns pages and rewrites copy when you ask it to in a chat panel, a separate assistant called **Astro** that runs your business dashboard by chat, and image and visitor-chat tools scattered through the editor.",
     "The comparison most people are actually making is Wix against Squarespace, and the difference is money. Squarespace has no free plan — every site starts on a 14-day trial, so the meter runs from the first day. Wix keeps a free tier that doesn't expire, so paying is an upgrade rather than the price of being online at all.",
@@ -41,6 +53,14 @@ export const wixAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Wix's Generative AI Policy (effective January 1, 2026) and Wix's AI Service Providers and Their Policies, read live on 2026-12-21.
+  privacySummary:
+    `Wix's Generative AI Policy says Wix develops, improves and trains its AI and machine learning models on data that includes user-generated content, such as images and page layouts, along with support conversations and data about users and their site visitors. It says this may include personal information, and the page describes no way to opt out. Wix's providers page lists fourteen outside AI companies whose models may process what you enter, and tells users not to put personal information into the Stability tools. Keep customer details and anything confidential out of AI prompts.`,
+
+  // Wix Help Center, About AI Credits, read live on 2026-12-21. Plan names and free-site limits were not re-read that day.
+  planAdvice:
+    `Stay on the free plan while you build. Wix's help centre says chatting with Aria is free and uses no AI credits, and that many of its other AI tools are free as well. Credits cover the heavier tools, such as the visitor chat, the AI agents, email marketing and Wixel. A free plan gets a limited number of daily credits with a monthly maximum. Premium plans include monthly credits that refresh, and unused ones expire. Pay when you want your own domain and no Wix branding, and treat the larger credit allowance as a bonus. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

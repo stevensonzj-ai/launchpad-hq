@@ -14,6 +14,18 @@ export const outreachTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in to a web dashboard that already holds your company's accounts, deals and email history. You type a question in plain English — about a customer, a deal, a call — and it answers from those records, then offers to draft the next email. You edit what it wrote and send it.",
 
+  // Outreach pricing page, read live on 2026-12-21. The admin setting path comes from Outreach's support documentation and was not re-read that day.
+  firstSteps: {
+    steps: [
+      "You cannot sign up by yourself. Every package on Outreach's pricing page ends in Request pricing, so access comes through your employer.",
+      "Ask your Outreach admin which Amplify package the company is on: Essentials, Core, Plus or Pro.",
+      "Ask the same admin whether the Omni agent is switched on for your team.",
+      "Sign in with your work account and open one deal or account you know well.",
+      "Ask Omni where that deal stands, and check its answer against what you already know before you trust it on anything else.",
+    ],
+    sourceUrl: "https://www.outreach.ai/pricing",
+  },
+
   whatItIs: [
     "Outreach is the system a sales team runs its day out of — customer records, call recordings, scheduled emails and pipeline in one place — with a layer of **agents** (AI that takes actions on its own rather than only answering) sitting on top of all of it.",
     "It is not a tool you go and get: Outreach is sold by its sales team to whole revenue teams, so the realistic way you meet it is that your employer already bought it and gave you a seat. This page is written for that moment.",
@@ -24,7 +36,7 @@ export const outreachTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**You cannot buy this by yourself, and there is nothing here you can sign up for tonight.** Outreach publishes no prices — every plan on the pricing page ends in \"Request pricing\" — and its Terms of Service (last updated 12 April 2024) say service begins on the effective date in a signed Order and then auto-renews in successive twelve-month periods. No free trial is advertised anywhere on the site; it is possible one exists inside a sales conversation, but nothing public says so. Outreach also publishes no seat minimum and no floor contract value. If you want to learn how AI inside a sales system actually behaves before an employer hands you one, HubSpot's free tier gives you a real account with customer records and AI drafting in it, and most of what you learn there transfers directly to this.",
     "Billing is two things at once, which matters even when it is not your money: Outreach charges per seat and per use, through **credits** (the platform's unit of spend — each AI task costs some). Each plan includes a fixed pool, larger on the higher Amplify plans, and a credit is spent on \"a specific AI-powered task performed by the platform—such as generating a personalized message or completing an individual search.\" Outreach does not publish what any given action costs, so how far a pool goes for your team is something you only learn from watching it. Extra credit packs can be bought at any time, so nothing stops mid-task; the cost just moves.",
-    "The four plans are not a ladder, and which one you are on decides which AI you actually have. On Outreach's own plan comparison, the Omni chat is on all four, but **sequences and the email Personalization Agent start at Amplify Core**, **call recording and conversation intelligence start at Amplify Essentials**, and **AI forecasting is Amplify Pro only**.",
+    "The four plans are not a ladder, and which one you are on decides which AI you actually have. On December 21, 2026 the pricing page showed Amplify Essentials and Amplify Core as two alternative starting points (\"Choose one\"), Amplify Plus as the two combined, and Amplify Pro on top. On Outreach's own plan comparison, the Omni chat is on all four, but **sequences and the email Personalization Agent start at Amplify Core**, **call recording and conversation intelligence start at Amplify Essentials**, and **AI forecasting is Amplify Pro only**.",
     "You will also need your admin to have switched the AI on. Omni is an explicit toggle an Outreach Admin sets under Administration > Agents & AI > Features, so \"I don't see it\" is usually a permissions answer rather than a you answer. Outreach's August 2026 release notes also mention an AI Control Hub, but what an ordinary user can see or change there is not documented publicly, so it may well turn out to be another admin-only screen.",
     "Everything on this page about how Omni behaves comes from Outreach's own documentation and marketing rather than from hands-on use, because the product cannot be reached without a paid seat. Treat the interface detail as Outreach's account of its own software.",
   ],
@@ -48,6 +60,14 @@ export const outreachTutorial: PlatformTutorialData = {
       text: "None of this is a reason to be nervous about using the tool your employer handed you. It is a reason to ask, once, who at your company decided what gets recorded.",
     },
   ],
+
+  // Outreach Privacy Statement (last modified Aug 21, 2026) and Outreach trust page, read live on 2026-12-21.
+  privacySummary:
+    `Outreach's privacy statement makes one clear promise about AI training: Google Workspace data is not used to develop, improve or train AI or machine learning models. We found no equally plain public sentence covering the rest of what Outreach records, such as calls and emails from other providers, so ask your admin what your company's contract says. Outreach's trust page lists SOC 2 Type II, ISO 27001, ISO 27701, ISO 42001, HIPAA and CSA STAR. Outreach records customer calls and emails for your employer, so your company's own rules on recording and consent apply to you.`,
+
+  // Outreach pricing page, read live on 2026-12-21.
+  planAdvice:
+    `This is your employer's decision, but it helps to know the shape. Outreach's pricing page lists four packages, all priced on request, each with per-user seats plus a pool of AI credits that is larger on the higher packages. The entry level is a choice of one: Amplify Essentials for conversation intelligence and coaching, or Amplify Core for AI sequencing and engagement. Amplify Plus combines both and is marked most popular. Amplify Pro adds the full set of agents and AI forecasting. If you are choosing for a small team, decide first whether you need call coaching or email sequences, because the entry packages give you one or the other.`,
 
   triad: {
     bestAt: [

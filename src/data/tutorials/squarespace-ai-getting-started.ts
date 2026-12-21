@@ -13,6 +13,18 @@ export const squarespaceAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You start by answering a few questions about your business — what it does, who it is for, how you want it to sound. A complete site comes back, with pages, pictures and words already in place. From then on you edit it: click any block of text, ask for a rewrite, and swap out whatever you do not like.",
 
+  // Squarespace Help, Start a Squarespace trial site (updated 3 December 2026) and Using Squarespace AI (updated 7 December 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to squarespace.com and click Get Started.",
+      "Type a sentence or two about the goal of your site to see suggested designs, or skip that step.",
+      "Click Start With on the design you like, or pick Try Blueprint AI Builder on the templates page to have the AI build a custom starting design.",
+      "Enter your name, email address and a password, click Create Account, then verify your email. No credit card is needed for the trial.",
+      "Let the builder generate, then read every line it wrote. Squarespace's help page says AI content should always be reviewed and that similar content may appear on another user's site.",
+    ],
+    sourceUrl: "https://support.squarespace.com/hc/en-us/articles/206536827",
+  },
+
   whatItIs: [
     "**Squarespace AI** is a name Squarespace itself uses — it is what the company calls the writing tool built into its website editor. It sits inside a wider bundle the company brands **Design Intelligence**: a builder that drafts an entire site from a questionnaire, an image generator, writers for product listings and discounts, and a checker that tells you whether ChatGPT and Gemini mention your business.",
     "None of it is sold separately: you get it because you have a Squarespace website subscription, and it lives in the same editor as everything else.",
@@ -44,6 +56,14 @@ export const squarespaceAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Squarespace Help, Using Squarespace AI (updated 7 December 2026), read live on 2026-12-21. Squarespace's AI terms were not re-read that day.
+  privacySummary:
+    `Squarespace's help page says its AI tools are built with partners, naming OpenAI, Anthropic and Google, so what you type into an AI prompt is processed by those companies' models. The same page warns that the AI may produce the same or similar content for another user's site, and tells you to review everything before publishing. During a trial your site stays private and search engines are told not to index it. The security section below covers what Squarespace's AI terms say about your prompts; we did not re-read those terms on December 21, 2026.`,
+
+  // Squarespace Help, Use AI credits (updated 8 December 2026) and Squarespace pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Build the whole site on the free trial first. Squarespace's pricing page lists built-in AI tools on all four plans: Basic, Core, Plus and Advanced. The difference is image credits. Squarespace's help page says a trial site gets trial credits, that those expire when you upgrade and are replaced by one-time starter credits, and that Basic gets only the starter credits. Core, Plus and Advanced add monthly credits that do not roll over. Extra credit packs do roll over and expire a year after purchase. If you only need AI for writing, pick the plan for its website features, not for AI. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

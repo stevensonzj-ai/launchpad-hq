@@ -14,6 +14,18 @@ export const mailchimpAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You work in a browser dashboard. You collect email addresses into an **audience** (Mailchimp's word for your contact list), build a message by dragging blocks of text and images into place, then either send it now or set it to go out on its own when something happens. Afterwards you see who opened it.",
 
+  // Mailchimp Help, Use Write with AI to Create Content, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Sign up at mailchimp.com. The free plan needs no card, but the generative AI starts at the Standard plan, which has a free trial.",
+      "Create a regular email and open it in the new builder.",
+      "Drag a Paragraph, Heading or Button block into the layout, or click one that is already there.",
+      "Click Write with AI on a new block, or Edit with AI when changing existing text. If you do not see the button, Mailchimp says the feature is a beta released to a small percentage of users in four countries.",
+      "Read the result and rewrite it in your own voice before you send. Mailchimp asks you to review its extra terms for AI content first.",
+    ],
+    sourceUrl: "https://mailchimp.com/help/write-with-ai/",
+  },
+
   whatItIs: [
     "Mailchimp is an email and text-message marketing platform. It has been the default first choice for small businesses and newsletter writers for well over a decade, and it is owned by Intuit, the company behind QuickBooks and TurboTax.",
     "There is no single product called \"Mailchimp AI\". What exists is roughly a dozen separate features scattered through the app under their own names — **Write with AI** for copy, **Creative Assistant** for on-brand layouts, **Send Time Optimization** and **Content Optimizer** for tuning sends, **Analytics AI** for asking questions about your results — several of them badged **Intuit Assist**, the assistant Intuit puts across its products.",
@@ -46,6 +58,14 @@ export const mailchimpAiTutorial: PlatformTutorialData = {
       text: "The beta terms Mailchimp publishes for its AI-assisted CRM say it may use your inputs and outputs, including customer data, for machine learning to develop and improve the product, with an opt-out in account settings. The Write with AI help page points instead to a separate \"Content Generator Beta\" terms document that is not published alongside it, so whether that same machine-learning wording covers the email copy generator is worth checking in your account settings when you switch the feature on.",
     },
   ],
+
+  // Mailchimp Additional Terms (effective August 26, 2024) and Mailchimp Help, Use Write with AI to Create Content, read live on 2026-12-21.
+  privacySummary:
+    `Mailchimp's help page says Write with AI is powered by Intuit AI. Its Additional Terms say that for the AI beta products they cover, outside companies such as Microsoft Azure and OpenAI may access, use and store what you enter and what comes back, under their own terms. The same terms say Mailchimp may use your inputs and outputs, including customer data, for machine learning to develop and improve its products, and that you can opt out in your account settings. Look for that setting before you use the AI on anything about your subscribers. Mailchimp also bars AI-written content on some topics, including health and financial advice.`,
+
+  // Mailchimp pricing page and Mailchimp Help, Use Write with AI to Create Content, read live on 2026-12-21. The plan comparison rows were not re-read that day.
+  planAdvice:
+    `There are four plans: Free, Essentials, Standard and Premium. Send your first newsletters on Free. The pricing page lists generative AI features under Standard, and the help page says Write with AI comes with the Standard plan or higher, so Essentials does not buy you the AI. Use the free trial of Standard to see whether the AI is worth the step up. Mailchimp says you can cancel or downgrade to Essentials or Free at any time. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

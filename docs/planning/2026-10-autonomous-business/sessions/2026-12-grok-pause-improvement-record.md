@@ -99,7 +99,7 @@ shutdown on January 15, 2027; notes read-only from December 18, 2026; no new
 paid subscriptions; all charging paused. Export steps are from
 https://help.mem.ai/migration.
 
-## PR 253: Overview rollout batch 22, legal tools plus HubSpot and Slack (opened 2026-12-24)
+## PR 253: Overview rollout batch 22, legal tools plus HubSpot and Slack (merged 2026-12-24)
 
 Guides: casetext-cocounsel, clio-manage, harvey-ai, kira-systems, luminance,
 spellbook, hubspot-ai, slack-ai. Each gained `firstSteps`, `privacySummary` and
@@ -138,3 +138,42 @@ Facts worth a second look:
 Left for Zach (not changed): catalog text and free-tier fields for Slack and
 CoCounsel; CoCounsel guide `accessTier`. Lines not re-read are listed in the
 session note.
+
+## PR 254: Overview rollout batch 23, website builders and sales tools (opened 2026-12-24)
+
+Guides: salesforce-agentforce, squarespace-ai, wix-ai, wordpress-ai-jetpack-ai,
+apollo-io, clay, mailchimp-ai, outreach. Each gained `firstSteps`,
+`privacySummary` and `planAdvice`. Detail: `2026-12-21-claude-overview-batch-23.md`.
+
+Facts worth a second look:
+- Apollo: the help article on the Living Contributor Network (updated Dec 20,
+  2026) says connecting a mailbox, calendar or CRM, or uploading a CSV, makes
+  the customer a data contributor to Apollo's database, and that Free, Basic
+  and Professional cannot opt out unless otherwise agreed. The guide did not
+  mention this before; it is now the lead of the privacy summary. The catalog
+  `privacyLevel` for Apollo may deserve a look.
+- Wix: Generative AI Policy (effective Jan 1, 2026) says Wix trains its models
+  on user-generated content such as images and page layouts, with no opt-out
+  described. Fourteen outside AI providers are listed.
+- Salesforce: Free Suite page says two user licences, no card, no expiry with
+  a log-in every 60 days, and click-based AI (summaries, email drafts).
+  Starter Suite lists "Assistive AI with Agentforce Coworker". The Agentforce
+  Privacy FAQ PDF (June 2025: no training on Customer Data "currently", data
+  masking disabled for Agentforce) was read from a stored copy only; the help
+  page "Agents and Data Usage" was read live (zero-data retention; global
+  models with opt-out, not applied to Agentforce).
+- Squarespace: AI credit rules (help page updated Dec 8, 2026): Basic gets
+  only one-time starter credits; Core, Plus and Advanced get monthly credits.
+  AI partners named: OpenAI, Anthropic, Google.
+- Jetpack: free requests per site do not renew; Jetpack now lets an outside AI
+  agent connect to any Jetpack site for free (Jetpack 16.5, Dec 11, 2026).
+- Mailchimp: Write with AI is still a beta for a small share of users in four
+  countries, Standard plan or higher; Additional Terms (Aug 26, 2024) allow
+  machine learning on inputs and outputs with an opt-out in account settings.
+- Outreach: pricing page shows Amplify Essentials or Amplify Core as an
+  either-or entry level, then Amplify Plus and Amplify Pro, all on request.
+  The privacy statement's only training sentence covers Google Workspace data.
+- Clay: no change found; the guide matched the pricing FAQ and the AI docs.
+
+Left for Zach (not changed): Apollo and Wix catalog `privacyLevel`. Lines not
+re-read are listed in the session note.
