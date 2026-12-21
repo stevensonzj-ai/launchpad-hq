@@ -25,6 +25,7 @@ import { listRegisteredTutorials } from "@/data/tutorials";
 const DISCONTINUED_NAMES: Readonly<Record<string, readonly string[]>> = {
   clarifai: ["Clarifai"],
   "kakao-brain-karlo": ["Karlo"],
+  mem: ["Mem", "Mem.ai"],
   "naver-hyperclova-x-cue": ["CLOVA X", "Naver Cue"],
   "play-ht": ["PlayHT", "Play.ht", "Play HT"],
   "relay-app": ["Relay.app"],

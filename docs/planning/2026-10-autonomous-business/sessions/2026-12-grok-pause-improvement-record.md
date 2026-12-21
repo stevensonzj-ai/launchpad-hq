@@ -52,7 +52,7 @@ Facts worth a second look:
 Left for Zach (not changed): Otter's catalog privacy level; catalog text for
 Fireflies, Tactiq and Zoom. Lines not re-read are listed in the session note.
 
-## PR 251: Overview rollout batch 21, voice and speech guides (opened 2026-12-21)
+## PR 251: Overview rollout batch 21, voice and speech guides (merged 2026-12-24)
 
 Guides: descript, dragon-medical-one, invideo-ai, inworld-ai, murf-ai,
 speak-language-ai, speechify, wispr-flow. Each gained `firstSteps`,
@@ -81,3 +81,20 @@ Facts worth a second look:
 Left for Zach (not changed): invideo's catalog privacy level, free-tier text and
 the guide's access tier; catalog text for Inworld, Wispr Flow, Speechify and
 Descript.
+
+## Mem retirement (committed 2026-12-21, PR to follow)
+
+Zach chose to retire Mem. Detail: `2026-12-21-claude-mem-retirement.md`.
+
+- New fact file `src/data/facts/mem.ts` marks Mem discontinued, with export
+  steps and two alternatives. Its status fact is `unverified`, so the site
+  shows no shutdown notice until a second reader verifies it. This is the main
+  thing waiting on a checker.
+- Guide moved to `src/data/tutorials/retired/`; `/platform/mem/guide` redirects.
+- Catalog SQL drafted in `scripts/sql/catalog-mem-shutdown-20261221.sql`, not
+  run.
+
+Facts to check, all on https://get.mem.ai/pricing as read on 2026-12-21:
+shutdown on January 15, 2027; notes read-only from December 18, 2026; no new
+paid subscriptions; all charging paused. Export steps are from
+https://help.mem.ai/migration.
