@@ -14,6 +14,19 @@ export const harveyAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You sign in through your firm, type what you need in plain English into a text box, and point it at your own case files and documents. It works through the task and hands back a draft or a summary with links to the pages it drew from. You read it, correct it, and ask again.",
 
+  // Harvey help centre, "User login guide" and "Getting Started with Harvey" (both updated 2026-12-17) and "Harvey Academy" (updated 2026-12-18), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Ask your firm, legal department or law school whether it has Harvey. An administrator has to add you to the workspace. You cannot sign up yourself: harvey.ai offers only Request a Demo and Login.",
+      "Go to the Harvey login page for your data region. Harvey has separate ones for the US, the EU and Australia, and your administrator will tell you which is yours.",
+      "Enter your work email and select Continue. Harvey sends you to your organisation's single sign-on page, or emails you a one-time sign-in code.",
+      "Start a thread: type what you need, then upload documents or pick a knowledge source to focus the answer.",
+      "Open the sources Harvey links in its answer and check them before you rely on it.",
+      "No access? Go to academy.harvey.ai and take the free Level 1 Foundations course. Non-Harvey users choose sign up under the Register button.",
+    ],
+    sourceUrl: "https://help.harvey.ai/articles/user-login-guide",
+  },
+
   whatItIs: [
     "Harvey is legal AI built for the inside of a law firm or a company's legal department: it reads the matter files, drafts and reviews documents, and researches law in the jurisdictions whose sources it has licensed.",
     "It is sold to organisations rather than to individuals, so if you are reading this on your own, Harvey is something you will meet through an employer or a school, not something you can start tonight.",
@@ -21,8 +34,8 @@ export const harveyAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "The barrier is not skill or hardware, it is procurement. As of September 2026 harvey.ai has no pricing page and no sign-up link — the only two buttons on the site are \"Request a Demo\" and \"Login\" — and Harvey's own Evaluation Terms of Service, last updated 9 January 2026, describe \"an authorized free trial\" you use \"in accordance with Your instructions from Harvey,\" which means evaluations are granted by Harvey rather than requested by you. You will not realistically pay for this, because you cannot: nothing is sold in a unit one person buys, and the per-seat figures that circulate in the legal trade press are secondhand and should not be read as the price. If you want something in the same category you can start yourself this week, Spellbook currently offers a seven-day free trial you begin from a form rather than a sales call — it does not publish prices either, but you can be inside it the same day.",
-    "One part of Harvey is free to anyone right now. Harvey Academy runs online courses on the platform and on using AI in legal work, and Harvey's help centre currently states that \"Both **Level 1 Foundations** and **Legal Engineering** certifications are available and free for anyone to take. A Harvey Academy account is all you need.\" Separately, if you are a law student or faculty member, ask your library: Harvey's Law School Program gives partner schools \"free access to the Harvey platform,\" and enrolment runs through the institution rather than the individual.",
+    "The barrier is not skill or hardware, it is procurement. As of December 21, 2026 harvey.ai has no pricing page and no sign-up link — the only two buttons on the site are \"Request a Demo\" and \"Login\" — and Harvey's own Evaluation Terms of Service, last updated 9 January 2026, describe \"an authorized free trial\" you use \"in accordance with Your instructions from Harvey,\" which means evaluations are granted by Harvey rather than requested by you. You will not realistically pay for this, because you cannot: nothing is sold in a unit one person buys, and the per-seat figures that circulate in the legal trade press are secondhand and should not be read as the price. If you want something in the same category you can start yourself this week, Spellbook currently offers a seven-day free trial you begin from a form rather than a sales call — it does not publish prices either, but you can be inside it the same day.",
+    "One part of Harvey is free to anyone right now. Harvey Academy runs online courses on the platform and on using AI in legal work, and Harvey's help centre (updated 18 December 2026) states that \"Level 1 Foundations and Legal Engineering certifications are free for anyone to take.\" If you do not use Harvey, you create a Harvey Academy account by choosing sign up under the Register button on the course page. Separately, if you are a law student or faculty member, ask your library: Harvey's Law School Program gives partner schools \"free access to the Harvey platform,\" and enrolment runs through the institution rather than the individual.",
     "Where you are matters more here than with most software. Harvey's research quality depends on which publishers it has licensed, not on how good the AI is — around August 2026 it added 100+ regional sources across Germany, South Africa, the UK, France, Poland, Brazil and Vietnam, plus Spanish localisation for Spain and Mexico. That expansion is also the tell: coverage is still uneven by country, and the same question will be better answered in some jurisdictions than others.",
     "Everything on this page about what the screens look like comes from Harvey's own product pages, help centre and developer documentation rather than from hands-on use, because there is no way to see the product without a firm account. Treat the interface detail as Harvey's account of its own software; you may need to check it once you are signed in.",
   ],
@@ -48,6 +61,14 @@ export const harveyAiTutorial: PlatformTutorialData = {
       text: "The control you would not find in a consumer tool is the ethical wall. Harvey says it \"syncs and enforces your firm's existing ethical wall policies, blocking restricted users from accessing or sharing walled content\" — those are the internal barriers that stop lawyers on opposite sides of a conflict seeing each other's files — and around August 2026 it added automatic syncing of those restrictions from Intapp. This is the sharp edge of putting AI in a law firm: if the conflicts rules do not reach into the AI tool, the AI tool is the hole in them.",
     },
   ],
+
+  // Harvey Platform Agreement (last updated January 9, 2026) and Harvey security page, read live on 2026-12-21.
+  privacySummary:
+    `Harvey's Platform Agreement says Harvey will not train any AI models on your content or customer data, and that its subprocessors will not either. Its security page says a customer can keep everything in one region (the EU or Switzerland, the US, or Australia), set retention policies and delete data at any time. The agreement says remaining data is deleted within 30 days of termination unless the customer instructs otherwise. Harvey lists single sign-on, audit logs and enforcement of a firm's ethical walls. These are terms your organisation signs, so the settings that apply to you are the ones your administrator chose. Ask them before you put client material in.`,
+
+  // harvey.ai home page and "For Mid-Size Firms" page, and Harvey help centre "Harvey Academy", read live on 2026-12-21.
+  planAdvice:
+    `There is no plan for you to pick. Harvey's site has no pricing page; its page for mid-sized firms says pricing depends on the number of seats, which products are deployed and the contract terms, and the only route in is Request a Demo. If your organisation has Harvey, your access is whatever your administrator assigned. If it does not, what you can use for free is Harvey Academy, where Harvey says the Level 1 Foundations and Legal Engineering certifications are free for anyone. Law students should ask their library about Harvey's Law School Program.`,
 
   triad: {
     bestAt: [

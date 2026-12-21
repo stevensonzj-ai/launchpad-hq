@@ -14,6 +14,19 @@ export const slackAiTutorial: PlatformTutorialData = {
   howItWorks:
     "Slack AI isn't a separate app you sign into — it sits inside the Slack you already use for work. You ask a question in the search bar, or pick a summary from a conversation's menu, and it answers in sentences about your own projects rather than the internet.",
 
+  // Slack help centre, "Guide to AI features in Slack", read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Find out which plan your workspace is on and whether an admin has switched AI on. What you see depends on your plan, your role and any limits your admins have set.",
+      "Open a busy channel on desktop.",
+      "Click the three dots icon at the top of the conversation and select Summarize channel.",
+      "Choose what to summarise: your unread messages, the last seven days, or a custom date range.",
+      "Click the More details icon on the summary to see the messages it was built from.",
+      "On Business+ or above, type a question into the search bar and press Enter. The AI answer appears above the results with citations.",
+    ],
+    sourceUrl: "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+  },
+
   whatItIs: [
     "A set of AI features built into Slack itself: channel and thread summaries, a daily recap, a search that answers in sentences instead of listing messages, notes from huddles (Slack's quick audio calls), and Slackbot as a personal assistant.",
     "It's for people who live in Slack and lose real time scrolling — back from holiday, joining late, or in twenty channels they can't keep up with.",
@@ -21,7 +34,7 @@ export const slackAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "**Some AI now comes with every plan, Free included.** Slack's Free plan carries basic AI — conversation summaries, AI search, recaps and workflow generation — plus a limited trial of Slackbot. Paid plans add more, and **Business+** and above get Slack's advanced AI features, including the full Slackbot assistant.",
+    "**The Free plan has no AI features, and Pro has only a few.** On December 21, 2026 Slack's pricing comparison showed every AI row as not included on Free. Pro includes conversation summaries, and Slack's help centre adds huddle notes and automatic search filters. **Business+** and above get the rest: search answers, recaps, file summaries, translations, workflow generation and Slackbot, Slack's AI assistant. Enterprise search is Enterprise+ only. Slack's help centre says Free and Pro customers may get Slackbot through a limited preview.",
     "You almost certainly can't switch it on yourself: AI is controlled by workspace and organisation Admins, so an ordinary member's first step is asking whoever administers the workspace whether it's on.",
     `You won't be paying personally; your employer does. Slack has withdrawn the old per-seat AI add-on — it "is no longer available to purchase on the Slack website" — and moved existing customers onto plan tiers at their first renewal after August 2025. It also notes that the price "won't change if you turn all AI features off." **Pro** and **Business+** are priced per user per month and cost less on annual billing; Enterprise+ is priced by sales.`,
     "First step once it's on: open a busy channel, click the three-dots icon at the top, choose **Summarize channel**. Not there? Your plan or your admin hasn't enabled it.",
@@ -30,7 +43,7 @@ export const slackAiTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: `Slack states that your messages and files are not used to train **LLMs** (large language models — the kind of AI that reads and writes text) unless your organisation opts in, and that the models it uses "are deployed inside Slack's cloud environment, so model providers do not have access to your data." Its security pages are blunter: "Customer data is never used to train third-party LLMs."`,
+      text: "Slack's help centre states that \"customer data never leaves Slack-controlled infrastructure and is never used to train large language models (LLMs)\" — **LLMs** being the kind of AI that reads and writes text. It says the outside models Slack uses are hosted within its own cloud infrastructure and do not retain information once a request has been processed. Its security FAQ is blunter: \"Customer data is never used to train third-party LLMs.\"",
     },
     {
       kind: "list",
@@ -46,6 +59,14 @@ export const slackAiTutorial: PlatformTutorialData = {
       text: "Slack is owned by Salesforce, which sells separate AI products that plug into Slack; this page covers only the AI inside Slack.",
     },
   ],
+
+  // Slack help centre, "Security for AI features in Slack", read live on 2026-12-21.
+  privacySummary:
+    `Slack's help centre says customer data never leaves Slack-controlled infrastructure and is never used to train large language models. The outside models it uses are hosted inside Slack's own cloud, and Slack says they do not keep information once a request has been processed. AI features only use what you could already see: nothing from private channels or direct messages you are not in. Summaries and search answers are temporary and are not stored. Recap data is kept for 90 days. A channel summary made by a workflow is different: it is posted as a message or saved in a canvas and kept under your organisation's retention settings. Owners and admins decide which AI features members can use.`,
+
+  // Slack pricing page comparison table and Slack help centre "Guide to AI features in Slack", read live on 2026-12-21.
+  planAdvice:
+    `Your employer picks the plan, so the useful question is what yours includes. Free has no AI features. Pro includes conversation summaries, huddle notes and automatic search filters, which is enough to catch up on a busy channel. Business+ is where most of Slack's AI starts: search answers, daily recaps, file summaries, translations, workflow generation and Slackbot. Enterprise+ adds enterprise search across other connected tools. If your team is choosing between Pro and Business+ for the AI, recaps and search answers are the two features most people would notice.`,
 
   triad: {
     bestAt: [
@@ -79,7 +100,7 @@ export const slackAiTutorial: PlatformTutorialData = {
       whatItDoes:
         "Type a plain question into the Slack search bar and get an answer in sentences, with the messages it drew from.",
       whyHere:
-        "A basic version now comes with every plan, Free included, so this is the cheapest feature to judge Slack AI on. Ordinary search hands you a list; this hands you the answer plus its evidence.",
+        "Ordinary search hands you a list; this hands you the answer plus its evidence. Slack lists search answers from Business+ up, so on Free or Pro you will only get the ordinary results.",
       tweak: "Click through to the source messages it cites, every time.",
     },
     {

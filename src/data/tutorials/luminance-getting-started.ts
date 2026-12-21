@@ -13,6 +13,18 @@ export const luminanceTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a contract, usually inside Microsoft Word, and it comes back marked up: wording that differs from your side's standard is flagged, each with a suggested edit. You accept, change or reject them one at a time, and you can type a question about the document and get an answer.",
 
+  // Luminance website (home, product and demo pages) and Legal Hub, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Ask whether your employer already has Luminance. If it does, your administrator gives you a login; there is no public sign-up.",
+      "If it does not, the only route on Luminance's site is the Request a Demo form.",
+      "If you are offered an evaluation, read the Proof of Value Terms and the AI Systems Terms on Luminance's Legal Hub before you upload anything. Evaluations are accepted on those terms.",
+      "Ask your administrator two things: which region your instance is hosted in, and whether the generative features that send text to an outside model provider are switched on.",
+      "Start with one contract you know well, so you can judge what Luminance flags against your own reading.",
+    ],
+    sourceUrl: "https://www.luminance.com/demo",
+  },
+
   whatItIs: [
     "Luminance is contract AI built by a Cambridge, UK company and sold to law firms and to the legal, procurement and compliance teams inside larger businesses.",
     "It is a suite rather than one tool: separate products for generating contracts from templates, marking up incoming ones, searching everything the company has already signed, running compliance checks on counterparties, and sifting documents for disputes and investigations.",
@@ -20,9 +32,9 @@ export const luminanceTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "Nothing about Luminance is hard to use; the hard part is getting a login at all. Luminance publishes no prices anywhere — every product page ends in the same \"Request a demo\" form asking for your name, work email, company and role — so the honest answer to whether you will need to pay is that someone will, in a negotiated order form, and it will not be you personally. Luminance's terms do contemplate evaluation orders alongside commercial ones, so an assessment period may be available, but nothing on the public site offers a trial and you would have to ask.",
-    "Licensing is counted in documents rather than people. The order form sets a maximum number of documents you can hold, and the terms add a yearly cap of twice that number in uploads, counted even for documents you later delete. The limit you actually run into is how much you feed it, not how many colleagues have logins.",
-    "The cross-contract question feature, Ask Lumi Pro, is metered in **credits** (Luminance calls them LumiTokens) — the platform's unit of spend, where one credit buys one answer about one document. Ask a single question across fifty contracts and you have spent fifty. The pool refills on a rolling seven-day window and is normally the same size as your document allowance.",
+    "Nothing about Luminance is hard to use; the hard part is getting a login at all. Luminance publishes no prices anywhere — every product page ends in the same \"Request a demo\" form asking for your name, work email, company and role — so the honest answer to whether you will need to pay is that someone will, in a negotiated order form, and it will not be you personally. Luminance does publish Proof of Value Terms (last updated 1 October 2026) for evaluations, so an assessment period exists, but nothing on the public site lets you start one yourself and you would have to ask.",
+    "Licensing is counted in documents rather than people. The order form sets a maximum number of documents you can hold, and the terms add a yearly cap of twice that number in uploads, counted even for documents you later delete. Luminance's glossary counts each version of a file as a separate document. The limit you actually run into is how much you feed it, not how many colleagues have logins.",
+    "The cross-contract question feature, Ask Lumi Pro, is metered in **credits** (Luminance calls them LumiTokens) — the platform's unit of spend, where one credit buys one answer about one document. Ask a single question across fifty contracts and you have spent fifty. The pool refills on a rolling seven-day window and is normally the same size as your document allowance. That description comes from Luminance's earlier terms. The Master Agreement dated 6 October 2026 does not mention LumiTokens, so ask how questions are metered on your order.",
     "If you want contract AI you can open today rather than next quarter, Genie AI currently has a genuinely free tier you sign up for yourself, with limited AI usage and exports locked until you upgrade. It is a reasonable place to learn what these tools do while you wait for a rollout.",
     "Students have one other door: Luminance runs a certification programme that is free of charge to universities and law schools, with partners including King's College London, Vanderbilt Law School and UC Law SF. Worth asking whether yours is on the list, because it is the only hands-on route that does not run through a procurement team.",
   ],
@@ -30,16 +42,16 @@ export const luminanceTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "The architecture is the answer Luminance leads with: each customer gets a dedicated, single-tenant instance on AWS rather than sharing a database with other firms, and Luminance says its own staff cannot open your documents without you granting that through the interface. It holds ISO 27001:2022 certification and has completed a SOC 2 Type 2 examination — an audit of how a company handles customer data. Instances are backed up nightly to a second AWS data centre in the same region, retained at least 14 days. Where your documents physically sit is fixed in the order form, not chosen by you: UK or EU hosting if that is what was bought, otherwise an international location.",
+      text: "The architecture is the answer Luminance leads with: each customer gets its own isolated instance on AWS. Luminance's glossary (October 2026) defines a Customer Instance as an isolated environment holding that customer's workloads and data, segregated from other tenants, and its Master Agreement limits Luminance's access to your account to providing support. It holds ISO 27001 certification and says it undergoes regular SOC 2 Type II examinations — audits of how a company handles customer data. Earlier documentation said instances are backed up nightly to a second AWS data centre in the same region, retained at least 14 days. Where your documents physically sit is fixed in the order form, not chosen by you: UK or EU hosting if that is what was bought, otherwise an international location.",
     },
     {
       kind: "list",
       label: "The clause to read before you type into the chat",
       items: [
-        "Luminance's Master Hosted Terms, updated 10 October 2025 and in force, cover features that route through outside AI models — Ask Lumi among them, with OpenAI, Microsoft Azure and Google Cloud named as processors",
-        "For those features the terms state that redaction \"may not be possible\" for the actual words entered as a query or a requested redraft, and that Luminance is not responsible for confidentiality or intellectual-property problems arising as a direct result",
-        "The mitigation is real and worth knowing: your administrator can switch those features off by raising a support ticket, and the terms say so explicitly",
-        "The practical rule: the document you upload is handled under the single-tenant arrangement above; the sentence you type into the chat box may not be",
+        "Luminance's Master Agreement, last updated 6 October 2026, covers features that use generative AI models, Ask Lumi among them. Its subprocessor page (1 October 2026) splits those models in two: ones run inside Luminance's own cloud on AWS, Microsoft Azure and Google Cloud, where it says customer data is not sent to an external model provider, and OpenAI, reached through its API in the United States, where it says customer inputs are sent to the provider",
+        "For those features the agreement says that by using one you direct and authorise Luminance to transmit the relevant inputs, \"including any query text, document content or requested redraft\", to the model provider",
+        "Luminance's earlier terms said an administrator could have those features switched off by raising a support ticket. Ask whether that still applies to your order before you rely on it",
+        "The practical rule: a document you upload sits in your organisation's own instance; a question you type into the chat box, and the document text it needs, may be sent to a model provider",
       ],
     },
     {
@@ -47,6 +59,14 @@ export const luminanceTutorial: PlatformTutorialData = {
       text: "Two exits worth knowing before you rely on it. Luminance describes deployment inside a customer's own environment as an alternative to its cloud, though it publishes no detail on what that involves — a question for whoever runs the evaluation. And when a subscription ends, the retention period is thirty days — from the end of the term or from notice of termination — during which you can download or delete everything; after that Luminance deletes it and says it cannot be recovered. Anything you keep only in Luminance is on that clock.",
     },
   ],
+
+  // Luminance Master Agreement (last updated Oct 6, 2026), Subprocessors page and AI Systems Terms (Oct 1, 2026) and security page, read live on 2026-12-21.
+  privacySummary:
+    `Luminance's security page says what the product learns from one customer stays private to that customer and is not shared across customers. Its Master Agreement lets Luminance use customer data only as far as needed for support, product improvements, that private learning, usage insights and outputs, and lets it keep usage insights to improve the product only when they contain no confidential information or personal data and cannot be traced to you. Generative features are the part to check. The subprocessor page says some models run inside Luminance's own cloud, where customer data is not sent to an external provider, and that OpenAI receives customer inputs through its API in the United States. Data is encrypted, and the hosting region is set in your order form. After a contract ends there is a retention period for downloading or deleting your data, then Luminance deletes it.`,
+
+  // Luminance website and Master Agreement (last updated Oct 6, 2026), read live on 2026-12-21.
+  planAdvice:
+    `There is no plan for you to pick and no public price. Every page ends in Request a Demo, and the terms are set in an order form your employer negotiates. What that order form fixes is a document allowance rather than a number of seats: the Master Agreement caps how many documents you can hold, counts each version of a file as a document, and limits yearly uploads to twice the allowance even if you delete some. If your team is evaluating Luminance, ask for a proof of value under Luminance's published Proof of Value Terms, and size the allowance against how many contracts and versions you really handle in a year.`,
 
   triad: {
     bestAt: [

@@ -82,7 +82,7 @@ Left for Zach (not changed): invideo's catalog privacy level, free-tier text and
 the guide's access tier; catalog text for Inworld, Wispr Flow, Speechify and
 Descript.
 
-## PR 252: Mem retirement (opened 2026-12-24)
+## PR 252: Mem retirement (merged 2026-12-24)
 
 Zach chose to retire Mem. Detail: `2026-12-21-claude-mem-retirement.md`.
 
@@ -98,3 +98,43 @@ Facts to check, all on https://get.mem.ai/pricing as read on 2026-12-21:
 shutdown on January 15, 2027; notes read-only from December 18, 2026; no new
 paid subscriptions; all charging paused. Export steps are from
 https://help.mem.ai/migration.
+
+## PR 253: Overview rollout batch 22, legal tools plus HubSpot and Slack (opened 2026-12-24)
+
+Guides: casetext-cocounsel, clio-manage, harvey-ai, kira-systems, luminance,
+spellbook, hubspot-ai, slack-ai. Each gained `firstSteps`, `privacySummary` and
+`planAdvice`. Detail: `2026-12-21-claude-overview-batch-22.md`.
+
+Facts worth a second look:
+- CoCounsel Legal: Thomson Reuters now posts prices online with a checkout for
+  small firms, lists three plans (not four), and offers a very short free trial
+  by form with no card. The guide said no public price and no self-serve route.
+  Only four Thomson Reuters pages were read: the site raised a browser
+  permission prompt for Zach on every action, so he asked me to stop. Not
+  re-read: US-only availability, the outside AI providers, the Claude
+  connector, and whether Essentials alone shows KeyCite flags.
+- Clio: the AI panel opens from the Clio icon (was a gem icon); one firm-wide
+  switch turns AI off; document analysis is now documented under Clio Work, a
+  separate add-on; the help page dated Dec 17, 2026 says outside AI providers
+  work under zero data retention.
+- Slack: the pricing comparison shows no AI features on Free and only
+  conversation summaries on Pro. The guide said every plan, Free included.
+  The help centre now says customer data is never used to train LLMs, with no
+  opt-in wording.
+- Spellbook: Terms of Service updated Dec 1, 2026 (zero retention by outside
+  AI providers, usage data, a preference memory). The security page is now only
+  badges and a Trust Center link. The trial is arranged through its team.
+- Luminance: legal documents restructured in October 2026 (Master Agreement
+  Oct 6, AI Systems Terms, Proof of Value Terms, Subprocessors Oct 1). OpenAI
+  receives customer inputs through its API in the US; other models run inside
+  Luminance's cloud. LumiTokens no longer appear in the Master Agreement.
+- HubSpot: help centre lists Breeze Assistant for all products and plans and
+  says it uses no credits; model training on customer data is on by default
+  and an opt-out is not retroactive.
+- Harvey: no change found; Platform Agreement still dated Jan 9, 2026.
+- Kira: terms confirmed from PDF copies stored the same day, not a live read;
+  Lito is now included for Kira customers.
+
+Left for Zach (not changed): catalog text and free-tier fields for Slack and
+CoCounsel; CoCounsel guide `accessTier`. Lines not re-read are listed in the
+session note.
