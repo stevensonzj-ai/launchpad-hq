@@ -14,6 +14,18 @@ export const magicschoolTutorial: PlatformTutorialData = {
   howItWorks:
     "Instead of one blank chat box, MagicSchool gives you a menu of single-purpose tools. You pick one — say, the Lesson Plan Generator — fill in a short form with your grade, topic and goals, and it drafts the material. You then refine it with **Raina**, MagicSchool's built-in AI assistant, and export it to Google Docs, Slides, Word or PowerPoint.",
 
+  // MagicSchool pricing page and homepage, read live on 2026-12-21. The help centre was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Go to magicschool.ai and choose Free for teachers. Sign up as an educator with your school email if you have one.",
+      "Pick one tool from the menu, such as the Lesson Plan Generator.",
+      "Fill in the short form with your grade, subject and topic, then generate.",
+      "Use Raina, the built-in assistant, to adjust the result, for example to a different reading level.",
+      "Check the facts, dates and answer keys yourself before anything reaches students, and leave student names out of what you type.",
+    ],
+    sourceUrl: "https://www.magicschool.ai/pricing",
+  },
+
   whatItIs: [
     "MagicSchool is an AI platform made for schools. Its site lists more than 80 tools for teachers and more than 50 for students. Each tool does one job — writing a lesson plan, building a rubric, making a multiple-choice quiz, generating a worksheet, rewriting a text at a different reading level — and asks for the details that job needs, so you don't have to work out how to prompt a general chatbot.",
     "**Raina** is the assistant that runs through it. MagicSchool describes it as working inside every tool to rewrite, differentiate, add questions or make variations of what you just generated, and its September 2026 update says it now uses the grade and subject you saved at sign-up to tailor answers.",
@@ -47,6 +59,14 @@ export const magicschoolTutorial: PlatformTutorialData = {
       text: "MagicSchool's terms are blunt that output can be incorrect or \"fictitious\" and must be reviewed. Check facts, dates and answer keys yourself, and watch for bias, before anything reaches students.",
     },
   ],
+
+  // MagicSchool homepage, Privacy Policy and Terms of Service (last updated January 30, 2026), read live on 2026-12-21.
+  privacySummary:
+    `MagicSchool's homepage says it does not use student or teacher data to train AI. Its terms say the outside AI tools it relies on are contractually prohibited from using customer data for training, and its privacy policy lists training AI models on student data among the things it does not do. Its pricing page lists FERPA, COPPA, SOC 2 and GDPR compliance. A custom data privacy agreement comes only with the Enterprise plan, so on Free or Plus keep students' names and personal details out of what you type.`,
+
+  // MagicSchool pricing page, read live on 2026-12-21.
+  planAdvice:
+    `There are three plans. Free is for individual teachers and includes the teacher tools, Raina, quizzes and Class Writing Feedback. Plus adds unlimited generations, unlimited output history and editing, the student tools and student learning insights, and it has a free trial. Enterprise is for schools and districts and adds a custom data privacy agreement, single sign-on and integrations with school systems. Start on Free, and try Plus only if you keep hitting the free limit. If your school is adopting it, ask for Enterprise so the privacy agreement covers your students. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

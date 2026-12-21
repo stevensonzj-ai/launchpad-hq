@@ -13,6 +13,18 @@ export const zillowAiZestimateTutorial: PlatformTutorialData = {
   howItWorks:
     "You type an address into Zillow's search box, open that home's page, and scroll to the Zestimate — a dollar figure with an estimated sales range beneath it. There is nothing to install and nothing to set up. You read the number, read the range, and decide how much of it to believe.",
 
+  // Zillow, What is a Zestimate? (data last refreshed 2026-12-16), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to zillow.com and type a home's address into the search box. You do not need an account to look.",
+      "Open the home's page and find the Zestimate and the estimated range beneath it.",
+      "Read the range, not just the number. Zillow says the Zestimate is not an appraisal and cannot be used in place of one.",
+      "Check the home facts on the page, such as bedrooms, bathrooms and square footage. Wrong facts mean a wrong estimate.",
+      "If the home is yours and the facts are wrong, Zillow says you can update your home facts, which may change the Zestimate.",
+    ],
+    sourceUrl: "https://www.zillow.com/zestimate/",
+  },
+
   whatItIs: [
     "The Zestimate is Zillow's guess at what a home is worth. It sits on the pages of well over 100 million US homes, and Zillow says it refreshes most of them multiple times a week, whether or not the home is for sale.",
     "There is no dashboard and no settings: it is a number someone else's computer already worked out about your house, and the whole skill is reading it properly.",
@@ -46,6 +58,14 @@ export const zillowAiZestimateTutorial: PlatformTutorialData = {
       text: "None of this makes looking at a Zestimate risky. It's worth knowing because the reflex this page invites — \"let me go fix my number\" — is the step that hands a company a verified owner and an address.",
     },
   ],
+
+  // Zillow, What is a Zestimate?, read live on 2026-12-21. Zillow's privacy policy was not re-read that day.
+  privacySummary:
+    `You type nothing private to see a Zestimate. The flow runs the other way: Zillow has already published details and an estimated value for more than 120 million US homes, built from public records and listing data. Looking up a home tells its owner nothing. The one moment you give Zillow something is when you claim your home to correct its facts, which ties your account to that address and, as the security section below explains, leads to selling-oriented emails.`,
+
+  // Zillow, What is a Zestimate? (data last refreshed 2026-12-16), read live on 2026-12-21.
+  planAdvice:
+    `The Zestimate is free and there is nothing to upgrade to. What matters is how much weight to give it. Zillow's own page gives a nationwide median error of about two percent for homes that are on the market and about seven percent for homes that are not, and half of all homes are further off than the median. Use it as a starting point. For a sale, a purchase or a loan, get a local agent's comparison or a professional appraisal.`,
 
   triad: {
     bestAt: [
