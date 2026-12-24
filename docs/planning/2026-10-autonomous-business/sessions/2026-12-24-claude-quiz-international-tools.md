@@ -7,7 +7,7 @@
 - Zach said "sure" to adding DeepL as a normal match.
 - The resume tools are still undecided and still out.
 
-## What changed (one PR, branch claude/project-thread-g30z2x)
+## What changed (PR 260, branch claude/project-thread-g30z2x)
 - `src/data/quiz-defaults.ts`: `QUIZ_CATEGORY_OVERRIDES` (qwen, deepseek, kimi,
   deepl treated as chat assistants by the quiz) and `QUIZ_CARD_NOTES` (one
   sourced line each for deepseek, kimi, qwen).

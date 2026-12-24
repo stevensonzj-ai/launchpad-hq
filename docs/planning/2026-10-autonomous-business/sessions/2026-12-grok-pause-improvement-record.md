@@ -345,7 +345,7 @@ Worth a second look:
 Left for Zach: whether the five blocked categories should open selectively
 (START-HERE 4.45); whether "Business & productivity" should be split.
 
-## Quiz: Qwen, DeepSeek, Kimi and DeepL join, with a fact line on three cards (PR opened 2026-12-24)
+## PR 260: Quiz, Qwen, DeepSeek, Kimi and DeepL join, with a fact line on three cards (opened 2026-12-24)
 
 What changed:
 - `QUIZ_CATEGORY_OVERRIDES` in `src/data/quiz-defaults.ts` lets these four
