@@ -5,13 +5,25 @@ export const casetextCocounselTutorial: PlatformTutorialData = {
   platformSlug: "casetext-cocounsel",
   title: "Getting Started with CoCounsel Legal (formerly Casetext CoCounsel)",
   tagline:
-    "The legal AI that Casetext became — grounded in Westlaw, and sold only through a sales call.",
+    "The legal AI that Casetext became — grounded in Westlaw, with prices now posted online for small firms.",
   archetype: "prompts",
   lastReviewedAt: "2026-09-13",
   accessTier: "PREMIUM",
 
   howItWorks:
     "You open a browser window, type what you need in plain English, and attach whichever documents it should work from. It thinks in steps you can watch, then hands back a draft or an answer with every citation linked, so you can click each one and check it before you rely on any of it.",
+
+  // Thomson Reuters, CoCounsel Legal product page, plans page and free-trial page, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Open Thomson Reuters' CoCounsel Legal page and choose Request free trial. View plans shows the three plans side by side if you want to compare first.",
+      "Fill in the trial form: your name, email, phone number, a physical address, your company and the type of organisation. The page says no credit card is needed.",
+      "Have a real matter ready before you sign in for the first time. The trial page says the trial is short and the clock starts at your first log-in.",
+      "Describe what you need in plain language and attach the documents it should work from. Thomson Reuters says every step of the reasoning is shown as it works.",
+      "Click each linked citation and read the source before you rely on anything in the draft.",
+    ],
+    sourceUrl: "https://legal.thomsonreuters.com/en-us/products/cocounsel-legal/700/trial-overview",
+  },
 
   whatItIs: [
     "CoCounsel Legal is Thomson Reuters' AI assistant for legal work — the product that used to be sold as Casetext CoCounsel, before Thomson Reuters bought Casetext in 2023 and folded it into the Westlaw family.",
@@ -22,9 +34,9 @@ export const casetextCocounselTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "Casetext is not a product you can buy any more. Thomson Reuters completed its $650 million acquisition on 17 August 2023, and as of September 2026 casetext.com simply redirects to Thomson Reuters' CoCounsel page while the old Casetext search addresses return a \"Gone\" response.",
-    "You will pay from day one, and you cannot find out how much on your own. Thomson Reuters publishes no price for any CoCounsel plan — its pricing page asks for your sector, number of attorneys, jurisdiction and preferred plan length before it will quote, and both the \"free demo\" and \"free trial\" buttons lead to a form that ends with a sales representative phoning you. There is no free tier advertised and no self-serve signup, so budget for a conversation before you budget for the software. Thomson Reuters advertises a free trial of CoCounsel Essentials but does not publish how long it runs, so ask what you are being given.",
-    "**The rebuilt CoCounsel Legal launched on 20 August 2026 and is currently United States only** — Thomson Reuters says Canada, the United Kingdom and Australia are expected later in 2026. If you practise outside the US, the honest answer today is \"not yet.\"",
-    "There are four plans and they are not small variations on each other. Thomson Reuters' own comparison table shows Westlaw content and KeyCite flags — the red and yellow markers that say a case has been overruled or criticised — in only two of the four, and Practical Law in a different two. Get the plan named in writing before you agree to anything.",
+    "You will pay to keep it, and for a small firm the price is no longer a secret. On December 21, 2026 Thomson Reuters' sales site showed online prices and a checkout for firms up to a stated number of attorneys: you choose how many attorneys, your jurisdiction and a one, two or three year term, with longer terms discounted. Larger firms are still sent to a sales representative. There is no free tier. There is a free trial you request through a form, with no credit card, and it is very short: the trial page says the clock starts at your first log-in, so have a real matter ready before you sign in. The form asks for a phone number and a physical address.",
+    "**The rebuilt CoCounsel Legal launched on 20 August 2026 in the United States first.** Thomson Reuters said then that Canada, the United Kingdom and Australia were expected later in 2026. We could not confirm on December 21, 2026 whether they have arrived, so if you practise outside the US, ask before you plan around it.",
+    "There are three plans and they are not small variations on each other. Thomson Reuters' plans page lists CoCounsel Essentials (document analysis and drafting, on the web and in Microsoft Word), Practical Law Dynamic Tool Set with CoCounsel Essentials, and the complete CoCounsel Legal plan, which is the only one listed with Westlaw Advantage. The pricing page puts KeyCite, the red and yellow markers that say a case has been overruled or criticised, under Westlaw Advantage. Get the plan named in writing before you agree to anything.",
     "If what you actually want is to feel out what AI is like on legal-adjacent work — summarising a lease, putting a clause into plain English — a general assistant such as ChatGPT will let you do that today for nothing and without a phone call. Start there, and come back to CoCounsel Legal when a firm is paying for it.",
   ],
 
@@ -43,6 +55,14 @@ export const casetextCocounselTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Thomson Reuters CoCounsel Legal product page and plans page, read live on 2026-12-21. The pages naming outside AI providers were not re-read that day.
+  privacySummary:
+    `Thomson Reuters' product page says CoCounsel Legal is SOC 2 and ISO 42001 certified and that your data is never used to train the underlying models. Its plans page says data is encrypted in transit and in storage. The work still passes through outside AI providers under Thomson Reuters' contracts, as the security section below explains; we did not re-read which providers on December 21, 2026. None of this settles your own duty of confidentiality: whether a client's information may go into the tool is for you and your firm to decide. The trial form asks for a phone number and a physical address, and a sales representative may contact you.`,
+
+  // Thomson Reuters CoCounsel plans page and online pricing page for law firms, read live on 2026-12-21.
+  planAdvice:
+    `There are three plans. CoCounsel Essentials covers document analysis, review and drafting on the web and in Microsoft Word. Practical Law Dynamic Tool Set with CoCounsel Essentials adds Practical Law's guidance and model documents for transactional work. CoCounsel Legal is the complete plan and the only one listed with Westlaw Advantage, which is where the pricing page puts case law research, KeyCite and Deep Research Verify. If you will cite cases in court, that is the plan to price. Small firms can see prices and check out online, and the price moves with the number of attorneys, the jurisdiction and the length of the term. Larger firms go through sales. Use the short free trial before you commit to a multi-year term.`,
 
   triad: {
     bestAt: [
@@ -97,7 +117,7 @@ export const casetextCocounselTutorial: PlatformTutorialData = {
     "Searching for \"Casetext\" and buying from whatever comes back. Anything still offering you \"Casetext\" is a reseller, a review site, or simply out of date.",
     "Expecting the Word and Outlook add-ins to be the same generation as the browser product. Thomson Reuters' own security notes for the Outlook integration still describe an earlier CoCounsel engine, so the surfaces may not all move at once.",
     "Using a Workspace as personal scratch space. Thomson Reuters describes Workspaces as matter environments holding firm documents and institutional knowledge, which means the matter team, not just you — check the sharing rules with whoever administers the account.",
-    "Reading the descriptions here as a walkthrough. No account was opened to write this page, because there is no way in without a contract, so what the product does is Thomson Reuters' published account of its own software — verify the steps against what you see once your firm's login arrives.",
+    "Reading the descriptions here as a walkthrough. No account was opened to write this page, so what the product does is Thomson Reuters' published account of its own software — verify the steps against what you see once you are signed in.",
   ],
 
   whereToNext: [

@@ -12,6 +12,19 @@ export const spellbookTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a contract in Microsoft Word as usual and Spellbook sits in a panel down the right-hand side. You click a button or type an instruction, wait while it reads the whole document, and its edits and comments appear marked up in the text itself. You accept the ones you want, ignore the rest, and ask again.",
 
+  // Spellbook pricing page and trial page, read live on 2026-12-21. The Word install steps are from Spellbook's help centre article linked in the setup section and were not re-read that day.
+  firstSteps: {
+    steps: [
+      "Go to spellbook.com and choose Start free trial. The form asks for your name, a work email, whether you are a legal professional, your company and its size. Personal addresses such as Gmail are refused.",
+      "Wait for Spellbook's team. Its pricing page says the team confirms which products and features your trial covers, and that licences are sent to your inbox.",
+      "Install the add-in from inside Word: Home, then Add-ins, then search for Spellbook. The publisher is Dialog Enterprises Inc.",
+      "Sign in and enter the licence key from the email.",
+      "Open a contract you know well and run a review. Spellbook's edits appear as tracked changes and comments in the document.",
+      "Accept the changes you agree with and ignore the rest. Download anything you need before the trial ends.",
+    ],
+    sourceUrl: "https://www.spellbook.com/trial",
+  },
+
   whatItIs: [
     "Spellbook is a contract review and drafting tool for lawyers, built by Dialog Enterprises Inc. and sold to law firms and in-house legal teams. Rather than being a website you upload a document to, its main form is an **add-in** — a panel that installs inside Microsoft Word and works on the file you already have open.",
     "A beginner would pick it over a general chatbot for one reason: it writes its suggestions back into the document as **redlines** (edits marked up so the other side can see exactly what changed) and margin comments, so a review ends with a marked-up contract rather than a list of findings to retype.",
@@ -21,8 +34,8 @@ export const spellbookTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**The requirement that decides everything else is Microsoft Word.** Spellbook's Microsoft Marketplace listing declares support for Word on Windows, Word on Mac and Word in a browser; no iPad or phone version is listed. That listing is publisher-supplied metadata rather than a written statement from Spellbook, and it currently reaches back as far as Word 2013 on Windows and Word 2016 on Mac, so if you are on an older perpetual Office licence rather than a Microsoft 365 subscription, treat it as worth testing during the trial before you commit.",
     "If you don't have Word, there are two other routes and neither is identical. Associate runs in an ordinary browser at associate.spellbook.legal and there is a desktop app; a Google Docs add-in also exists, but Spellbook's own install guide says the Chrome extension is what lets it insert tracked changes, it is Chrome-only, and without it you get a \"Tracked changes unavailable\" banner.",
-    "The trial form refuses consumer email addresses — its own error text says \"please enter your business email (not gmail, yahoo, etc)\" — and asks what kind of legal professional you are, though \"No, but I'd love to try Spellbook\" is one of the answers. The terms contract with a business entity, which does include a one-person firm.",
-    "You will need to pay to keep using it. There is no free tier and no published price: the pricing page carries no numbers at all, says pricing is \"structured around the number of team members on your license,\" and routes every enquiry to a demo, so you cannot budget for this before a sales call. What you can get without one is a 7-day trial from spellbook.com/trial. Free access is offered separately to academic institutions through Spellbook's academic partnerships programme.",
+    "The trial form refuses consumer email addresses — its own error text says \"Please enter your business email (not Gmail, Yahoo, etc.)\" — and asks what kind of legal professional you are, though \"No, but I'd love to try Spellbook\" is one of the answers. The terms contract with a business entity, which does include a one-person firm.",
+    "You will need to pay to keep using it. There is no free tier and no published price: the pricing page carries no numbers at all, says Spellbook \"offers custom pricing\" and that user access \"is one part of the quote\", and routes every enquiry to its sales team, so you cannot budget for this before a sales call. The trial now runs through that team too: on December 21, 2026 the pricing page said to \"ask about a seven-day Spellbook trial\" and that Spellbook's team confirms which products and features your evaluation covers, and the button on the form at spellbook.com/trial read Book a demo. Free access is offered separately to academic institutions through Spellbook's academic partnerships programme.",
     "Anything you build during the trial is on a clock. Spellbook's help centre says that when the trial ends your projects become inaccessible unless you upgrade, and tells you to download any files you need before it expires.",
   ],
 
@@ -41,7 +54,7 @@ export const spellbookTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Will my IT department approve Spellbook? Spellbook's own security page does not say that any particular company will. Beyond where a document goes, which is set out below, that page says Spellbook is SOC 2 Type II, HIPAA, GDPR, and EU AI Act compliant on Spellbook's description of those programs; that sign-in uses a Microsoft account, so a company can require multi-factor authentication in Microsoft Entra; and that a firm handling health information can ask Spellbook to sign a business-associate agreement. Whether that is enough is the firm's own checklist. The security page was re-read on 26 November 2026.",
+      text: "Will my IT department approve Spellbook? Spellbook's own security page does not say that any particular company will. On December 21, 2026 that page was a row of badges (SOC 2 Type II, HIPAA, GDPR, EU AI Act and TX-RAMP Level 2) and a link to Spellbook's Trust Center, which is where the detail now lives. An earlier version of the page, read on 26 November 2026, also said that sign-in uses a Microsoft account, so a company can require multi-factor authentication in Microsoft Entra, and that a firm handling health information can ask Spellbook to sign a business-associate agreement; ask Spellbook to confirm both. Whether that is enough is the firm's own checklist.",
     },
     {
       kind: "text",
@@ -51,20 +64,28 @@ export const spellbookTutorial: PlatformTutorialData = {
       kind: "list",
       label: "Where the document actually goes",
       items: [
-        "To Spellbook's own cloud first — its security page says it uses cloud providers with data centres in Canada and the US to store and process customer data.",
-        "Then out to third-party AI companies to do the reading. Spellbook names OpenAI and Anthropic and says it has negotiated zero-retention agreements with both, so that \"customer data included in requests and responses with these LLMs is not persisted and exists only in memory in order to process a request.\"",
-        "Its Terms of Service (updated 27 July 2026, in force as at 13 September 2026) put that in binding form: data sent to those providers \"will not be used to train, improve, or develop the AI models,\" and Spellbook agrees to treat your documents as confidential and not disclose them to other customers or third parties.",
+        "To Spellbook's own cloud first — an earlier version of its security page, read on 26 November 2026, said it uses cloud providers with data centres in Canada and the US to store and process customer data. The page no longer says where; ask, or check the Trust Center.",
+        "Then out to third-party AI companies to do the reading. Spellbook's Terms of Service now carry the zero-retention promise themselves: Spellbook says it will keep agreements with those companies that stop them storing or retaining customer data beyond the time needed to generate and return a result, unless the customer agrees or directs otherwise. Its trial page speaks of more than a dozen models and does not name the companies behind them.",
+        "Its Terms of Service (updated 1 December 2026) put that in binding form: data sent to those providers \"will not be used to train, improve, or develop the AI models,\" and Spellbook agrees to treat your documents as confidential and not disclose them to other customers or third parties.",
       ],
     },
     {
       kind: "text",
-      text: "Read that carefully rather than as reassurance. The promise Spellbook makes in writing is about what the outside AI companies may do; its security page does not separately address whether Spellbook itself trains on customer data, and documents you add to its Library or connect through SharePoint or iManage are stored by Spellbook by design. Files uploaded to the Ask feature are a stated exception — its help centre says those are deleted automatically after three days.",
+      text: "Read that carefully rather than as reassurance. The promise Spellbook makes in writing is about what the outside AI companies may do. For itself, the December 2026 terms say Spellbook collects usage data, meaning analytics and usage metrics, and may use it in de-identified, aggregated form for general product improvement, and that it may keep a memory of a user's preferences, work and earlier interactions across sessions. Documents you add to its Library or connect through SharePoint or iManage are stored by Spellbook by design. Files uploaded to the Ask feature are a stated exception — its help centre says those are deleted automatically after three days.",
     },
     {
       kind: "text",
       text: "One check before a real client file goes through it: Spellbook's Marketplace listing does not currently show a Microsoft 365 App Certification or publisher attestation, so a firm's IT team assessing it will be reading Spellbook's own trust portal rather than a Microsoft-run audit.",
     },
   ],
+
+  // Spellbook Terms of Service (updated December 1, 2026) and security page, read live on 2026-12-21.
+  privacySummary:
+    `Spellbook sends your document text to outside AI companies to produce its answers. Its Terms of Service say that data will not be used to train, improve or develop those companies' models, and that Spellbook keeps agreements stopping them from retaining it after the answer is returned. For itself, the terms say Spellbook collects usage data and may use it in de-identified, aggregated form to improve the product, and may keep a memory of your preferences and earlier work across sessions. Its security page lists SOC 2 Type II, HIPAA, GDPR, EU AI Act and TX-RAMP badges and points to a Trust Center for detail. The customer under the terms is a business, so it is your firm's agreement, and your own confidentiality duties still apply to every client file you open with it.`,
+
+  // Spellbook pricing page, read live on 2026-12-21.
+  planAdvice:
+    `There is no price list and no free plan. Spellbook's pricing page says pricing is custom: you tell its team about your users and what you need, and they quote. The Spellbook Suite currently includes the Word add-in and Associate, the tool for working across several documents. Autonomous Contract Management, for in-house teams, is quoted separately, and so is the contract repository. Ask for the trial first and test it on a contract you already know well. Larger organisations can ask for a longer evaluation. Spellbook says eligible academic institutions can get access through its academic partnerships team. When the quote arrives, check that it names the products, training and support included.`,
 
   triad: {
     bestAt: [

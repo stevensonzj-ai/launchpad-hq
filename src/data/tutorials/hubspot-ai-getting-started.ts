@@ -11,7 +11,20 @@ export const hubspotAiTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You work inside HubSpot as usual — a list of people, a company record, a half-written email. A star icon in the top bar opens a chat panel beside whatever you are looking at. You type a request there, it answers using the records already in the account, and you accept the result, edit it, or ask again.",
+    "You work inside HubSpot as usual — a list of people, a company record, a half-written email. Clicking Breeze Assistant in the top navigation bar opens a chat beside whatever you are looking at. You type a request there, it answers using the records already in the account, and you accept the result, edit it, or ask again.",
+
+  // HubSpot Knowledge Base, "Use Breeze Assistant" (updated 2026-12-17) and "Understand HubSpot's AI model training" (updated 2026-09-08), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Create a HubSpot account on hubspot.com using the free sign-up. No card is needed.",
+      "Add or import a few contacts and companies, so the assistant has something to read.",
+      "In the top navigation bar, click Breeze Assistant. You can also click the floating prompt bar.",
+      "If it is not there, a Super Admin needs to turn on user access to Breeze Assistant in the account's AI settings.",
+      "Enter a prompt or click a suggested one. Asking for a summary of one contact or company is a good first test.",
+      "Before real customer data goes in, have a Super Admin open Settings, then AI under Account management, then the Access tab, and decide whether to leave the AI Model Training switch on.",
+    ],
+    sourceUrl: "https://knowledge.hubspot.com/ai/use-breeze-assistant",
+  },
 
   whatItIs: [
     "HubSpot is a **CRM** — the system a sales team keeps its customer records in — and its AI is built into that, not bolted on beside it. Ask it something and it is reading your contacts, your deals and your logged calls, not a blank chat window.",
@@ -23,7 +36,7 @@ export const hubspotAiTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "HubSpot's free plan is a real product rather than a trial: up to two users, 1,000 contacts, no card, no expiry date. Open that account first even if the AI is what you came for — the assistant is close to useless until there is something in the records for it to read.",
     "The AI layer is priced apart from the plan, in **credits** — the platform's unit of spend. HubSpot's product catalogue lists included monthly credits only from the paid tiers upward, with more on each higher tier from Starter to Professional to Enterprise. They reset monthly and unused ones expire. Starter is often discounted for new customers; current prices are on its Launchpad page.",
-    "HubSpot's own pages disagree about whether Breeze Assistant is on the free plan. Its free-tools page lists the assistant among the free features and the assistant's product page says \"get started free\"; the pricing comparison and the legal product catalogue place it in the paid editions, while the help centre says \"all products and plans\". Sign up free, look for the star icon, and be ready for Starter to be the honest answer.",
+    "HubSpot's help centre now lists Breeze Assistant as available with \"all products and plans\" and says the assistant itself uses no HubSpot Credits (pages updated in December 2026). Earlier in the year HubSpot's pricing comparison and its product catalogue placed the assistant in the paid editions, and we did not re-read the pricing comparison on December 21, 2026. Sign up and look for Breeze Assistant in the top navigation bar. If it is missing, a Super Admin has to switch on user access to it in the account's AI settings.",
     "**Building your own agent is not a free-tier activity.** Agent Hub and its agent builder entered public beta in July 2026 for Professional and Enterprise customers only — tiers that cost many times more than Starter, and HubSpot lists a one-time onboarding fee as a condition of purchase. Read the sections below as: assistant now, agents later or never.",
   ],
 
@@ -42,6 +55,14 @@ export const hubspotAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // HubSpot Knowledge Base, "Understand HubSpot's AI model training" (last updated September 8, 2026), read live on 2026-12-21.
+  privacySummary:
+    `HubSpot says it may use your account's customer data to train and improve its own AI models, and the setting is on by default. Some of those models are trained only on your account. Others are trained on data across many customer accounts; HubSpot says the resulting models do not contain or reproduce any one customer's data and that your business data is not shared with other customers. A Super Admin can switch AI Model Training off on the Access tab of the AI settings. HubSpot says an opt-out only applies going forward and that data already used cannot be removed from trained models, so decide early. Outside AI providers are not permitted to train on customer data, and HubSpot says it enforces zero data retention with them wherever possible. Accounts with Sensitive Data turned on are opted out automatically. Data enrichment is a separate setting.`,
+
+  // HubSpot Knowledge Base, "Understand Breeze Assistant" (updated 2026-12-01), and HubSpot Product and Services Catalog, read live on 2026-12-21.
+  planAdvice:
+    `Start on the free tools and stay there while you are only using Breeze Assistant. HubSpot's help centre lists the assistant for all products and plans and says it does not consume HubSpot Credits. Credits are what agents and some automation run on. HubSpot's catalogue says some paid products include a monthly allowance that resets each month, and that when the allowance runs out usage pauses until the reset unless you buy more. So the reason to pay is a paid hub's own features, or agents doing work on their own. Before you upgrade for agents, read the credits rate sheet HubSpot links from its catalogue, because each agent action has its own credit cost.`,
 
   triad: {
     bestAt: [

@@ -13,6 +13,19 @@ export const kiraSystemsTutorial: PlatformTutorialData = {
   howItWorks:
     "You load a folder of contracts into a project, tick the clause types you want found, and wait while it reads them. What comes back is a table: one row per contract, one column per clause, with each answer linked to the exact paragraph it came from. You click through, correct anything wrong, and export.",
 
+  // Litera, "Review" page (where the Kira product page now lands) and "Request a Demo" page, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Ask whether your firm already licenses Kira. If it does, your firm's administrator gives you access; there is no public sign-up.",
+      "If it does not, the only route is the Request a Demo form on Litera's site. Kira is not sold in Litera's online store.",
+      "Once you are in, load a set of contracts into a project.",
+      "Choose the provisions to find. Litera says Kira comes with more than a thousand ready-made smart fields, and you can build your own for deal-specific questions.",
+      "Review the grid. Every answer links back to the source contract, so open the paragraph and correct anything that is wrong.",
+      "Export the findings as a report.",
+    ],
+    sourceUrl: "https://www.litera.com/capabilities/review",
+  },
+
   whatItIs: [
     "Kira is a contract-review tool used mainly for due diligence — the part of a deal where someone has to read every agreement a company has signed and report on what is in them.",
     "It was built by Kira Systems, a Toronto company Litera agreed to buy in August 2021; the Kira name survived that deal but the company did not, and kirasystems.com now lands on Litera's own site.",
@@ -46,10 +59,18 @@ export const kiraSystemsTutorial: PlatformTutorialData = {
       items: [
         "The terms make the customer warrant that it has the rights to put those documents in at all, and that doing so breaks no duty of confidentiality owed to anyone. That warranty is signed at firm level and honoured — or broken — by the person at the upload screen.",
         "The generative features can be switched off for one project while another leaves them on, so it is worth knowing which side of the switch you are on before you start.",
-        "When a subscription ends, downloading or deleting the documents is the customer's job, with limited access for thirty days afterwards to do it.",
+        "When a subscription ends, downloading or deleting the documents is the customer's job, with limited access for thirty days afterwards, on request, to do it.",
       ],
     },
   ],
+
+  // Litera GenAI terms (version April 2026) and Kira cloud terms (version May 2026), read on 2026-12-21 from copies stored that day.
+  privacySummary:
+    `Litera's terms for products with generative features say Litera will not, and will not let its outside providers, develop, train or fine-tune generative models on customer data, prompts or outputs unless separately agreed in writing. They say models are hosted in the same jurisdiction as the product where possible. The Kira cloud terms say your documents sit in data centres in the hosting jurisdiction your firm chose. Your firm warrants that it has the right to upload each document. When a subscription ends, downloading or deleting the documents is the customer's job. Litera's Review page says Kira has governance controls over how and where AI is applied, so ask your administrator how your project is set.`,
+
+  // Litera "Review" page and Litera Store, read live on 2026-12-21.
+  planAdvice:
+    `There is no plan for you to pick. Litera publishes no price for Kira, and its online store sells other Litera products but not this one, so a firm buys it through a demo and a sales conversation. Litera's Review page says Lito, Litera's AI agent, is included for Kira customers at no additional charge; it can turn Kira's extraction results into a diligence report from a plain-language request. If your firm is buying, the Kira cloud terms describe a shared cloud setup that is ready sooner and a private one that takes longer, so ask which you are getting.`,
 
   triad: {
     bestAt: [
