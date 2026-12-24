@@ -316,7 +316,7 @@ Left for Zach: running the SQL (this file and the Mem one); a second reader for
 the Mem and Beatoven status facts; whether the Beatoven page should be hidden
 later.
 
-## Quiz coverage fixes (PR opened 2026-12-24)
+## PR 259: Quiz coverage fixes (opened 2026-12-24)
 
 No tool facts, prices or guide text changed. This PR changes how the quiz picks
 tools, so the second look is at results, not sources.

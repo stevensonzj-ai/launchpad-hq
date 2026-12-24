@@ -8,7 +8,7 @@
   "Show more matches" past 12, and a coverage test. The blocked categories
   stay as they are.
 
-## What changed (one PR, branch claude/project-thread-g30z2x)
+## What changed (PR 259, branch claude/project-thread-g30z2x)
 - `src/lib/recommendations-score.ts`: optional category check in `scorePlatform`;
   keywords `coding` and `meeting`.
 - `src/data/quiz-defaults.ts`: `GOAL_MATCH_CATEGORIES`.
