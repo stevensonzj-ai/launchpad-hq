@@ -82,7 +82,7 @@ Left for Zach (not changed): invideo's catalog privacy level, free-tier text and
 the guide's access tier; catalog text for Inworld, Wispr Flow, Speechify and
 Descript.
 
-## Mem retirement (committed 2026-12-21, PR to follow)
+## PR 252: Mem retirement (opened 2026-12-24)
 
 Zach chose to retire Mem. Detail: `2026-12-21-claude-mem-retirement.md`.
 
