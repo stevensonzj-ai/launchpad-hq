@@ -14,6 +14,19 @@ export const speakLanguageAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open the app on your phone, it shows a short line and plays it aloud, and you say it back into the microphone. It scores how close you got and moves you on.",
 
+  // Speak help centre, "How to create an account?" (October 22, 2026), "Is a free trial available?" (May 27, 2026) and the device requirements article (November 13, 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to speak.com and click Get Started, or download the Speak app from the App Store or Google Play and tap Get Started there.",
+      "Follow the prompts to create your account.",
+      "To start the seven-day trial, choose Premium or Premium Plus and add a payment method. Speak's help centre says you are not charged at that step.",
+      "If you signed up on the website, install the app on your phone or tablet and log in with the same account. Speak does not run on a desktop computer.",
+      "Set a reminder to cancel at least one day before the trial ends if you do not want to pay. Membership is managed in the app under Profile, Settings, Manage Membership.",
+      "Do your first lesson somewhere you can talk out loud.",
+    ],
+    sourceUrl: "https://help.speak.com/en/articles/8880222",
+  },
+
   whatItIs: [
     "Speak is a language-learning app built around one thing: getting words out of your mouth.",
     "It's made by Speakeasy Labs. OpenAI's models (a **model** is the AI \"brain\" that does the actual thinking) power the conversation side, and on 10 September 2026 Speak announced a limited rollout of live tutor conversations built on OpenAI's newest voice model.",
@@ -50,7 +63,7 @@ export const speakLanguageAiTutorial: PlatformTutorialData = {
       items: [
         "The scripted lessons are everyday phrases, so most sessions contain nothing about you. The part that changes is the free-form conversations, where you improvise about your own job, family, health or travel.",
         "Speak's terms of service give it a \"fully paid, royalty-free, transferable, perpetual, irrevocable, non-exclusive, and worldwide\" licence to your content, and name \"your name, voice, and likeness\" in it.",
-        "We found no self-serve deletion route in the privacy notice. It says only that data is deleted or stripped of what links it to you once keeping it is \"no longer reasonably necessary\". If you want a specific recording gone, expect to email support.",
+        "Deleting is done in the app. Speak's help centre gives the path Profile, Settings, Account Management, Delete Account, and says a deleted account cannot be restored and that deleting does not cancel or refund your subscription. The privacy notice itself says Speak usually keeps personal data no longer than reasonably necessary for the purposes it was collected for.",
       ],
     },
     {
@@ -58,6 +71,14 @@ export const speakLanguageAiTutorial: PlatformTutorialData = {
       text: "The sensible habit is a boring one: practice ordering coffee, not rehearsing what you'll tell your doctor.",
     },
   ],
+
+  // Speak Privacy Notice (last updated 06/05/2026) and help centre "How do I delete my Speak account?" (November 7, 2025), read live on 2026-12-21.
+  privacySummary:
+    `Speak records your voice, and its privacy notice (last updated 06/05/2026) says it uses that audio to score you and also to develop and improve its own speech recognition and transcription technology. We found no opt-out for that use in the notice. The scripted lessons contain little about you; free-form conversations are where personal details slip in, so keep them general. You can delete your account in the app under Profile, Settings, Account Management, Delete Account. Speak's help centre says a deleted account cannot be restored, and that deleting does not cancel or refund a subscription, so cancel first.`,
+
+  // speak.com FAQ and help centre "What's the Difference Between Premium and Premium Plus?" (November 5, 2026), read live on 2026-12-21.
+  planAdvice:
+    `Nothing here is free for long: after the seven-day trial you pay or stop. Start the trial on Premium, which includes the course, role-play conversations, the tutor and review. Premium Plus removes the daily caps on custom and tutor-made lessons and adds a personalised study plan and practice aimed at your frequent mistakes, so it is worth it only once you are hitting those caps. Speak says prices vary by plan, region and promotion, and that the price shown in the app is the accurate one. Only commit to a yearly plan after the trial has shown you will actually speak out loud most days.`,
 
   triad: {
     bestAt: [

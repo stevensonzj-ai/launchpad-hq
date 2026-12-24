@@ -13,6 +13,19 @@ export const dragonMedicalOneTutorial: PlatformTutorialData = {
   howItWorks:
     "You sit at your work computer with the patient record open, put the cursor where the text should go, switch the microphone on, and talk. The words appear as you speak. You say a short command to fix anything wrong, then switch the microphone off.",
 
+  // Microsoft Support, "Introduction to Dragon Medical One" and "How to use the microphone in Dragon Medical One" (version 2026.3 and later), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Ask your IT team whether your organisation has a Dragon Medical One licence for you. An administrator creates your account; you cannot sign up yourself.",
+      "Open Dragon Medical One the way your organisation tells you to. Microsoft's guide says to follow your organisation's launch instructions.",
+      "If a sign-in window appears, enter the username your administrator gave you, pick your microphone, language and specialty, and select OK. Microsoft suggests General Medicine or Internal Medicine if your specialty isn't listed.",
+      "Put the cursor where the text should go, such as a field in the patient record, a Word document or an email.",
+      "Turn the microphone on. With a headset, select the microphone icon on the DragonBar; with a PowerMic, press and hold the talk button. Microsoft's guide says a green microphone means it is ready.",
+      "Speak at a normal pace and say your punctuation, then turn the microphone off when you finish.",
+    ],
+    sourceUrl: "https://support.microsoft.com/en-us/dragon-medical-one/introduction-to-dragon-medical-one",
+  },
+
   whatItIs: [
     "Dragon Medical One turns speech into typed text inside the software a hospital keeps its patient records in, and steers the screen with spoken commands.",
     "The ownership moved and the name hasn't caught up. Nuance built it; Microsoft bought Nuance, so the product page now sits on microsoft.com under Microsoft's health solutions — old nuance.com links redirect there — while downloads and support stay on nuance.com addresses carrying a 2026 Nuance copyright. Microsoft also sells a newer, separate product called **Dragon Copilot** and points Dragon Medical One customers towards it; the two are not the same thing.",
@@ -22,7 +35,7 @@ export const dragonMedicalOneTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "**Your employer buys this; you can't.** Microsoft's product page carries no price and no trial — the main button reads \"Buy additional licenses\", the other route is \"contact us\". An administrator creates your account in the console Microsoft calls Nuance Management Center and assigns your licence. So the first step is asking your IT team whether your organisation has a seat free.",
     "Because it is quoted rather than listed, there is no honest sticker price — and normally none of it comes out of your pocket.",
-    "It is a Windows program: Microsoft's requirements page lists Windows 10, Windows 11 and Windows Server, and names no Mac or iPad version. Your phone can stand in as the wireless microphone through a companion app called PowerMic Mobile, but recognition still happens on a Windows PC.",
+    "It is a Windows program: Microsoft's requirements page lists Windows 10, Windows 11 and Windows Server, and names no Mac or iPad version. Microsoft's page on Macs says it cannot be installed directly on macOS; a Mac can only reach it as a published virtual app or through a Windows virtual machine, which your IT team would set up. Your phone can stand in as the wireless microphone through a companion app called PowerMic Mobile, but recognition still happens on a Windows PC.",
     "It types into named systems, not anywhere: Epic (including Haiku, Canto and Rover), Oracle Cerner PowerChart Touch, MEDITECH Expanse and MConnect, plus athenaClinicals and Allscripts on the vendor's version-comparison page, alongside Word, Outlook and Edge. Ask about anything outside that list before your organisation signs.",
     "Not a clinician whose employer will license this? The dictation tools in our voice and speech section (Otter is the usual start) do the same job, minus the clinical vocabulary and record-system integration.",
   ],
@@ -58,6 +71,14 @@ export const dragonMedicalOneTutorial: PlatformTutorialData = {
       text: "The one piece you control is the microphone. Microsoft's guidance says to switch it off as soon as you've finished so the app doesn't \"capture extraneous dictation\" — worth more than it sounds with the patient still in front of you.",
     },
   ],
+
+  // Microsoft Learn, Dragon Medical One installation and administration guide (docs index updated 2026-12-10), and Microsoft Support microphone guide, read live on 2026-12-21.
+  privacySummary:
+    `What you dictate is patient information, handled under your employer's agreement with Microsoft, and that agreement is not public. Microsoft's administration guide says the app needs a connection to the data centre for your region (it lists the US, Australia, Canada, France, Germany, Switzerland and the UK). On December 21, 2026 we found no public Microsoft page stating how long Dragon Medical One keeps audio or text, or whether it is used to improve the product, so ask your organisation's privacy or IT team. The part you control is the microphone: Microsoft's guide says to turn it off when you're done dictating so it doesn't capture unwanted audio.`,
+
+  // Microsoft's Dragon Medical One product page, read live on 2026-12-21.
+  planAdvice:
+    `There is no plan for you to pick. Microsoft's product page shows no price, no trial and no sign-up for individuals; its main button is for organisations buying more licences, and your employer's administrator assigns one to you. The same page now carries a section on moving from Dragon Medical One to Dragon Copilot, Microsoft's newer product, so if your organisation is choosing today, ask which of the two it is being offered. If you just want dictation for yourself, look at the general dictation tools in our voice and speech section instead.`,
 
   triad: {
     bestAt: [

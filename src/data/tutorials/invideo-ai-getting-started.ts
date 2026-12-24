@@ -12,24 +12,36 @@ export const invideoAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You open its prompt page and type what you want the video to be — a **prompt** (the message you type) can be one line, a rough concept, or a finished script. Back comes a full cut with visuals, voiceover and music. Below it sits a second box where you type changes in plain English, and it re-cuts.",
 
+  // invideo help centre, "How to log in to my invideo account", "How to get started with invideo Editor" and the agent approval article, plus invideo.io/signup, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to invideo.io and select Sign up. Create the account with Google, Apple or your email address; with email, invideo sends a short code instead of asking for a password.",
+      "Find the model training switch in your privacy settings and decide whether to leave it on before you upload anything (see the privacy note below).",
+      "Type what you want the video to be in the prompt box, or select Timeline Editor below it to start a blank timeline with your own footage.",
+      "If the agent asks for approval before it generates, the Approve popup shows the prompt, model, duration and aspect ratio. Check them before you confirm, because generation is what spends credits.",
+      "Adjust the cut on the timeline and export. invideo's help centre says edits and exports are free.",
+    ],
+    sourceUrl: "https://help.invideo.io/account-and-workspaces/how-to-log-in-to-my-invideo-ai-account",
+  },
+
   whatItIs: [
     "invideo is a video maker you drive by describing what you want, rather than by dragging clips along a timeline — though there is a timeline underneath if you want it.",
-    "It writes the script as well, and the footage and music come from licensed stock libraries — iStock, Storyblocks and Shutterstock — though it can also generate shots outright.",
+    "It writes the script as well. The footage comes from stock libraries: invideo's help centre says an active plan includes standard stock from Storyblocks, Shutterstock, Pexels and Pixabay, plus a monthly allowance of iStock licences. It can also generate shots outright.",
     `During 2026 invideo repositioned itself around "Agent Two", marketed as an agentic video editor for serious creatives, with project memory that carries characters and tone between sessions. The simple on-ramp — describe a video, get a cut — is still there and is still the right way in.`,
   ],
 
   beforeYouStart: [
-    `Signing up takes an email address, a Google account or an Apple account, and invideo sends a six-digit code instead of asking for a password. Its AI video generator page says "Get started, It's free!"; we could not confirm from any public page whether a card is requested during signup, so expect to check that yourself.`,
-    "There is a free plan, but you will not find it on the pricing page. That page currently lists only three paid tiers — Starter, Plus and Max. The free plan is documented only in the help centre, which says it gives you limited **credits** (the platform's unit of spend — each thing you make costs some) that reset weekly, on Monday at 12 a.m. UTC.",
-    "The thing to know before you invest an afternoon: invideo's help centre states that on the free plan, downloading without a **watermark** (a mark stamped on the output showing where it was made) requires a paid plan. Free exports are watermarked.",
-    "Credits are spent on *creating*, never on downloading, and different models cost wildly different amounts — invideo's own example runs from about half a credit for a quick clip to 10 or more credits for a 4K clip with generated audio. Unused monthly credits are forfeited at each reset; credits you buy separately as an add-on last 12 months.",
+    "Signing up takes an email address, a Google account or an Apple account, and invideo emails a short code instead of asking for a password. The sign-up form itself asks for nothing else. What a new account can do before paying is not spelled out on any public page we read on December 21, 2026.",
+    "Do not count on a free plan. invideo's pricing page lists only paid tiers (Starter, Plus and Max), and its rewritten help centre no longer describes a free plan, weekly free credits or watermarked free exports, all of which earlier versions of this guide reported. What the help centre does say is that edits on the timeline and exports are free, while generation, transcripts, paid stock and the agent's work use **credits** (the platform's unit of spend).",
+    "Before you invest an afternoon, check what your new account can actually generate. If the app asks you to pay while you create, the help centre says that means your credits ran low.",
+    "Credits are spent on *creating*, never on downloading, and different models cost very different amounts; the pricing page lists a credit cost per model. Plan credits reset every month on the date and time your plan started, and unused ones are lost. Extra credits you buy separately expire after a set period or when your plan ends, whichever comes first.",
     "Premium iStock footage is a second, separate meter from credits, and it behaves backwards from them: it is counted when you download, not when you generate.",
   ],
 
   security: [
     {
       kind: "text",
-      text: `Unlike most video tools, invideo is explicit about training. Its privacy policy (effective 8 June 2026, last updated 8 July 2026) states flatly, "We do not use your User Content, Inputs, Output or Designs to train or fine-tune our proprietary artificial intelligence or machine-learning models."`,
+      text: "invideo's position on training reversed in late 2026. Its privacy policy effective 8 June 2026 said, \"We do not use your User Content, Inputs, Output or Designs to train or fine-tune our proprietary artificial intelligence or machine-learning models.\" The policy effective 19 November 2026 says instead that invideo and its affiliates \"may use your User Data\" to \"research, train, fine-tune, evaluate and otherwise develop and improve\" AI models, and may make it available to outside model developers after taking steps to remove or de-identify personal data. Outside the European Economic Area and the UK this is on until you turn off model training in your privacy settings.",
     },
     {
       kind: "list",
@@ -42,9 +54,17 @@ export const invideoAiTutorial: PlatformTutorialData = {
     },
     {
       kind: "text",
-      text: "Delete your account and invideo says content leaves active systems within about 90 days, with backups overwritten on normal rotation. Ordinary marketing footage is fine here; unreleased client material run through a model whose tier you have not checked is the case worth a second thought.",
+      text: "Delete your account and invideo's policy says content leaves active production systems within approximately 30 days, with backups overwritten on normal rotation; it also says data already used for model training is not recalled. Ordinary marketing footage is fine here; unreleased client material is the case worth a second thought, both for the model-training switch and for a model whose tier you have not checked.",
     },
   ],
+
+  // invideo Privacy Policy (effective 19 November 2026), section 3 "Model Training and Research" and the retention table, read live on 2026-12-21.
+  privacySummary:
+    `invideo changed its privacy policy on 19 November 2026. The earlier version said your content was not used to train invideo's own models. The current one says invideo and its affiliates may use your content to train and improve AI models, and may share it with outside partners who build their own models, after taking steps to remove or de-identify personal data; that sharing covers content you add on or after that date. In the European Economic Area and the UK this happens only if you turn model training on. Everywhere else it is on until you turn it off in your privacy settings or delete your account, and the policy says data already used is not recalled. Recordings for custom avatars, voice clones, payment data, and Business and Enterprise workspaces (unless the owner consents) are excluded. Set that switch before uploading client or unreleased footage.`,
+
+  // invideo pricing page and help centre (credits and plans), read live on 2026-12-21.
+  planAdvice:
+    `invideo's pricing page lists three paid plans, Starter, Plus and Max, priced per seat. Neither that page nor the help centre describes a plan that costs nothing, so do not count on free credits; what the help centre does say is that timeline edits and exports cost nothing and that generation, transcripts, paid stock and the agent's work use credits. Starter is the place to begin: it has the full timeline editor, but only the Lite agent and a selection of models. Plus and Max open every model and the stronger agents and add guest seats, with Max giving the lowest cost per credit. Plan credits and the iStock allowance reset each month and unused ones are lost. The page often runs sales, so compare the Monthly and Annual views before paying.`,
 
   triad: {
     bestAt: [
@@ -104,9 +124,9 @@ export const invideoAiTutorial: PlatformTutorialData = {
   ],
 
   pitfalls: [
-    `Parts of the help centre are out of date with the product. Several articles still talk about running out of "video minutes" while the pricing page and the newer articles meter credits. Where they disagree, believe the pricing page and the in-product credit figure.`,
+    "Older tutorials no longer match the product. invideo rewrote its help centre in late 2026, and articles or videos that mention a free plan, weekly credits or \"video minutes\" describe an earlier version; believe the pricing page and the credit figure shown in the product.",
     `Every "try again" spends credits; exporting does not. The expensive habit is regenerating, not downloading.`,
-    "Re-exporting the same video with the same stock costs nothing extra — but using the same clip again in a *different* video counts against your allowance a second time.",
+    "A charge at download is about stock, not credits. invideo's help centre says that if you are asked to pay when you download, the video likely uses more iStock than your plan includes.",
     "It writes the script unless you give it one. If names, dates or numbers matter, paste your own script into the prompt rather than describing the topic and hoping.",
   ],
 

@@ -13,24 +13,37 @@ export const speechifyTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a web page, document or file in Speechify and press play. A computer-generated voice reads it aloud, and the words on screen are highlighted as they're spoken. You can slow it down or speed it up, change the voice, or (in the phone apps) tap any word to start reading again from there.",
 
+  // Speechify pricing page, sign-in page (app.speechify.com) and Privacy Policy (updated November 5, 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to speechify.com and open the web app, or install the app for iPhone, Android, Mac or Windows, or the Chrome or Edge extension.",
+      "Create an account with Google, Apple or Facebook, or with an email address and password.",
+      "If you only want the free version, choose Free where plans are offered and do not start the Premium trial, which bills you when it ends.",
+      "Add something to read: paste text, upload a file or open a web page.",
+      "Press play, pick one of the standard voices and set the speed.",
+      "The first time you use an AI feature such as a summary, Speechify shows a permission screen about sending your content to outside AI providers. You can change your answer later under Settings, Privacy Settings.",
+    ],
+    sourceUrl: "https://speechify.com/pricing/",
+  },
+
   whatItIs: [
     "Speechify is a reading app that turns written text into speech: articles, PDFs, Word documents, ebooks, emails. You listen instead of reading, or listen and read along at the same time. It runs on iPhone and iPad, Android, Mac, Windows, the web, and as a Chrome or Edge browser extension (a small add-on to your web browser).",
     "Its founder, Cliff Weitzman, writes on Speechify's own About page that he is dyslexic and built the first version to get through his reading for college. The company lists \"individuals with reading challenges like dyslexia\" among its users, alongside students and professionals. Speechify's terms also say plainly that it is \"not a health care or education provider.\" It is a reading tool. It isn't a treatment or a learning programme.",
-    "Since early 2026 Speechify has been pitching itself as a \"Voice AI Assistant\": it also turns your speech into text (it calls this Voice Typing), summarises pages, and answers questions about what you're reading. Speechify's pricing page lists those extras under the paid Premium plan. The free plan is listed as covering text-to-speech features only.",
+    "Since early 2026 Speechify has been pitching itself as a \"Voice AI Assistant\": it also turns your speech into text (it calls this Voice Typing), summarises pages, and answers questions about what you're reading. Speechify's pricing page lists the AI extras under the paid Premium plan. Free now covers listening and some voice typing; Premium makes voice typing unlimited.",
     "Choose it over the free read-aloud button built into your browser or phone if you want the same reader, library and settings on every device you own. Whether that's worth paying for comes down to whether you can live with the free voices, which is the first thing to find out.",
   ],
 
   beforeYouStart: [
-    "There's a free plan, and it's genuinely limited. Speechify's pricing page lists it as speeds up to 1.5x, 10 voices it describes as \"robotic sounding\", and text-to-speech features only. That's enough to find out whether listening works for you. Speechify's terms also say free access is \"provided at our sole discretion\" and is \"not guaranteed,\" so it could change.",
+    "There's a free plan, and it's genuinely limited. Speechify's pricing page lists it as a small set of standard voices, a capped reading speed, a small file-upload allowance and voice typing, with no card needed. That's enough to find out whether listening works for you. Speechify's terms also say free access is \"provided at our sole discretion\" and is \"not guaranteed,\" so it could change.",
     "**The paid trial and the free plan are different things, and the trial bills you.** Speechify's Terms of Service (last updated 1 July 2025) say the free trial of Premium is \"currently three (3) days unless a different period is stated at sign-up.\" Unless you cancel before it ends, it \"automatically converts to a paid Subscription Plan\" and charges the payment method you gave at sign-up. After that it renews for the same length each time. If you only want the free plan, skip the \"Try for free\" offer on Premium. If you take the trial, set a reminder for the day before it ends.",
-    "Premium is currently {{price:speechify:Premium}} on monthly billing, per Speechify's pricing page. The page also offers yearly billing it says will \"save 60%\" but doesn't show the yearly dollar price, so you'll only see it at checkout. If you buy through the iPhone or Android app, Apple or Google handles the subscription, and Speechify's terms say those sales are final.",
+    "Premium is currently {{price:speechify:Premium}} on monthly billing, per Speechify's pricing page. The page also offers yearly billing it says will \"save 60%\" and shows the yearly total, so compare both before choosing. If you buy through the iPhone or Android app, Apple or Google handles the subscription, and Speechify's terms say those sales are final.",
     "Refunds are narrow. The terms say fees for the current term \"will not be refunded, in whole or in part\" and there are no partial refunds. Speechify's separate refund policy covers charges made in error or through account takeover, and an unused yearly plan, only if you contact them within 7 days of the charge (the 7 days include any trial period). Cancelling stops the next charge. Speechify's help article says you keep Premium until the end of the period you've paid for.",
   ],
 
   security: [
     {
       kind: "text",
-      text: "Speechify's privacy policy, updated 22 July 2026, says the text and documents you upload are 'transferred to, processed, and stored in the United States,' and that it uses information to 'improve the features, algorithms, and usability' of the service. The policy does not describe a way to opt out of that. It also says Speechify does not sell or rent your personal data.",
+      text: "Speechify's privacy policy, updated 5 November 2026, says the text and documents you upload are 'transferred to, processed, and stored in the United States,' and that it uses information to 'improve the features, algorithms, and usability' of the service. The policy does not describe a way to opt out of that. For its AI features it now names the outside providers it sends your content to, and says none of them may use it to train their models.",
     },
     {
       kind: "list",
@@ -42,6 +55,14 @@ export const speechifyTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Speechify Privacy Policy (updated November 5, 2026), read live on 2026-12-21.
+  privacySummary:
+    `Speechify's privacy policy (updated November 5, 2026) says what you upload is transferred to, processed and stored in the United States, and that Speechify uses information to improve its features and algorithms; it describes no opt-out for that. The newer part concerns outside AI companies. AI features such as summaries, quizzes, Ask AI and the voice companion send your content to named providers, among them Google, Anthropic and OpenAI. The policy says each may use it only to provide the service and none may train its models on it, that a permission screen appears first, and that you can turn outside providers off under Settings, Privacy Settings. Listening sends your text to Microsoft or Amazon only when you choose one of their voices. You delete your account from the Settings page, after cancelling any subscription.`,
+
+  // Speechify pricing page and Terms of Service (updated July 1, 2025), read live on 2026-12-21.
+  planAdvice:
+    `Start on Free and stay there until its limits annoy you. Speechify's pricing page lists Free as a handful of standard voices, a capped reading speed, a small number of file uploads and some voice typing, on mobile, desktop and the web, with no card needed. Premium is the only paid plan for individuals: hundreds of natural voices in many languages, much faster speeds, unlimited voice typing and the AI extras (summaries, quizzes, podcasts and the voice companion). Paying for a year works out far cheaper per month than paying monthly; current prices are on its Launchpad page. Remember that the Premium trial is not the Free plan: Speechify's terms say the trial converts to a paid subscription unless you cancel first.`,
 
   triad: {
     bestAt: [

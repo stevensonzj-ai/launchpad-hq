@@ -28,7 +28,7 @@ Facts worth a second look:
 Left for Zach (not changed): catalog privacy level for SciSpace; catalog text
 for SciSpace, Canopy, Scite and ResearchRabbit.
 
-## Batch 20: meetings and notes guides (committed 2026-12-21, PR to follow)
+## PR 250: Overview rollout batch 20, meetings and notes guides (merged 2026-12-21)
 
 Guides: fathom, fireflies-ai, gong, otter, read-ai, tactiq, tldv,
 zoom-ai-companion. Each gained `firstSteps`, `privacySummary` and `planAdvice`.
@@ -51,3 +51,33 @@ Facts worth a second look:
 
 Left for Zach (not changed): Otter's catalog privacy level; catalog text for
 Fireflies, Tactiq and Zoom. Lines not re-read are listed in the session note.
+
+## PR 251: Overview rollout batch 21, voice and speech guides (opened 2026-12-21)
+
+Guides: descript, dragon-medical-one, invideo-ai, inworld-ai, murf-ai,
+speak-language-ai, speechify, wispr-flow. Each gained `firstSteps`,
+`privacySummary` and `planAdvice`. Detail, including lines not re-read:
+`2026-12-21-claude-overview-batch-21.md`.
+
+Facts worth a second look:
+- invideo: privacy policy effective 19 November 2026, section 3 "Model Training
+  and Research". Content may train invideo's models and be shared with outside
+  model developers; on by default outside the EEA and UK; off switch in privacy
+  settings. This reverses what the guide said. Also: no free plan, weekly
+  credits or watermark is described on the pricing page or help centre now.
+- Inworld: Zero Data Retention is on Developer, Growth and Enterprise per the
+  docs and pricing page (the guide said Enterprise only).
+- Speechify: privacy policy updated November 5, 2026 names outside AI providers
+  and says none may train on your content; Free now lists voice typing.
+- Wispr Flow: Linux and iPad are supported; model improvement is on by default
+  on Free and Pro and locked off on Growth and Enterprise; two help pages
+  disagree on what Dictation cloud storage does.
+- Descript: web editor exists; voice clone needs only the consent statement.
+- Dragon Medical One: Mac only through a virtual app or Windows VM; no public
+  data-retention page found.
+- Speak: account deletion path is in the app (help article of Nov 7, 2025).
+- Murf: no corrections, new fields only.
+
+Left for Zach (not changed): invideo's catalog privacy level, free-tier text and
+the guide's access tier; catalog text for Inworld, Wispr Flow, Speechify and
+Descript.
