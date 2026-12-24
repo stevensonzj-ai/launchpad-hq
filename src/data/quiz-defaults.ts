@@ -478,6 +478,33 @@ export const PRIMARY_GOAL_CATEGORIES: Record<QuizGoalId, readonly string[]> = {
 };
 
 /**
+ * Categories whose tools count as matching a goal even when their catalog
+ * copy holds none of the goal's keywords (added 2026-12-24, START-HERE 4.45;
+ * the list itself is Claude's proposal, pending Zach's review). Before
+ * this, a tool in an allowed category was dropped whenever its two short
+ * copy fields happened to miss a keyword: Antigravity CLI ("coding agent")
+ * never appeared for coding, and Fireflies and Read AI never for business.
+ *
+ * Only categories that mean the goal are listed. This is the primary list
+ * minus research-academic-tools under content_creation and data_analysis:
+ * a paper-search tool is not a writing or data tool just by its category,
+ * so there it still needs a keyword. data_analysis has no category of its
+ * own. Matching only: admission is still GOAL_CATEGORIES.
+ */
+export const GOAL_MATCH_CATEGORIES: Record<QuizGoalId, readonly string[]> = {
+  content_creation: ["text-conversational-ai"],
+  coding: ["ai-coding-development"],
+  research: ["research-academic-tools"],
+  image_generation: ["image-generation-editing"],
+  video: ["video-creation-editing"],
+  audio: ["voice-speech", "music-generation"],
+  business: ["meetings-notes", "ai-plugins-business-software", "sales-marketing-seo-ai"],
+  automation: ["workflow-automation"],
+  education: ["education-learning-ai"],
+  data_analysis: [],
+};
+
+/**
  * Added only for intermediate and advanced answers. A first-time coder should
  * not be sent to a cloud API console (several API rows are marked BEGINNER).
  */

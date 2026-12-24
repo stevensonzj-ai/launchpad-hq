@@ -1,7 +1,8 @@
 import { prismaRead as prisma } from "@/lib/db";
 import { cachedCatalogRead } from "@/lib/catalog-cache";
 import { recommendablePlatformWhere } from "@/lib/catalog-visibility";
-import { localRuntimeNotice, rankQuizRecommendations } from "./quiz-ranking";
+import { localRuntimeNotice, rankAllQuizRecommendations } from "./quiz-ranking";
+import { QUIZ_RESULT_LIMIT } from "./quiz-result-limits";
 import {
   costTiersForBudget,
   type RecommendationInput,
@@ -33,13 +34,18 @@ const readCandidates = cachedCatalogRead(
     }),
 );
 
-export async function computeRecommendations(body: RecommendationInput) {
+/**
+ * `limit` is how many results to return (default 12). `totalMatches` is how
+ * many these answers can show in all, so a caller can offer "show more".
+ */
+export async function computeRecommendations(body: RecommendationInput, limit = QUIZ_RESULT_LIMIT) {
   const costFilter = costTiersForBudget(body.budget);
 
   const candidates = await readCandidates(costFilter);
 
   // Default picks first, then guard-approved tools by score (name breaks ties).
-  const recommendations = rankQuizRecommendations(candidates, body);
+  const all = rankAllQuizRecommendations(candidates, body);
+  const recommendations = all.slice(0, limit);
 
   const byCategory: Record<string, typeof recommendations> = {};
   for (const rec of recommendations) {
@@ -53,6 +59,7 @@ export async function computeRecommendations(body: RecommendationInput) {
     /** runtime=local only: one line shown above the results, else null. */
     notice: localRuntimeNotice(body),
     byCategory,
+    totalMatches: all.length,
     totalCandidates: candidates.length,
     totalScored: candidates.length,
   };

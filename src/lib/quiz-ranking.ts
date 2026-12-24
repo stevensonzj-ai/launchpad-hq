@@ -5,9 +5,12 @@
  *    list order, when they survive the same candidate filters as every other
  *    tool (budget cost tiers, not hidden, not discontinued). With two goals
  *    the picks alternate: goal 1's first, goal 2's first, then the rest.
- * 2. Every other tool must match a goal keyword (goalScore > 0, as before)
- *    AND sit in a category the chosen goals allow (the category guard). The
- *    guard runs on the full scored list, before the cut.
+ * 2. Every other tool must match a chosen goal AND sit in a category the
+ *    chosen goals allow (the category guard). A tool matches a goal by a
+ *    goal keyword, or by sitting in one of that goal's match categories
+ *    (matchCategoriesForGoal; START-HERE 4.45), so a specialist is never
+ *    dropped because its catalog copy lacks a keyword. The guard runs on
+ *    the full scored list, before the cut.
  * 3. Non-default tools follow in score order. Equal scores break by: a
  *    primary category of any chosen goal first (PRIMARY_GOAL_CATEGORIES;
  *    specialists ahead of general assistants), then position in Discover's
@@ -23,6 +26,7 @@
 import { DISCOVER_POPULAR_SLUGS } from "@/data/discover-popular";
 import {
   GOAL_CATEGORIES,
+  GOAL_MATCH_CATEGORIES,
   EXPERIENCED_ONLY_CATEGORIES,
   LOCAL_CATEGORY,
   LOCAL_CHAT,
@@ -37,6 +41,7 @@ import {
   type DefaultPick,
 } from "@/data/quiz-defaults";
 import { QUIZ_GOAL_OPTIONS } from "./quiz-options";
+import { QUIZ_RESULT_LIMIT } from "./quiz-result-limits";
 import {
   scorePlatform,
   type MatchReason,
@@ -44,7 +49,7 @@ import {
   type ScoreablePlatform,
 } from "./recommendations-score";
 
-export const QUIZ_RESULT_LIMIT = 12;
+export { QUIZ_RESULT_LIMIT, QUIZ_RESULT_MAX, QUIZ_RESULT_STEP, clampResultLimit } from "./quiz-result-limits";
 
 export type RankableCandidate = ScoreablePlatform & {
   slug: string;
@@ -166,6 +171,23 @@ export function allowedCategories(input: RecommendationInput): Set<string> {
   return allowed;
 }
 
+/**
+ * Categories whose tools count as matching `goal` without a keyword:
+ * GOAL_MATCH_CATEGORIES, plus the goal's experienced-only categories for
+ * intermediate and advanced answers. Empty when runtime=local
+ * and the goal has local picks: local tools serve different goals (chat,
+ * coding, images) inside one category, so there they still need a keyword.
+ * Matching only. Admission is still allowedCategories.
+ */
+export function matchCategoriesForGoal(goal: string, input: RecommendationInput): readonly string[] {
+  if (isLocalRuntime(input) && localPicksForGoal(goal).length > 0) return [];
+  const primary = GOAL_MATCH_CATEGORIES[goal as keyof typeof GOAL_MATCH_CATEGORIES] ?? [];
+  const experienced = isExperienced(input.experienceLevel)
+    ? (EXPERIENCED_ONLY_CATEGORIES[goal as keyof typeof EXPERIENCED_ONLY_CATEGORIES] ?? [])
+    : [];
+  return [...primary, ...experienced];
+}
+
 /** Primary (specialist) categories for these answers; ordering only, never admission. */
 export function primaryCategories(input: RecommendationInput): Set<string> {
   const primary = new Set<string>();
@@ -201,18 +223,27 @@ export function compareTied(
   return rank(a) - rank(b) || popularPosition(a.slug) - popularPosition(b.slug) || compareByName(a, b);
 }
 
-export function rankQuizRecommendations<T extends RankableCandidate>(
+/**
+ * Every tool these answers can show, in order: default picks, then the
+ * guard-approved matches. rankQuizRecommendations cuts this list.
+ */
+export function rankAllQuizRecommendations<T extends RankableCandidate>(
   candidates: readonly T[],
   input: RecommendationInput,
-  limit = QUIZ_RESULT_LIMIT,
 ): RankedRecommendation<T>[] {
   const bySlug = new Map(candidates.map((c) => [c.slug, c]));
   const picks = orderedDefaultPicks(input, new Set(bySlug.keys()));
   const pickSlugs = new Set(picks.map((p) => p.slug));
 
+  const matchCategories = new Map(
+    (input.goals ?? []).map((goal) => [goal, new Set(matchCategoriesForGoal(goal, input))]),
+  );
+  const score = (platform: T) =>
+    scorePlatform(platform, input, (goal) => matchCategories.get(goal)?.has(platform.category.slug) ?? false);
+
   const leading: RankedRecommendation<T>[] = picks.map((pick) => {
     const platform = bySlug.get(pick.slug)!;
-    const parts = scorePlatform(platform, input);
+    const parts = score(platform);
     return {
       ...platform,
       matchScore: parts.score,
@@ -228,7 +259,7 @@ export function rankQuizRecommendations<T extends RankableCandidate>(
   const primary = primaryCategories(input);
   const rest = candidates
     .filter((c) => !pickSlugs.has(c.slug) && allowed.has(c.category.slug))
-    .map((platform) => ({ platform, ...scorePlatform(platform, input) }))
+    .map((platform) => ({ platform, ...score(platform) }))
     .filter((s) => s.goalScore > 0)
     .sort((a, b) => b.score - a.score || compareTied(a.platform, b.platform, primary))
     .map((s) => ({
@@ -240,5 +271,13 @@ export function rankQuizRecommendations<T extends RankableCandidate>(
       why: null,
     }));
 
-  return [...leading, ...rest].slice(0, limit);
+  return [...leading, ...rest];
+}
+
+export function rankQuizRecommendations<T extends RankableCandidate>(
+  candidates: readonly T[],
+  input: RecommendationInput,
+  limit = QUIZ_RESULT_LIMIT,
+): RankedRecommendation<T>[] {
+  return rankAllQuizRecommendations(candidates, input).slice(0, limit);
 }

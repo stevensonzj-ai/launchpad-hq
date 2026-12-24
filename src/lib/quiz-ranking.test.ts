@@ -9,8 +9,10 @@ import { quizToRecommendationInput, type QuizAnswers } from "./quiz-map";
 import {
   allowedCategories,
   localRuntimeNotice,
+  matchCategoriesForGoal,
   orderedDefaultPicks,
   primaryCategories,
+  rankAllQuizRecommendations,
   rankQuizRecommendations,
   type RankableCandidate,
 } from "./quiz-ranking";
@@ -412,5 +414,71 @@ describe("quiz ranking: equal scores, specialists first (2026-11-19)", () => {
 
   it("real catalog: coding / beginner / free / local is the three local defaults, no ComfyUI (START-HERE 4.41)", () => {
     assert.deepEqual(rank(answers({ goal: "coding", runtime: "local" })).out.map((r) => r.slug), ["ollama", "lm-studio", "jan"]);
+  });
+});
+
+describe("quiz ranking: a tool's category counts as a goal match (2026-12-24)", () => {
+  const base = candidatesFor("free")[0]!;
+  // Copy with no goal keyword at all, like Antigravity CLI's "coding agent" before "coding" was a keyword.
+  const silent = (slug: string, category: string): Candidate => ({
+    ...base,
+    slug,
+    name: slug,
+    category: { slug: category, name: category },
+    costTier: "FREE" as CostTier,
+    difficultyLevel: "BEGINNER" as Difficulty,
+    primaryUse: "Helps you get things done",
+    primaryUseCases: null,
+  });
+  const slugsFor = (a: QuizAnswers, extra: Candidate[]) => {
+    const input = quizToRecommendationInput(a);
+    return rankAllQuizRecommendations([...candidatesFor(input.budget!), ...extra], input).map((r) => r.slug);
+  };
+
+  it("admits a keyword-less tool from the goal's own category, with the Matches goal reason", () => {
+    const extra = [silent("zz-silent-coder", "ai-coding-development")];
+    const input = quizToRecommendationInput(answers({ goal: "coding" }));
+    const hit = rankAllQuizRecommendations([...candidatesFor("free"), ...extra], input).find((r) => r.slug === "zz-silent-coder");
+    assert.ok(hit);
+    assert.ok(hit.matchReasons.includes("Matches goal"));
+  });
+
+  it("does not admit it for a goal whose category list leaves that category out", () => {
+    // research-academic-tools is allowed for writing and data, but is not a match category there.
+    const extra = [silent("zz-silent-papers", "research-academic-tools")];
+    assert.ok(!slugsFor(answers({ goal: "content_creation" }), extra).includes("zz-silent-papers"));
+    assert.ok(!slugsFor(answers({ goal: "data_analysis" }), extra).includes("zz-silent-papers"));
+    assert.ok(slugsFor(answers({ goal: "research" }), extra).includes("zz-silent-papers"));
+  });
+
+  it("never overrides the category guard", () => {
+    const extra = [silent("zz-silent-legal", "legal-ai"), silent("zz-silent-video", "video-creation-editing")];
+    const out = slugsFor(answers({ goal: "coding" }), extra);
+    assert.ok(!out.includes("zz-silent-legal"));
+    assert.ok(!out.includes("zz-silent-video"));
+  });
+
+  it("developer APIs match coding for experienced answers only", () => {
+    const extra = [silent("zz-silent-api", "ai-apis-developer-services")];
+    assert.ok(!slugsFor(answers({ goal: "coding" }), extra).includes("zz-silent-api"));
+    assert.ok(slugsFor(answers({ goal: "coding", experience: "advanced" }), extra).includes("zz-silent-api"));
+  });
+
+  it("with runtime=local a goal with local picks has no match categories: local tools still need a keyword", () => {
+    const input = quizToRecommendationInput(answers({ goal: "content_creation", runtime: "local" }));
+    assert.deepEqual(matchCategoriesForGoal("content_creation", input), []);
+    const extra = [silent("zz-silent-local", "local-open-source-ai"), silent("zz-silent-chat", "text-conversational-ai")];
+    const out = slugsFor(answers({ goal: "content_creation", runtime: "local" }), extra);
+    assert.ok(!out.includes("zz-silent-local"));
+    assert.ok(!out.includes("zz-silent-chat"));
+  });
+
+  it("the first page is the head of the full list", () => {
+    const input = quizToRecommendationInput(answers({ goal: "business", budget: "enterprise" }));
+    const pool = candidatesFor("enterprise");
+    const all = rankAllQuizRecommendations(pool, input);
+    assert.ok(all.length > 12);
+    assert.deepEqual(rankQuizRecommendations(pool, input), all.slice(0, 12));
+    assert.deepEqual(rankQuizRecommendations(pool, input, 24), all.slice(0, 24));
   });
 });
