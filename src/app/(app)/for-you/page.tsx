@@ -5,18 +5,42 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getOrCreateDbUser } from "@/lib/auth-db";
 import { PlatformCard } from "@/components/platforms/platform-card";
-import { QuizMatchSections } from "@/components/quiz/quiz-match-sections";
+import type { QuizMatchRec } from "@/components/quiz/quiz-match-sections";
+import { QuizMatchesWithMore } from "@/components/quiz/quiz-matches-with-more";
 import { computeRecommendations } from "@/lib/recommendations-core";
 import {
   normalizeQuizGoals,
   quizToRecommendationInput,
   type QuizAnswers,
 } from "@/lib/quiz-map";
+import type { RecommendationInput } from "@/lib/recommendations-score";
 import { privatePageMetadata } from "@/lib/seo-metadata";
 
 type Rec = Awaited<
   ReturnType<typeof computeRecommendations>
 >["recommendations"][number];
+
+/** Only the fields a match card reads cross to the client component. */
+function toMatchRec(r: Rec): QuizMatchRec {
+  return {
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    company: r.company,
+    primaryUse: r.primaryUse,
+    costTier: r.costTier,
+    difficultyLevel: r.difficultyLevel,
+    category: { name: r.category.name, slug: r.category.slug },
+    freeTierFeatures: r.freeTierFeatures,
+    hasMobileApp: r.hasMobileApp,
+    mobileWebFriendly: r.mobileWebFriendly,
+    matchScore: r.matchScore,
+    aboveDifficulty: r.aboveDifficulty,
+    matchReasons: r.matchReasons,
+    defaultPick: r.defaultPick,
+    why: r.why,
+  };
+}
 
 export const metadata: Metadata = privatePageMetadata({
   title: "For you | Launchpad HQ",
@@ -53,13 +77,11 @@ export default async function ForYouPage() {
   //   non-empty   — render "Based on your quiz" grid; a 1-2 item list also
   //                 shows a "that's all we found" note via isShortList
   const hasQuiz = prefs?.quizCompletedAt != null && prefs?.quizAnswers != null;
-  const recs: Rec[] | null = hasQuiz
-    ? (
-        await computeRecommendations(
-          quizToRecommendationInput(prefs!.quizAnswers as unknown as QuizAnswers),
-        )
-      ).recommendations
+  const quizInput = hasQuiz
+    ? quizToRecommendationInput(prefs!.quizAnswers as unknown as QuizAnswers)
     : null;
+  const quizResult = quizInput ? await computeRecommendations(quizInput) : null;
+  const recs: Rec[] | null = quizResult ? quizResult.recommendations : null;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
@@ -103,6 +125,8 @@ export default async function ForYouPage() {
         ) : (
           <QuizRecommendations
             recs={recs}
+            input={quizInput!}
+            totalMatches={quizResult!.totalMatches}
             goals={normalizeQuizGoals(prefs!.quizAnswers as unknown as QuizAnswers)}
             favoriteIds={favoriteIds}
             isShortList={recs.length <= 2}
@@ -138,11 +162,15 @@ function QuizZeroRecsState() {
 
 function QuizRecommendations({
   recs,
+  input,
+  totalMatches,
   goals,
   favoriteIds,
   isShortList,
 }: {
   recs: Rec[];
+  input: RecommendationInput;
+  totalMatches: number;
   goals: string[];
   favoriteIds: Set<string>;
   isShortList?: boolean;
@@ -160,10 +188,12 @@ function QuizRecommendations({
         </p>
       )}
       <div className="mt-4">
-        <QuizMatchSections
-          recs={recs}
+        <QuizMatchesWithMore
+          input={input}
+          initialRecs={recs.map(toMatchRec)}
+          totalMatches={totalMatches}
           goals={goals}
-          favoriteIds={favoriteIds}
+          favoriteIds={[...favoriteIds]}
           isSignedIn={true}
         />
       </div>

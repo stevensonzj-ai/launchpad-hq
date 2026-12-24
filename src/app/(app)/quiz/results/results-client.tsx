@@ -7,7 +7,8 @@ import { useAuth } from "@clerk/nextjs";
 import { Loader2 } from "lucide-react";
 import type { QuizAnswers } from "@/lib/quiz-map";
 import { normalizeQuizGoals, quizToRecommendationInput } from "@/lib/quiz-map";
-import { QuizMatchSections, type QuizMatchRec } from "@/components/quiz/quiz-match-sections";
+import type { QuizMatchRec } from "@/components/quiz/quiz-match-sections";
+import { QuizMatchesWithMore } from "@/components/quiz/quiz-matches-with-more";
 
 const STASH_KEY = "launchpad_quiz_pending";
 
@@ -33,6 +34,7 @@ export function ResultsClient() {
   // `undefined` while we read sessionStorage on mount; then QuizAnswers or `null`.
   const [stash, setStash] = useState<QuizAnswers | null | undefined>(undefined);
   const [recs, setRecs] = useState<Rec[] | null>(null);
+  const [totalMatches, setTotalMatches] = useState(0);
   const [recsError, setRecsError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -68,7 +70,9 @@ export function ResultsClient() {
         const data = await res.json();
         if (!cancelled) {
           setNotice(typeof data.notice === "string" ? data.notice : null);
-          setRecs(data.recommendations ?? []);
+          const list: Rec[] = data.recommendations ?? [];
+          setTotalMatches(typeof data.totalMatches === "number" ? data.totalMatches : list.length);
+          setRecs(list);
         }
       } catch (e) {
         if (!cancelled) setRecsError(e instanceof Error ? e.message : "Failed to load");
@@ -192,7 +196,12 @@ export function ResultsClient() {
             with broader answers.
           </p>
         ) : (
-          <QuizMatchSections recs={recs} goals={normalizeQuizGoals(stash)} />
+          <QuizMatchesWithMore
+            input={quizToRecommendationInput(stash)}
+            initialRecs={recs}
+            totalMatches={totalMatches}
+            goals={normalizeQuizGoals(stash)}
+          />
         )}
       </section>
 

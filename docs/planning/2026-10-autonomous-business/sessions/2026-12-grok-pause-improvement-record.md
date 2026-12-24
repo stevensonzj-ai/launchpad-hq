@@ -315,3 +315,32 @@ Decided with no change:
 Left for Zach: running the SQL (this file and the Mem one); a second reader for
 the Mem and Beatoven status facts; whether the Beatoven page should be hidden
 later.
+
+## Quiz coverage fixes (PR opened 2026-12-24)
+
+No tool facts, prices or guide text changed. This PR changes how the quiz picks
+tools, so the second look is at results, not sources.
+
+What changed:
+- A tool now matches a quiz goal by a keyword or by sitting in one of the
+  goal's own categories (`GOAL_MATCH_CATEGORIES` in `src/data/quiz-defaults.ts`).
+  `coding` and `meeting` were added as keywords.
+- "Show more matches" under the first twelve results, on `/quiz/results` and
+  `/for-you`.
+- A coverage test (`src/lib/quiz-coverage.test.ts`) and a read-only live check
+  (`npm run audit:quiz-coverage`).
+
+Worth a second look:
+- The `GOAL_MATCH_CATEGORIES` list is Claude's proposal, not an owner-approved
+  list like the guard. It is the primary list minus research tools under
+  writing and data.
+- First-page results changed for 184 of the 480 single-goal answer sets on the
+  live catalog rows of 2026-12-24. Business changed most: meeting tools
+  (Fireflies, Granola, Read AI) and Mailchimp, Figma AI and Photoroom now sit in
+  the first twelve for beginner / free / cloud, and Notion AI, Zapier, Tactiq,
+  tl;dv and Clay moved to "Show more".
+- Four tools are named exceptions in `src/lib/quiz-coverage.ts`: Character.AI,
+  Inworld AI, Open WebUI, vLLM.
+
+Left for Zach: whether the five blocked categories should open selectively
+(START-HERE 4.45); whether "Business & productivity" should be split.

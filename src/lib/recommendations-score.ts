@@ -9,7 +9,7 @@ export const goalKeywords: Record<string, string[]> = {
     "marketing",
     "social",
   ],
-  coding: ["code", "development", "programming", "debug", "ide", "ides", "developer"],
+  coding: ["code", "coding", "development", "programming", "debug", "ide", "ides", "developer"],
   research: [
     "research",
     "academic",
@@ -36,6 +36,7 @@ export const goalKeywords: Record<string, string[]> = {
     "sales",
     "productivity",
     "project",
+    "meeting",
   ],
   education: ["learn", "tutor", "education", "study", "course"],
   data_analysis: [
@@ -142,9 +143,16 @@ export function costTiersForBudget(budget?: string): CostTier[] {
   return ["FREE", "FREEMIUM", "PAID"];
 }
 
+/**
+ * `goalMatchesCategory` is optional and only the quiz passes it
+ * (src/lib/quiz-ranking.ts): when it returns true for a goal, the tool counts
+ * as matching that goal even if its copy holds none of the goal's keywords.
+ * Without it the match is keyword-only, as before.
+ */
 export function scorePlatform(
   platform: ScoreablePlatform,
   body: RecommendationInput,
+  goalMatchesCategory?: (goal: string) => boolean,
 ): {
   score: number;
   goalScore: number;
@@ -166,9 +174,13 @@ export function scorePlatform(
   const useDesc = platform.primaryUse || "";
   // 10 per chosen goal with at least one keyword match, not per keyword
   // (START-HERE 4.40): keyword-dense copy no longer outranks terse copy.
+  // A category match (quiz only, START-HERE 4.45) counts the same, once.
   for (const goal of goals || []) {
     const keywords = goalKeywords[goal] || [];
-    if (keywords.some((kw) => keywordMatches(useCases, kw) || keywordMatches(useDesc, kw))) {
+    if (
+      keywords.some((kw) => keywordMatches(useCases, kw) || keywordMatches(useDesc, kw)) ||
+      goalMatchesCategory?.(goal)
+    ) {
       score += 10;
       goalScore += 10;
     }
