@@ -57,6 +57,11 @@ export const RETIRED_GUIDE_SLUGS: readonly string[] = [
   // since December 18, 2026, shutdown on January 15, 2027. The platform page
   // stays listed with the notice in src/data/facts/mem.ts.
   "mem",
+  // Beatoven.ai's co-founder wrote on LinkedIn that the consumer ("B2C")
+  // service was officially discontinued (post read 2026-12-24; RouteNote and
+  // Analytics India Magazine date it to August 2026). The platform page stays
+  // listed with the notice in src/data/facts/beatoven-ai.ts.
+  "beatoven-ai",
 ];
 
 /**

@@ -104,8 +104,7 @@
   "top5": [
    "descript",
    "elevenlabs",
-   "opus-clip",
-   "beatoven-ai"
+   "opus-clip"
   ]
  },
  "A10": {
@@ -275,11 +274,11 @@
    "task": "make music"
   },
   "top5": [
-   "beatoven-ai",
    "google-lyria-3",
    "mubert",
    "soundraw",
-   "udio"
+   "udio",
+   "aiva"
   ]
  },
  "A24": {
@@ -877,8 +876,8 @@
    "suno",
    "udio",
    "aiva",
-   "beatoven-ai",
-   "google-lyria-3"
+   "google-lyria-3",
+   "mubert"
   ]
  },
  "G47": {
@@ -887,7 +886,6 @@
   },
   "top5": [
    "descript",
-   "beatoven-ai",
    "elevenlabs",
    "opus-clip"
   ]
