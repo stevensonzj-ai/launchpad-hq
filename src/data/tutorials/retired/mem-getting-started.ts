@@ -1,4 +1,14 @@
-import type { PlatformTutorialData } from "./types";
+import type { PlatformTutorialData } from "../types";
+
+/**
+ * RETIRED 2026-12-21, kept so the text is not lost. Mem's own pricing page
+ * and announcement say notes became read-only on December 18, 2026 and that
+ * Mem shuts down on January 15, 2027, so a getting-started guide no longer
+ * helps anyone. Not registered in ../index.ts: /platform/mem/guide 301s to
+ * the platform page (RETIRED_GUIDE_SLUGS in src/lib/catalog-redirects.ts),
+ * which carries the "what happened" notice from src/data/facts/mem.ts.
+ * The text below is unchanged from its 2026-10-14 review.
+ */
 
 export const memTutorial: PlatformTutorialData = {
   slug: "mem-getting-started",

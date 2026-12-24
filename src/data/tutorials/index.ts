@@ -144,7 +144,6 @@ import { llamaCppTutorial } from "./llama-cpp-getting-started";
 import { localaiTutorial } from "./localai-getting-started";
 import { textgenTutorial } from "./textgen-getting-started";
 import { vllmTutorial } from "./vllm-getting-started";
-import { memTutorial } from "./mem-getting-started";
 import { tactiqTutorial } from "./tactiq-getting-started";
 import { aivaTutorial } from "./aiva-getting-started";
 import { googleLyria3Tutorial } from "./google-lyria-3-getting-started";
@@ -348,7 +347,6 @@ const byPlatformSlug: Record<string, PlatformTutorialData> = {
   [localaiTutorial.platformSlug]: localaiTutorial,
   [textgenTutorial.platformSlug]: textgenTutorial,
   [vllmTutorial.platformSlug]: vllmTutorial,
-  [memTutorial.platformSlug]: memTutorial,
   [tactiqTutorial.platformSlug]: tactiqTutorial,
   [aivaTutorial.platformSlug]: aivaTutorial,
   [googleLyria3Tutorial.platformSlug]: googleLyria3Tutorial,

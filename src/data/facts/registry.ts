@@ -110,6 +110,8 @@ import clarifaiFacts from "./clarifai";
 import sciteFacts from "./scite";
 // Catalog audit 16, 2026-10-29: Hermes Agent (new row).
 import hermesAgentFacts from "./hermes-agent";
+// 2026-12-21: Mem shutdown notice (Zach chose to retire the guide).
+import memFacts from "./mem";
 // Catalog audit 32, 2026-11-02: Pipecat (new row, next to Deepgram).
 import pipecatFacts from "./pipecat";
 // X-watch 2026-11-05: Tencent Hy4 and LongCat 2.5 (new rows).
@@ -359,6 +361,7 @@ export const REGISTERED_TOOL_FACTS: Record<string, ToolFacts> = {
   [nanoBananaFacts.slug]: nanoBananaFacts,
   [textgenFacts.slug]: textgenFacts,
   [clarifaiFacts.slug]: clarifaiFacts,
+  [memFacts.slug]: memFacts,
   [sciteFacts.slug]: sciteFacts,
   // Catalog audit 16, 2026-10-29: Hermes Agent (new row, provisional pricing).
   [hermesAgentFacts.slug]: hermesAgentFacts,

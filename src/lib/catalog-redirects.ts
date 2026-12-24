@@ -53,6 +53,10 @@ export const RETIRED_GUIDE_SLUGS: readonly string[] = [
   // Shut down (final deprecation July 2026); page hidden,
   // guide kept in src/data/tutorials/retired/ (guide PR D, 2026-10-29).
   "clarifai",
+  // Mem's pricing page and announcement (read 2026-12-21): notes read-only
+  // since December 18, 2026, shutdown on January 15, 2027. The platform page
+  // stays listed with the notice in src/data/facts/mem.ts.
+  "mem",
 ];
 
 /**
