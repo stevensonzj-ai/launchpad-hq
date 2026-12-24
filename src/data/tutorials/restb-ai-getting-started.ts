@@ -14,6 +14,18 @@ export const restbAiTutorial: PlatformTutorialData = {
   howItWorks:
     "Photos go in, facts about the property come back. There is no chat box and nothing to write. Software hands it a picture — a kitchen, a roof, a street view — and it returns labels: which room this is, what features it has, what condition the place looks to be in.",
 
+  // Restb.ai homepage and FAQ, read live on 2026-12-21. Restb Lens was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Know what it is first. Restb.ai sells an API to real-estate businesses, and its FAQ says it does not have an app.",
+      "If you are a US estate agent, ask your MLS or board whether Restb.ai features are already switched on for members.",
+      "Open restb.ai and choose Try Our Demos to see what the AI reads from a property photo.",
+      "If you want it for a business, use Contact Us. Pricing is arranged with the company.",
+      "Before sending real listing photos, read the terms on what happens to the images you upload.",
+    ],
+    sourceUrl: "https://restb.ai/demo/",
+  },
+
   whatItIs: [
     "Restb.ai's AI does one thing: computer vision (software that looks at a photo and works out what's in it), trained specifically on property pictures. Point it at a listing's photos and it names the rooms, spots features and damage — the company says more than 500 distinct details — and rates how the place looks. Since May 2026 it has been owned by Clear Capital, an American property-valuation firm, which said it would keep the Restb.ai brand.",
     "Almost nobody buys it as a person. Its customers are the businesses behind property listings — the shared listing databases estate agents post homes to (in the US, an MLS), property portals, appraisal firms, insurers and lenders — and it reaches them as an **API** (a way for programs to talk to each other without a person clicking).",
@@ -48,6 +60,14 @@ export const restbAiTutorial: PlatformTutorialData = {
       text: "Restb.ai sells a photo-compliance tool for flagging listing images that break privacy and fair-housing rules — faces, people, things nobody meant to publish. Take that as evidence that listing photo sets routinely contain exactly that.",
     },
   ],
+
+  // Restb.ai Service and Privacy Policy terms and FAQ, read live on 2026-12-21.
+  privacySummary:
+    `What goes into Restb.ai is photographs of the inside of people's homes, usually your clients' homes. Restb.ai's terms say the client keeps all rights and ownership of uploaded content, and that Restb.ai will not use it other than to provide the services. They also say that when an agreement ends, Restb.ai stops using your data and destroys or returns it. Restb.ai has been owned by Clear Capital since 2026, so ask in writing if data handling matters to your work. Check photos for people, faces and personal documents before you send them.`,
+
+  // Restb.ai FAQ, read live on 2026-12-21.
+  planAdvice:
+    `There are no public plans. Restb.ai's FAQ describes the shape: a fixed monthly fee that includes a set number of API calls, an overage fee for each call beyond that, and batch pricing for very large sets of properties. The price depends on how many images you analyse and which products you need, and you get it by contacting the company. If you are an agent, find out what your MLS already provides before paying for anything.`,
 
   triad: {
     bestAt: [

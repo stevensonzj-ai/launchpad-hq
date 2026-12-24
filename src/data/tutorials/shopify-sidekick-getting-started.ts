@@ -12,18 +12,30 @@ export const shopifySidekickTutorial: PlatformTutorialData = {
   accessTier: "FREE",
 
   howItWorks:
-    "You work in your Shopify **admin**, the dashboard where you run your store. Where you would normally type — a product description, an email subject line — a generate button sits in the toolbar; you describe what you want and edit what comes back. A purple glasses icon opens a chat panel that answers questions and proposes changes you approve.",
+    "You work in your Shopify **admin**, the dashboard where you run your store. Where you would normally type — a product description, an email subject line — a generate button sits in the toolbar; you describe what you want and edit what comes back. A Sidekick field opens a chat panel that answers questions and proposes changes you approve.",
+
+  // Shopify Help Center, Getting started with Sidekick, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Log in to your Shopify admin. Sidekick comes with the store, so there is nothing to install.",
+      "On desktop, go to Sidekick or click the Sidekick field on the page you are working on. On a phone, tap the Sidekick field.",
+      "Type a question or a task in plain language and send it. Sidekick uses the page you are on as context.",
+      "Read what it proposes. Sidekick cannot change your live store without your approval, so nothing happens until you click Apply.",
+      "Check the result on your store before you move on.",
+    ],
+    sourceUrl: "https://help.shopify.com/en/manual/ai-powered-tools/sidekick/set-up",
+  },
 
   whatItIs: [
     "**Shopify Magic** is the umbrella name for a set of AI features built into the admin itself rather than sold separately: a generate button wherever you write text, background and lighting editing on product photos, content for your store's design template and marketing emails, plus quieter things like summarised app reviews and automatic descriptions of customer groups.",
     "**Sidekick** is one of those features and the only one you hold a conversation with. Shopify describes it as \"an AI-enabled commerce assistant in your Shopify admin,\" trained on Shopify's own features and able to see your store's data.",
-    "Shopify's marketing site and its recent Editions releases now lead almost entirely with Sidekick, while \"Shopify Magic\" survives mainly in the help centre as the label for the whole set — `shopify.com/magic` currently serves a page about Sidekick that does not use the word Magic at all. Both names still resolve to real, current things; expect to hear Sidekick more.",
+    "Shopify now leads almost entirely with Sidekick. On 21 December 2026 the AI pages of Shopify's help centre no longer used the name Shopify Magic at all: the section is called AI-powered tools, the old Shopify Magic address redirects there, and text and image generation are described as things Sidekick does. Expect to hear Sidekick, and treat Shopify Magic as the older label you will still meet in articles and videos.",
   ],
 
   beforeYouStart: [
     "**The AI is free; the store is not.** Shopify's AI, now led by Sidekick, is included with every paid plan — no separate signup and no add-on to buy — though how much AI use you get varies by plan, so it is not unlimited. What you pay for is Shopify itself. It currently advertises a short free trial and then a few months at a token price, after which you move onto a monthly plan — Basic, Grow or Advanced, each cheaper if you pay for a year. Current prices are on its Launchpad page. Let the trial lapse without picking a plan and Shopify's help centre says your store is paused until you choose one: your products and settings are kept, but the admin closes, and every tool on this page is inside the admin.",
-    "There is nothing to install or switch on: the generate buttons are already sitting in the text boxes, and Shopify's instruction for the assistant is exactly this: \"Open your Shopify admin and click the purple glasses icon. That's it. No setup, no configuration.\"",
-    "Some of it is desktop-only, which matters if you run your shop from your phone. Shopify's help centre says text generation \"is not supported on mobile devices,\" and that Sidekick \"isn't currently available on mobile web admin or via the Shopify app on tablet devices, including iPads.\" It does work in the phone app, and has an optional voice mode there.",
+    "There is nothing to install or switch on. Shopify's help centre says you can chat with Sidekick from your Shopify Home page or from any other page in your admin: on desktop you go to Sidekick or click the Sidekick field on the page you are working on. Older articles describe a purple glasses icon; the help page read on 21 December 2026 describes the Sidekick field instead.",
+    "It now works on phones and tablets too. Shopify's help centre (read 21 December 2026) says Sidekick is available on desktop, in a mobile browser, and in the Shopify app on phones and tablets, by text chat or by voice and screen sharing. Earlier versions of that page listed mobile web and tablets as unsupported, so older guides may still say so.",
     "Shopify says its generally available AI features are available \"to all plans and in all languages,\" and that Sidekick \"adapts to your store's language settings.\" It also warns that language support \"for some features, such as those in early access, might vary\" — so if something described here is missing or English-only for you, that is the likeliest reason.",
   ],
 
@@ -43,6 +55,14 @@ export const shopifySidekickTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Shopify Help Center, Getting started with Sidekick and Sidekick memory and personalization, read live on 2026-12-21. The older help page with Shopify's statements on merchant data was not found that day.
+  privacySummary:
+    `Sidekick works with your store's data, including orders and customers. Shopify's help centre says it cannot share private information or data from other merchants with you, and that it cannot change your live store without your approval. It also remembers: the help centre says Sidekick keeps a conversation for about three months, saves preferences that do not expire until you ask it to change or remove them, and can refer to your recent activity in the admin. You can turn memory off for a conversation, but only before you send the first message. Shopify's admin can also be connected to outside AI assistants, and you control what each one can access, so connect only tools you trust.`,
+
+  // Shopify Help Center, Getting started with Sidekick, read live on 2026-12-21. Shopify's plan and trial pages were not re-read that day.
+  planAdvice:
+    `You do not pay for Sidekick separately. You pay for Shopify, and Sidekick comes with it. What changes with the plan is how much you can use it: Shopify's help centre says Sidekick has a daily usage limit for each store, based on your Shopify plan, and everyone who works in the store shares it. When the store reaches the limit, chat and some other AI features, such as generating product descriptions, stop until the limit resets. Choose your Shopify plan for the selling features you need, and move up for Sidekick only if your team keeps hitting the daily limit. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

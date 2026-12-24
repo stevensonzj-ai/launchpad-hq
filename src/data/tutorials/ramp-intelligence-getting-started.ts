@@ -14,6 +14,18 @@ export const rampIntelligenceTutorial: PlatformTutorialData = {
   howItWorks:
     "Your company's card spending arrives in Ramp on its own. You text a photo of a receipt, or type a question into a chat box, and an answer comes back in plain English. Most of it happens while you aren't looking; your part is checking what it got wrong.",
 
+  // Ramp Help Center, Qualifications to apply for Ramp (U.S. based), and Ramp pricing page, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Check that your business qualifies. Ramp's help centre says it must be a US-registered corporation, limited liability company or LP with a physical US address. Individuals and sole proprietors are not accepted.",
+      "Have your employer identification number ready. Ramp says every application needs one and it cannot be waived.",
+      "Go to ramp.com and choose Get started for free, then complete the application. Expect an approval decision, not an instant account.",
+      "Once approved, issue one card and make one small purchase.",
+      "Send in the receipt by text message or Slack and check how Ramp matched and categorised it before you rely on it.",
+    ],
+    sourceUrl: "https://support.ramp.com/applying-and-signing-up-for-ramp-us-based/",
+  },
+
   whatItIs: [
     "Ramp is a corporate card and spend-management platform — cards, bills, reimbursements and travel bookings in one place. **Ramp Intelligence** is the name it has given the AI layer running across all of that since May 2023.",
     "Most of it isn't something you open. It reads receipts and invoices, checks transactions for fraud, suggests how each expense should be categorised, and answers \"can I expense this?\" over text message. Ramp increasingly calls these pieces **agents** (AI that takes actions on its own rather than only answering) rather than features.",
@@ -21,7 +33,7 @@ export const rampIntelligenceTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "**This is not something an individual can sign up for.** Ramp's application rules require a corporation, limited liability company or LP registered in the United States, a US physical address (no PO box, virtual office or mail-forwarding address), an employer identification number — the federal tax ID a registered business gets, which Ramp says cannot be waived — and at least $25,000 in cash in a US business bank account you link to the application. Ramp is \"not accepting individuals, sole proprietors, and other types of unregistered businesses.\" If that isn't you, a general assistant like ChatGPT is the substitute — it just won't sit on your company's cards.",
+    "**This is not something an individual can sign up for.** Ramp's application rules require a corporation, limited liability company or LP registered in the United States, a US physical address (no PO box, virtual office or mail-forwarding address), an employer identification number — the federal tax ID a registered business gets, which Ramp says cannot be waived — and, for the card with 30-day repayment, at least $25,000 in cash in a US business bank account you link to the application. Ramp's help page (read 21 December 2026) now adds that you can apply for Ramp Checking without an existing business bank account. Ramp is \"not accepting individuals, sole proprietors, and other types of unregistered businesses.\" If that isn't you, a general assistant like ChatGPT is the substitute — it just won't sit on your company's cards.",
     "Outside the US we could not establish whether there is a path at all. The help article we read is titled for US-based applicants, implying a non-US counterpart, and Ramp publishes an international number for texting receipts — yet the qualification text says the business must be registered in the United States. We found no vendor page describing a Canadian, UK or EU entity route, so treat the US-only line as what Ramp's own document says rather than a settled answer.",
     "You are applying for a corporate charge card, not a subscription you cancel: 30-day statement cycles, the full balance due at the end of each one and debited from the bank account you linked, no carried balance and, Ramp says, no interest and no personal guarantee.",
     "The base plan is genuinely free per user, and everything below on this page sits inside it. The accounting half is where the money is — AI coding of fields, approval recommendations and AI-driven expense reviews are all marked excluded from the free plan on Ramp's own comparison table and included on **Plus**, priced per user per month plus a platform fee that scales with team size, with a 30-day trial and a discount for annual billing.",
@@ -38,7 +50,7 @@ export const rampIntelligenceTutorial: PlatformTutorialData = {
       label: "What Ramp says about your data — and what we could not check",
       items: [
         "Ramp's own engineering post of 13 June 2024 says it does not train models end-to-end on private customer data, that its general **models** (the AI \"brain\" that does the actual thinking) learn from \"aggregated and masked\" customer data by understanding its structure rather than its contents, and that contract data improves Ramp's models \"only if they explicitly opt in.\"",
-        "That is the company describing itself, not the contract. Ramp's binding terms and privacy policy live at ramp.com/legal, which does not render without JavaScript, so we could not read the version in force today or confirm it says the same thing. If your business has rules about AI and vendor data, read those pages yourself once signed in.",
+        "That is the company describing itself, not the contract. Ramp's privacy policy at ramp.com/legal (last updated October 27, 2026, read in a browser on 21 December 2026) says AI features a company directs are governed by that company's agreement and data processing addendum with Ramp, and that product-specific terms, notices or settings may say more about model training, human review and retention. So the binding answer for your business is in your own Ramp agreement. If your business has rules about AI and vendor data, read it and Ramp's Trust Center before you rely on the blog post.",
         "Ramp's security page says it undergoes annual **SOC 2** Type II audits (an audit of how a company handles customer data), abides by PCI standards for card data, and encrypts data at rest and in transit.",
         "Receipts and memos you text travel over ordinary SMS to a published shortcode. Whatever is visible in that photo has gone by text message.",
         "Uploading a vendor contract for a price check hands Ramp the contract — its help centre says it extracts amounts paid, products purchased and payment terms. Check whether yours carry confidentiality clauses first.",
@@ -46,6 +58,14 @@ export const rampIntelligenceTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Ramp Privacy Policy (last updated October 27, 2026), read live on 2026-12-21.
+  privacySummary:
+    `Ramp holds your company's money and its spending records, so the data here is financial. Ramp's privacy policy says it uses AI systems to verify identity, detect fraud, support underwriting and improve its services. It says AI features that a company directs are governed by the agreement and data processing addendum between Ramp and that company, and that product-specific terms or settings may describe model training, human review and retention. It also says Ramp does not make decisions with legal or similarly significant effects by automated processing alone. Receipts you text travel by ordinary SMS, and a vendor contract you upload is read by Ramp.`,
+
+  // Ramp pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Start on Free. Ramp's pricing page lists three plans: Free, Plus and Enterprise. Free already includes receipt matching, expenses by text message or Slack, invoice reading, fraud checks and AI reporting. Plus adds accounting automation, including AI coding for every field and more accounting integrations, and support for businesses with several entities. Enterprise is custom, billed annually and sold through sales. Move to Plus when your bookkeeper is spending real time coding transactions by hand. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

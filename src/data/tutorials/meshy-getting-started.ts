@@ -14,6 +14,18 @@ export const meshyTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of an object into a box, press generate, and about a minute later a 3D shape appears that you can spin around with your mouse. If it's wrong, you change the wording and generate again. When one looks right, you add colour and surface detail in a second pass.",
 
+  // Meshy pricing page and Terms of Service (last updated December 4, 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to meshy.ai and choose Sign Up Free. No credit card is needed.",
+      "Type a short description of one object, or upload a photo of it, and generate.",
+      "Spin the model around and regenerate with clearer wording if the shape is wrong.",
+      "Add colour and surface detail once the shape looks right.",
+      "Before you use it anywhere, check the licence. On the free plan Meshy's terms say Meshy owns the model and licenses it to you under CC BY 4.0, so you must credit Meshy.",
+    ],
+    sourceUrl: "https://www.meshy.ai/pricing",
+  },
+
   whatItIs: [
     "Meshy makes 3D models — the kind of digital object you'd drop into a game, a video, or a 3D printer — from a written description or a photo.",
     "It's aimed at people who want a usable object without first learning 3D modelling software. It runs in a browser with nothing to install, and hands you the finished file in the formats other 3D software opens.",
@@ -30,13 +42,13 @@ export const meshyTutorial: PlatformTutorialData = {
   security: [
     {
       kind: "text",
-      text: "Meshy's risk isn't mainly about what you type — it's about what you end up owning. Its Terms of Use, currently effective 7 March 2026, say that on the free plan Meshy itself owns the output and grants you a licence to it under Creative Commons Attribution 4.0. You may use a free model commercially, but you have to credit Meshy — its help centre suggests the line \"Model created with Meshy – CC BY 4.0 License\" in your project description — and a Creative Commons licence is one anyone else who gets hold of that model may exercise too. Paid plans replace this with private ownership, and Meshy's help centre says models made while you were paying stay private indefinitely even if you later cancel.",
+      text: "Meshy's risk isn't mainly about what you type — it's about what you end up owning. Its Terms of Use, last updated 4 December 2026, say that on the free plan Meshy itself owns the output and grants you a licence to it under Creative Commons Attribution 4.0. You may use a free model commercially, but you have to credit Meshy — its help centre suggests the line \"Model created with Meshy – CC BY 4.0 License\" in your project description — and a Creative Commons licence is one anyone else who gets hold of that model may exercise too. Paid plans replace this with private ownership, and Meshy's help centre says models made while you were paying stay private indefinitely even if you later cancel.",
     },
     {
       kind: "list",
       label: "Two things in the terms worth knowing before you upload anything",
       items: [
-        "Your inputs and outputs may be used for training. Section 2.9 of the same terms lets Meshy use inputs and outputs from all non-Enterprise customers — free and paid alike — to train and improve its services. On the vendor's own account only an Enterprise agreement switches that off.",
+        "Your inputs and outputs may be used for training. Section 2.9 of the terms (last updated 4 December 2026) lets Meshy use inputs and outputs from all non-Enterprise customers, free and paid alike, to train and improve its services. The same section now says you may opt out by contacting Meshy's support by email. Earlier versions offered no opt-out below Enterprise.",
         "Publishing to the community gallery goes much further than sharing. The terms put anything you publish publicly under CC0, a public-domain dedication — which hands the model to everyone with no credit owed to you at all, and isn't something you can take back.",
       ],
     },
@@ -45,6 +57,14 @@ export const meshyTutorial: PlatformTutorialData = {
       text: "One thing we couldn't establish: whether a free-plan model you haven't published is visible to anyone else. No Meshy page we could find says either way, and the terms only state that paid customers have the option to keep content private — which implies free accounts don't. Until that's clearer, treat a reference photo you upload the way you'd treat something you posted publicly.",
     },
   ],
+
+  // Meshy Terms of Service (last updated December 4, 2026), read live on 2026-12-21.
+  privacySummary:
+    `Meshy's terms say it may use what you put in and what it generates, for every customer below Enterprise, to train and improve its services. They now add that you can opt out by emailing Meshy's support. On the free plan, the terms say Meshy owns the output and licenses it to you under CC BY 4.0, which requires credit and lets others use the model under the same licence. Paid plans come with a private licence. Do not upload photos or designs you need to keep confidential, and send the opt-out email if you do not want your work used for training.`,
+
+  // Meshy pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Try it on Free: no card, a small monthly credit allowance, and a CC BY 4.0 licence that allows commercial use with credit to Meshy. Pro is the step that matters for most people. Meshy's pricing page lists unlimited model downloads, a private commercial licence, more tasks at once and API access from Pro. Premium and Ultra mainly add more credits and speed. Studio is for teams and Enterprise is arranged through sales. Pay when you need to keep files without the attribution rule. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

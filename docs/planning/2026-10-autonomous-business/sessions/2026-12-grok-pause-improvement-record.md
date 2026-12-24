@@ -178,7 +178,7 @@ Facts worth a second look:
 Left for Zach (not changed): Apollo and Wix catalog `privacyLevel`. Lines not
 re-read are listed in the session note.
 
-## PR 255: Overview rollout batch 24, healthcare and music guides (opened 2026-12-24)
+## PR 255: Overview rollout batch 24, healthcare and music guides (merged 2026-12-24)
 
 Guides: healthee, openevidence, pathai, viz-ai, aiva, beatoven-ai, soundraw,
 udio. Each gained `firstSteps`, `privacySummary` and `planAdvice`. Detail:
@@ -205,3 +205,36 @@ Facts worth a second look:
 
 Left for Zach (not changed): Beatoven's catalog status. Lines not re-read are
 listed in the session note.
+
+## PR 256: Overview rollout batch 25, Shopify, finance, education and game tools (opened 2026-12-24)
+
+Guides: shopify-sidekick, ramp-intelligence, restb-ai, zillow-ai-zestimate,
+duolingo-max, magicschool, ludo-ai, meshy. Each gained `firstSteps`,
+`privacySummary` and `planAdvice`. Detail: `2026-12-21-claude-overview-batch-25.md`.
+
+Facts worth a second look:
+- Shopify: the help centre's AI section was restructured ("AI-powered tools").
+  The name Shopify Magic no longer appears on the pages read, and the old
+  Shopify Magic address redirects. Sidekick is now listed for desktop, mobile
+  browser and the Shopify app on phones and tablets (the guide said parts were
+  desktop-only). The help page describes a "Sidekick field", not a purple
+  glasses icon. New: a daily usage limit per store, based on plan and shared
+  by all staff; a memory page (conversations kept about three months, saved
+  memory does not expire). The guide's security quotes about merchant data,
+  staff permissions and watermarks were not found on the new pages and were
+  left as they were. The guide's title and catalog name may deserve a look.
+- Meshy: Terms of Service now "Last Updated: December 4, 2026". Section 2.9
+  still allows training on non-Enterprise inputs and outputs but adds an
+  opt-out by emailing support. The guide said only Enterprise could switch it
+  off.
+- Ramp: help page now says Ramp Checking can be applied for without an
+  existing business bank account, and ties the cash requirement to the card
+  with 30-day repayment. The privacy policy (Oct 27, 2026) is now readable in
+  a browser; the guide said the legal pages could not be read.
+- Zillow: published median error on Dec 16, 2026 is 1.80% on-market and 7.24%
+  off-market, for 120+ million homes. The guide's rounded figures still fit.
+- Restb.ai, Duolingo Max, MagicSchool, Ludo.ai: no change found in the pages
+  read. Duolingo's help centre moved to duolingo.com/help.
+
+Left for Zach (not changed): whether the Shopify entry should drop "Magic"
+from its name. Lines not re-read are listed in the session note.

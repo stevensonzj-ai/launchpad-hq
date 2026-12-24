@@ -13,6 +13,18 @@ export const duolingoMaxTutorial: PlatformTutorialData = {
   howItWorks:
     "You learn in the phone app the same way as always, tapping through short lessons along a path. Once you subscribe, extra buttons appear inside those lessons and on the practice screen. Tap one and you either type a short conversation with a cartoon character, or speak out loud to one and hear it answer back.",
 
+  // Duolingo Help Center, What is Duolingo Max?, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Check your course first. Duolingo's help centre lists which languages have Roleplay and Video Call, and says some AI features are not available across all courses.",
+      "Open the Duolingo app on an iPhone or Android phone. Max cannot be bought or used on the web.",
+      "Tap the Practice hub, the dumbbell icon, and tap Unlock with Max. Super subscribers can upgrade from the Shop tab.",
+      "Start with one Roleplay or one Video Call with Lily. Video Call is on the path and in the Practice hub.",
+      "Before your first call, open Settings and decide whether to share your audio for product improvement.",
+    ],
+    sourceUrl: "https://www.duolingo.com/help/what-is-duolingo-max",
+  },
+
   whatItIs: [
     "Duolingo Max is the top of three tiers: the free app, then Super, then Max.",
     "Max includes everything Super does — no ads, unlimited energy, and personalised review through the Practice Hub — and adds two AI conversation features on top: Roleplay, a typed run through a set scenario with one of the app's characters, and Video Call, where you speak to a character called Lily and she answers in the language you're learning. That Super list is from Duolingo's Max blog post.",
@@ -49,6 +61,14 @@ export const duolingoMaxTutorial: PlatformTutorialData = {
       text: "One setting unrelated to Max but easy to miss: Duolingo profiles are public by default and can be found by name, username, email address or phone number. You can set yours to private in Settings.",
     },
   ],
+
+  // Duolingo Privacy Policy (last revised May 26, 2026), read live on 2026-12-21.
+  privacySummary:
+    `Duolingo's privacy policy says the text and audio you submit in Video Call and other AI features may be shared with AI vendors such as OpenAI and Google, and that those vendors are not permitted to use personal information for their own purposes. It also says Duolingo may record and store audio and transcripts and use them to improve its product, including training its own AI models, and that you can choose in the app's settings not to share your audio for that purpose. Do not mention your address, employer or other personal details while speaking. The security section below covers the separate rules for children.`,
+
+  // Duolingo Help Center, What is Duolingo Max?, read live on 2026-12-21.
+  planAdvice:
+    `Stay on the free app, or Super, unless you want spoken practice. Duolingo's help centre says Max includes everything in Super plus two AI features, Roleplay and Video Call with Lily. If your course does not support them, you would pay for Max and get only the Super benefits. Max exists only in the phone app, and a subscription bought on the web cannot be upgraded to it. A family plan lets you share Max with five other people. The price is shown in the app and varies by country.`,
 
   triad: {
     bestAt: [

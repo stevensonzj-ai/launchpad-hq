@@ -14,6 +14,18 @@ export const ludoAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a description of the game you have in mind into a box, and Ludo sends back concept cards — a title, a short pitch, and a piece of art beside each one. You keep the ones you like, ask for variations, and turn a favourite into a project you then add art, sound and animation to.",
 
+  // Ludo.ai pricing page, read live on 2026-12-21. Ludo's docs, FAQ and terms were not re-read that day.
+  firstSteps: {
+    steps: [
+      "Go to ludo.ai and choose Start free. The trial comes with a small one-off batch of credits.",
+      "Type a short description of the game you have in mind.",
+      "Read the concepts that come back and keep the ones you like.",
+      "Spend a few credits on images before you try anything costly, such as animations or 3D models.",
+      "Decide whether to subscribe before you produce real assets. The guide below explains that trial downloads carry a watermark.",
+    ],
+    sourceUrl: "https://ludo.ai/pricing",
+  },
+
   whatItIs: [
     "Ludo.ai is an AI tool made for one job: the planning stage of a video game, before anyone writes code. It generates game ideas, drafts the written design document that goes with them, and makes the art, sound, animation and 3D models the game would need.",
     "The reason to reach for it rather than a general chatbot or art generator is that everything it produces comes out shaped for a game. Characters arrive as **sprites** — a sprite is a single character or object image that the game draws on screen — cut out on a clear background, ready to drop into the program you build the game in.",
@@ -51,6 +63,14 @@ export const ludoAiTutorial: PlatformTutorialData = {
       text: "On training: Jet Play's privacy policy, last updated 10 March 2025, says \"We do not use your game concepts, designs, or other content to train AI models that would make your creative work accessible to others.\" Read the ending carefully — it is a promise about your work not surfacing for other people, which is narrower than a promise never to train on it.",
     },
   ],
+
+  // Ludo.ai pricing page, read live on 2026-12-21. The terms of service (a PDF) and the privacy policy were not re-read that day; the privacy page was not at its old address.
+  privacySummary:
+    `What you type into Ludo is your game idea, so the questions are who owns the results and whether your idea feeds the AI. The security section below quotes Ludo's terms and privacy policy on both: you get a non-exclusive licence to what it generates, you grant Ludo's parent company a broad licence over what you submit, and the privacy policy promises not to train models in a way that would expose your work to others. We could not re-read those documents on December 21, 2026, so check the current versions before you put an unannounced project in.`,
+
+  // Ludo.ai pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Use the free trial to decide, not to produce. After that there are two plans. Indie is for one person and comes with a credit allowance, one seat and a small number of active projects, without API access or unlimited image generation. Pro is aimed at solo developers who want unlimited image generation and more. Paying yearly gives you the year's credits up front. Ludo's pricing page says unused credits roll over while you subscribe, and stay usable for thirty days after you cancel. It also says there are no refunds for results you do not like. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [
