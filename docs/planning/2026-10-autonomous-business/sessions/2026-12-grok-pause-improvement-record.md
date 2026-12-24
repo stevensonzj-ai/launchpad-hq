@@ -344,3 +344,32 @@ Worth a second look:
 
 Left for Zach: whether the five blocked categories should open selectively
 (START-HERE 4.45); whether "Business & productivity" should be split.
+
+## Quiz: Qwen, DeepSeek, Kimi and DeepL join, with a fact line on three cards (PR opened 2026-12-24)
+
+What changed:
+- `QUIZ_CATEGORY_OVERRIDES` in `src/data/quiz-defaults.ts` lets these four
+  tools into the quiz as chat assistants. Catalog rows are untouched.
+- `QUIZ_CARD_NOTES` puts one factual line on the quiz card for DeepSeek, Kimi
+  and Qwen. Zach chose this over a quiz question about country.
+
+Facts worth a second look (all read 2026-12-24, no second reader):
+- DeepSeek: privacy policy "Last Update: Feb 10, 2026" at
+  cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html. Controller
+  Hangzhou DeepSeek Artificial Intelligence Co., Ltd.; "we directly collect,
+  process and store your Personal Data in People's Republic of China".
+- Qwen: qwen.ai/privacypolicy, "Effective Date: December 17, 2026". Operated
+  by NTH POWER GLOBAL TECH SINGAPORE PTE. LTD.; "We collect, process, and
+  store your personal data in Singapore". Read in a browser. "Alibaba's Qwen
+  models" rests on the existing company fact ("Powered by Alibaba Cloud").
+- Kimi: kimi.com policy (effective December 24, 2026) names Beijing Moonshot
+  Technology Co., Ltd., stores data in the People's Republic of China, and
+  says it applies to mainland China users; others are sent to kimi.ai. The
+  kimi.ai policy (platform.kimi.ai/docs/agreement/userprivacy.md, "Last
+  Updated: November 25, 2026") names NOVASCENT PRIVATE LIMITED and no storage
+  country. That second page was read through a fetch tool, not a browser. The
+  card line reports the kimi.ai policy, since site visitors are mostly
+  outside China.
+
+Left for Zach: Qwen and Kimi only show under "Show more matches"; whether to
+lift them. The resume tools are still out of the quiz.

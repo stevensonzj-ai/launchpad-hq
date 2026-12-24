@@ -4,7 +4,13 @@ import type { CostTier, Difficulty } from "@prisma/client";
 import { discontinuedPlatformSlugs } from "@/lib/catalog-visibility";
 import { snapshotRows } from "@/lib/mcp/snapshot";
 import { QUIZ_GOAL_OPTIONS } from "@/lib/quiz-options";
-import { NEVER_ALLOWED_CATEGORIES, QUIZ_DEFAULTS } from "@/data/quiz-defaults";
+import {
+  GOAL_CATEGORIES,
+  NEVER_ALLOWED_CATEGORIES,
+  QUIZ_CARD_NOTES,
+  QUIZ_CATEGORY_OVERRIDES,
+  QUIZ_DEFAULTS,
+} from "@/data/quiz-defaults";
 import { quizToRecommendationInput, type QuizAnswers } from "./quiz-map";
 import {
   allowedCategories,
@@ -480,5 +486,60 @@ describe("quiz ranking: a tool's category counts as a goal match (2026-12-24)", 
     assert.ok(all.length > 12);
     assert.deepEqual(rankQuizRecommendations(pool, input), all.slice(0, 12));
     assert.deepEqual(rankQuizRecommendations(pool, input, 24), all.slice(0, 24));
+  });
+});
+
+describe("quiz ranking: category overrides and card notes (2026-12-24)", () => {
+  const all = (a: QuizAnswers) => {
+    const input = quizToRecommendationInput(a);
+    return rankAllQuizRecommendations(candidatesFor(input.budget!), input);
+  };
+
+  it("every override names a category some goal allows, for a slug the snapshot files elsewhere", () => {
+    const allowedSomewhere = new Set(Object.values(GOAL_CATEGORIES).flat());
+    const rows = new Map(snapshotRows().map((r) => [r.slug, r]));
+    for (const [slug, category] of Object.entries(QUIZ_CATEGORY_OVERRIDES)) {
+      assert.ok(allowedSomewhere.has(category), `${slug}: ${category}`);
+      assert.ok(rows.has(slug), `${slug} is not in the snapshot`);
+      assert.notEqual(rows.get(slug)!.category?.slug, category, `${slug}: override is redundant`);
+    }
+  });
+
+  it("Qwen, DeepSeek, Kimi and DeepL appear for Writing & content", () => {
+    const slugs = all(answers({ goal: "content_creation" })).map((r) => r.slug);
+    for (const slug of ["qwen", "deepseek", "kimi", "deepl"]) assert.ok(slugs.includes(slug), slug);
+  });
+
+  it("the rest of International & Regional AI stays out", () => {
+    for (const { id: goal } of QUIZ_GOAL_OPTIONS) {
+      for (const r of all(answers({ goal, budget: "enterprise", experience: "advanced" }))) {
+        if (r.category.slug === "international-regional-ai") assert.ok(r.slug in QUIZ_CATEGORY_OVERRIDES, `${goal}: ${r.slug}`);
+      }
+    }
+  });
+
+  it("DeepL has no goal keyword, so it shows only where its quiz category is a match category", () => {
+    assert.ok(!all(answers({ goal: "coding" })).some((r) => r.slug === "deepl"));
+    assert.ok(!all(answers({ goal: "research" })).some((r) => r.slug === "deepl"));
+  });
+
+  it("a card note rides on `why` for a tool that is not a default pick", () => {
+    const out = all(answers({ goal: "content_creation" }));
+    for (const { slug, note } of QUIZ_CARD_NOTES) {
+      const hit = out.find((r) => r.slug === slug);
+      assert.ok(hit, slug);
+      assert.equal(hit.defaultPick, false);
+      assert.equal(hit.why, note);
+    }
+    assert.equal(out.find((r) => r.slug === "deepl")?.why, null);
+  });
+
+  it("every card note is dated, sourced, and free of prices and judgment words", () => {
+    for (const n of QUIZ_CARD_NOTES) {
+      assert.match(n.checkedAt, /^\d{4}-\d{2}-\d{2}$/, n.slug);
+      assert.ok(n.sources.length > 0 && n.sources.every((u) => u.startsWith("https://")), n.slug);
+      assert.ok(!/[$€£]/.test(n.note), n.slug);
+      assert.ok(!/\b(risk|risky|unsafe|safe|beware|warning|concern|careful)\b/i.test(n.note), n.slug);
+    }
   });
 });
