@@ -14,16 +14,16 @@ export const pipecatTutorial: PlatformTutorialData = {
   howItWorks:
     "You create a small Python project with one command and add three provider keys: one for speech-to-text, one for the AI model and one for text-to-speech. You start the bot on your computer and open a web page it serves. You click Connect, talk, and the bot answers out loud.",
 
-  // Pipecat documentation, Quickstart. The docs site could not be opened in the browser on 2026-12-21, so this was checked against a fetched copy with no date.
+  // Pipecat documentation, Quickstart. Read on 2026-12-24 from the page source in the docs repository (github.com/pipecat-ai/docs, pipecat/get-started/quickstart.mdx), because the docs site does not open in the browser used for checks.
   firstSteps: {
     steps: [
-      "Check that you have Python 3.11 or newer and the uv tool installed. This is a tool for people who write code.",
+      "Check that you have Python 3.11 to 3.14 and the uv tool installed. This is a tool for people who write code.",
       "Get three API keys: Deepgram for speech-to-text, OpenAI for the AI model and Cartesia for the voice.",
       "Follow the quickstart commands in the setup section below to create the project and put your keys in the settings file.",
       "Start the bot, open the local web page the quickstart gives you, and click Connect.",
       "Talk to it. When it answers out loud, your setup works.",
     ],
-    sourceUrl: "https://docs.pipecat.ai/getting-started/quickstart",
+    sourceUrl: "https://docs.pipecat.ai/pipecat/get-started/quickstart",
   },
 
   whatItIs: [
@@ -33,7 +33,7 @@ export const pipecatTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "This is a tool for people who write code. The quickstart needs **Python 3.11 or newer** and a Python tool called **uv**, and it asks you to type commands in a terminal, the text window where you give your computer written instructions. If you have never done that, Pipecat is probably not the place to start.",
+    "This is a tool for people who write code. The quickstart needs **Python 3.11 to 3.14** and a Python tool called **uv**, and it asks you to type commands in a terminal, the text window where you give your computer written instructions. If you have never done that, Pipecat is probably not the place to start.",
     "Pipecat itself costs nothing, but the services it connects to are separate accounts. The quickstart uses three: Deepgram for speech-to-text, OpenAI for the AI model and Cartesia for text-to-speech. You need an **API key** from each, a long password that lets your project use that company's service and bills your account. Each provider charges in its own way, so check each one's own pricing page before you leave a bot running.",
     "Hosting is the optional paid part. Pipecat Cloud, run by Daily, runs your agent for you and is priced per active minute: the smallest size is {{price:pipecat:Pipecat Cloud agent-1x}} while the agent is in a session, with a lower rate while capacity is reserved and larger sizes costing more. Voice over Daily's WebRTC transport is free for one-to-one sessions there, and phone calls and recordings cost extra. Running Pipecat yourself needs none of this.",
     "If you would rather not code at all, Vapi and Retell AI are hosted voice-agent platforms in the same part of the catalog.",
@@ -48,7 +48,7 @@ export const pipecatTutorial: PlatformTutorialData = {
       "Run `uv sync`, then `uv run bot.py`. Open http://localhost:7860/client in your browser and click Connect. Startup can take around 20 seconds the first time.",
       "That conversation working is your \"set up correctly\" checkpoint.",
     ],
-    vendorDocsUrl: "https://docs.pipecat.ai/getting-started/quickstart",
+    vendorDocsUrl: "https://docs.pipecat.ai/pipecat/get-started/quickstart",
   },
 
   security: [
@@ -68,11 +68,11 @@ export const pipecatTutorial: PlatformTutorialData = {
     },
   ],
 
-  // Pipecat documentation, Quickstart (fetched copy, undated). Daily's terms for Pipecat Cloud were not reviewed.
+  // Pipecat documentation, Quickstart (page source in github.com/pipecat-ai/docs, read 2026-12-24). Daily's terms for Pipecat Cloud were not reviewed.
   privacySummary:
     `Pipecat is code that runs where you run it, so it has no privacy policy of its own for your conversations. What you say goes to the three services you connect for speech-to-text, the AI model and the voice, each under its own policy. Read those three policies. If you deploy to Pipecat Cloud, the agent runs on servers operated by Daily, which Deepgram has announced it is acquiring. Keep your API keys in the settings file and out of anything you share. Tell people before you record or transcribe them.`,
 
-  // Pipecat documentation, Quickstart (fetched copy, undated).
+  // Pipecat documentation, Quickstart (page source in github.com/pipecat-ai/docs, read 2026-12-24).
   planAdvice:
     `Pipecat itself is free and open source. The costs are the three provider accounts, each charged by use, so set spending limits there before you leave a bot running. Pipecat Cloud is optional paid hosting, charged by the minute while an agent is active, and the quickstart says deploying there needs a payment method or a trial code. Run it on your own computer until you have something worth hosting.`,
 
@@ -96,7 +96,7 @@ export const pipecatTutorial: PlatformTutorialData = {
     {
       title: "Get the prerequisites and three keys ready",
       whatItDoes:
-        "Check that Python 3.11 or newer and uv are installed, then create accounts and API keys at Deepgram, OpenAI and Cartesia.",
+        "Check that Python 3.11 to 3.14 and uv are installed, then create accounts and API keys at Deepgram, OpenAI and Cartesia.",
       whyHere:
         "The quickstart bot uses all three, and it will not start until each key is in place. Doing this first means the install steps run in one go.",
     },

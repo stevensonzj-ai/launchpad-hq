@@ -171,7 +171,6 @@ import { writesonicChatsonicTutorial } from "./writesonic-chatsonic-getting-star
 import { invideoAiTutorial } from "./invideo-ai-getting-started";
 import { lumaDreamMachineRay3Tutorial } from "./luma-dream-machine-ray3-getting-started";
 import { pictoryAiTutorial } from "./pictory-ai-getting-started";
-import { beatovenAiTutorial } from "./beatoven-ai-getting-started";
 import { murfAiTutorial } from "./murf-ai-getting-started";
 import { activepiecesTutorial } from "./activepieces-getting-started";
 import { lindyAiTutorial } from "./lindy-ai-getting-started";
@@ -374,7 +373,6 @@ const byPlatformSlug: Record<string, PlatformTutorialData> = {
   [invideoAiTutorial.platformSlug]: invideoAiTutorial,
   [lumaDreamMachineRay3Tutorial.platformSlug]: lumaDreamMachineRay3Tutorial,
   [pictoryAiTutorial.platformSlug]: pictoryAiTutorial,
-  [beatovenAiTutorial.platformSlug]: beatovenAiTutorial,
   [murfAiTutorial.platformSlug]: murfAiTutorial,
   [activepiecesTutorial.platformSlug]: activepiecesTutorial,
   [lindyAiTutorial.platformSlug]: lindyAiTutorial,

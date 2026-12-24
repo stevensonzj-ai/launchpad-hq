@@ -1,4 +1,17 @@
-import type { PlatformTutorialData } from "./types";
+import type { PlatformTutorialData } from "../types";
+
+/**
+ * RETIRED 2026-12-24, kept so the text is not lost. Beatoven.ai's co-founder
+ * wrote on LinkedIn (post read live 2026-12-24, about three months old):
+ * "Last month, we officially discontinued Beatoven.ai's B2C service." On
+ * 2026-12-24 the homepage still had no sign-up route, the pricing page
+ * returned Page Not Found and the app address behind the API page's "Get
+ * started" button did not resolve. A getting-started guide no longer helps
+ * anyone. Not registered in ../index.ts: /platform/beatoven-ai/guide 301s to
+ * the platform page (RETIRED_GUIDE_SLUGS in src/lib/catalog-redirects.ts),
+ * which carries the "what happened" notice from src/data/facts/beatoven-ai.ts.
+ * The text below is unchanged from the 2026-12-21 rollout edit.
+ */
 
 export const beatovenAiTutorial: PlatformTutorialData = {
   slug: "beatoven-ai-getting-started",

@@ -23,6 +23,7 @@ import { listRegisteredTutorials } from "@/data/tutorials";
  * until its names are added here.
  */
 const DISCONTINUED_NAMES: Readonly<Record<string, readonly string[]>> = {
+  "beatoven-ai": ["Beatoven", "Beatoven.ai"],
   clarifai: ["Clarifai"],
   "kakao-brain-karlo": ["Karlo"],
   mem: ["Mem", "Mem.ai"],

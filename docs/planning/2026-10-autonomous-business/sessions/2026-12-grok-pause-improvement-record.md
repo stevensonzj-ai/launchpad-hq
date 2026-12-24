@@ -239,7 +239,7 @@ Facts worth a second look:
 Left for Zach (not changed): whether the Shopify entry should drop "Magic"
 from its name. Lines not re-read are listed in the session note.
 
-## PR 257: Overview rollout batch 26, the last eight guides (opened 2026-12-24)
+## PR 257: Overview rollout batch 26, the last eight guides (merged 2026-12-24)
 
 Guides: deepl, kimi, amazon-ergo, pipecat, jasper, semrush-ai, surfer-seo,
 writesonic-chatsonic. Each gained `firstSteps`, `privacySummary` and
@@ -270,3 +270,48 @@ Facts worth a second look:
 
 Left for Zach (not changed): nothing new. Lines not re-read are listed in the
 session note.
+
+## PR 258: Rollout follow-ups (opened 2026-12-24)
+
+Zach asked Claude to research the items left open by PRs 251 to 257, decide
+and implement. Detail: `2026-12-24-claude-rollout-followups.md`. Every page was
+read on 2026-12-24.
+
+What changed:
+- Beatoven.ai is marked discontinued and its guide retired. The co-founder's
+  LinkedIn post says "Last month, we officially discontinued Beatoven.ai's B2C
+  service"; RouteNote and Analytics India Magazine date that to August 2026.
+  The site has no sign-up link, `/pricing` is Page Not Found, and the app
+  address behind the API page's button does not resolve. The status fact in
+  `src/data/facts/beatoven-ai.ts` is `unverified`, so the notice waits for a
+  second reader. Side effect: the tool-search results no longer suggest
+  Beatoven (`src/lib/mcp/golden-top5.json` updated for four queries).
+- Catalog SQL drafted, not run: `scripts/sql/catalog-rollout-followups-20261224.sql`.
+  invideo privacy level MEDIUM to LOW, free-tier and limits text, cost tier
+  FREEMIUM to PAID; Wix privacy level HIGH to LOW; Beatoven pricing text.
+- Pipecat guide: quickstart address moved to `/pipecat/get-started/quickstart`;
+  Python requirement is now "3.11 to 3.14"; commands re-read and unchanged.
+- Writesonic guide: plan lines now rest on a copy of the pricing page fetched
+  on 2026-12-24; the assistant count is thirteen.
+
+Facts worth a second look:
+- Beatoven: the LinkedIn post and the three site checks above.
+- invideo: privacy policy "Effective 19 November 2026", section 3; pricing page
+  lists Starter, Plus and Max and no free plan. Whether a new account gets any
+  free credits could not be checked without signing up, which is why the cost
+  tier change (statement 4) is its own statement.
+- Wix: Generative AI Policy, "Effective Date: January 1, 2026"; no opt-out is
+  described on that page. A Wix privacy setting elsewhere was not looked for.
+- Mem (PR 252): the pricing page was read again and still says the same.
+- Writesonic: the site does not open in the browser used for checks, so the
+  read is a fetched copy, not a browser read.
+
+Decided with no change:
+- Apollo: its catalog row already says LOW.
+- Shopify: the catalog name is already "Shopify Sidekick"; the guide title keeps
+  "(formerly Shopify Magic)" because people still search for that name and the
+  guide explains the change.
+
+Left for Zach: running the SQL (this file and the Mem one); a second reader for
+the Mem and Beatoven status facts; whether the Beatoven page should be hidden
+later.

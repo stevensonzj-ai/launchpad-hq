@@ -12,7 +12,7 @@ export const writesonicChatsonicTutorial: PlatformTutorialData = {
   howItWorks:
     "You add your brand name, your competitors, and a list of questions your customers might actually ask. Every day the platform puts those questions to the big AI assistants and records the answers. You come back to a dashboard showing whether you were mentioned, which sites were quoted instead, and how that has moved since last week.",
 
-  // Writesonic pricing page. The site could not be opened in the browser on 2026-12-21, so this was checked against a copy stored on 2026-12-20.
+  // Writesonic pricing page. The site does not open in the browser used for checks, so this was read from a copy fetched on 2026-12-24.
   firstSteps: {
     steps: [
       "Decide first whether you want to pay. There is no permanently free plan, only a seven-day free trial.",
@@ -26,15 +26,15 @@ export const writesonicChatsonicTutorial: PlatformTutorialData = {
 
   whatItIs: [
     "Writesonic started life as an AI writing tool and a lot of the internet still describes it that way. It isn't one anymore: the company has rebuilt around a single question — when someone asks ChatGPT, Gemini, Claude or Perplexity for a recommendation in your line of work, does your name come up?",
-    "It currently says it checks around ten AI assistants — ChatGPT, Claude, Gemini, Google AI Overviews, Perplexity, Grok, DeepSeek, Microsoft Copilot and Meta AI among them — by working through each one's normal web interface the way a customer would, rather than through a back-door connection. That is the company's own claim, and it is why the numbers move day to day. The full list is an Enterprise feature; the lower-priced plans let you choose a few of them. A copy of the pricing page stored on 20 December 2026 said Essentials, Pro and Scale each track any three from a list that includes ChatGPT, Google AI Overviews, Gemini and Perplexity.",
+    "It currently says it checks thirteen AI assistants — ChatGPT, Claude, Gemini, Google AI Overviews, Perplexity, Grok, DeepSeek, Microsoft Copilot and Meta AI among them — by working through each one's normal web interface the way a customer would, rather than through a back-door connection. That is the company's own claim, and it is why the numbers move day to day. The full list is an Enterprise feature; the lower-priced plans let you choose a few of them. A copy of the pricing page fetched on 24 December 2026 said Essentials, Pro and Scale each track any three from a list that includes ChatGPT, Google AI Overviews, Gemini and Perplexity.",
     "Alongside the tracking, the same subscription includes tools to act on what you find: an AI article writer, site audits that crawl your pages and flag what is holding them back, and content scoring.",
     "Chatsonic, the chatbot this product was once best known for, still lives in the left-hand menu of the account. It is no longer what Writesonic sells, and you should not buy this expecting a ChatGPT competitor.",
   ],
 
   beforeYouStart: [
-    "**This one costs money on day one.** There is no permanently free plan. The signup page offers a 7-day free trial with no credit card, and after that the cheapest plan — Essentials, on a copy of the pricing page stored on 20 December 2026 — is the floor. That page did not show whether the trial now asks for a card.",
+    "**This one costs money on day one.** There is no permanently free plan. The signup page offers a 7-day free trial with no credit card, and after that the cheapest plan — Essentials, on a copy of the pricing page fetched on 24 December 2026 — is the floor. That page did not show whether the trial now asks for a card.",
     "You need a website you control before this is worth anything: roughly half of what you are buying is diagnosis of your own pages — audits, content scores, fixes. With no site to point it at, you are paying for a dashboard that tells you a competitor is winning and gives you nowhere to put the answer.",
-    "The number that actually runs out is **prompts** (the messages you type — here, the customer questions you ask the platform to track). Plans meter these: a copy of the pricing page stored on 20 December 2026 listed a set number of tracked prompts on each of Essentials, Pro and Scale, rising by plan, with separate allowances for projects, countries and site audits, and an add-on for extra prompts. Tracked prompts are what limit what you can learn.",
+    "The number that actually runs out is **prompts** (the messages you type — here, the customer questions you ask the platform to track). Plans meter these: a copy of the pricing page fetched on 24 December 2026 listed a set number of tracked prompts on each of Essentials, Pro and Scale, rising by plan, with separate allowances for projects, countries and site audits, and an add-on for extra prompts. Tracked prompts are what limit what you can learn.",
     "Come with a list of the questions a real customer would type before choosing someone like you — \"best accountant for freelancers in Leeds,\" not \"accounting.\" Those literal sentences are the raw material.",
   ],
 
@@ -57,7 +57,7 @@ export const writesonicChatsonicTutorial: PlatformTutorialData = {
   privacySummary:
     `What you give Writesonic is your brand, your competitors, your customer questions and, if you use the writing tools, your drafts. The security section below lists the outside companies its privacy policy names as processing content on its behalf, including OpenAI, Anthropic, Microsoft and Google. We did not re-read that policy on December 21, 2026. The bigger exposure is the accounts you connect: a Search Console link shows your real search data, and a WordPress link can publish to your live site. Connect them one at a time.`,
 
-  // Writesonic pricing page (copy stored on 2026-12-20; the site could not be opened in the browser on 2026-12-21).
+  // Writesonic pricing page (copy fetched on 2026-12-24; the site does not open in the browser used for checks).
   planAdvice:
     `There are four plans: Essentials, Pro, Scale and Enterprise, each with a seven-day free trial. Essentials, Pro and Scale all track three AI assistants of your choice. What rises with the plan is the number of prompts tracked, the number of projects and countries, and the number of site audits. Enterprise covers the full list of assistants and is priced by quote. Start with Essentials and one project, and move up only when you have more real customer questions than it can track. Current prices are on its Launchpad page.`,
 
