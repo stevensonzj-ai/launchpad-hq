@@ -14,10 +14,22 @@ export const pathaiTutorial: PlatformTutorialData = {
   howItWorks:
     "A lab scans a glass slide of tissue into a very large digital image, which lands in a list in the browser of the doctor reading it. They open it, pan and zoom like a map, switch on AI tools that mark up what they see, then type their findings into a report.",
 
+  // PathAI homepage, demo request page and privacy notice, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Know that you cannot sign up. PathAI sells to laboratories, hospitals and drug companies, and every route on its site ends at Request a Demo or Contact Us.",
+      "If you work in a pathology lab, ask your lab director or IT team whether the lab already uses PathAI's AISight platform.",
+      "If you are evaluating it for a lab, use the Request a Demo form on pathai.com.",
+      "Check which product you are being shown. AISight Dx is the one cleared for diagnosis, and AISight Image Management System is marked for research use only.",
+      "If you are simply curious, read the press releases on PathAI's news page. They are open to everyone.",
+    ],
+    sourceUrl: "https://www.pathai.com/aisight-demo",
+  },
+
   whatItIs: [
     "PathAI is a Boston-based company building AI software for pathologists — the doctors who examine tissue samples under a microscope and say what a disease is. Its own description of who uses the platform: \"biopharma, reference laboratories, academic medical centers, and health systems.\"",
     "It sells two things: a platform that holds, displays and routes a lab's scanned slides, and a set of AI **models** (the AI \"brain\" that does the actual thinking) — PathExplore, IHCExplore, LiverExplore, IBDExplore, TumorDetect, ArtifactDetect, PathAssist Derm, AIM-MASH — which run on it and mark up or measure what is in an image.",
-    "PathAI used to own a pathology laboratory business too; it was sold to Quest Diagnostics in 2024, and PathAI has described itself since as \"an independent company, dedicated to advancing AI and digital pathology solutions for biopharmaceutical companies and pathology laboratories.\" That is changing: PathAI's homepage now says it \"has entered into a definitive merger agreement to be acquired by Roche\", and Roche's announcement of 7 May 2026 expects the deal to close in the second half of the year.",
+    "PathAI used to own a pathology laboratory business too; it was sold to Quest Diagnostics in 2024, and PathAI has described itself since as \"an independent company, dedicated to advancing AI and digital pathology solutions for biopharmaceutical companies and pathology laboratories.\" That is changing: PathAI's homepage now says it \"has entered into a definitive merger agreement to be acquired by Roche\", and Roche's announcement of 7 May 2026 expects the deal to close in the second half of the year. On 21 December 2026 PathAI's homepage still carried that notice, and we found no announcement that the deal has closed.",
   ],
 
   beforeYouStart: [
@@ -43,6 +55,14 @@ export const pathaiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // PathAI Privacy Notice (effective 13 February 2025) and Terms of Use (updated May 10, 2022), read live on 2026-12-21.
+  privacySummary:
+    `You do not give PathAI your data yourself. If its software touches your tissue sample, that is because a laboratory treating you uses it. PathAI's privacy notice says health information handled on its platforms is governed by its agreements with those customers, which are not public. So a patient's questions about how a slide is used go to the hospital or lab, not to PathAI. The notice also lets PathAI share de-identified and aggregated information with third parties. PathAI has agreed to be acquired by Roche, so the company behind these documents may change.`,
+
+  // PathAI homepage and demo request page, read live on 2026-12-21.
+  planAdvice:
+    `There are no plans or public prices. PathAI sells to institutions through a demo request and a sales conversation. An individual has nothing to buy here. If you want an AI you can ask about medicine in plain language, start with a general chat assistant, and remember that it is not medical advice.`,
 
   triad: {
     bestAt: [

@@ -139,7 +139,7 @@ Left for Zach (not changed): catalog text and free-tier fields for Slack and
 CoCounsel; CoCounsel guide `accessTier`. Lines not re-read are listed in the
 session note.
 
-## PR 254: Overview rollout batch 23, website builders and sales tools (opened 2026-12-24)
+## PR 254: Overview rollout batch 23, website builders and sales tools (merged 2026-12-24)
 
 Guides: salesforce-agentforce, squarespace-ai, wix-ai, wordpress-ai-jetpack-ai,
 apollo-io, clay, mailchimp-ai, outreach. Each gained `firstSteps`,
@@ -177,3 +177,31 @@ Facts worth a second look:
 
 Left for Zach (not changed): Apollo and Wix catalog `privacyLevel`. Lines not
 re-read are listed in the session note.
+
+## PR 255: Overview rollout batch 24, healthcare and music guides (opened 2026-12-24)
+
+Guides: healthee, openevidence, pathai, viz-ai, aiva, beatoven-ai, soundraw,
+udio. Each gained `firstSteps`, `privacySummary` and `planAdvice`. Detail:
+`2026-12-21-claude-overview-batch-24.md`.
+
+Facts worth a second look:
+- Beatoven: on Dec 21, 2026 there was still no way to sign up. The homepage
+  has no sign-up link, /pricing and /blog return Page Not Found, and
+  sync.beatoven.ai does not resolve. The guide's date was moved from September
+  to December. The homepage also shows leftover template text. Whether the
+  catalog should still list it as an active tool is Zach's call.
+- Healthee: privacy policy now "Last modified: December 3rd, 2026" (the guide
+  said 27 March 2026); the two quoted lines are still in it. The FAQ page is no
+  longer at /faq/, so the two FAQ quotes in the security section could not be
+  re-read.
+- PathAI: homepage still says it has agreed to be acquired by Roche; no
+  closing announcement found. Newest press release is July 28, 2026.
+- OpenEvidence: policies still dated September 17, 2026. New Dialer feature
+  (call, fax and message patients) appears in the user guide; the guide page
+  does not cover it beyond one sentence in the privacy summary.
+- Viz.ai, AIVA, Soundraw, Udio: no change found in the pages read. Udio's
+  terms are still those of November 12, 2025 (no downloads, personal use).
+  Soundraw's pricing page no longer shows the FAQ the guide quotes.
+
+Left for Zach (not changed): Beatoven's catalog status. Lines not re-read are
+listed in the session note.

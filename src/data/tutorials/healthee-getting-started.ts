@@ -13,6 +13,18 @@ export const healtheeTutorial: PlatformTutorialData = {
   howItWorks:
     "You open its app or website and type a question about your health insurance — that typed message is your **prompt**. Zoe, its assistant, answers in plain language from your own plan's details, and a human specialist steps in when Zoe can't answer.",
 
+  // Healthee employees page, AI virtual assistant page and terms of use, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Check whether your employer offers it. Look for Healthee or Zoe by name in your workplace benefits portal or your last enrolment email.",
+      "If it is there, follow your employer's link, or download the Healthee app and log in with the details your employer gave you.",
+      "If it is not there, Healthee's employees page has a form, and says it will team up with your HR department. That is a request, not an account.",
+      "Once you are in, ask Zoe one question you already know the answer to, such as what a visit to a specialist costs you.",
+      "If Zoe cannot answer, Healthee says its Benefits Specialists take over, so ask for a person.",
+    ],
+    sourceUrl: "https://healthee.com/employees/",
+  },
+
   whatItIs: [
     "Healthee is a health-benefits assistant: it holds the details of the health insurance your employer gives you and answers questions in ordinary language. The assistant is called Zoe, and you will see that name far more than \"Healthee\" once you are inside.",
     "It is not a general-purpose AI; its only subject is your own coverage. A general chatbot has no idea what your plan covers, how much you have already spent on care this year, or which doctors near you your plan has a price deal with.",
@@ -34,7 +46,7 @@ export const healtheeTutorial: PlatformTutorialData = {
       kind: "list",
       label: "What Healthee says, and when it said it",
       items: [
-        "Its privacy policy, last modified 27 March 2026, says it shares your information \"to your employer (our customers) in order to manage the services we provide to you,\" and that after you ask for deletion it may keep backups for up to 90 days.",
+        "Its privacy policy, last modified 3 December 2026, says it shares your information \"to your employer (our customers) in order to manage the services we provide to you,\" and that after you ask for deletion it may keep backups for up to 90 days.",
         "Its FAQ says: \"Healthee does not use protected health information (PHI) or personally identifiable employee data to train AI models.\"",
         "Its security page claims HIPAA compliance — the US law governing health information — plus **SOC 2** Type II (an audit of how a company handles customer data), ISO 27001, ISO 27017 and ISO 27018, with no audit dates published for any of them.",
       ],
@@ -44,6 +56,14 @@ export const healtheeTutorial: PlatformTutorialData = {
       text: "Two Healthee pages disagree about what your employer can see. Its security page, headed \"We keep your info safe from outside parties–even your employer,\" says: \"As a processor of your information, we receive health plans from your employer. We do not transfer back any information to them.\" Its FAQ says HR teams \"can see how employees are using the platform, what questions they're asking, how they're making plan selections.\" Neither says whether that HR view is individual or pooled, and we could not establish which without an account. Until Healthee says plainly, ask Zoe what you would be comfortable asking if HR might later read the transcript.",
     },
   ],
+
+  // Healthee privacy policy (last modified December 3rd, 2026) and security page, read live on 2026-12-21. Healthee's FAQ page was not at its old address that day, so its statements were not re-read.
+  privacySummary:
+    `Healthee gets your details from your employer before you ever log in: its privacy policy lists your name, birth date, contact details and health plan. The policy says Healthee shares information with your employer to manage the service, and may keep backups for up to ninety days after a deletion request. Its security page says it does not transfer information back to your employer, and that aggregated, anonymised information is analysed to improve the product. Those two statements do not fit together neatly, as the security section below explains. Until Healthee is clearer, ask Zoe only what you would be comfortable with HR seeing.`,
+
+  // Healthee terms of use and employees page, read live on 2026-12-21.
+  planAdvice:
+    `There is nothing for you to buy. Healthee is sold to employers, and its terms say your employer generally pays for your access. If your employer offers it, use it, because it costs you nothing. If not, you can ask HR about it through the form on Healthee's employees page. The terms limit it to adults in the United States.`,
 
   triad: {
     bestAt: [

@@ -13,6 +13,18 @@ export const soundrawTutorial: PlatformTutorialData = {
   howItWorks:
     "You open the generator and click tags for mood, genre and theme, then set a length and a tempo. A list of finished tracks appears and you play them. Pick one and an editing screen opens where you toggle instruments, raise or lower the energy of each section and trim the length, rebuilding the track as you go.",
 
+  // Soundraw pricing page and license page, read live on 2026-12-21. The help centre was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Open soundraw.io and choose Generate Music. The guide below explains that you can listen without an account.",
+      "Click tags for mood, genre and theme, then set a length and a tempo.",
+      "Play the tracks that appear and open one in the editor to change instruments, energy and length.",
+      "Choose Sign Up if you want to save favourites.",
+      "Subscribe only when you need the file. Downloading needs a paid plan, and the license page lists what you may and may not do with a track.",
+    ],
+    sourceUrl: "https://soundraw.io/license",
+  },
+
   whatItIs: [
     "Soundraw makes **royalty-free** instrumental music — royalty-free meaning you pay for a licence rather than paying again each time the track is used. It is aimed at people who need something playing under a video, podcast, stream or game, not at people who want to write a song.",
     "**It does not generate vocals or lyrics.** Its help centre is direct about this: Soundraw \"specializes in generating instrumental tracks and does not support the creation of songs with integrated vocals or lyrics.\" If you want singing, you want a different tool in this category.",
@@ -46,6 +58,14 @@ export const soundrawTutorial: PlatformTutorialData = {
       text: "Note the tension before you plan around it: Soundraw's pricing FAQ says \"Anything you make while you're subscribed stays licensed for life, even if you cancel later,\" while the licence page carves out those content types. The licence page is the more specific document and the one to act on — but if a meditation channel or a hold-music contract is the reason you are here, ask Soundraw in writing which one governs you.",
     },
   ],
+
+  // Soundraw Privacy Policy (undated), Terms of Service (updated 2025-06-12) and license page, read live on 2026-12-21.
+  privacySummary:
+    `You type nothing and upload nothing, so there is little to protect in what you give Soundraw. Its privacy policy, which carries no date, says registration may collect your name, date of birth, address, telephone number, email address and credit card number. The more important document is the licence. The license page says you may not register tracks with Content ID, and that meditation, lo-fi and relaxation content using tracks as downloaded may stay published only while your subscription is active.`,
+
+  // Soundraw pricing page and Terms of Service (updated 2025-06-12), read live on 2026-12-21.
+  planAdvice:
+    `Pick the plan by what you make. Creator is for background music in your own videos and podcasts, with unlimited MP3 downloads. The three Artist plans are for people releasing music: Artist Starter and Artist Pro cap monthly downloads, Artist Unlimited does not, and only Artist Pro and Artist Unlimited include WAV files and stems. Enterprise is for larger companies. Start with monthly billing. The terms say fees are not refunded and that leaving a yearly plan early means paying the rest of the year. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

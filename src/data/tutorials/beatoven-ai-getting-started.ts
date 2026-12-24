@@ -13,6 +13,17 @@ export const beatovenAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You describe the music you want in a sentence — what the scene is, the mood, how fast, how long — and press generate. A finished instrumental track plays back a few moments later. You listen, change the wording or adjust parts of it, generate again, and when one fits you download the audio file.",
 
+  // Beatoven.ai homepage, read live on 2026-12-21. No sign-up route was found that day.
+  firstSteps: {
+    steps: [
+      "Open beatoven.ai and look for a sign-up or try button. On December 21, 2026 the homepage had none, and its pricing page returned Page Not Found.",
+      "If you find one, create an account and describe the scene, mood and length you need in one sentence.",
+      "Listen before you plan around it. Beatoven's homepage says the licence covers tracks you generate and download.",
+      "If there is still no way in, pick another music generator from this site that is working today.",
+    ],
+    sourceUrl: "https://www.beatoven.ai/",
+  },
+
   whatItIs: [
     "Beatoven.ai is an AI music generator built specifically for **background** music — instrumental scoring that sits underneath a video, a podcast, a game or an advert, rather than songs with singing.",
     "What sets it apart is where its training music came from: Beatoven licenses directly from musicians and holds a **Fairly Trained** certification — an outside badge given to AI companies that train only on material they have permission to use — and says contributing musicians are paid when their work feeds a generated track. If the ethics of AI music are what is stopping you, this is the corner of the category built to answer that.",
@@ -20,7 +31,7 @@ export const beatovenAiTutorial: PlatformTutorialData = {
   ],
 
   beforeYouStart: [
-    "**As of September 2026 there is no working way in.** Every route into the product — the sign-up button, \"Try now\", the subscribe buttons, the developer dashboard — points at an address called `sync.beatoven.ai`, and that name no longer exists on the internet's address book: not a slow server, nothing to connect to. The pricing page and the blog return \"Page Not Found\", and the homepage no longer shows a sign-up button. Beatoven has announced nothing about it, so open `beatoven.ai` and look for a way to sign up before assuming either that the product is gone or that it is coming back. If there still isn't one, the other music generators on this site are working today and one of those is where to start instead.",
+    "**As of 21 December 2026 there is still no working way in.** Every route into the product — the sign-up button, \"Try now\", the subscribe buttons, the developer dashboard — points at an address called `sync.beatoven.ai`, and that name no longer exists on the internet's address book: not a slow server, nothing to connect to. The pricing page and the blog return \"Page Not Found\", and the homepage no longer shows a sign-up button. Beatoven has announced nothing about it, so open `beatoven.ai` and look for a way to sign up before assuming either that the product is gone or that it is coming back. If there still isn't one, the other music generators on this site are working today and one of those is where to start instead.",
     "When it was last purchasable, generating was not what you paid for — downloading was. Beatoven meters downloads in **minutes of finished audio**, not tracks and not credits. The last published plan table sold monthly allowances of download minutes, with unlimited generating, and occasional users could buy minutes outright. That table is offline and cannot be re-checked.",
     "The free Trial plan looked like a preview rather than a usable free tier: a small monthly allowance of generations — the table contradicted itself on the number, so call it a handful a month — and no download minutes against it. Beatoven's own help pages describe downloading a licensed track as something paid users do. The table is offline, so this could not be confirmed a second time, but the honest expectation is that you could hear what you made and not keep it. Nothing on Beatoven's public pages mentions marking free downloads either way; on the evidence available the limit is the download meter rather than a mark on the audio, though you may need to check that once you are signed in.",
     "maestro launched without vocals, Beatoven said at the time that singing was still to come, and nothing on the site claims it has arrived — so assume instrumental until the product says otherwise. If you want a song with a singer, this is the wrong tool in the category.",
@@ -45,6 +56,14 @@ export const beatovenAiTutorial: PlatformTutorialData = {
       text: "There is nothing sensitive in a sentence describing a mood; the care belongs at the upload box, not the text box.",
     },
   ],
+
+  // Beatoven.ai Privacy Policy (last update 26 August 2022), Terms of Service (last update 5 June 2024) and homepage, read live on 2026-12-21.
+  privacySummary:
+    `Beatoven's privacy policy dates from August 2022, before the product took typed descriptions or uploads. The document that matters is the Terms of Service, which the security section below quotes: anything you upload is licensed to Beatoven permanently and may be kept after you close your account. Beatoven's homepage says you get a non-exclusive, perpetual licence to tracks you download, and that Beatoven remains the owner. Do not upload client footage or unreleased work.`,
+
+  // Beatoven.ai homepage, read live on 2026-12-21.
+  planAdvice:
+    `There is nothing to buy today. On December 21, 2026 the pricing page returned Page Not Found and we found no way to sign up or subscribe. If it returns, check two things before you pay: whether the plan counts downloads or generations, and what the licence allows. The homepage says tracks may be used in videos, podcasts, games and adverts, but not distributed directly on music streaming services such as Spotify.`,
 
   triad: {
     bestAt: [

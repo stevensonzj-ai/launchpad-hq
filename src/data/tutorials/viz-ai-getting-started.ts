@@ -14,6 +14,18 @@ export const vizAiTutorial: PlatformTutorialData = {
   howItWorks:
     "There is no app you open. A hospital scanner sends an image to Viz.ai automatically, software checks it for a suspected finding, and if it sees one a phone buzzes in a specialist's pocket with a case to look at. The user is a clinician receiving an alert, not someone typing.",
 
+  // Viz.ai homepage and End User License Agreement (last updated March 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Know that you cannot sign up by yourself. Viz.ai's licence says the app is for authorised users under a hospital's or health system's agreement.",
+      "If you are a clinician, ask your department lead or IT team whether your hospital uses Viz.ai and how accounts are issued.",
+      "Use the account your hospital gives you. The licence says you may use the app only if you are a medical specialist with the right clinical expertise.",
+      "If you are evaluating it for a hospital, use Request a demo on viz.ai.",
+      "If you are just curious, read the Indications for Use page. It says in plain terms what each module is cleared to do.",
+    ],
+    sourceUrl: "https://www.viz.ai/eula",
+  },
+
   whatItIs: [
     "Viz.ai makes software hospitals install between their scanners and their specialists' phones. When a scan is taken it checks for a short list of urgent findings — a blocked major artery in the brain, bleeding in the brain, a clot in the lungs — and if it suspects one, alerts the doctor who would treat it, at the same time as the radiologist does the normal read.",
     "It is here as one of the clearest examples of AI regulated as a medical device: each piece cleared by the US Food and Drug Administration for one stated purpose, and required to publish what that purpose is. Viz.ai's homepage calls the platform \"driven by over 50 advanced, FDA-cleared algorithms\" and says it is trusted by over 2,000 hospitals; a July 2026 announcement puts that at 2,000 hospitals and 230 million patients across the US and Europe — Viz.ai's figures about itself, published without a method.",
@@ -42,6 +54,14 @@ export const vizAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Viz.ai US Privacy Policy for Subscription Services (effective August 20, 2025) and Trust Center, read live on 2026-12-21.
+  privacySummary:
+    `The sensitive data here belongs to patients. Viz.ai's privacy policy says protected health information is governed by the agreement between the hospital and Viz.ai, not by the public policy, and that agreement is not published. The same policy says Viz.ai may share and sell usage data to interested third parties. Its Trust Center lists SOC 2 Type II and several ISO certifications. If you are a patient, questions about your scan go to your hospital. If you are a clinician, your hospital's rules decide what you may do in the app.`,
+
+  // Viz.ai homepage, read live on 2026-12-21.
+  planAdvice:
+    `There are no plans or public prices. Hospitals and health systems buy Viz.ai after a demo and a sales conversation, and individuals cannot buy it at all. The app is free to download, but it does nothing without an account from a hospital that is a customer.`,
 
   triad: {
     bestAt: [
