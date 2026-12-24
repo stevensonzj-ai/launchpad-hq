@@ -12,6 +12,18 @@ export const semrushAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You type a website address, or a list of prompts (the short questions people type into an AI), into a box and hit go. Semrush runs them and hands back a report: a score, a count of times your brand came up, and which of your pages got linked. You change the list and re-run.",
 
+  // Semrush plans and pricing page, read live on 2026-12-21. The free checker tool was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Start with the free AI Search Visibility Checker described below. It needs no account.",
+      "If you want more, create a free Semrush account. Semrush's pricing page says no credit card is required.",
+      "Explore the demo project. The free account includes one, with a small number of reports a day.",
+      "Enter your website address and look at the AI visibility report for it.",
+      "Write down the questions a customer would ask an AI assistant about your market. Those are the prompts you would track on a paid plan.",
+    ],
+    sourceUrl: "https://www.semrush.com/pricing/",
+  },
+
   whatItIs: [
     "\"Semrush AI\" is not a product you can buy. Semrush is a long-running SEO suite — SEO meaning the work of getting your website to show up in search results — and it has bolted AI features onto that suite under several different names.",
     "The one that matters is the **AI Visibility Toolkit**: it measures whether AI assistants name your brand when someone asks about your market, and whether they link to your site.",
@@ -21,7 +33,7 @@ export const semrushAiTutorial: PlatformTutorialData = {
 
   beforeYouStart: [
     "**Start with the free checker, not the pricing page.** Semrush's AI Search Visibility Checker takes a website address and gives you a report three times a day, with no account and no card — the vendor states this in the tool's own FAQ. That is enough to learn whether this category tells you anything you did not already know.",
-    "What you pay for after that is a quota and a schedule, not access. The AI Visibility Toolkit is sold on its own, covering one website address, or bundled with the search tools from the Starter plan up, cheaper on an annual commitment. Current prices are on its Launchpad page.",
+    "What you pay for after that is a quota and a schedule, not access. On 21 December 2026 Semrush's pricing page sold AI search tracking inside its main plans, named SEO, Starter, Pro+ and Advanced, with the number of prompts tracked each day rising by plan and lower rates on annual billing. We did not see the AI Visibility Toolkit offered on its own on that page. Current prices are on its Launchpad page.",
     "A free Semrush account (no card required) gets you one demo project, a small daily number of reports across the main tools, and what Semrush's knowledge base calls \"a limited set of AI Visibility features.\" It does not say which features, and we did not sign in to find out — expect to discover the edges yourself.",
     "You need a website or a brand name already out in the world for any of this to return something; there is nothing here to poke at with a made-up question. To see what AI can actually do, a text tool is the better first stop — this one measures a business rather than teaching you.",
   ],
@@ -35,6 +47,14 @@ export const semrushAiTutorial: PlatformTutorialData = {
       'Semrush’s output carries no accuracy warranty at all — see the triad for what the terms disclaim',
     ] },
   ],
+
+  // Semrush plans and pricing page, read live on 2026-12-21. The privacy policy was not re-read that day.
+  privacySummary:
+    `What you put into Semrush is mostly public: website addresses, brand names and the questions you want tracked. The risk is in that list of questions. Client names and unannounced products go in the same way your own brand does, and they are stored in your account. The security section below gives the detail from Semrush's privacy policy, which we did not re-read on December 21, 2026. Semrush has been part of Adobe since 2026. Connect Google Analytics or Search Console only when you need the reports that use them.`,
+
+  // Semrush plans and pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Use the Free account first: no card, one demo project and a small number of reports a day. The paid plans are SEO, Starter, Pro+ and Advanced, with a custom Enterprise option. The main difference for AI tracking is how many prompts each plan follows every day and how many websites you can monitor. Starter is the first plan the page labels SEO plus AI Search. Annual billing costs less per month but commits you for the year, so begin monthly. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

@@ -12,6 +12,18 @@ export const jasperTutorial: PlatformTutorialData = {
   howItWorks:
     "You open a project, type a prompt (the message you type) into the chat panel at the bottom, and Jasper writes the piece into a document beside it. You then highlight any sentence and ask for a rewrite, a different length, or a new angle, and it replaces the text in place.",
 
+  // Jasper pricing page, read live on 2026-12-21. The help centre was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Decide first whether you want to pay. Jasper has no free plan, only a free trial of a paid plan.",
+      "Go to jasper.ai and start the free trial of Pro. The guide below explains that the trial asks for a card and charges when it ends.",
+      "Set up your brand details first, so everything Jasper writes uses them.",
+      "Open a project and type a prompt in the chat panel. Jasper writes into the document beside it.",
+      "Highlight a sentence and ask for a rewrite. Put a reminder in your calendar to cancel before the trial ends if it is not for you.",
+    ],
+    sourceUrl: "https://www.jasper.ai/pricing",
+  },
+
   whatItIs: [
     "Jasper is a writing and content platform for marketing teams. You get a chat box and a document editor, like most AI writing tools; the difference is stored brand settings Jasper applies to everything it writes, so you are not re-explaining your company in every conversation.",
     "It does not build its own AI. Jasper's own architecture page says it routes each task to outside systems from OpenAI, Google, Anthropic and Meta and \"layers in your brand, context, and guardrails\" on top. You are paying for the brand layer and the workflow, not a smarter underlying AI.",
@@ -38,6 +50,14 @@ export const jasperTutorial: PlatformTutorialData = {
     ] },
     { kind: 'text', text: "Jasper's security page states data is encrypted in transit and at rest, and that it holds an independent security audit report customers can request. Data is kept for the life of your agreement and deleted after termination on written request." },
   ],
+
+  // Jasper pricing page, read live on 2026-12-21. Jasper's terms and privacy policy were not re-read that day.
+  privacySummary:
+    `Jasper does not run its own AI. It sends your text to outside model providers and adds your brand settings on top, so what you type passes through other companies under Jasper's contracts. Its pricing page describes enterprise-grade security and points to a Trust and Safety page. The security section below quotes the licence you give Jasper over your content, which is broader than many confidentiality agreements allow. We did not re-read the terms on December 21, 2026. Keep client material under a confidentiality agreement, unannounced plans and customer lists out of it.`,
+
+  // Jasper pricing page, read live on 2026-12-21.
+  planAdvice:
+    `There are two plans. Pro is the one you can buy yourself, monthly or yearly, and it covers content for more than one brand. Business is priced by quote and adds teammates, more control, security and support. Jasper's pricing page says usage-based features such as the GEO Hub and Agents run on credits on the Business plan, while ordinary writing in Chat and Canvas does not drive credit use. Start with monthly Pro, because the yearly plan is a commitment. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

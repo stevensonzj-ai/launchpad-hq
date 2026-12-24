@@ -13,6 +13,18 @@ export const deeplTutorial: PlatformTutorialData = {
   howItWorks:
     "You paste or type your own text into the box on the left. DeepL detects the language and puts a translated, or polished, version in the box on the right. Click any word in the result to see alternatives, change it, and copy out what you need.",
 
+  // DeepL plans page and privacy policy, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Go to deepl.com. You can use the translator with no account and no card.",
+      "Paste or type text you would be happy to share into the box on the left. The free version is not for confidential or personal data.",
+      "Read the translation on the right, and click any word to see alternatives.",
+      "For polishing text in the same language, open DeepL Write and paste your text there.",
+      "If the text is private, stop and look at the paid plans first. DeepL's plans page lists no data training from the Individual plan up.",
+    ],
+    sourceUrl: "https://www.deepl.com/en/pro",
+  },
+
   whatItIs: [
     "DeepL is a German company's translation service, and it's really two tools on one website. DeepL Translator turns your text from one language into another. DeepL Write keeps your text in the same language and suggests a cleaner version, fixing spelling, grammar and awkward phrasing. Both work the same way: your words go in on the left, and an edited version comes out on the right.",
     "People choose it over a general translator because of how much control it gives over the result. You don't have to accept the first version. You can click any word in a translation to swap it for one of DeepL's listed alternatives, and in Write you can ask it to rephrase a whole sentence. The translator page says it handles more than 100 languages. Write covers a much shorter list: DeepL's developer documentation lists English, German, French, Spanish, Italian, Portuguese, Japanese, Korean and Chinese.",
@@ -23,7 +35,7 @@ export const deeplTutorial: PlatformTutorialData = {
   beforeYouStart: [
     "You can start right now at deepl.com, with no account and no card. Paste some text into the translator, or go to deepl.com/write for the writing tool. The free version has a monthly character allowance (letters, spaces and punctuation all count), a small monthly file-translation allowance with a size cap, and one glossary (your own list of how particular terms should be translated). DeepL also limits how much text you can paste at once, so very long text has to go in chunks.",
     "**Free DeepL is for text you'd be comfortable sharing.** DeepL's free Terms of Use (last updated November 2024) say you \"may not use the Free Services for processing content containing confidential or personal data of any kind.\" That rules out other people's names, addresses or details, and confidential work documents. The terms add that this kind of content \"is only allowed within a DeepL Pro subscription.\" The privacy section below explains why.",
-    "You'll only need to pay if you translate a lot, or if what you translate is private or confidential. DeepL's own name for its paid plans is DeepL Pro. The cheapest is Individual, followed by Team and Business, which are priced per user. Each step up raises the character and file allowances, and Business has unlimited characters under a fair-use policy. All three are billed annually in euros with VAT included. Enterprise is custom-priced. DeepL doesn't publish dollar prices for these plans, so if you're outside Europe, check the price shown for your country on deepl.com/pro before you buy.",
+    "You'll only need to pay if you translate a lot, or if what you translate is private or confidential. DeepL's own name for its paid plans is DeepL Pro. The cheapest is Individual, followed by Team and Business, which are priced per user. Each step up raises the character and file allowances, and Business has unlimited characters under a fair-use policy. On 21 December 2026 DeepL's plans page offered monthly billing or cheaper annual billing, and a free trial on Individual and Team. The prices we saw were in euros with VAT included. Enterprise is custom-priced. DeepL doesn't publish dollar prices for these plans, so if you're outside Europe, check the price shown for your country on deepl.com/pro before you buy.",
     "If you add any of DeepL's browser extensions (small add-ons to your web browser), there are versions for Chrome, Firefox and Edge. The extensions let you translate or polish text while you browse. You sign in with your DeepL account to use them.",
   ],
 
@@ -46,6 +58,14 @@ export const deeplTutorial: PlatformTutorialData = {
       text: "DeepL is based in Cologne, Germany, and its privacy policy is written under European privacy law. The policy says document translations, free or paid, are processed on DeepL's own infrastructure in Europe. You can delete your DeepL account in its account settings, or by emailing DeepL's support address, which the policy gives.",
     },
   ],
+
+  // DeepL privacy policy and plans page, read live on 2026-12-21.
+  privacySummary:
+    `DeepL treats free and paid text differently. Its privacy policy says that on the free translator and free DeepL Write it processes what you enter, and the results, for a limited period of time to train and improve its neural networks, and the policy offers no switch to turn that off. The paid plans are the route DeepL offers: its plans page lists no data training on Individual and above. DeepL Write is covered separately, so paying for the translator does not by itself protect what you paste into Write. Keep names, addresses and confidential work out of the free version.`,
+
+  // DeepL plans page, shown for Germany, read live on 2026-12-21.
+  planAdvice:
+    `Use the free version for text that is not private. Pay when you translate a lot, or when the text is confidential. There are four paid plans. Individual is for one person, and Team adds administration, single sign-on and larger allowances, and both have a free trial. Business adds unlimited characters under a fair-use policy and includes Write Pro. Enterprise is custom. On Individual and Team, Write Pro is an add-on you pay for separately. You can pay monthly or, for less, yearly. Prices differ by country, so check the page for yours. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

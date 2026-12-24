@@ -12,6 +12,18 @@ export const surferSeoTutorial: PlatformTutorialData = {
   howItWorks:
     "You type the search phrase you want to be found for, and Surfer reads the pages already winning on Google for it. It opens a writing document with a checklist down one side — words to include, how long to go, how many headings — and a score that moves up or down as you write or paste text.",
 
+  // Surfer pricing page, read live on 2026-12-21. The help centre was not re-read that day.
+  firstSteps: {
+    steps: [
+      "Decide first whether you want to pay. Surfer has no free plan, and the guide below explains that its trial asks for billing details.",
+      "Go to surfer.ai, pick a plan and choose Start for Free.",
+      "Type the search phrase you want to be found for.",
+      "Write or paste your draft into the document that opens, and watch the score and the checklist beside it.",
+      "Cancel before the trial ends if it is not for you, and export your documents first.",
+    ],
+    sourceUrl: "https://surfer.ai/pricing/",
+  },
+
   whatItIs: [
     "Surfer is a writing tool for people trying to get found in search: it compares what you are writing against the pages already ranking for your phrase and shows what they cover that you do not.",
     "Since being bought by Positive Group — announced in October 2025 — it describes itself as an \"AI visibility platform\" rather than an SEO tool. Its newer half watches whether ChatGPT, Gemini and Perplexity mention your brand when someone asks them about your field; you supply the prompts (the messages a person would type into those assistants) you want checked.",
@@ -35,6 +47,14 @@ export const surferSeoTutorial: PlatformTutorialData = {
       "Surfer's help centre warns that after you cancel, the account expires and stored data goes with it — export before your last paid day, to plain text, HTML or Markdown.",
     ] },
   ],
+
+  // Surfer pricing page, read live on 2026-12-21. Surfer's privacy policy was not re-read that day.
+  privacySummary:
+    `What goes into Surfer is your drafts, your search phrases and the questions you want checked in AI assistants. The security section below gives what its privacy policy says: many outside services process customer data, and the policy does not say either way whether your documents are used to train AI models. We did not re-read the policy on December 21, 2026. If that matters, ask Surfer's support before you paste unpublished work. Export your documents before you cancel, because stored data goes when the account expires.`,
+
+  // Surfer pricing page, read live on 2026-12-21.
+  planAdvice:
+    `Surfer's pricing page now lists six plans. AI Search Analytics only tracks how AI assistants mention your brand. Standard, Pro and Peace of Mind combine that tracking with the writing and optimising tools, and each step up tracks more prompts and allows more documents. Discovery is the small plan the page suggests for testing Surfer, and Enterprise is custom. If you want the writing score, start with Discovery. If you only want AI tracking, AI Search Analytics is the plan to look at. Monthly billing costs more per month and risks less. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [
