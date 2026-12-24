@@ -12,6 +12,18 @@ export const wordpressAiJetpackAiTutorial: PlatformTutorialData = {
   howItWorks:
     "You write in your WordPress post editor as usual. When you want help, you open the AI panel in the sidebar, type what you want in plain English, and the draft appears in the post itself. You accept it, ask for another try, or edit it by hand, then keep writing.",
 
+  // Jetpack Support, AI Assistant Block (last updated October 8, 2026), read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Make sure Jetpack is installed and connected on your site. Jetpack's support page says the AI Assistant only works when Jetpack is properly connected.",
+      "Create a new post or page, or edit a draft, in the standard block editor.",
+      "Insert the AI Assistant block.",
+      "In the block's toolbar click Write with AI, then pick a suggested prompt or type your own, and click Send.",
+      "Choose Accept to keep the result, Try Again for another version, or Stop while it is still writing. Accepted text becomes normal blocks you can edit.",
+    ],
+    sourceUrl: "https://jetpack.com/support/jetpack-blocks/jetpack-ai-assistant-block/",
+  },
+
   whatItIs: [
     "Jetpack AI is a set of writing and picture-making tools that Automattic builds into the WordPress editor, so the work happens inside the post you are already writing rather than in a separate chat window.",
     "\"WordPress\" means two different things, and which one you have decides how you get this. Sites hosted on WordPress.com have Jetpack built in already; WordPress.com's own support pages currently say Jetpack AI is included with all its paid plans. Sites you run yourself — **self-hosted** WordPress, meaning you run it on your own server rather than the company's — need the free Jetpack **plugin** (an add-on you install into a WordPress site) installed and connected first.",
@@ -50,6 +62,14 @@ export const wordpressAiJetpackAiTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Jetpack Support, AI Assistant Block, and jetpack.com/ai, read live on 2026-12-21. Automattic's AI guidelines were not re-read that day.
+  privacySummary:
+    `Jetpack AI does not run on your own web host. Jetpack's support page says it works only when your site is connected to WordPress.com, so the text you send to the assistant goes to Automattic's servers and on to the AI providers it uses. The security section below covers what Automattic's AI guidelines say about those providers; we did not re-read the guidelines on December 21, 2026. Jetpack now also lets you connect an outside AI agent to your site, and that agent can change the site when asked, so connect only tools you trust.`,
+
+  // jetpack.com/ai and Jetpack Support, AI Assistant Block, read live on 2026-12-21.
+  planAdvice:
+    `Use the free requests first. Jetpack says every site gets a small number of free requests for the AI in the editor and that they do not renew, so spend them on real drafts to see whether you like the results. Pay for the Jetpack AI plan only if you write often enough to miss it once they run out. Jetpack also says connecting your own AI agent to a Jetpack site is free on every site, which may be enough if you already pay for a chat assistant. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

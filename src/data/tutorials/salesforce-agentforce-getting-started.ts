@@ -14,6 +14,19 @@ export const salesforceAgentforceTutorial: PlatformTutorialData = {
   howItWorks:
     "You are not opening a separate AI app. You work inside Salesforce as usual — a customer record, a list of leads — and the AI appears as a button on the record or a panel beside it. You click, or type a request in plain English, and an answer or a draft comes back in the same window.",
 
+  // Salesforce Free Suite page and its FAQ, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Open Salesforce's Free CRM page and choose Start for free. Salesforce says Free Suite needs no contract and no credit card and comes with two user licences.",
+      "Sign up, then follow the Guided Checklist that Salesforce says walks you through setting up the CRM.",
+      "Add one real lead or customer account, with a few notes, so the AI has something to read.",
+      "Open that record and click to summarise it. Salesforce says the built-in AI summarises customer details and drafts emails with no technical setup.",
+      "Ask for a draft email from the same record, then edit it before you send anything.",
+      "Log in at least once every sixty days. Salesforce says Free Suite has no expiration date as long as you do.",
+    ],
+    sourceUrl: "https://www.salesforce.com/crm/free-crm/",
+  },
+
   whatItIs: [
     "Einstein is the name Salesforce long gave the AI built into its **CRM** (the system a sales team keeps its customer records in) — though its own Einstein page now carries the heading \"AIforce\" and no longer uses the name. It is not one product: it covers older scoring and forecasting features that still carry the Einstein name, the Einstein Trust Layer that governs how your data reaches an outside AI model, and — under a newer name — the generative and **agent** side of the platform (AI that takes actions on its own rather than only answering).",
     "Since October 2025 Salesforce brands that newer half **Agentforce 360**, having previously called it Einstein GPT and then Einstein Copilot. The rename is not cosmetic for a beginner: much of what is written about \"Einstein\" describes something Salesforce now sells under a different name, and Salesforce's own training material still sits at addresses like `build-ai-assistants-with-einstein-copilot`.",
@@ -47,6 +60,14 @@ export const salesforceAgentforceTutorial: PlatformTutorialData = {
       text: "Two practical consequences. It is your employer's Salesforce, so an administrator decides which of these features exist for you at all. And anything an agent does, it does with real permissions against real customer records — which is why Salesforce prices agent activity per action rather than per person.",
     },
   ],
+
+  // Salesforce Help page Agents and Data Usage, read live on 2026-12-21. The Agentforce Privacy FAQ (a PDF published June 2025) was read from a stored copy only.
+  privacySummary:
+    `Salesforce's help page on agents and data says Agentforce runs through the Einstein Trust Layer, which uses a zero-data retention policy, so outside model providers do not store your data or train on it. The same page says some Einstein features use global models trained on customer data to find aggregated, anonymous trends across customers. It says those global models do not apply to the Agentforce platform or agent actions, and that you can opt out for features that use one. Salesforce's Agentforce Privacy FAQ says data masking is currently disabled for Agentforce, as the security section below explains. In a company Salesforce, an administrator decides which AI features are switched on and what an agent is allowed to touch.`,
+
+  // Salesforce Free Suite page, its FAQ and its plan cards, read live on 2026-12-21.
+  planAdvice:
+    `Start on Free Suite. Salesforce says it covers up to two people and includes the click-based AI that summarises a record and drafts an email, with a small monthly allowance of marketing emails. Move to Starter Suite when a third person joins or when you want an assistant you can ask in your own words: Salesforce lists assistive AI with Agentforce Coworker from Starter Suite, along with sales flows and lead routing. Pro Suite adds forecasting and deeper customisation. The agents that answer customers on their own are sold separately through Flex Credits, so price those only when you have a specific job for one. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [

@@ -14,6 +14,18 @@ export const clayTutorial: PlatformTutorialData = {
   howItWorks:
     "You build a **table** that looks like a spreadsheet. Rows come from a source — a company search, a CSV, your CRM. Then you add columns that **enrich** each row: look up a work email, a job title, company size, or ask Clay's AI agent to research something on the web. Each lookup spends Clay's usage units.",
 
+  // Clay pricing page and its FAQ, and Clay docs, AI in Clay, read live on 2026-12-21.
+  firstSteps: {
+    steps: [
+      "Open clay.com/pricing and click Start for free. It takes you to Clay's sign-up page.",
+      "Create your account. Clay's pricing FAQ calls the Free plan a low risk way to learn and experiment.",
+      "Take the short Clay 101 course linked below before you spend credits.",
+      "Start a small table from a template, with only a handful of rows.",
+      "Run one enrichment or one Claygent question on those rows. Clay's docs say data from your rows is sent to AI only when you explicitly run the action.",
+    ],
+    sourceUrl: "https://www.clay.com/pricing",
+  },
+
   whatItIs: [
     "Clay is a data platform for sales and marketing teams. Its course for beginners teaches a four-step pattern it calls FETE: **Find** companies or people, **Enrich** them with more details, **Transform** the data with formulas or AI, and **Export** it to your CRM, email tool or a CSV. Clay's docs say every table begins with a source — a built-in company or people search, a CRM, a webhook or an uploaded file.",
     "Its signature feature is the **waterfall**: Clay's docs describe it as several data providers run in a set order, so if the first one can't find an email, the next one tries. Clay's pricing page says it offers data from more than 150 providers through one account.",
@@ -53,6 +65,14 @@ export const clayTutorial: PlatformTutorialData = {
       ],
     },
   ],
+
+  // Clay docs, AI in Clay (university.clay.com/docs/ai-in-clay), read live on 2026-12-21.
+  privacySummary:
+    `Clay's docs say it has contracts with its AI providers, naming OpenAI, Anthropic and Google, that prohibit them from training their models on customer data. The docs say Clay itself does not train or fine-tune AI models on your customer data without your prior express approval, except for features that work only inside your own workspace, such as the Knowledge Hub. Data from your table rows is sent to AI only when you run the action, and your own API keys are never sent to AI providers. Deleting a workspace removes its data after thirty days. Remember that the rows are usually other people's contact details, so your own privacy duties still apply.`,
+
+  // Clay pricing page FAQ, read live on 2026-12-21.
+  planAdvice:
+    `Learn on Free. Clay's pricing FAQ says it includes unlimited seats and tables, multi-provider waterfalls, Claygent and the Clay Sequencer, with a cap on rows per table and small monthly allowances of Data Credits and Actions. Launch adds phone number enrichment, job-change and signal tracking and email campaign integrations. Growth adds automatic CRM sync, the HTTP API and webhooks. Enterprise is custom with an annual commitment. Actions reset each billing cycle and do not roll over, and Data Credits do roll over. Clay's own advice is to choose the tier by the features you need, not by guessing credits. Current prices are on its Launchpad page.`,
 
   triad: {
     bestAt: [
