@@ -450,8 +450,30 @@ describe("klap yearly prices", () => {
     const limits = plans.value.map((plan) => plan.limits).join(" ");
     assert.doesNotMatch(limits, /\$14\/month billed yearly|\$39\/month billed yearly|\$94\/month billed yearly/);
     assert.match(plans.note ?? "", /last updated Nov 4, 2026/);
-    assert.equal(facts?.changelog?.[0]?.date, "2026-11-24");
-    assert.equal(facts?.changelog?.[0]?.field, "plans");
+    const yearly = facts?.changelog?.find((entry) => entry.date === "2026-11-24" && entry.field === "plans");
+    assert.ok(yearly);
+  });
+});
+
+describe("klap mobile apps", () => {
+  it("lists iOS and Android beside web, cites the official app pages and store URLs, and keeps promo codes out", () => {
+    const facts = REGISTERED_TOOL_FACTS.klap;
+    assert.ok(facts);
+    assert.deepEqual(facts.platforms?.value, ["Web", "iOS", "Android", "API", "MCP server"]);
+    assert.equal(facts.platforms?.checkedAt, "2026-12-27");
+    assert.equal(facts.platforms?.sourceUrl, "https://klap.app/app/ios");
+    assert.match(facts.platforms?.note ?? "", /https:\/\/klap\.app\/app\/ios/);
+    assert.match(facts.platforms?.note ?? "", /https:\/\/klap\.app\/app\/android/);
+    assert.match(facts.platforms?.note ?? "", /id6839262398/);
+    assert.match(facts.platforms?.note ?? "", /id=app\.klap/);
+    assert.match(facts.platforms?.note ?? "", /iOS\/iPadOS 15\.0 or later/);
+    assert.match(facts.platforms?.note ?? "", /Android 11 or later/);
+    assert.equal(facts.apps?.value.ios, "https://apps.apple.com/app/klap-ai-video-clipping/id6839262398");
+    assert.equal(facts.apps?.value.android, "https://play.google.com/store/apps/details?id=app.klap");
+    assert.equal(facts.apps?.checkedAt, "2026-12-27");
+    const blob = JSON.stringify(facts);
+    assert.equal(blob.includes("NOTGFXEG"), false);
+    assert.doesNotMatch(blob, /via=zach-stevenson|% off/);
   });
 });
 

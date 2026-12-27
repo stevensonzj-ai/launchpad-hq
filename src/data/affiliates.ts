@@ -48,15 +48,17 @@ export type AffiliateLink = AffiliateEntry;
 export const AFFILIATE_LINKS: Record<string, AffiliateEntry> = {
   // Klap affiliate program (Rewardful), joined 2026-10. Terms:
   // https://www.notion.so/ziggapp/Klap-Affiliate-Program-Terms-and-Conditions-56bd7c6ae25744b4aaa9ea92171e8042
-  // The public terms don't mention reader codes; the code's offer is from the
-  // program dashboard, confirmed by Zach (catalog audit 14).
+  // The public terms don't mention reader codes. Web and mobile offers were
+  // confirmed by the Klap affiliate manager in an email dated 2026-12-24 CT.
   klap: {
     slug: "klap",
     href: "https://klap.app?via=zach-stevenson",
     promoCode: {
       code: "NOTGFXEG",
-      offer: "30% off your first payment",
-      source: "Klap affiliate program dashboard (Rewardful), confirmed by Zach on 2026-10-29",
+      offer:
+        "30% off your first payment on klap.app; in the iOS and Android apps, tap Redeem code on the plans screen for 10% off any monthly or yearly plan for as long as you stay subscribed",
+      source:
+        "Klap Affiliate Manager Chloe Foster (chloe@klapteam.com), email dated 2026-12-24 CT to launchpadhq.admin@gmail.com",
     },
     freeAccess: {
       granted: false,
