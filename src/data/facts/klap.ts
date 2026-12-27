@@ -4,6 +4,10 @@ const KLAP_PRICING_URL = "https://klap.app/pricing";
 const KLAP_HOME_URL = "https://klap.app/";
 const KLAP_PRIVACY_URL = "https://klap.app/privacy-policy";
 const KLAP_API_URL = "https://klap.app/api";
+const KLAP_IOS_URL = "https://klap.app/app/ios";
+const KLAP_ANDROID_URL = "https://klap.app/app/android";
+const KLAP_IOS_STORE_URL = "https://apps.apple.com/app/klap-ai-video-clipping/id6839262398";
+const KLAP_ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=app.klap";
 
 /**
  * Klap (new catalog row, catalog audit 13). Yearly prices rechecked
@@ -55,13 +59,26 @@ export default {
     status: "verified",
   },
   platforms: {
-    value: ["Web", "API", "MCP server"],
-    note: "klap.app links an API (klap.app/api) and an MCP server (klap.app/mcp) for Claude Code, Cursor, ChatGPT and other agents, plus Zapier, Make and n8n integrations. The API page says the API key comes from your Klap account dashboard; the pricing page does not list the API as a plan feature, so which plans include API access is not stated. The MCP page gives the server URL https://api.klap.app/mcp/agents and \"18 tools your agent can call\", and says: \"No API key: sign in with your Klap account · Uses your Klap plan · Free trial included\".",
-    sourceUrl: "https://klap.app/mcp",
-    checkedAt: "2026-11-02",
-    gatheredBy: "claude",
-    verifiedBy: "claude",
-    verifiedAt: "2026-11-02",
+    value: ["Web", "iOS", "Android", "API", "MCP server"],
+    note: "Official app pages checked 2026-12-27: https://klap.app/app/ios and https://klap.app/app/android. App Store listing https://apps.apple.com/app/klap-ai-video-clipping/id6839262398 (\"Klap - AI video clipping\", published by ZIGG, iPhone and iPad, iOS/iPadOS 15.0 or later, free to download). Google Play listing https://play.google.com/store/apps/details?id=app.klap (\"Klap - AI video clipping\", published by Klap Labs, Android 11 or later, free to download). The apps use the same account, projects and paid plan as klap.app. In the app, upload from the phone library or files, or paste a video file link; YouTube, Twitch and livestream links pasted on klap.app sync to the app. klap.app also links an API (klap.app/api) and an MCP server (klap.app/mcp) for Claude Code, Cursor, ChatGPT and other agents, plus Zapier, Make and n8n integrations. The API page says the API key comes from your Klap account dashboard; the pricing page does not list the API as a plan feature, so which plans include API access is not stated. The MCP page gives the server URL https://api.klap.app/mcp/agents and \"18 tools your agent can call\", and says: \"No API key: sign in with your Klap account · Uses your Klap plan · Free trial included\".",
+    sourceUrl: KLAP_IOS_URL,
+    checkedAt: "2026-12-27",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor",
+    verifiedAt: "2026-12-27",
+    status: "verified",
+  },
+  apps: {
+    value: {
+      ios: KLAP_IOS_STORE_URL,
+      android: KLAP_ANDROID_STORE_URL,
+    },
+    note: "Store links from the official app pages https://klap.app/app/ios and https://klap.app/app/android, checked 2026-12-27. iOS: iPhone and iPad, iOS/iPadOS 15.0 or later. Android: Android 11 or later (https://klap.app/app/android).",
+    sourceUrl: KLAP_ANDROID_URL,
+    checkedAt: "2026-12-27",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor",
+    verifiedAt: "2026-12-27",
     status: "verified",
   },
   privacy: {
@@ -90,6 +107,18 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-27",
+      field: "platforms",
+      summary:
+        "Official iOS and Android apps recorded from https://klap.app/app/ios and https://klap.app/app/android, plus the App Store and Google Play listings. Same Klap account and plan as the website. iOS/iPadOS 15.0 or later; Android 11 or later.",
+    },
+    {
+      date: "2026-12-27",
+      field: "apps",
+      summary:
+        "App Store https://apps.apple.com/app/klap-ai-video-clipping/id6839262398 and Google Play https://play.google.com/store/apps/details?id=app.klap.",
+    },
     {
       date: "2026-11-24",
       field: "plans",

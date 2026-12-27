@@ -195,12 +195,21 @@ describe("disclosure wording", () => {
     assert.doesNotMatch(text, /free access/i);
   });
 
-  it("the Klap reader-code line is the owner-confirmed offer, with its dated source", () => {
+  it("the Klap reader-code line names the web and mobile offers, with the 2026-12-24 email source", () => {
     const promo = AFFILIATE_LINKS.klap.promoCode!;
     // The code itself may only appear in affiliates.ts (see the test above).
-    assert.equal(promo.offer, "30% off your first payment");
+    assert.equal(
+      promo.offer,
+      "30% off your first payment on klap.app; in the iOS and Android apps, tap Redeem code on the plans screen for 10% off any monthly or yearly plan for as long as you stay subscribed",
+    );
+    assert.match(promo.offer, /30% off your first payment/);
+    assert.match(promo.offer, /Redeem code/);
+    assert.match(promo.offer, /10% off any monthly or yearly plan/);
     assert.match(promo.code, /^[A-Z0-9]+$/);
-    assert.equal(promo.source, "Klap affiliate program dashboard (Rewardful), confirmed by Zach on 2026-10-29");
+    assert.equal(
+      promo.source,
+      "Klap Affiliate Manager Chloe Foster (chloe@klapteam.com), email dated 2026-12-24 CT to launchpadhq.admin@gmail.com",
+    );
     assert.equal(AFFILIATE_LINKS.klap.freeAccess.granted, false);
     const view = read("src/components/sponsors/affiliate-disclosure.tsx");
     assert.match(view, /\{affiliate\.promoCode\.offer\} with code <code[^>]*>\{affiliate\.promoCode\.code\}<\/code>\./);

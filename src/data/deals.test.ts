@@ -131,9 +131,20 @@ describe("deal records", () => {
     assert.equal(klap.offerType, "code");
     assert.equal(klap.code, undefined);
     assert.equal(klap.noEndDateStated, true);
-    assert.equal(klap.lastChecked, "2026-12-20");
-    assert.equal(klap.note, "code reconfirmed by the owner from the Klap dashboard on 2026-11-25");
-    assert.equal(klap.details, "30% off the first payment, plus a free one-video try with no card.");
+    assert.equal(klap.lastChecked, "2026-12-27");
+    assert.equal(
+      klap.note,
+      "Web and mobile offers confirmed by the Klap affiliate manager in an email dated 2026-12-24 CT; code previously reconfirmed by the owner from the Klap dashboard on 2026-11-25",
+    );
+    assert.equal(
+      klap.details,
+      "On klap.app, 30% off your first payment, plus a free one-video try with no card. In the iOS and Android apps, tap Redeem code on the plans screen for 10% off any monthly or yearly plan for as long as you stay subscribed.",
+    );
+    assert.match(klap.title, /30% off first web payment/);
+    assert.match(klap.title, /10% off in the apps/);
+    assert.match(klap.eligibility, /klap\.app/);
+    assert.match(klap.eligibility, /monthly or yearly plan/);
+    assert.equal(DEALS.filter((offer) => offer.platformSlug === "klap").length, 1);
     assert.match(klap.sourceUrl, /^https:\/\/(www\.)?notion\.so\/ziggapp\/Klap-Affiliate-Program/);
     assert.equal(JSON.stringify(klap).includes(AFFILIATE_LINKS.klap.promoCode!.code), false);
     assert.equal(getToolFacts("klap")?.freeTier?.value.summary.includes("1 video"), true);

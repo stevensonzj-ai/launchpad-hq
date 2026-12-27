@@ -348,15 +348,17 @@ export const DEALS: readonly DealOffer[] = [
   {
     platformSlug: "klap",
     offerType: "code",
-    title: "30% off your first payment",
-    details: "30% off the first payment, plus a free one-video try with no card.",
-    eligibility: "First payment. The one-video try needs no card.",
+    title: "30% off first web payment, or 10% off in the apps",
+    details:
+      "On klap.app, 30% off your first payment, plus a free one-video try with no card. In the iOS and Android apps, tap Redeem code on the plans screen for 10% off any monthly or yearly plan for as long as you stay subscribed.",
+    eligibility:
+      "Web: first payment on klap.app. Apps: any monthly or yearly plan, for as long as you stay subscribed. The one-video try needs no card.",
     url: "https://klap.app",
     sourceUrl:
       "https://www.notion.so/ziggapp/Klap-Affiliate-Program-Terms-and-Conditions-56bd7c6ae25744b4aaa9ea92171e8042",
-    lastChecked: "2026-12-20",
+    lastChecked: "2026-12-27",
     noEndDateStated: true,
     verified: true,
-    note: "code reconfirmed by the owner from the Klap dashboard on 2026-11-25",
+    note: "Web and mobile offers confirmed by the Klap affiliate manager in an email dated 2026-12-24 CT; code previously reconfirmed by the owner from the Klap dashboard on 2026-11-25",
   },
 ];
