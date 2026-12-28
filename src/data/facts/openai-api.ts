@@ -36,16 +36,25 @@ export default {
     value: [
       "Decisions API: generally available 2026-10-22, runs on GPT-6 Luna via its own Decisions endpoint. It answers questions with bounded answers, returning a probability, a choice or a score, with up to 400 questions per request. Regional processing is available in the US and EU.",
       "Healthcare model configurations are available to API organizations. A ChatGPT for Healthcare or ChatGPT Enterprise workspace is not required. The Help Center article says to pass a supported healthcare model ID, for example gpt-6.2-astra-healthcare, in a Responses API request, and that web search must be enabled to use the healthcare search index. The article says access does not by itself authorize protected health information, and that processing it requires an applicable Business Associate Agreement. The article does not name gpt-6.2-sol-healthcare and does not print a calendar date. The API pricing page lists gpt-6.2-sol-healthcare next to gpt-6.2-astra-healthcare. Rates are on the API pricing fact.",
+      "GPT-6.2 Cyber, announced 2026-12-21, is available to select Daybreak Red customers only, including through Amazon Bedrock. The launch post does not list a public price. Source: https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "The OpenAI Agents API includes prebuilt agents for CI diagnosis, code review, and security review. Sources: https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis and https://developers.openai.com/api/docs/guides/agents-api/configuration",
     ],
-    note: "The healthcare sentence was read 2026-11-26 at https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/pricing#healthcare-model-configurations. The Decisions API sentence was not re-read.",
-    sourceUrl: DECISIONS_API_URL,
-    checkedAt: "2026-10-26",
-    gatheredBy: "claude",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    note: "GPT-6.2 Cyber and the Agents API prebuilt agents were checked 2026-12-28. The healthcare sentence was read 2026-11-26. The Decisions API sentence was not re-read. currentPricing was not changed.",
+    sourceUrl: "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    sourceKind: "announcement",
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-28",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-28",
+      field: "features",
+      summary:
+        "Catalog watch: GPT-6.2 Cyber is available to select Daybreak Red customers, including through Amazon Bedrock, with no public price. Agents API prebuilt agents cover CI diagnosis, code review, and security review.",
+    },
     {
       date: "2026-12-14",
       field: "models",

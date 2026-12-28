@@ -1,23 +1,23 @@
 import type { ToolFacts } from "./types";
 
 /**
- * Aleph Alpha. Cohere's 16 September 2026 announcement still says the
- * combination needs regulatory approvals (re-read 2026-11-26). Kolibri 1.1
- * facts are on `features`, from the news post and the Hugging Face model card.
+ * Aleph Alpha. Cohere's 23 December 2026 post says the business combination
+ * completed after regulatory approvals. Kolibri 1.1 facts are on `features`,
+ * from the news post and the Hugging Face model card.
  */
 export default {
   slug: "aleph-alpha-luminous",
-  lifecycle: "active",
+  lifecycle: "acquired",
   status: {
     value: {
-      headline: "On September 16, 2026, Cohere announced a definitive business combination agreement with Aleph Alpha. Cohere says the deal still needs final regulatory approvals and is expected to close later in 2026.",
+      headline: "On December 23, 2026, Cohere announced that its business combination with Aleph Alpha completed after all required regulatory approvals.",
     },
-    sourceUrl: "https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement",
-    note: "Re-read 2026-11-26. The announcement still says the transaction needs final regulatory approvals and was expected to close later in 2026. It does not say the deal has closed.",
-    checkedAt: "2026-11-26",
-    gatheredBy: "claude-subagent",
+    sourceUrl: "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+    note: "Checked 2026-12-28. This replaces the earlier pending-close note from the September 16, 2026 agreement announcement.",
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-26",
+    verifiedAt: "2026-12-28",
     status: "verified",
   },
   features: {
@@ -35,6 +35,12 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-28",
+      field: "status",
+      summary:
+        "Catalog watch: Cohere's 2026-12-23 post says the business combination with Aleph Alpha completed after regulatory approvals.",
+    },
     {
       date: "2026-11-26",
       field: "features",

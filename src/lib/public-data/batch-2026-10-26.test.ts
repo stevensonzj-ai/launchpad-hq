@@ -69,8 +69,8 @@ describe("catalog batch 2026-10-26: one source for every surface", () => {
         // X-watch 2026-12-07 moved the features fact onto the Personal Finance
         // help article. Meetings and the Fable post stay cited inside that fact.
         const features = facts(slug).features;
-        assert.equal(features?.checkedAt, "2026-12-07");
-        assert.equal(features?.sourceUrl, "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude");
+        assert.equal(features?.checkedAt, "2026-12-28");
+        assert.equal(features?.sourceUrl, "https://www.anthropic.com/news/claude-opus-5-6");
         assert.match(features?.value.join(" ") ?? "", /claude-fable-and-mythos-5-2/);
         assert.match(features?.note ?? "", /claude-meetings/);
         assert.ok(facts(slug).changelog?.some((c) => c.date === BATCH_DATE), slug);
@@ -111,6 +111,16 @@ describe("catalog batch 2026-10-26: one source for every surface", () => {
         assert.equal(free?.verifiedBy, "cursor-recheck");
         assert.equal(free?.verifiedAt, "2026-11-20");
         assert.ok(isPublishedVerified(free!), slug);
+        assert.ok(facts(slug).changelog?.some((c) => c.date === BATCH_DATE), slug);
+        continue;
+      }
+      if (slug === "openai-api") {
+        // Catalog watch 2026-12-28 moved the features fact onto the GPT-6.2 Cyber post.
+        // The Decisions API sentence stays in that fact, and the batch changelog entry stays.
+        const features = facts(slug).features;
+        assert.equal(features?.checkedAt, "2026-12-28");
+        assert.equal(features?.sourceUrl, "https://openai.com/index/introducing-gpt-6-2-cyber/");
+        assert.match(features?.value.join(" ") ?? "", /generally available 2026-10-22/);
         assert.ok(facts(slug).changelog?.some((c) => c.date === BATCH_DATE), slug);
         continue;
       }

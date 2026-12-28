@@ -97,10 +97,15 @@ export default {
     value: [
       "Z.ai says GLM-5.4 is its first flagship on a Loop Transformer that reuses 28 layers of the GLM-5 base, and that it reaches intelligence levels comparable to 2T–3T parameter models. Those are Z.ai's own comparisons, not a single parameter count for the model.",
       "The coding-plan overview says that from November 24 to December 24, GLM-5.3-Flash usage is charged at 50% of the original quota rate. The page does not print a year.",
+      "Hugging Face lists GLM-5.4 weights at https://huggingface.co/zai-org/GLM-5.4, last modified 2026-12-23, under the GLM-5.4 License. The license grants MIT-style permission and requires a Model-as-a-Service business whose aggregate revenue exceeds 1 billion US dollars over any consecutive 12 months to pass Z.AI's security review before commercial use. License: https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE",
     ],
-    note: `Model page ${MODEL_URL}. Coding-plan overview ${PLAN_URL}. Both read ${CHECKED_AT}.`,
-    sourceUrl: MODEL_URL,
-    ...provenance,
+    note: `The GLM-5.4 Hugging Face weights and license were checked 2026-12-28. Model page ${MODEL_URL}. Coding-plan overview ${PLAN_URL}. Those two pages were last read ${CHECKED_AT}. API prices were not changed.`,
+    sourceUrl: "https://huggingface.co/zai-org/GLM-5.4",
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-28",
+    status: "verified",
   },
   privacy: {
     value: {
@@ -125,6 +130,12 @@ export default {
     ...provenance,
   },
   changelog: [
+    {
+      date: "2026-12-28",
+      field: "features",
+      summary:
+        "Catalog watch: GLM-5.4 weights are on Hugging Face under the GLM-5.4 License. Model-as-a-Service businesses above $1B USD revenue must pass Z.AI's security review. API prices unchanged.",
+    },
     {
       date: CHECKED_AT,
       field: "apiPricing",

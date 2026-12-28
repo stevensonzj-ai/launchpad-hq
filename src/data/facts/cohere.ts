@@ -125,7 +125,25 @@ export default {
     verifiedAt: "2026-10-29",
     status: "verified"
   },
+  features: {
+    value: [
+      "On December 23, 2026, Cohere announced that its business combination with Aleph Alpha completed after all required regulatory approvals. Source: https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+    ],
+    note: "Checked 2026-12-28. Pricing facts were not changed.",
+    sourceUrl: "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+    sourceKind: "announcement",
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-28",
+    status: "verified",
+  },
   changelog: [
+    {
+      date: "2026-12-28",
+      field: "features",
+      summary: "Catalog watch: Cohere's 2026-12-23 post says the business combination with Aleph Alpha completed after regulatory approvals.",
+    },
     {
       date: "2026-10-29",
       field: "freeTier",

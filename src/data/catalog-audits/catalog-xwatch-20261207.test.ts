@@ -163,9 +163,9 @@ describe("catalog xwatch 2026-12-07 fact overlays", () => {
   it("notes Personal Finance as a gradual beta and leaves Claude plan dates", () => {
     const facts = getToolFacts("claude")!;
     const features = facts.features!;
-    assert.equal(features.checkedAt, "2026-12-07");
-    assert.equal(features.verifiedAt, "2026-12-07");
-    assert.equal(features.sourceUrl, "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude");
+    assert.equal(features.checkedAt, "2026-12-28");
+    assert.equal(features.verifiedAt, "2026-12-28");
+    assert.equal(features.sourceUrl, "https://www.anthropic.com/news/claude-opus-5-6");
     assert.equal(features.gatheredBy, "cursor");
     assert.equal(features.verifiedBy, "cursor-recheck");
     const text = features.value.join(" ");
@@ -177,7 +177,7 @@ describe("catalog xwatch 2026-12-07 fact overlays", () => {
     assert.match(features.note ?? "", /Nov 5, 2026/);
     assert.equal(facts.plans!.checkedAt, "2026-11-20");
     assert.equal(facts.freeTier!.checkedAt, "2026-11-20");
-    assert.equal(facts.changelog?.[0]?.date, "2026-12-07");
+    assert.equal(facts.changelog?.[0]?.date, "2026-12-28");
   });
 
   it("notes Hugging Face Container Repos without moving plan dates", () => {
@@ -201,9 +201,9 @@ describe("catalog xwatch 2026-12-07 fact overlays", () => {
   it("notes stealth/tinsel-alpha where crouton-alpha was, and leaves OpenRouter plan dates", () => {
     const facts = getToolFacts("openrouter")!;
     const features = facts.features!;
-    assert.equal(features.checkedAt, "2026-12-07");
-    assert.equal(features.verifiedAt, "2026-12-07");
-    assert.equal(features.sourceUrl, "https://openrouter.ai/stealth/tinsel-alpha");
+    assert.equal(features.checkedAt, "2026-12-28");
+    assert.equal(features.verifiedAt, "2026-12-28");
+    assert.equal(features.sourceUrl, "https://openrouter.ai/docs/guides/overview/multimodal/3d-generation");
     assert.equal(features.gatheredBy, "cursor");
     assert.equal(features.verifiedBy, "cursor-recheck");
     const text = features.value.join(" ");
@@ -217,6 +217,6 @@ describe("catalog xwatch 2026-12-07 fact overlays", () => {
     assert.match(text, /Extractions API is in alpha/);
     assert.match(text, /still subject to customary closing conditions/);
     assert.equal(facts.plans!.checkedAt, "2026-11-14");
-    assert.equal(facts.changelog?.[0]?.date, "2026-12-07");
+    assert.equal(facts.changelog?.[0]?.date, "2026-12-28");
   });
 });

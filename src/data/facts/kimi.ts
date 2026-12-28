@@ -2,6 +2,7 @@ import type { ToolFacts } from "./types";
 
 const KIMI_API_PRICING_URL = "https://platform.kimi.ai/docs/pricing/chat";
 const KIMI_PLANS_URL = "https://www.kimi.ai/resources/kimi-k3-1-pro-pricing";
+const KIMI_K3_2_PRICING_URL = "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing";
 const KIMI_K3_1_BLOG_URL = "https://www.kimi.ai/blog/kimi-k3-1-pro";
 
 export default {
@@ -34,17 +35,17 @@ export default {
   plans: {
     value: [
       { name: "Free", price: "$0", period: "", limits: "Limited K3.1 Pro use; basic agent credits" },
-      { name: "Plus", price: "$15", period: "month, billed annually", limits: "Monthly-billing price not shown" },
-      { name: "Pro", price: "$31", period: "month, billed annually", limits: "Monthly-billing price not shown" },
-      { name: "Max", price: "$79", period: "month, billed annually", limits: "Monthly-billing price not shown" },
-      { name: "Ultra", price: "$159", period: "month, billed annually", limits: "Monthly-billing price not shown" },
+      { name: "Plus", price: "$15", period: "month, billed annually", limits: "Monthly billing $19/month" },
+      { name: "Pro", price: "$31", period: "month, billed annually", limits: "Monthly billing $39/month" },
+      { name: "Max", price: "$79", period: "month, billed annually", limits: "Monthly billing $99/month" },
+      { name: "Ultra", price: "$159", period: "month, billed annually", limits: "Monthly billing $199/month" },
     ],
-    note: 'Kimi membership (kimi.ai). The page lists these as "Annual billing: effective monthly" prices; it does not show monthly-billing prices or the yearly totals. Re-read 2026-11-26: the page, updated 2026-11-18, still lists Free, Plus, Pro, Max and Ultra, and it does not say new subscriptions are paused.',
-    sourceUrl: KIMI_PLANS_URL,
-    checkedAt: "2026-11-26",
-    gatheredBy: "claude",
+    note: "Kimi membership prices read 2026-12-28 on the K3.2 Flash pricing page (updated 2026-12-22). Annual effective monthly prices stay $15 / $31 / $79 / $159. Monthly billing is $19 / $39 / $99 / $199.",
+    sourceUrl: KIMI_K3_2_PRICING_URL,
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-26",
+    verifiedAt: "2026-12-28",
     status: "verified",
   },
   apiPricing: {
@@ -84,15 +85,23 @@ export default {
       "Kimi K3.1 Pro open weights are on Hugging Face (moonshotai/Kimi-K3.1-Pro), about 2.8T-parameter mixture-of-experts with about 104B active, 1M-token context (as of 2026-11-05). The API model is kimi-k3.1-pro on platform.kimi.ai.",
       "The weights use the \"Kimi K3.1 Pro License\", which is not a standard open-source license. Per its LICENSE (as of 2026-11-05), Model-as-a-Service organizations with more than US$20 million aggregate revenue over any consecutive 12 months need a separate agreement with Moonshot before commercial use, and products with more than 100M monthly active users or more than US$20 million monthly revenue must display \"Kimi K3.1-Pro\" prominently. Read the LICENSE: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE",
       "Kimi 3D Make is Kimi's AI 3D creation product, powered by K3.1 Pro (kimi.com, as of 2026-11-02). It uses the same unified membership quota as the rest of Kimi. Modes: 3D Web, 3D Modeling and 3D Printing; 3D Printing produces print-ready files and does not control printers.",
+      "Kimi K3.2 Flash, dated 2026-12-22, has a 1M-token context window and native image and video input. It is available on Kimi membership plans through Kimi Web, Kimi Work, Kimi Code, and Kimi App. The pricing page says API access is expected in the coming weeks at scheduled kimi-k3.2-flash rates of $0.30/M input, $1.20/M output, and $0.006/M cached input, with 5-minute cache writes at $0.30 and 1-hour writes at $0.60. Source: https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
     ],
-    sourceUrl: KIMI_K3_1_BLOG_URL,
-    checkedAt: "2026-10-26",
-    gatheredBy: "claude",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-26",
+    note: "The K3.2 Flash line was checked 2026-12-28 on the K3.2 Flash pricing page. Earlier feature lines were not re-read.",
+    sourceUrl: KIMI_K3_2_PRICING_URL,
+    checkedAt: "2026-12-28",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-28",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-28",
+      field: "plans",
+      summary:
+        "Catalog watch: K3.2 Flash is on membership plans. Monthly billing is Plus $19, Pro $39, Max $99, Ultra $199; annual effective monthly stays $15 / $31 / $79 / $159. Scheduled API rates recorded as expected, not live.",
+    },
     {
       date: "2026-11-26",
       field: "plans",

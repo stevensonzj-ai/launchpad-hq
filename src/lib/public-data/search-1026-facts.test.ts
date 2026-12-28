@@ -83,8 +83,8 @@ describe("search-relevance fact pass (2026-10-26)", () => {
         // X-watch 2026-12-07 moved the features fact onto the Personal Finance
         // help article. The Fable post stays cited inside that fact.
         const features = facts(slug).features;
-        assert.equal(features?.checkedAt, "2026-12-07");
-        assert.equal(features?.sourceUrl, "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude");
+        assert.equal(features?.checkedAt, "2026-12-28");
+        assert.equal(features?.sourceUrl, "https://www.anthropic.com/news/claude-opus-5-6");
         assert.match(features?.value.join(" ") ?? "", /anthropic\.com\/claude-fable-and-mythos-5-2/);
         assert.match(features?.note ?? "", /claude-meetings/);
         assert.ok(facts(slug).changelog?.some((c) => c.date === DATE), "claude changelog");

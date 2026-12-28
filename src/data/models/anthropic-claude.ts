@@ -28,6 +28,68 @@ export const anthropicClaude: PlatformModelFamily = {
   ],
   versions: [
     {
+      id: "claude-opus-5-6",
+      name: "Claude Opus 5.6",
+      apiId: "claude-opus-5-6",
+      releaseDate: "2026-12-21",
+      releaseDateVerified: true,
+      status: "current",
+      role: "flagship",
+      contextWindow: { tokens: 1_000_000, verified: true, note: "API models overview, checked 2026-12-28." },
+      maxOutput: { tokens: 128_000, verified: true },
+      apiPriceInput: { usdPerMillion: 4, verified: true },
+      apiPriceOutput: { usdPerMillion: 20, verified: true },
+      consumerAccess: {
+        summary: "Paid Claude plans. Anthropic's 2026-12-21 launch post says both models are available on all paid plans and surfaces.",
+        verified: true,
+      },
+      strengths: [
+        "Anthropic's 2026-12-21 launch post says Opus 5.6 is available at the same price as Opus 5.5.",
+        "1 million token API context window.",
+      ],
+      bestFor: "Long-running agentic coding and knowledge work.",
+      caveats: [
+        "Same per-token price as Opus 5.5: $4 input / $20 output per million tokens.",
+      ],
+      sourceUrls: [
+        { label: "Opus 5.6 and Sonnet 5.6 launch post", url: "https://www.anthropic.com/news/claude-opus-5-6" },
+        { label: "Models overview", url: OVERVIEW },
+        { label: "Pricing", url: PRICING },
+      ],
+      verified: { specs: true, apiPricing: true, consumerAccess: true },
+    },
+    {
+      id: "claude-sonnet-5-6",
+      name: "Claude Sonnet 5.6",
+      apiId: "claude-sonnet-5-6",
+      releaseDate: "2026-12-21",
+      releaseDateVerified: true,
+      status: "current",
+      role: "balanced",
+      contextWindow: { tokens: 1_000_000, verified: true, note: "Sonnet 5.6 page and models overview, checked 2026-12-28." },
+      maxOutput: { tokens: 128_000, verified: true },
+      apiPriceInput: { usdPerMillion: 2, verified: true },
+      apiPriceOutput: { usdPerMillion: 10, verified: true },
+      consumerAccess: {
+        summary: "Free and paid Claude plans. Anthropic says Sonnet 5.6 is the new default model on the Free plan.",
+        verified: true,
+      },
+      strengths: [
+        "Same per-token price as Sonnet 5.5: $2 input / $10 output per million tokens.",
+        "1 million token context window.",
+      ],
+      bestFor: "Everyday coding, agents, and knowledge work.",
+      caveats: [
+        "API ID is claude-sonnet-5-6.",
+      ],
+      sourceUrls: [
+        { label: "Claude Sonnet 5.6", url: "https://www.anthropic.com/claude/sonnet" },
+        { label: "Models overview", url: OVERVIEW },
+        { label: "Pricing", url: PRICING },
+      ],
+      verified: { specs: true, apiPricing: true, consumerAccess: true },
+    },
+    {
       id: "claude-opus-5-5",
       name: "Claude Opus 5.5",
       apiId: "claude-opus-5-5",
