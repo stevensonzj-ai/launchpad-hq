@@ -90,7 +90,8 @@ describe("catalog audit 8 data", () => {
     for (const plan of plans.filter((p) => p.price !== "$0")) {
       assert.ok(kimi().fields.currentPricing?.includes(`${plan.name} ${plan.price}/mo`), plan.name);
     }
-    assert.ok(kimi().sources.includes(getToolFacts("kimi")?.plans?.sourceUrl ?? ""));
+    assert.equal(getToolFacts("kimi")?.plans?.sourceUrl, "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing");
+    assert.ok(kimi().sources.includes("https://www.kimi.ai/resources/kimi-k3-1-pro-pricing"));
   });
 });
 

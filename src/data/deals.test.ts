@@ -154,6 +154,21 @@ describe("deal records", () => {
     assert.equal(DEALS.some((offer) => offer.platformSlug === "synthesia"), false);
   });
 
+  it("records the OpenRouter and Devin time-limited discounts checked on 2026-12-28", () => {
+    const openrouter = DEALS.find((offer) => offer.platformSlug === "openrouter" && offer.offerType === "discount");
+    assert.ok(openrouter);
+    assert.equal(openrouter.expiresAt, "2026-12-31");
+    assert.equal(openrouter.lastChecked, "2026-12-28");
+    assert.match(openrouter.details, /inworld\/inworld-tts-2-realtime:free/);
+    assert.match(openrouter.details, /inworld\/inworld-tts-2-flash-realtime:free/);
+    const windsurf = DEALS.find((offer) => offer.platformSlug === "windsurf" && offer.offerType === "discount");
+    assert.ok(windsurf);
+    assert.equal(windsurf.expiresAt, "2027-01-03");
+    assert.equal(windsurf.lastChecked, "2026-12-28");
+    assert.match(windsurf.details, /\$200 in Devin Cloud credit/);
+    assert.match(windsurf.title, /Free with ChatGPT/);
+  });
+
   it("records the Manus Black Friday discount with its end date, and leaves the regular plan prices alone", () => {
     const offer = DEALS.find((row) => row.platformSlug === "manus" && row.offerType === "discount");
     assert.ok(offer);
@@ -230,14 +245,14 @@ describe("what stays on the page", () => {
     // 17 until 2026-12-07, when the Tray.ai trial offer was removed.
     assert.equal(counts.trial, 16);
     assert.equal(counts.student, 5);
-    assert.equal(counts.codes, 5);
+    assert.equal(counts.codes, 7);
     // 111 until 2026-12-03, when Z.ai and Fish Audio added verified free tiers.
     // 113 until 2026-12-19, when Ideogram dropped its free plan for new accounts.
     assert.equal(counts.free, 112);
     assert.equal(page.indexable, true);
     assert.equal(dealsPageIndexable(LAUNCH), true);
     // 27 until 2026-12-07, when the Tray.ai trial offer was removed.
-    assert.equal(page.curatedCount, 26);
+    assert.equal(page.curatedCount, 28);
     assert.equal(page.affiliateCuratedCount, 1);
     const affiliateCards = page.sections.reduce(
       (sum, section) => sum + section.offers.filter((offer) => offer.affiliate).length,

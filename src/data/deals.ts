@@ -361,4 +361,31 @@ export const DEALS: readonly DealOffer[] = [
     verified: true,
     note: "Web and mobile offers confirmed by the Klap affiliate manager in an email dated 2026-12-24 CT; code previously reconfirmed by the owner from the Klap dashboard on 2026-11-25",
   },
+  {
+    platformSlug: "openrouter",
+    offerType: "discount",
+    title: "Inworld TTS-2 realtime free variants",
+    details:
+      "Free through December 31, 2026: inworld/inworld-tts-2-realtime:free and inworld/inworld-tts-2-flash-realtime:free at $0 (free-model rate limits apply).",
+    eligibility: "OpenRouter API key. Free-model rate limits apply. The Realtime API is in public alpha.",
+    url: "https://openrouter.ai/inworld/inworld-tts-2-realtime:free",
+    sourceUrl: "https://openrouter.ai/inworld/inworld-tts-2-realtime:free",
+    lastChecked: "2026-12-28",
+    expiresAt: "2026-12-31",
+    verified: true,
+  },
+  {
+    platformSlug: "windsurf",
+    offerType: "discount",
+    title: "Free with ChatGPT",
+    details:
+      "Eligible individual Free accounts can claim $200 in Devin Cloud credit on Standard Linux machines, plus Devin Bots, for 30 days from redemption or until the $200 is used, with no credit card. Redeem by January 3, 2027. The account stays on Free afterward.",
+    eligibility:
+      "Eligible individual Free accounts. Connect a supported paid ChatGPT plan and a GitHub account. No credit card.",
+    url: "https://docs.devin.ai/admin/billing/chatgpt",
+    sourceUrl: "https://docs.devin.ai/admin/billing/chatgpt",
+    lastChecked: "2026-12-28",
+    expiresAt: "2027-01-03",
+    verified: true,
+  },
 ];

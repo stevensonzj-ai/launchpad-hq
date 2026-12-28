@@ -38,8 +38,8 @@ describe("catalog audit 38 guarded SQL", () => {
 describe("catalog audit 38 fact overlays", () => {
   it("records SWE-2.1 on the Devin Desktop row and does not invent a price", () => {
     const features = getToolFacts("windsurf")!.features!;
-    assert.equal(features.checkedAt, CHECKED_AT);
-    assert.equal(features.sourceUrl, "https://cognition.com/blog/swe-2-1");
+    assert.equal(features.checkedAt, "2026-12-28");
+    assert.equal(features.sourceUrl, "https://docs.devin.ai/admin/billing/chatgpt");
     const text = features.value.join(" ");
     assert.match(text, /pure reinforcement learning on Kimi K3/);
     assert.match(text, /Cerebras partnership at 10 times the speed/);

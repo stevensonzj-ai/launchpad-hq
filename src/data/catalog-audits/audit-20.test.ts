@@ -233,6 +233,8 @@ describe("catalog audit 20: content rules", () => {
         if ((key === "freeTier" || key === "plans" || key === "apiPricing") && fact.checkedAt === "2026-11-20") continue;
         // Amazon Ergo listing (2026-12-01) added models and features. Older price facts stay on their own dates.
         if (slug === "amazon-bedrock" && (key === "models" || key === "features") && fact.checkedAt === "2026-12-01") continue;
+        // Catalog watch 2026-12-28 added the Cohere / Aleph Alpha completion note.
+        if (slug === "cohere" && key === "features" && fact.checkedAt === "2026-12-28") continue;
         if (slug !== "google-antigravity" || key !== "officialUrl") assert.equal(fact.checkedAt, CHECKED_AT, `${slug}.${key}`);
         assert.match(fact.sourceUrl, /^https:\/\//, `${slug}.${key}`);
         assert.doesNotMatch(fact.sourceUrl, /via=|ref=|affiliate|utm_|\/\/(?:www\.)?x\.com|twitter\.com/i, `${slug}.${key}`);
