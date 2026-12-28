@@ -169,17 +169,10 @@ describe("deal records", () => {
     assert.match(windsurf.title, /Free with ChatGPT/);
   });
 
-  it("records the Manus Black Friday discount with its end date, and leaves the regular plan prices alone", () => {
-    const offer = DEALS.find((row) => row.platformSlug === "manus" && row.offerType === "discount");
-    assert.ok(offer);
-    assert.equal(offer.expiresAt, "2026-11-30");
-    assert.equal(offer.lastChecked, "2026-11-30");
-    assert.equal(offer.noEndDateStated, undefined);
-    assert.match(offer.details, /not the regular price/);
-    assert.match(offer.details, /30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
+  it("drops the ended Manus Black Friday discount, keeps the trial, and leaves the regular plan prices alone", () => {
     assert.equal(
-      offer.sourceUrl,
-      "https://help.manus.im/en/articles/18542127-how-does-the-manus-black-friday-2026-offer-work",
+      DEALS.some((row) => row.platformSlug === "manus" && row.offerType === "discount"),
+      false,
     );
     const plans = getToolFacts("manus")?.plans?.value ?? [];
     assert.equal(plans.find((plan) => plan.name === "Pro")?.price, "From $20");
@@ -205,11 +198,15 @@ describe("deal records", () => {
         assert.ok(blob.includes("Free for 14 days. Then, starts at $20/month"), "mailchimp standard");
         continue;
       }
-      // 2026-11-30: the Manus discount fact no longer copies the deals
-      // details string. It stays true before and after the offer end.
-      if (offer.platformSlug === "manus" && offer.offerType === "discount") {
-        assert.match(blob, /available until 30 November 2026 at 23:59:59 Eastern Time \(UTC-5\)/);
-        assert.match(blob, /After that time it is no longer available/);
+      // 2026-12-28: the Jetpack holiday sale is on the deals list. The fact
+      // file still records the ended Black Friday first-year sale.
+      if (offer.platformSlug === "wordpress-ai-jetpack-ai" && offer.offerType === "discount") {
+        assert.equal(offer.title, "30% off the first year");
+        assert.equal(offer.expiresAt, "2026-12-30");
+        assert.equal(offer.lastChecked, "2026-12-28");
+        assert.match(offer.details, /2026 Holiday sale is 30% off the first year/);
+        assert.match(offer.details, /\$20\.30\/mo \(regularly \$29\.00\)/);
+        assert.match(offer.details, /\$34\.30\/mo \(regularly \$49\.00\)/);
         continue;
       }
       assert.equal(blob.includes(offer.details), true, `${offer.platformSlug} ${offer.offerType}`);
@@ -245,14 +242,16 @@ describe("what stays on the page", () => {
     // 17 until 2026-12-07, when the Tray.ai trial offer was removed.
     assert.equal(counts.trial, 16);
     assert.equal(counts.student, 5);
-    assert.equal(counts.codes, 7);
+    // 7 until 2026-12-28, when the ended Adobe Firefly and Manus discounts were removed.
+    assert.equal(counts.codes, 5);
     // 111 until 2026-12-03, when Z.ai and Fish Audio added verified free tiers.
     // 113 until 2026-12-19, when Ideogram dropped its free plan for new accounts.
     assert.equal(counts.free, 112);
     assert.equal(page.indexable, true);
     assert.equal(dealsPageIndexable(LAUNCH), true);
     // 27 until 2026-12-07, when the Tray.ai trial offer was removed.
-    assert.equal(page.curatedCount, 28);
+    // 28 until 2026-12-28, when the ended Adobe Firefly and Manus discounts were removed.
+    assert.equal(page.curatedCount, 26);
     assert.equal(page.affiliateCuratedCount, 1);
     const affiliateCards = page.sections.reduce(
       (sum, section) => sum + section.offers.filter((offer) => offer.affiliate).length,
