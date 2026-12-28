@@ -74,13 +74,12 @@ describe("catalog audit 38 fact overlays", () => {
     assert.doesNotMatch(features, /all API orgs/i);
   });
 
-  it("keeps the Manus discount off the regular plan prices and on the deals list", () => {
+  it("keeps the Manus discount off the regular plan prices and off the deals list after it ended", () => {
     const plans = getToolFacts("manus")!.plans!;
     assert.equal(plans.checkedAt, "2026-11-20");
     assert.equal(plans.value.find((plan) => plan.name === "Pro")?.price, "From $20");
     const offer = DEALS.find((row) => row.platformSlug === "manus" && row.offerType === "discount");
-    assert.ok(offer);
-    assert.equal(offer.expiresAt, "2026-11-30");
+    assert.equal(offer, undefined);
     // 2026-11-30: deals details are no longer copied verbatim. The fact says
     // the offer is available until 30 November 2026 at 23:59:59 Eastern Time
     // (UTC-5). After that time it is no longer available.
