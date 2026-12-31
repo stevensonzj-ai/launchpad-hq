@@ -49,9 +49,11 @@ describe("Qwen4-35B-A3B guarded SQL", () => {
 describe("Qwen4-35B-A3B fact overlay", () => {
   it("appends the open-weights note on the qwen row and leaves API rates dated 2026-11-20", () => {
     const features = getToolFacts("qwen")!.features!;
-    assert.equal(features.checkedAt, "2026-12-04");
-    assert.equal(features.verifiedAt, "2026-12-04");
-    assert.equal(features.sourceUrl, "https://huggingface.co/Qwen/Qwen4-35B-A3B");
+    // Catalog watch 2026-12-31 moved the features fact onto the Qwen-Audio-4 /
+    // Qwen-Image-3.5 sources. The 35B-A3B sentences stay in the value and note.
+    assert.equal(features.checkedAt, "2026-12-31");
+    assert.equal(features.verifiedAt, "2026-12-31");
+    assert.equal(features.sourceUrl, "https://www.alibabacloud.com/help/en/model-studio/newly-released-models");
     assert.match(features.note ?? "", /https:\/\/huggingface\.co\/blog\/qwen4/);
     assert.match(features.note ?? "", /qwen-audio-3-1-live/);
     const text = features.value.join(" ");
@@ -81,7 +83,8 @@ describe("Qwen4-35B-A3B fact overlay", () => {
     assert.equal(getToolFacts("qwen")!.freeTier!.checkedAt, "2026-10-14");
     assert.equal(getToolFacts("qwen4-35b-a3b"), undefined);
     assert.match(getToolFacts("qwen")!.changelog?.[0]?.summary ?? "", /Not a new row/);
-    assert.equal(getToolFacts("qwen")!.changelog?.[0]?.date, "2026-12-04");
+    assert.equal(getToolFacts("qwen")!.changelog?.[0]?.date, "2026-12-31");
+    assert.equal(getToolFacts("qwen")!.changelog?.[1]?.date, "2026-12-04");
   });
 
   it("lists Qwen4-35B-A3B on the model family without an API price", () => {

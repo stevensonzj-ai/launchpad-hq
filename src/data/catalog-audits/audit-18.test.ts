@@ -153,6 +153,8 @@ describe("catalog audit 18: stale facts batch 2", () => {
         if ((key === "freeTier" || key === "plans" || key === "apiPricing") && fact.checkedAt === "2026-11-20") continue;
         // Price re-verification 2026-11-23 moved these checkedAt dates.
         if ((key === "freeTier" || key === "plans" || key === "apiPricing") && fact.checkedAt === "2026-11-23") continue;
+        // Catalog watch 2026-12-31 added the Codex Cloud iPhone/iPad preview note.
+        if (slug === "openai-codex-cli" && key === "features" && fact.checkedAt === "2026-12-31") continue;
         assert.equal(fact.checkedAt, CHECKED_AT, `${slug}.${key}`);
         assert.match(fact.sourceUrl, /^https:\/\//, `${slug}.${key}`);
         assert.doesNotMatch(fact.sourceUrl, /via=|ref=|affiliate|utm_|\/\/(?:www\.)?x\.com|twitter\.com/i, `${slug}.${key}`);

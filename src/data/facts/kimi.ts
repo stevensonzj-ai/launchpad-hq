@@ -50,13 +50,13 @@ export default {
   },
   apiPricing: {
     value:
-      "Pay-as-you-go, USD per 1M tokens, input / output. kimi-k3.1-pro: $2 / $10, cached input $0.20. kimi-k3.1-pro-highspeed: $4 / $20, cached input $0.20. kimi-k3: $3 / $15, cached input $0.30. kimi-k2.7-code: $0.95 / $4, cached input $0.19. kimi-k2.7-code-highspeed: $1.90 / $8, cached input $0.38. kimi-k2.6: $0.95 / $4, cached input $0.16. K3 series context 1,048,576 tokens; K2 series 262,144 tokens. K2 series: closed to newly registered users from 2026-10-31 (existing users not affected); Kimi plans to retire all K2 models by the end of December 2026 (stated plan, as of 2026-10-26).",
-    note: "Re-checked 2026-10-26 on platform.kimi.ai/docs/pricing/chat (tables are in the page source). K3 series cache writes are billed separately by TTL (5 minutes / 1 hour). platform.moonshot.ai redirects here. No subscription.",
-    sourceUrl: KIMI_API_PRICING_URL,
-    checkedAt: "2026-11-20",
-    gatheredBy: "claude",
+      "Pay-as-you-go, USD per 1M tokens, input / output. kimi-k3.2-flash: $0.30 / $1.20, cached input $0.006. kimi-k3.1-pro: $2 / $10, cached input $0.20. kimi-k3.1-pro-highspeed: $4 / $20, cached input $0.20. kimi-k3: $3 / $15, cached input $0.30. kimi-k2.7-code: $0.95 / $4, cached input $0.19. kimi-k2.7-code-highspeed: $1.90 / $8, cached input $0.38. kimi-k2.6: $0.95 / $4, cached input $0.16. K3 series context 1,048,576 tokens; K2 series 262,144 tokens. K2 series: closed to newly registered users from 2026-10-31 (existing users not affected); Kimi plans to retire all K2 models by the end of December 2026 (stated plan, as of 2026-10-26).",
+    note: "kimi-k3.2-flash rates checked 2026-12-31 on the K3.2 Flash pricing page. Other listed rates were last re-checked 2026-10-26 on platform.kimi.ai/docs/pricing/chat and were not re-read on 2026-12-31. K3 series cache writes are billed separately by TTL (5 minutes / 1 hour). platform.moonshot.ai redirects here. No subscription.",
+    sourceUrl: KIMI_K3_2_PRICING_URL,
+    checkedAt: "2026-12-31",
+    gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-11-20",
+    verifiedAt: "2026-12-31",
     status: "verified",
   },
   models: {
@@ -85,17 +85,30 @@ export default {
       "Kimi K3.1 Pro open weights are on Hugging Face (moonshotai/Kimi-K3.1-Pro), about 2.8T-parameter mixture-of-experts with about 104B active, 1M-token context (as of 2026-11-05). The API model is kimi-k3.1-pro on platform.kimi.ai.",
       "The weights use the \"Kimi K3.1 Pro License\", which is not a standard open-source license. Per its LICENSE (as of 2026-11-05), Model-as-a-Service organizations with more than US$20 million aggregate revenue over any consecutive 12 months need a separate agreement with Moonshot before commercial use, and products with more than 100M monthly active users or more than US$20 million monthly revenue must display \"Kimi K3.1-Pro\" prominently. Read the LICENSE: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE",
       "Kimi 3D Make is Kimi's AI 3D creation product, powered by K3.1 Pro (kimi.com, as of 2026-11-02). It uses the same unified membership quota as the rest of Kimi. Modes: 3D Web, 3D Modeling and 3D Printing; 3D Printing produces print-ready files and does not control printers.",
-      "Kimi K3.2 Flash, dated 2026-12-22, has a 1M-token context window and native image and video input. It is available on Kimi membership plans through Kimi Web, Kimi Work, Kimi Code, and Kimi App. The pricing page says API access is expected in the coming weeks at scheduled kimi-k3.2-flash rates of $0.30/M input, $1.20/M output, and $0.006/M cached input, with 5-minute cache writes at $0.30 and 1-hour writes at $0.60. Source: https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+      "Kimi K3.2 Flash, dated 2026-12-22, has a 1M-token context window and native image and video input. It is available on Kimi membership plans through Kimi Web, Kimi Work, Kimi Code, and Kimi App. Kimi K3.2 Flash is now available through the Kimi API Platform as kimi-k3.2-flash: $0.30 input, $1.20 output, and $0.006 cached input per 1M tokens. Source: https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+      "Kimi Life Science Plugin (2026-12-30) is an early-release plugin with 20 scientific skills and connectors to 10+ biomedical databases, available in Kimi Work and on Kimi.ai, and on Kimi Hosted Agents (KHA) with access via the Kimi API. Source: https://www.kimi.ai/news/open-model-for-science",
     ],
-    note: "The K3.2 Flash line was checked 2026-12-28 on the K3.2 Flash pricing page. Earlier feature lines were not re-read.",
+    note: "The K3.2 Flash API line and the Life Science Plugin were checked 2026-12-31. Membership-plan facts on the K3.2 Flash line were last checked 2026-12-28. Earlier feature lines were not re-read.",
     sourceUrl: KIMI_K3_2_PRICING_URL,
-    checkedAt: "2026-12-28",
+    checkedAt: "2026-12-31",
     gatheredBy: "cursor",
     verifiedBy: "cursor-recheck",
-    verifiedAt: "2026-12-28",
+    verifiedAt: "2026-12-31",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-31",
+      field: "features",
+      summary:
+        "Catalog watch: Kimi K3.2 Flash is available on the Kimi API as kimi-k3.2-flash at $0.30 / $1.20 / $0.006 cached per 1M tokens. Life Science Plugin early release noted.",
+    },
+    {
+      date: "2026-12-31",
+      field: "apiPricing",
+      summary:
+        "Catalog watch: kimi-k3.2-flash is live on the Kimi API Platform at $0.30 input, $1.20 output, and $0.006 cached input per 1M tokens.",
+    },
     {
       date: "2026-12-28",
       field: "plans",

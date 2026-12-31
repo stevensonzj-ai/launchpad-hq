@@ -43,9 +43,10 @@ describe("catalog audit 39 fact overlays", () => {
   it("records Qwen-Audio-3.1-Live on the Qwen row and leaves the API rates dated 2026-11-20", () => {
     const features = getToolFacts("qwen")!.features!;
     // 2026-12-04 moved this fact onto the Qwen4-35B-A3B model card.
+    // Catalog watch 2026-12-31 moved it onto the Qwen-Audio-4 / Qwen-Image-3.5 sources.
     // The audio page stays in the note, and the audio sentences stay in the value.
-    assert.equal(features.checkedAt, "2026-12-04");
-    assert.equal(features.sourceUrl, "https://huggingface.co/Qwen/Qwen4-35B-A3B");
+    assert.equal(features.checkedAt, "2026-12-31");
+    assert.equal(features.sourceUrl, "https://www.alibabacloud.com/help/en/model-studio/newly-released-models");
     assert.match(features.note ?? "", /qwen-audio-3-1-live/);
     const text = features.value.join(" ");
     assert.match(text, /Qwen-Audio-3\.1-Live \(model id qwen-audio-3\.1-live\)/);

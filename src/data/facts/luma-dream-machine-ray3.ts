@@ -24,7 +24,26 @@ export default {
     verifiedAt: "2026-11-20",
     status: "verified",
   },
+  features: {
+    value: [
+      "On December 21, 2026, Luma launched Luma Build, an app store inside Luma where creatives find, remix, build and share their own tools. Early access started that day and widens in waves. It uses Luma credits and is in beta for enterprise workspaces. Source: https://lumalabs.ai/news/introducing-luma-build",
+    ],
+    note: "Luma Build was checked 2026-12-31 on Luma's announcement. Plan prices were not re-read.",
+    sourceUrl: "https://lumalabs.ai/news/introducing-luma-build",
+    sourceKind: "announcement",
+    checkedAt: "2026-12-31",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-31",
+    status: "verified",
+  },
   changelog: [
+    {
+      date: "2026-12-31",
+      field: "features",
+      summary:
+        "Catalog watch: Luma Build launched December 21, 2026. Early access started that day and widens in waves; uses Luma credits; beta for enterprise workspaces.",
+    },
     { date: "2026-10-30", field: "plans", summary: "Source-verification batch (audit 25): plans read on https://lumalabs.ai/pricing and price facts added with source and date." },
   ],
 } satisfies ToolFacts;
