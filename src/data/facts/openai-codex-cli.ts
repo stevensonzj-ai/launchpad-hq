@@ -92,15 +92,23 @@ export default {
   features: {
     value: [
       "Sign in with ChatGPT is the main way to use the CLI; an API key also works but \"requires additional setup\".",
+      "With Codex Cloud access on ChatGPT Plus, Pro, or Business, you can preview an iPhone or iPad app in the browser without setting up Xcode. Building, signing, and installing the native app still needs a Mac with Xcode. Android and Apple Watch previews aren't supported. Source: https://help.openai.com/en/articles/20001545-using-codex-cloud",
     ],
-    sourceUrl: "https://github.com/openai/codex",
-    checkedAt: "2026-10-29",
-    gatheredBy: "research-analyst",
-    verifiedBy: "claude-recheck",
-    verifiedAt: "2026-10-29",
+    note: "The Codex Cloud iPhone and iPad preview note was checked 2026-12-31. The CLI sign-in line was not re-read.",
+    sourceUrl: "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+    checkedAt: "2026-12-31",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2026-12-31",
     status: "verified",
   },
   changelog: [
+    {
+      date: "2026-12-31",
+      field: "features",
+      summary:
+        "Catalog watch: Codex Cloud on Plus, Pro, or Business can preview an iPhone or iPad app in the browser without Xcode. Native build still needs a Mac with Xcode.",
+    },
     {
       date: "2026-10-29",
       field: "plans",
