@@ -14,7 +14,8 @@
  * 3. Non-default tools follow in score order. Equal scores break by: a
  *    primary category of any chosen goal first (PRIMARY_GOAL_CATEGORIES;
  *    specialists ahead of general assistants), then position in Discover's
- *    Popular list (listed ahead of unlisted), then name, then slug, so the
+ *    Popular list (listed ahead of unlisted; QUIZ_ORDER_AFTER places Qwen
+ *    right after Grok), then name, then slug, so the
  *    order never depends on database row order.
  *
  * scorePlatform matches goal keywords as words and counts each chosen goal
@@ -40,6 +41,7 @@ import {
   QUIZ_CARD_NOTES,
   QUIZ_CATEGORY_OVERRIDES,
   QUIZ_DEFAULTS,
+  QUIZ_ORDER_AFTER,
   type DefaultPick,
 } from "@/data/quiz-defaults";
 import { QUIZ_GOAL_OPTIONS } from "./quiz-options";
@@ -218,8 +220,14 @@ export function compareByName(a: { name: string; slug: string }, b: { name: stri
 
 const POPULAR_POSITION = new Map(DISCOVER_POPULAR_SLUGS.map((slug, i) => [slug, i]));
 
-/** Discover Popular position; unlisted tools sort after every listed one. */
+/**
+ * Discover Popular position; unlisted tools sort after every listed one.
+ * A slug in QUIZ_ORDER_AFTER sorts right after its named tool instead.
+ */
 function popularPosition(slug: string): number {
+  const anchor = QUIZ_ORDER_AFTER[slug];
+  const anchorPosition = anchor === undefined ? undefined : POPULAR_POSITION.get(anchor);
+  if (anchorPosition !== undefined) return anchorPosition + 0.5;
   return POPULAR_POSITION.get(slug) ?? Number.MAX_SAFE_INTEGER;
 }
 

@@ -345,7 +345,7 @@ Worth a second look:
 Left for Zach: whether the five blocked categories should open selectively
 (START-HERE 4.45); whether "Business & productivity" should be split.
 
-## PR 260: Quiz, Qwen, DeepSeek, Kimi and DeepL join, with a fact line on three cards (opened 2026-12-24)
+## PR 260: Quiz, Qwen, DeepSeek, Kimi and DeepL join, with a fact line on three cards (merged 2027-01-01)
 
 What changed:
 - `QUIZ_CATEGORY_OVERRIDES` in `src/data/quiz-defaults.ts` lets these four
@@ -373,3 +373,20 @@ Facts worth a second look (all read 2026-12-24, no second reader):
 
 Left for Zach: Qwen and Kimi only show under "Show more matches"; whether to
 lift them. The resume tools are still out of the quiz.
+
+## Quiz: Qwen moved up (opened 2027-01-01)
+
+Zach asked for Qwen to be moved up in the quiz results on 2027-01-01.
+
+- `QUIZ_ORDER_AFTER` in `src/data/quiz-defaults.ts` sorts Qwen right after
+  Grok among tools with equal scores, for the quiz only. Discover's Popular
+  list is untouched, and no score changes.
+- Checked on the live catalog rows saved 2026-12-24 (not re-fetched): for a
+  beginner choosing Writing & content, Qwen goes from 19th to 10th. It is in
+  the first 12 for 60 of 4,800 answer sets, up from 0.
+- Cost: QuillBot and DeepL each move down one place. Of the 480 single-goal
+  answer sets, 28 change their first 12; DeepL leaves the first 12 in 20 of
+  them and QuillBot in 8.
+
+Worth a second look: the position (after Grok) is Claude's proposal, not a
+list Zach set. Kimi still only shows under "Show more matches".
