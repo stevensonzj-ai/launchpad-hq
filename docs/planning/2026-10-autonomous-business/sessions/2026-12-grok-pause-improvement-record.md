@@ -374,7 +374,7 @@ Facts worth a second look (all read 2026-12-24, no second reader):
 Left for Zach: Qwen and Kimi only show under "Show more matches"; whether to
 lift them. The resume tools are still out of the quiz.
 
-## Quiz: Qwen moved up (opened 2027-01-01)
+## PR 265: Quiz, Qwen moved up (opened 2027-01-01)
 
 Zach asked for Qwen to be moved up in the quiz results on 2027-01-01.
 

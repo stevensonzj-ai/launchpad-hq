@@ -7,7 +7,7 @@
 - PR 260 squash-merged at head c200278 (main 86e7362). Before merging, main
   (four newer PRs) was trial-merged locally: typecheck clean, 1,860 of 1,860
   tests pass.
-- New PR: `QUIZ_ORDER_AFTER` in `src/data/quiz-defaults.ts` sorts Qwen right
+- PR 265: `QUIZ_ORDER_AFTER` in `src/data/quiz-defaults.ts` sorts Qwen right
   after Grok among equal scores, quiz only. Tests in
   `src/lib/quiz-ranking.test.ts`. START-HERE 4.46 updated.
 
