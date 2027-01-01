@@ -1,5 +1,5 @@
 import { listRegisteredTutorials, tutorialGuidePath } from "@/data/tutorials";
-import { WORKFLOWS } from "@/data/workflows";
+import { listWorkflowEntries } from "@/data/workflows";
 import { SITE_URL } from "@/lib/site";
 import { getActivePlacement } from "@/data/sponsors";
 import { compareLlmsLines, listedComparePages } from "@/data/compare/view";
@@ -16,7 +16,7 @@ export function GET() {
     )
     .join("\n");
 
-  const workflowLinks = WORKFLOWS.map(
+  const workflowLinks = listWorkflowEntries().map(
     (workflow) => `- [${workflow.title}](${SITE_URL}/workflows/${workflow.slug}): ${workflow.description}`,
   ).join("\n");
 

@@ -12,7 +12,7 @@ import { formatPlans } from "@/data/facts/overlay";
 import { FACT_VALUE_KEYS, type ToolFacts } from "@/data/facts/types";
 import type { PlatformTutorialData } from "@/data/tutorials/types";
 import type { ComparePage } from "@/data/compare/pages";
-import type { WorkflowTemplate } from "@/data/workflows/types";
+import type { WorkflowEntry } from "@/data/workflows/entries";
 import { AFFILIATE_LINKS, requiredDisclosure, type AffiliateEntry } from "@/data/affiliates";
 import type { DisclosureKind, DisclosureMarker } from "@/data/disclosures";
 
@@ -52,7 +52,7 @@ export type TrackerInput = {
   facts: ReadonlyMap<string, ToolFacts>;
   tutorials: readonly PlatformTutorialData[];
   comparePages: readonly ComparePage[];
-  workflows: readonly WorkflowTemplate[];
+  workflows: readonly WorkflowEntry[];
   hiddenSlugs: ReadonlySet<string>;
   /** Normalized paths from the live sitemap; null when it was not fetched. */
   sitemapPaths: ReadonlySet<string> | null;
@@ -116,7 +116,7 @@ export const CONTENT_COLUMNS = [
   { key: "url", header: "URL", kind: "url", width: 50, source: `${SITE_ORIGIN} + the page's route` },
   { key: "status", header: "Status", kind: "text", width: 9, source: "live = URL in sitemap, draft = not in sitemap (a tutorial without a platforms row is always draft: its route 404s)" },
   { key: "published", header: "Published", kind: "date", width: 13, source: "none", blankReason: "No content registry records a publish date." },
-  { key: "lastUpdated", header: "Last updated", kind: "date", width: 13, source: "Tutorial lastReviewedAt; workflows and compare pages carry no date" },
+  { key: "lastUpdated", header: "Last updated", kind: "date", width: 13, source: "Tutorial lastReviewedAt; recipe lastCheckedAt; older workflow templates and compare pages carry no date" },
   { key: "daysSinceUpdate", header: "Days since update", kind: "int", width: 11, source: "Whole days from 'Last updated' to the export time" },
   { key: "stale", header: "Stale", kind: "yn", width: 8, source: `Y when days since update > ${STALE_DAYS}; blank when there is no date` },
   { key: "disclosure", header: "Disclosure present", kind: "yn", width: 11, source: "Y when the page's disclosure marker (tutorial or compare entry) covers every affiliate / free-access platform it renders, N when one is missing; blank when the page renders none. Workflows carry no marker." },
@@ -437,13 +437,8 @@ export function disclosureGaps(
   return gaps;
 }
 
-export function workflowSlugs(workflow: WorkflowTemplate): string[] {
-  const slugs = new Set<string>();
-  for (const tier of Object.values(workflow.tiers)) {
-    for (const tool of tier.tools) if (tool.slug) slugs.add(tool.slug);
-    for (const step of tier.steps ?? []) if (step.toolSlug) slugs.add(step.toolSlug);
-  }
-  return [...slugs].sort();
+export function workflowSlugs(workflow: WorkflowEntry): string[] {
+  return [...workflow.toolSlugs].sort();
 }
 
 export function buildContentItems(input: Pick<TrackerInput, "tutorials" | "comparePages" | "workflows">): ContentItem[] {
@@ -465,7 +460,7 @@ export function buildContentItems(input: Pick<TrackerInput, "tutorials" | "compa
       type: "workflow",
       platformSlugs: workflowSlugs(w),
       path: `/workflows/${w.slug}`,
-      lastUpdated: null,
+      lastUpdated: w.lastCheckedAt ? parseIsoDate(w.lastCheckedAt) : null,
       auditKeys: [w.slug],
       disclosure: [],
     });

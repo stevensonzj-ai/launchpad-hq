@@ -1,5 +1,5 @@
-import { getWorkflowBySlug } from "@/data/workflows";
-import { toPublicWorkflow } from "@/lib/public-data/content";
+import { publicWorkflowForSlug } from "@/lib/public-data/content";
+import { getWorkflowEntry } from "@/data/workflows";
 import { feedJson, feedNotFound, withFeedErrors } from "@/lib/public-data/http";
 import { loadFeed } from "@/lib/public-data/load";
 import { jsonFileSlug } from "@/lib/public-data/serialize";
@@ -12,10 +12,10 @@ export function GET(_request: Request, { params }: { params: Promise<{ file: str
   return withFeedErrors(async () => {
     const { file } = await params;
     const slug = jsonFileSlug(file);
-    const workflow = slug ? getWorkflowBySlug(slug) : undefined;
-    if (!workflow) return feedNotFound();
+    if (!slug || !getWorkflowEntry(slug)) return feedNotFound();
     const feed = await loadFeed();
-    return feedJson(toPublicWorkflow(workflow, feed.tools));
+    const workflow = publicWorkflowForSlug(slug, feed.tools);
+    return workflow ? feedJson(workflow) : feedNotFound();
   });
 }
 

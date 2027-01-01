@@ -4,6 +4,7 @@ import type { ToolFacts } from "@/data/facts/types";
 import type { PlatformTutorialData } from "@/data/tutorials/types";
 import type { ComparePage } from "@/data/compare/pages";
 import type { WorkflowTemplate, WorkflowTier } from "@/data/workflows/types";
+import { templateEntry } from "@/data/workflows/entries";
 import type { AffiliateEntry } from "@/data/affiliates";
 import {
   STALE_DAYS,
@@ -120,7 +121,7 @@ function input(over: Partial<TrackerInput> = {}): TrackerInput {
     ]),
     tutorials: [tutorial("alpha", 20), tutorial("ghost", 1)],
     comparePages: pages,
-    workflows: [workflow],
+    workflows: [templateEntry(workflow)],
     hiddenSlugs: new Set(["delta"]),
     sitemapPaths: new Set(["/platform/alpha", "/platform/beta", "/platform/alpha/guide", "/compare/alpha-vs-beta"]),
     audit: null,

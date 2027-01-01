@@ -1,6 +1,6 @@
 import { getStaticTutorialForPlatform, tutorialGuidePath } from "@/data/tutorials";
 import { getModelFamilyForPlatform } from "@/data/models";
-import { WORKFLOWS } from "@/data/workflows";
+import { listWorkflowEntries } from "@/data/workflows";
 import type { WorkflowTemplate } from "@/data/workflows";
 import type { SponsorPlacement } from "@/data/sponsors";
 import { PLACEMENTS } from "@/data/sponsors";
@@ -51,9 +51,10 @@ export function workflowsMentioningPlatform(platformSlug: string): Array<{
   slug: string;
   title: string;
 }> {
-  return WORKFLOWS.filter((workflow) => workflowPlatformSlugs(workflow).includes(platformSlug)).map(
-    (workflow) => ({ slug: workflow.slug, title: workflow.title }),
-  );
+  // Recipes count a tool when a step uses it; a swap alone is not a mention.
+  return listWorkflowEntries()
+    .filter((entry) => entry.toolSlugs.includes(platformSlug))
+    .map((entry) => ({ slug: entry.slug, title: entry.shortTitle }));
 }
 
 export function sponsorExcludedSlugs(

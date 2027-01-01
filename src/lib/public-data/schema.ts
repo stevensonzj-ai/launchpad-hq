@@ -326,14 +326,85 @@ const workflowTool = z.object({
   tool: PublicToolSummary.nullable().describe("null when the tool has no catalog page."),
 });
 
+const recipeSource = z.object({
+  label: z.string(),
+  url: z.string(),
+  checked_at: date,
+});
+
+/**
+ * A workflow written as a recipe: one recommended path, the handoff between
+ * each pair of steps, and the swaps at each step.
+ */
+export const PublicWorkflowRecipe = z.object({
+  goal: ref.describe("The index group this recipe sits in."),
+  audience: z.string(),
+  time_estimate: z.string(),
+  needs: z.array(z.string()).describe("What you need before step 1."),
+  result: z.string().describe("What you end up with."),
+  example: z.object({ input: z.string(), output: z.string() }).nullable(),
+  free_path: z.boolean().describe("True when every step, as written, works on its tool's free plan."),
+  steps: z.array(
+    z.object({
+      order: z.number().int(),
+      role: z.string(),
+      label: z.string(),
+      name: z.string(),
+      works_on_free_plan: z.boolean(),
+      start_with: z.string(),
+      action: z.string(),
+      prompt: z.string().nullable(),
+      you_get: z.string(),
+      check: z.string().describe("How to tell the step worked."),
+      tool: PublicToolSummary.nullable().describe("null when the step's tool has no catalog page."),
+      swaps: z.array(
+        z.object({
+          kind: z.enum(["free", "upgrade", "private"]),
+          name: z.string(),
+          why: z.string(),
+          tool: PublicToolSummary.nullable(),
+        }),
+      ),
+      handoff: z
+        .object({
+          connection: z
+            .enum(["copy-paste", "file", "built-in", "automation"])
+            .describe("How the result reaches the next step. built-in and automation always carry a source."),
+          carries: z.string(),
+          how: z.string(),
+          source: recipeSource.nullable(),
+        })
+        .nullable()
+        .describe("null on the last step."),
+    }),
+  ),
+  pitfalls: z.array(z.string()),
+  faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+  last_checked_at: date.describe("The recommended path was read on the vendors' pages, or run, on this date."),
+  sources: z.array(recipeSource),
+  test: z.object({
+    status: z
+      .enum(["tested", "partly-tested", "vendor-checked"])
+      .describe("tested: every step was run. partly-tested: some were; summary says which. vendor-checked: none were."),
+    date,
+    summary: z.string(),
+    outputs: z.array(z.object({ label: z.string(), text: z.string() })).describe("Real output from the run."),
+  }),
+});
+
 export const PublicWorkflow = z.object({
   schema_version: z.literal(SCHEMA_VERSION),
   slug: z.string(),
   url: z.string(),
   data_url: z.string(),
   title: z.string(),
+  short_title: z.string(),
   description: z.string(),
   tags: z.array(z.string()),
+  format: z
+    .enum(["recipe", "tiers"])
+    .describe("recipe: read `recipe`, and `tiers` is empty. tiers: an older three-tier template; `recipe` is null."),
+  recipe: PublicWorkflowRecipe.nullable(),
   tiers: z.array(
     z.object({
       id: z.enum(["optimal", "hybrid", "budget"]),
@@ -363,7 +434,14 @@ export const PublicWorkflowIndex = z.object({
   generated_at: z.string(),
   url: z.string(),
   count: z.number().int(),
-  workflows: z.array(pageEntry.extend({ tags: z.array(z.string()) })),
+  workflows: z.array(
+    pageEntry.extend({
+      short_title: z.string(),
+      tags: z.array(z.string()),
+      format: z.enum(["recipe", "tiers"]),
+      last_checked_at: date.nullable().describe("null for an older three-tier template."),
+    }),
+  ),
   attribution: z.string(),
   license: z.string(),
 });
@@ -481,6 +559,7 @@ export type PublicCompareIndexT = z.infer<typeof PublicCompareIndex>;
 export type PublicGuideT = z.infer<typeof PublicGuide>;
 export type PublicGuideIndexT = z.infer<typeof PublicGuideIndex>;
 export type PublicWorkflowT = z.infer<typeof PublicWorkflow>;
+export type PublicWorkflowRecipeT = z.infer<typeof PublicWorkflowRecipe>;
 export type PublicWorkflowIndexT = z.infer<typeof PublicWorkflowIndex>;
 export type PublicModelVersionT = z.infer<typeof PublicModelVersion>;
 export type PublicModelFamilyT = z.infer<typeof PublicModelFamily>;
@@ -629,14 +708,15 @@ export function openApiDocument(): Record<string, unknown> {
       }),
       "/workflows/index.json": list({
         operationId: "listWorkflows",
-        summary: "Every workflow template",
-        description: "Every multi-tool workflow template, with tags and links.",
+        summary: "Every workflow",
+        description: "Every multi-tool workflow, with tags, format and links.",
         schema: "PublicWorkflowIndex",
       }),
       "/workflows/{slug}.json": one({
         operationId: "getWorkflow",
-        summary: "One workflow template",
-        description: "One workflow: its optimal, hybrid and budget tiers, each with its tools, current prices and steps.",
+        summary: "One workflow",
+        description:
+          "One workflow. A recipe has one recommended path with the handoff between steps, swaps, current prices and a test record; an older template has optimal, hybrid and budget tiers instead.",
         schema: "PublicWorkflow",
         slug: "The workflow slug, such as blog-post-generator.",
         missing: "Unknown workflow",

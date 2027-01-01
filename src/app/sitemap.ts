@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listRegisteredTutorials, tutorialGuidePath } from "@/data/tutorials";
 import { listModelFamilies } from "@/data/models";
-import { WORKFLOWS } from "@/data/workflows";
+import { listWorkflowEntries } from "@/data/workflows";
 import { COMPARE_HUB_PATH, comparePagePath, comparePageToolSlugs } from "@/data/compare/pages";
 import { compareSitemapPaths, listedComparePages } from "@/data/compare/view";
 import { getSitemapPlatforms } from "@/lib/catalog-queries";
@@ -28,9 +28,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: sitemapUrl(SITE_URL, path),
   }));
 
-  const workflowEntries: MetadataRoute.Sitemap = WORKFLOWS.map((workflow) => ({
-    url: sitemapUrl(SITE_URL, `/workflows/${workflow.slug}`),
-  }));
+  // A recipe carries the date it was last checked; an older template has none.
+  const workflowEntries: MetadataRoute.Sitemap = listWorkflowEntries().map((workflow) =>
+    withLastModified(
+      sitemapUrl(SITE_URL, `/workflows/${workflow.slug}`),
+      parseContentDate(workflow.lastCheckedAt),
+    ),
+  );
 
   const modelFamilyEntries: MetadataRoute.Sitemap = listModelFamilies().map((family) =>
     withLastModified(
