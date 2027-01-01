@@ -10,7 +10,9 @@ import {
   QUIZ_CARD_NOTES,
   QUIZ_CATEGORY_OVERRIDES,
   QUIZ_DEFAULTS,
+  QUIZ_ORDER_AFTER,
 } from "@/data/quiz-defaults";
+import { DISCOVER_POPULAR_SLUGS } from "@/data/discover-popular";
 import { quizToRecommendationInput, type QuizAnswers } from "./quiz-map";
 import {
   allowedCategories,
@@ -541,5 +543,32 @@ describe("quiz ranking: category overrides and card notes (2026-12-24)", () => {
       assert.ok(!/[$€£]/.test(n.note), n.slug);
       assert.ok(!/\b(risk|risky|unsafe|safe|beware|warning|concern|careful)\b/i.test(n.note), n.slug);
     }
+  });
+});
+
+describe("quiz ranking: QUIZ_ORDER_AFTER (2027-01-01)", () => {
+  it("names a tool outside Discover's Popular list and an anchor inside it", () => {
+    for (const [slug, anchor] of Object.entries(QUIZ_ORDER_AFTER)) {
+      assert.ok(!DISCOVER_POPULAR_SLUGS.includes(slug), `${slug} is already on the Popular list`);
+      assert.ok(DISCOVER_POPULAR_SLUGS.includes(anchor), `${anchor} is not on the Popular list`);
+    }
+  });
+
+  it("Qwen sits right after Grok, inside the first 12, for a beginner choosing Writing & content", () => {
+    const input = quizToRecommendationInput(answers({ goal: "content_creation" }));
+    const slugs = rankQuizRecommendations(candidatesFor(input.budget!), input).map((r) => r.slug);
+    assert.ok(slugs.includes("grok"));
+    assert.equal(slugs.indexOf("qwen"), slugs.indexOf("grok") + 1);
+  });
+
+  it("does not lift Qwen over a tool with a higher score or into a goal it does not match", () => {
+    const input = quizToRecommendationInput(answers({ goal: "content_creation" }));
+    const out = rankAllQuizRecommendations(candidatesFor(input.budget!), input);
+    const qwen = out.findIndex((r) => r.slug === "qwen");
+    for (const r of out.slice(0, qwen)) assert.ok(r.defaultPick || r.matchScore >= out[qwen].matchScore, r.slug);
+    const coding = quizToRecommendationInput(answers({ goal: "coding" }));
+    const codingOut = rankAllQuizRecommendations(candidatesFor(coding.budget!), coding);
+    const at = codingOut.findIndex((r) => r.slug === "qwen");
+    if (at >= 0) assert.ok(codingOut.slice(0, at).every((r) => r.defaultPick || r.matchScore >= codingOut[at].matchScore));
   });
 });

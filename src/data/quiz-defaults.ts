@@ -544,6 +544,20 @@ export const QUIZ_CATEGORY_OVERRIDES: Readonly<Record<string, string>> = {
   deepl: "text-conversational-ai",
 };
 
+/**
+ * Quiz-only ordering among tools with equal scores. Each slug here sorts as
+ * if it sat right after the named tool in Discover's Popular list
+ * (src/data/discover-popular.ts), without joining that list, so Discover is
+ * unchanged. Qwen is a general chat assistant whose catalog text carries no
+ * goal keywords and which is not on the Popular list, so by name alone it
+ * landed 19th for Writing and never reached the first 12. Placed after Grok,
+ * the last general assistant on the Popular list. Zach asked for Qwen to be
+ * moved up, 2027-01-01; the exact position is Claude's proposal.
+ */
+export const QUIZ_ORDER_AFTER: Readonly<Record<string, string>> = {
+  qwen: "grok",
+};
+
 export type QuizCardNote = {
   slug: string;
   /** One or two plain sentences shown on the quiz card, in the same place as a default pick's `why`. */
