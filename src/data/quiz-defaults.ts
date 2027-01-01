@@ -528,6 +528,66 @@ export const NEVER_ALLOWED_CATEGORIES = [
   "career-job-search",
 ] as const;
 
+/**
+ * Tools the quiz files under a different category than the catalog does
+ * (Zach, 2026-12-24, START-HERE 4.46). International & Regional AI is
+ * allowed by no goal because of its mix of enterprise and API products, but
+ * these four are free, beginner-level consumer tools. For the category guard,
+ * goal matching and the tie-break, each is treated as the category named
+ * here. The catalog row and the category shown on the card do not change.
+ */
+export const QUIZ_CATEGORY_OVERRIDES: Readonly<Record<string, string>> = {
+  qwen: "text-conversational-ai",
+  deepseek: "text-conversational-ai",
+  kimi: "text-conversational-ai",
+  // A translator, not a chat assistant: it matches Writing & content through this category only.
+  deepl: "text-conversational-ai",
+};
+
+export type QuizCardNote = {
+  slug: string;
+  /** One or two plain sentences shown on the quiz card, in the same place as a default pick's `why`. */
+  note: string;
+  /** The page each statement was read from, on `checkedAt`. */
+  sources: readonly string[];
+  checkedAt: string;
+};
+
+/**
+ * A factual line on the quiz card for a tool whose operator or data location
+ * a visitor would want to know before signing up (Zach chose this over a
+ * quiz question about country, 2026-12-24). Rules: who runs the service and
+ * where its privacy policy says data is stored, in the policy's own terms,
+ * with the policy's date. No judgment words. Re-read the sources before
+ * changing a line, and when the policy date moves.
+ */
+export const QUIZ_CARD_NOTES: readonly QuizCardNote[] = [
+  {
+    slug: "deepseek",
+    note: "Run by Hangzhou DeepSeek Artificial Intelligence Co., Ltd. Its privacy policy (updated February 10, 2026) says it stores your personal data in the People's Republic of China.",
+    sources: ["https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"],
+    checkedAt: "2026-12-24",
+  },
+  {
+    // kimi.com's policy (Beijing Moonshot Technology Co., Ltd., data stored in
+    // the People's Republic of China) says it applies to users in mainland
+    // China and sends everyone else to kimi.ai, whose policy is the second source.
+    slug: "kimi",
+    note: "Made by Moonshot AI of Beijing. Outside mainland China the service is run by Novascent Private Limited, and its privacy policy (updated November 25, 2026) says your data may be stored outside your country without naming where.",
+    sources: [
+      "https://www.kimi.com/user/agreement/en/userPrivacy?version=v2",
+      "https://platform.kimi.ai/docs/agreement/userprivacy.md",
+    ],
+    checkedAt: "2026-12-24",
+  },
+  {
+    slug: "qwen",
+    note: "Built on Alibaba's Qwen models. The chat service is run by NTH Power Global Tech Singapore Pte. Ltd., and its privacy policy (effective December 17, 2026) says it stores your personal data in Singapore.",
+    sources: ["https://qwen.ai/privacypolicy", "https://qwen.ai/"],
+    checkedAt: "2026-12-24",
+  },
+];
+
 /** Every default pick in every list, with duplicates. */
 export function allDefaultPicks(): DefaultPick[] {
   return [

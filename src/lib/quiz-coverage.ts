@@ -18,7 +18,8 @@ import { costTiersForBudget, type RecommendationInput } from "./recommendations-
  * Categories the quiz deliberately never recommends from (Zach, 2026-11-12):
  * the four specialist categories no goal allows, plus International &
  * Regional AI, which no goal lists because of its mix of enterprise and API
- * products. Tools here are found through Discover, not the quiz.
+ * products. Tools here are found through Discover, not the quiz, except the
+ * few the quiz files elsewhere (QUIZ_CATEGORY_OVERRIDES).
  */
 export const UNREACHABLE_CATEGORIES: readonly string[] = [...NEVER_ALLOWED_CATEGORIES, "international-regional-ai"];
 

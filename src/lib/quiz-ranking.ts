@@ -37,6 +37,8 @@ import {
   LOCAL_IMAGE_GOALS,
   NEVER_ALLOWED_CATEGORIES,
   PRIMARY_GOAL_CATEGORIES,
+  QUIZ_CARD_NOTES,
+  QUIZ_CATEGORY_OVERRIDES,
   QUIZ_DEFAULTS,
   type DefaultPick,
 } from "@/data/quiz-defaults";
@@ -63,9 +65,20 @@ export type RankedRecommendation<T> = T & {
   matchReasons: MatchReason[];
   /** True for a hand-set default pick. */
   defaultPick: boolean;
-  /** One plain sentence for default picks; null otherwise. */
+  /** One plain sentence for default picks, or a tool's factual card note (QUIZ_CARD_NOTES); null otherwise. */
   why: string | null;
 };
+
+/**
+ * The category the quiz files a tool under: the catalog's, unless
+ * QUIZ_CATEGORY_OVERRIDES names another. Used by the guard, goal matching
+ * and the tie-break; the card still shows the catalog category.
+ */
+export function quizCategory(c: { slug: string; category: { slug: string } }): string {
+  return QUIZ_CATEGORY_OVERRIDES[c.slug] ?? c.category.slug;
+}
+
+const CARD_NOTES = new Map(QUIZ_CARD_NOTES.map((n) => [n.slug, n.note]));
 
 /** Intermediate and advanced use the "experienced" default lists. */
 export function isExperienced(experienceLevel?: string): boolean {
@@ -219,7 +232,7 @@ export function compareTied(
   b: { name: string; slug: string; category: { slug: string } },
   primary: ReadonlySet<string>,
 ): number {
-  const rank = (c: { category: { slug: string } }) => (primary.has(c.category.slug) ? 0 : 1);
+  const rank = (c: { slug: string; category: { slug: string } }) => (primary.has(quizCategory(c)) ? 0 : 1);
   return rank(a) - rank(b) || popularPosition(a.slug) - popularPosition(b.slug) || compareByName(a, b);
 }
 
@@ -239,7 +252,7 @@ export function rankAllQuizRecommendations<T extends RankableCandidate>(
     (input.goals ?? []).map((goal) => [goal, new Set(matchCategoriesForGoal(goal, input))]),
   );
   const score = (platform: T) =>
-    scorePlatform(platform, input, (goal) => matchCategories.get(goal)?.has(platform.category.slug) ?? false);
+    scorePlatform(platform, input, (goal) => matchCategories.get(goal)?.has(quizCategory(platform)) ?? false);
 
   const leading: RankedRecommendation<T>[] = picks.map((pick) => {
     const platform = bySlug.get(pick.slug)!;
@@ -258,7 +271,7 @@ export function rankAllQuizRecommendations<T extends RankableCandidate>(
   const allowed = allowedCategories(input);
   const primary = primaryCategories(input);
   const rest = candidates
-    .filter((c) => !pickSlugs.has(c.slug) && allowed.has(c.category.slug))
+    .filter((c) => !pickSlugs.has(c.slug) && allowed.has(quizCategory(c)))
     .map((platform) => ({ platform, ...score(platform) }))
     .filter((s) => s.goalScore > 0)
     .sort((a, b) => b.score - a.score || compareTied(a.platform, b.platform, primary))
@@ -268,7 +281,7 @@ export function rankAllQuizRecommendations<T extends RankableCandidate>(
       aboveDifficulty: s.aboveDifficulty,
       matchReasons: s.matchReasons,
       defaultPick: false,
-      why: null,
+      why: CARD_NOTES.get(s.platform.slug) ?? null,
     }));
 
   return [...leading, ...rest];
