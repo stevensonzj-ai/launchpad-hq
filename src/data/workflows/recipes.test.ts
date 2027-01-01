@@ -198,9 +198,9 @@ describe("recipe cost", () => {
     recipe.steps[1].tool!.starting_price = "Free, from $20/month";
     const cost = recipeCost(recipe);
     assert.equal(cost.freePath, false);
-    assert.equal(cost.summary, `One step needs a paid plan: ${recipe.steps[1].tool!.name} (Free, from $20/month).`);
+    assert.equal(cost.summary, `One step needs a paid plan: ${recipe.steps[1].name} (Free, from $20/month).`);
     recipe.steps[1].tool!.starting_price = "See pricing";
-    assert.equal(recipeCost(recipe).summary, `One step needs a paid plan: ${recipe.steps[1].tool!.name}.`);
+    assert.equal(recipeCost(recipe).summary, `One step needs a paid plan: ${recipe.steps[1].name}.`);
   });
 
   it("handles a step with no catalog tool", () => {

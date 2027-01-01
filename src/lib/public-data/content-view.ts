@@ -178,7 +178,7 @@ export type RecipeCost = {
 export function recipeCost(recipe: PublicWorkflowRecipeT): RecipeCost {
   const lines = recipe.steps.map((step) => ({
     order: step.order,
-    name: step.tool?.name ?? step.name,
+    name: step.name,
     slug: step.tool?.slug ?? null,
     freePlan: step.works_on_free_plan,
     startingPrice: conciseStartingPrice(step.tool?.starting_price),

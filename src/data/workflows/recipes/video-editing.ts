@@ -22,7 +22,7 @@ export const shortVideoRecipe: WorkflowRecipe = {
   example: {
     input: "Three tips for composting in a small apartment, as a 20-second vertical video.",
     output:
-      "A four-row shot list with timings, on-screen text and a voiceover of under 50 words, and one filmed clip per row.",
+      "A four-row shot list with timings, on-screen text and a voiceover of under 50 words. Filming and editing were not run for this example.",
   },
   steps: [
     {
