@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Sparkles, Rocket } from "lucide-react";
-import { getAllWorkflows } from "@/data/workflows";
+import { getWorkflowEntry } from "@/data/workflows";
 import { getPlatformCount, getCategoryCount, roundDownToTen } from "@/lib/platforms";
 import { Header } from "@/components/layout/header";
 import { LaunchpadArt } from "@/components/brand/launchpad-art";
@@ -32,7 +32,10 @@ const goals = [
 
 export default async function HomePage() {
   const [platformCount, categoryCount] = await Promise.all([getPlatformCount(), getCategoryCount()]);
-  const featuredWorkflows = getAllWorkflows().filter((w) => HOME_FEATURED_WORKFLOWS.includes(w.slug));
+  const featuredWorkflows = HOME_FEATURED_WORKFLOWS.flatMap((slug) => {
+    const entry = getWorkflowEntry(slug);
+    return entry ? [entry] : [];
+  });
   return (
     <>
       <JsonLd data={buildSiteStructuredData({ email: CONTACT_EMAIL, description: HOME_ABOUT[0].paragraphs[0] })} />

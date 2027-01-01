@@ -1,17 +1,20 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { listRegisteredTutorials } from "@/data/tutorials";
-import { WORKFLOWS } from "@/data/workflows";
+import { RECIPES, RECIPE_NON_PROSE_KEYS, WORKFLOWS } from "@/data/workflows";
 import { findPriceText, type AllowEntry } from "./price-guard";
 import { PRICE_GUARD_ALLOWLIST } from "./price-guard-allowlist";
 import { NON_PROSE_KEYS, contentStrings } from "./price-tokens";
 
 type Finding = { source: string; path: string; kind: string; match: string; text: string };
 
-function sources(): { source: string; value: unknown }[] {
+const RECIPE_KEYS: ReadonlySet<string> = new Set([...NON_PROSE_KEYS, ...RECIPE_NON_PROSE_KEYS]);
+
+function sources(): { source: string; value: unknown; keys?: ReadonlySet<string> }[] {
   return [
     ...listRegisteredTutorials().map((t) => ({ source: `tutorial:${t.platformSlug}`, value: t })),
     ...WORKFLOWS.map((w) => ({ source: `workflow:${w.slug}`, value: w })),
+    ...RECIPES.map((r) => ({ source: `workflow:${r.slug}`, value: r, keys: RECIPE_KEYS })),
   ];
 }
 
@@ -22,8 +25,8 @@ function allowed(entry: AllowEntry, source: string, text: string): boolean {
 function scan(): { findings: Finding[]; used: Set<AllowEntry> } {
   const findings: Finding[] = [];
   const used = new Set<AllowEntry>();
-  for (const { source, value } of sources()) {
-    for (const { path, text } of contentStrings(value, NON_PROSE_KEYS)) {
+  for (const { source, value, keys } of sources()) {
+    for (const { path, text } of contentStrings(value, keys ?? NON_PROSE_KEYS)) {
       const hits = findPriceText(text);
       if (!hits.length) continue;
       const entry = PRICE_GUARD_ALLOWLIST.find((e) => allowed(e, source, text));
@@ -96,7 +99,7 @@ describe("guides and workflows carry no typed prices", () => {
         assert.match(entry.checkedAt ?? "", /^\d{4}-\d{2}-\d{2}$/, entry.contains);
         const shown = sources()
           .filter((s) => s.source === entry.source)
-          .flatMap((s) => contentStrings(s.value, NON_PROSE_KEYS))
+          .flatMap((s) => contentStrings(s.value, s.keys ?? NON_PROSE_KEYS))
           .some(({ text }) => text.includes(entry.contains) && text.includes(`as of ${entry.checkedAt}`));
         assert.ok(shown, `verified entry must show "as of ${entry.checkedAt}": ${entry.contains}`);
       }

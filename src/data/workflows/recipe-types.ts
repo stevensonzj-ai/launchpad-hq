@@ -154,6 +154,8 @@ export type WorkflowRecipe = {
   /** Who this is for, one sentence. */
   audience: string;
   timeEstimate: string;
+  /** Upper end of `timeEstimate` in minutes, for the time filter on /workflows. */
+  minutes: number;
   /** What you need before step 1. */
   needs: string[];
   /** What you end up with. */

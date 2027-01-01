@@ -280,6 +280,7 @@ export function toPublicRecipe(recipe: WorkflowRecipe, feed: FeedTools): PublicW
       goal: { slug: recipe.goal, name: goal?.label ?? recipe.goal },
       audience: text(recipe.audience),
       time_estimate: recipe.timeEstimate,
+      time_minutes: recipe.minutes,
       needs: prose.list(recipe.needs),
       result: text(recipe.result),
       example: recipe.example ? { input: text(recipe.example.input), output: text(recipe.example.output) } : null,

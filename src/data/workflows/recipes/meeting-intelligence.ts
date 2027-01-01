@@ -11,6 +11,7 @@ export const meetingFollowUpRecipe: WorkflowRecipe = {
   tags: ["meetings", "email", "tasks"],
   audience: "Anyone who runs or joins online meetings and is the one who has to send the recap.",
   timeEstimate: "About 10 minutes after the meeting ends",
+  minutes: 10,
   needs: [
     "An online meeting, and the agreement of the people in it to be recorded",
     "A free Fathom account",

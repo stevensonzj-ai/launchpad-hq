@@ -293,3 +293,81 @@ export function buildSiteStructuredData(input: { email: string; description: str
     ],
   };
 }
+
+/**
+ * A recipe page: breadcrumbs, a HowTo with one step per tool, and the FAQ
+ * when the page prints one. Every value is text the page shows. No cost
+ * is emitted: catalog prices are text, and a typed number would be made up.
+ */
+export function buildRecipeStructuredData(input: {
+  slug: string;
+  title: string;
+  description: string;
+  goal: { slug: string; name: string };
+  lastCheckedAt: string;
+  minutes: number;
+  needs: string[];
+  steps: Array<{ label: string; action: string; toolName: string; toolSlug: string | null }>;
+  faq: Array<{ question: string; answer: string }>;
+}): JsonLdNode {
+  const url = absoluteUrl(`/workflows/${input.slug}`);
+  const graph: JsonLdNode[] = [
+    breadcrumbList([
+      { name: "Workflows", item: absoluteUrl("/workflows") },
+      { name: input.goal.name, item: absoluteUrl(`/workflows#goal-${input.goal.slug}`) },
+      { name: input.title, item: url },
+    ]),
+    {
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: input.title,
+      description: input.description,
+      url,
+      inLanguage: "en",
+      dateModified: input.lastCheckedAt,
+      totalTime: `PT${input.minutes}M`,
+      supply: input.needs.map((name) => ({ "@type": "HowToSupply", name })),
+      tool: input.steps.map((step) => {
+        const tool: JsonLdNode = { "@type": "HowToTool", name: step.toolName };
+        if (step.toolSlug) tool.url = absoluteUrl(`/platform/${step.toolSlug}`);
+        return tool;
+      }),
+      step: input.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.label,
+        text: step.action,
+        url: `${url}#step-${index + 1}`,
+      })),
+      publisher: { "@type": "Organization", name: "Launchpad HQ", url: absoluteUrl("/") },
+    },
+  ];
+  if (input.faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: input.faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/** ItemList for the /workflows index, in on-page order. */
+export function buildWorkflowIndexStructuredData(
+  items: Array<{ title: string; slug: string }>,
+): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      url: absoluteUrl(`/workflows/${item.slug}`),
+    })),
+  };
+}

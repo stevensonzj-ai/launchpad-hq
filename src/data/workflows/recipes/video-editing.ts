@@ -11,6 +11,7 @@ export const shortVideoRecipe: WorkflowRecipe = {
   tags: ["video", "social media", "script"],
   audience: "Anyone who wants a short clip for social media and has a phone but no editing experience.",
   timeEstimate: "About an hour for a video of 20 to 30 seconds",
+  minutes: 60,
   needs: [
     "An idea, and three or four facts or tips you want to get across",
     "A free Google account, for Gemini",

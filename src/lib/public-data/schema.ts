@@ -340,6 +340,7 @@ export const PublicWorkflowRecipe = z.object({
   goal: ref.describe("The index group this recipe sits in."),
   audience: z.string(),
   time_estimate: z.string(),
+  time_minutes: z.number().int().describe("Upper end of time_estimate, in minutes."),
   needs: z.array(z.string()).describe("What you need before step 1."),
   result: z.string().describe("What you end up with."),
   example: z.object({ input: z.string(), output: z.string() }).nullable(),

@@ -11,6 +11,7 @@ export const blogPostRecipe: WorkflowRecipe = {
   tags: ["writing", "blog", "research"],
   audience: "Anyone writing an article, a newsletter or a school post who wants the facts to hold up.",
   timeEstimate: "About 45 to 90 minutes for a post of around 1,000 words",
+  minutes: 90,
   needs: [
     "A topic, and who you are writing for",
     "A free Google account, for Gemini",

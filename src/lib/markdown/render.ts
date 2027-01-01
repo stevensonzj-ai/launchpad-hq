@@ -416,7 +416,7 @@ function recipeLines(recipe: NonNullable<PublicWorkflowT["recipe"]>): string[] {
         "Swaps:",
         "",
         ...bullets(
-          step.swaps.map((s) => `${SWAP_LABEL[s.kind]}: ${s.tool ? link(s.tool.name, s.tool.url) : s.name}. ${s.why}`),
+          step.swaps.map((s) => `${SWAP_LABEL[s.kind]}: ${s.tool ? link(s.name, s.tool.url) : s.name}. ${s.why}`),
         ),
         "",
       );
