@@ -82,7 +82,10 @@ describe("Qwen4-35B-A3B fact overlay", () => {
     assert.equal(getToolFacts("qwen")!.apiPricing!.checkedAt, "2026-11-20");
     assert.equal(getToolFacts("qwen")!.freeTier!.checkedAt, "2026-10-14");
     assert.equal(getToolFacts("qwen4-35b-a3b"), undefined);
-    assert.match(getToolFacts("qwen")!.changelog?.[0]?.summary ?? "", /Not a new row/);
+    assert.equal(
+      getToolFacts("qwen")!.changelog?.[0]?.summary,
+      "Catalog watch: Qwen-Audio-4 series (live, ASR, TTS) and Qwen-Image-3.5 released 2026-12-30.",
+    );
     assert.equal(getToolFacts("qwen")!.changelog?.[0]?.date, "2026-12-31");
     assert.equal(getToolFacts("qwen")!.changelog?.[1]?.date, "2026-12-04");
   });
