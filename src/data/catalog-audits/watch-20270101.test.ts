@@ -127,6 +127,10 @@ describe("catalog watch Grok 5 Beta (2027-01-01)", () => {
     assert.match(pricing, /50% off/);
     assert.match(pricing, /No calendar end date is stated for the discount/);
     assert.match(pricing, /selected enterprise teams/);
+    assert.doesNotMatch(
+      grok.apiPricing?.note ?? "",
+      /List prices are stored so the beta discount is not recorded as the standing rate/,
+    );
     const grok5Facts = `${grok.models?.note ?? ""} ${pricing} ${grok.changelog?.[0]?.summary ?? ""} ${grok.changelog?.[1]?.summary ?? ""}`;
     assert.match(grok5Facts, /not confirmed/);
     assert.doesNotMatch(grok5Facts, /Grok apps|SuperGrok|subscription plan|X Subscription/i);
