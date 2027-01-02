@@ -35,14 +35,26 @@ export default {
     status: "verified",
   },
   models: {
-    value: ["grok-4.7"],
+    value: ["grok-5-beta", "grok-4.7"],
     label: "Flagship API model",
-    note: "Our flagship model for code and everything else; 500k context.",
-    sourceUrl: "https://docs.x.ai/developers/models",
-    checkedAt: "2026-12-14",
-    gatheredBy: "research-analyst",
-    verifiedBy: "cto-recheck",
-    verifiedAt: "2026-12-14",
+    note: "grok-5-beta is Grok 5 in beta (576k context). API access is limited to selected enterprise teams during the beta. grok-4.7 stays listed (500k context). Consumer app availability and plans for Grok 5 are not confirmed.",
+    sourceUrl: "https://x.ai/docs/developers/models.md",
+    checkedAt: "2027-01-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2027-01-01",
+    status: "verified",
+  },
+  apiPricing: {
+    value:
+      "grok-5-beta list price, per 1M tokens, prompts under 256k: $2 input, $6 output, $0.20 cached input. For prompts at or above 256k tokens, the whole request is $4 input and $12 output list ($0.40 cached input). During the beta, promotional pricing is 50% off list: $1.00 input, $3.00 output, and $0.10 cached input under 256k; $2.00 input, $6.00 output, and $0.20 cached input at or above 256k. No calendar end date is stated for the discount. API access is limited to selected enterprise teams during the beta. grok-4.7 remains $2 input / $6 output per 1M under 200k prompt tokens.",
+    note: "List prices are stored so the beta discount is not recorded as the standing rate. SpaceXSI announced Grok 5 in beta on Dec 31, 2026 (https://spacexsi.com/news/grok-5; same announcement at https://x.ai/news/grok-5). Rates and the beta-access limit were read on https://x.ai/docs/developers/models.md and https://x.ai/docs/developers/models/grok-5-beta.md. Consumer app availability and plans for Grok 5 are not confirmed.",
+    sourceUrl: "https://x.ai/docs/developers/models.md",
+    sourceKind: "announcement",
+    checkedAt: "2027-01-01",
+    gatheredBy: "cursor",
+    verifiedBy: "cursor-recheck",
+    verifiedAt: "2027-01-01",
     status: "verified",
   },
   freeTier: {
@@ -98,6 +110,18 @@ export default {
     status: "verified",
   },
   changelog: [
+    {
+      date: "2027-01-01",
+      field: "models",
+      summary:
+        "Catalog watch: SpaceXSI announced Grok 5 in beta on Dec 31, 2026 (grok-5-beta, 576k context). grok-4.7 stays listed. API access is limited to selected enterprise teams during the beta. Consumer app availability and plans for Grok 5 are not confirmed.",
+    },
+    {
+      date: "2027-01-01",
+      field: "apiPricing",
+      summary:
+        "Catalog watch: grok-5-beta list price is $2 input, $6 output, and $0.20 cached input per 1M tokens for prompts under 256k. During the beta it is 50% off, at $1, $3, and $0.10. No calendar end date is stated for the discount.",
+    },
     {
       date: "2026-12-14",
       field: "company",
