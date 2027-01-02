@@ -14,7 +14,7 @@ import { comparisonDisclosureText } from "./disclosures";
 import { COMPARE_PAGES, comparePageToolSlugs, findHeadToHead } from "./compare/pages";
 import { compareDisclosureLines } from "./compare/view";
 import { listRegisteredTutorials } from "./tutorials";
-import { getAllWorkflows } from "./workflows";
+import { listWorkflowEntries } from "./workflows";
 import { buildContentItems, disclosureGaps } from "@/lib/content-tracker";
 import { KLAP_ROW } from "./catalog-audits/audit-13";
 import { getToolFacts } from "./facts";
@@ -43,7 +43,7 @@ const read = (file: string) => readFileSync(join(ROOT, file), "utf8");
 const IMPORTS_AFFILIATES = /(?:from|import\()\s*["'](?:@\/data|\.{1,2}(?:\/\.\.)*(?:\/data)?)\/affiliates["']/;
 
 const contentItems = () =>
-  buildContentItems({ tutorials: listRegisteredTutorials(), comparePages: COMPARE_PAGES, workflows: getAllWorkflows() });
+  buildContentItems({ tutorials: listRegisteredTutorials(), comparePages: COMPARE_PAGES, workflows: listWorkflowEntries() });
 
 describe("affiliate links stay display-only", () => {
   it("only AFFILIATE_LINK_CONSUMERS import src/data/affiliates.ts", () => {

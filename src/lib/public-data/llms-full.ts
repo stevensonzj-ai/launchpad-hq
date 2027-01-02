@@ -4,11 +4,9 @@
  * serializer's and every section links its canonical page.
  */
 import { listModelFamilies } from "@/data/models";
-import { WORKFLOWS } from "@/data/workflows";
-import type { WorkflowTemplate } from "@/data/workflows/types";
 import { SITE_URL } from "@/lib/site";
 import { feedComparePages, toPublicComparePage } from "./compare";
-import { feedGuides, toPublicClaudeVsGpt, toPublicGuide, toPublicModelFamily, toPublicWorkflow } from "./content";
+import { feedGuides, toPublicClaudeVsGpt, toPublicGuide, toPublicModelFamily, allPublicWorkflows } from "./content";
 import { redactEmails } from "./prose";
 import type {
   PublicCatalogT,
@@ -129,6 +127,30 @@ function guideBlock(guide: PublicGuideT): string[] {
 
 function workflowBlock(workflow: PublicWorkflowT): string[] {
   const lines = [`### ${workflow.title}`, "", `Canonical: ${workflow.url}`, `Data: ${workflow.data_url}`, "", workflow.description, ""];
+  const recipe = workflow.recipe;
+  if (recipe) {
+    lines.push(
+      `Checked: ${recipe.last_checked_at}. Test: ${recipe.test.status} on ${recipe.test.date}. ${recipe.test.summary}`,
+      `For: ${recipe.audience}`,
+      `Time: ${recipe.time_estimate}`,
+      `Needs: ${recipe.needs.join("; ")}`,
+      `Result: ${recipe.result}`,
+      "",
+    );
+    for (const step of recipe.steps) {
+      lines.push(
+        `${step.order}. ${step.role}: ${step.label} (${step.tool ? summaryLine(step.tool) : step.name}; ${
+          step.works_on_free_plan ? "works on the free plan" : "needs a paid plan"
+        }): ${step.action}`,
+      );
+      if (step.prompt) lines.push(`   Prompt: ${step.prompt.replace(/\n+/g, " ")}`);
+      lines.push(`   You get: ${step.you_get} Check: ${step.check}`);
+      for (const swap of step.swaps) lines.push(`   Swap (${swap.kind}): ${swap.tool ? swap.tool.name : swap.name}. ${swap.why}`);
+      if (step.handoff) lines.push(`   Handoff (${step.handoff.connection}): ${step.handoff.carries}. ${step.handoff.how}`);
+    }
+    for (const pitfall of recipe.pitfalls) lines.push(`- Watch out: ${pitfall}`);
+    lines.push("");
+  }
   for (const tier of workflow.tiers) {
     lines.push(`#### ${tier.name}: ${tier.tagline}`);
     if (tier.time_estimate) lines.push(`Time: ${tier.time_estimate}`);
@@ -212,13 +234,13 @@ export function renderLlmsFull(input: LlmsFullInput): string {
 }
 
 /** Everything the export needs, from the same builders as the JSON routes. */
-export function llmsFullInput(feed: FeedTools, workflows: WorkflowTemplate[] = WORKFLOWS): LlmsFullInput {
+export function llmsFullInput(feed: FeedTools): LlmsFullInput {
   return {
     generatedAt: feed.ctx.generatedAt,
     catalog: toPublicCatalog(feed.rows, feed.facts, feed.ctx),
     compare: feedComparePages(feed).flatMap((page) => toPublicComparePage(page, feed) ?? []),
     guides: feedGuides(feed).flatMap((t) => toPublicGuide(t, feed) ?? []),
-    workflows: workflows.map((w) => toPublicWorkflow(w, feed)),
+    workflows: allPublicWorkflows(feed),
     models: listModelFamilies().map((family) => toPublicModelFamily(family, feed)),
     modelCompare: toPublicClaudeVsGpt(feed),
   };

@@ -116,7 +116,7 @@ export function renderHomeMarkdown(input: HomeMarkdownInput): string {
       `${link("Find my match", absoluteUrl("/quiz"))}: a four-question quiz that suggests a shortlist`,
       `${link("Getting-started guides", absoluteUrl("/tutorials"))}: setup, safety notes and first prompts per tool`,
       `${link("Comparisons", absoluteUrl("/compare"))}: head-to-head and free-alternative pages`,
-      `${link("Workflows", absoluteUrl("/workflows"))}: multi-tool recipes with optimal, hybrid and budget tiers`,
+      `${link("Workflows", absoluteUrl("/workflows"))}: step-by-step recipes that show how tools hand work to each other`,
       `${link("Models", absoluteUrl("/models"))}: versions of the major AI model families, from official docs`,
       `${link("About", absoluteUrl("/about"))} · ${link("Contact", absoluteUrl("/contact"))} · ${link("How we make money", absoluteUrl("/how-we-make-money"))}`,
     ]),
@@ -357,9 +357,99 @@ export function renderGuideIndexMarkdown(index: PublicGuideIndexT): string {
 
 // ------------------------------------------------------------- workflows
 
+const CONNECTION_LABEL: Record<string, string> = {
+  "copy-paste": "Copy and paste",
+  file: "File",
+  "built-in": "Built-in connection",
+  automation: "Automation",
+};
+const SWAP_LABEL: Record<string, string> = {
+  free: "Free choice",
+  upgrade: "Stronger paid choice",
+  private: "More private choice",
+};
+const TEST_LABEL: Record<string, string> = {
+  tested: "Tested",
+  "partly-tested": "Partly tested",
+  "vendor-checked": "Checked against vendor pages",
+};
+
+/** The recipe body: what you need, the steps with their handoffs and swaps, then the test record. */
+function recipeLines(recipe: NonNullable<PublicWorkflowT["recipe"]>): string[] {
+  const out: string[] = [];
+  out.push(
+    `${TEST_LABEL[recipe.test.status]} on ${recipe.test.date}. Last checked: ${recipe.last_checked_at}. ${
+      recipe.free_path ? "Every step works on a free plan." : "At least one step needs a paid plan."
+    }`,
+    "",
+    `For: ${recipe.audience}`,
+    `Time: ${recipe.time_estimate}`,
+    "",
+    "## What you need",
+    "",
+    ...bullets(recipe.needs),
+    "",
+    "## What you end up with",
+    "",
+    recipe.result,
+    "",
+  );
+  if (recipe.example) out.push(`Example in: ${recipe.example.input}`, `Example out: ${recipe.example.output}`, "");
+  out.push("## Steps", "");
+  for (const step of recipe.steps) {
+    out.push(
+      `### ${step.order}. ${step.role}: ${step.label}`,
+      "",
+      `Tool: ${step.tool ? summaryItem(step.tool) : step.name}. ${
+        step.works_on_free_plan ? "This step works on the free plan." : "This step needs a paid plan."
+      }`,
+      "",
+      `You start with: ${oneLine(step.start_with)}`,
+      "",
+      oneLine(step.action),
+      "",
+    );
+    if (step.prompt) out.push(...fence(step.prompt), "");
+    out.push(`You get: ${oneLine(step.you_get)}`, `Check it worked: ${oneLine(step.check)}`, "");
+    if (step.swaps.length) {
+      out.push(
+        "Swaps:",
+        "",
+        ...bullets(
+          step.swaps.map((s) => `${SWAP_LABEL[s.kind]}: ${s.tool ? link(s.name, s.tool.url) : s.name}. ${s.why}`),
+        ),
+        "",
+      );
+    }
+    if (step.handoff) {
+      const source = step.handoff.source
+        ? ` Source: ${link(step.handoff.source.label, step.handoff.source.url)}, read ${step.handoff.source.checked_at}.`
+        : "";
+      out.push(
+        `Handoff to step ${step.order + 1} (${CONNECTION_LABEL[step.handoff.connection]}): ${oneLine(
+          step.handoff.carries,
+        )}. ${oneLine(step.handoff.how)}${source}`,
+        "",
+      );
+    }
+  }
+  if (recipe.pitfalls.length) out.push("## Where this can go wrong", "", ...bullets(recipe.pitfalls), "");
+  out.push(`## ${TEST_LABEL[recipe.test.status]} on ${recipe.test.date}`, "", recipe.test.summary, "");
+  for (const o of recipe.test.outputs) out.push(`${o.label}:`, "", ...fence(o.text), "");
+  if (recipe.faq.length) {
+    out.push("## Questions", "");
+    for (const item of recipe.faq) out.push(`### ${item.question}`, "", item.answer, "");
+  }
+  if (recipe.sources.length) {
+    out.push("## Sources", "", ...bullets(recipe.sources.map((s) => `${link(s.label, s.url)}, read ${s.checked_at}`)), "");
+  }
+  return out;
+}
+
 export function renderWorkflowMarkdown(workflow: PublicWorkflowT): string {
   const out = [...header(workflow.title, workflow.url, workflow.description)];
   if (workflow.tags.length) out.push(`Tags: ${workflow.tags.join(", ")} · JSON: ${workflow.data_url}`, "");
+  if (workflow.recipe) out.push(...recipeLines(workflow.recipe));
   for (const tier of workflow.tiers) {
     out.push(`## ${tier.name}: ${tier.tagline}`, "");
     if (tier.time_estimate) out.push(`Time: ${tier.time_estimate}`, "");
@@ -385,10 +475,18 @@ export function renderWorkflowMarkdown(workflow: PublicWorkflowT): string {
 
 export function renderWorkflowIndexMarkdown(index: PublicWorkflowIndexT): string {
   return finish([
-    ...header("AI workflow templates", index.url, "Multi-tool recipes, each with an optimal, a hybrid and a budget version."),
+    ...header(
+      "AI workflows",
+      index.url,
+      "Step-by-step recipes that show how AI tools hand work to each other, each with swaps and the date it was last checked.",
+    ),
     `${index.count} workflows. JSON: ${absoluteUrl("/data/v1/workflows/index.json")}`,
     "",
-    ...bullets(index.workflows.map((w) => `${link(w.title, w.url)}: ${w.description}`)),
+    ...bullets(
+      index.workflows.map(
+        (w) => `${link(w.title, w.url)}: ${w.description}${w.last_checked_at ? ` Last checked ${w.last_checked_at}.` : ""}`,
+      ),
+    ),
     "",
     ...footer(),
   ]);

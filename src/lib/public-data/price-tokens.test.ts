@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { listRegisteredToolFacts } from "@/data/facts";
 import { listRegisteredTutorials } from "@/data/tutorials";
-import { WORKFLOWS } from "@/data/workflows";
+import { RECIPES, RECIPE_NON_PROSE_KEYS, WORKFLOWS } from "@/data/workflows";
 import { staticPlansLookup } from "./content-view";
 import {
   NON_PROSE_KEYS,
@@ -24,7 +24,16 @@ function allContent(): { source: string; path: string; text: string }[] {
   return [
     ...listRegisteredTutorials().map((t) => ({ source: `tutorial:${t.platformSlug}`, value: t as unknown })),
     ...WORKFLOWS.map((w) => ({ source: `workflow:${w.slug}`, value: w as unknown })),
-  ].flatMap(({ source, value }) => contentStrings(value, NON_PROSE_KEYS).map((s) => ({ source, ...s })));
+  ]
+    .flatMap(({ source, value }) => contentStrings(value, NON_PROSE_KEYS).map((s) => ({ source, ...s })))
+    .concat(
+      RECIPES.flatMap((r) =>
+        contentStrings(r, new Set([...NON_PROSE_KEYS, ...RECIPE_NON_PROSE_KEYS])).map((s) => ({
+          source: `workflow:${r.slug}`,
+          ...s,
+        })),
+      ),
+    );
 }
 
 describe("price tokens", () => {

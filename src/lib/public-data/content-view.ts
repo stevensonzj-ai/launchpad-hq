@@ -10,7 +10,7 @@
 import { getToolFacts } from "@/data/facts";
 import type { PlatformTutorialData } from "@/data/tutorials";
 import type { WorkflowTemplate, WorkflowTier, WorkflowTierId } from "@/data/workflows/types";
-import type { PublicToolSummaryT } from "./schema";
+import type { PublicToolSummaryT, PublicWorkflowRecipeT } from "./schema";
 import { citableRow, citedToolSummary, pagePlans, type FeedTools } from "./serialize";
 import {
   NON_PROSE_KEYS,
@@ -144,4 +144,51 @@ export function toWorkflowView(workflow: WorkflowTemplate, feed: FeedTools): Wor
       budget: tierPrices(resolved.tiers.budget, feed),
     },
   };
+}
+
+// --------------------------------------------------------------- recipes
+
+/**
+ * A recipe page renders the same record /data/v1/workflows/{slug}.json
+ * serves (`publicWorkflowForSlug`), so its text and prices cannot differ
+ * from the JSON. What is added here is the "what this path costs" block.
+ */
+export type RecipeCostLine = {
+  order: number;
+  name: string;
+  /** Catalog slug when the tool has a page that may be cited. */
+  slug: string | null;
+  freePlan: boolean;
+  /** The tool's current catalog starting price, when it is short enough to print. */
+  startingPrice: string | null;
+};
+
+export type RecipeCost = {
+  /** True when every step, as written, works on its tool's free plan. */
+  freePath: boolean;
+  lines: RecipeCostLine[];
+  /** One sentence for the top of the page and the card. */
+  summary: string;
+};
+
+/**
+ * Catalog prices are text ("Free, from $8/month"), so they are listed per
+ * step and never added up: a sum would invent a number no vendor printed.
+ */
+export function recipeCost(recipe: PublicWorkflowRecipeT): RecipeCost {
+  const lines = recipe.steps.map((step) => ({
+    order: step.order,
+    name: step.name,
+    slug: step.tool?.slug ?? null,
+    freePlan: step.works_on_free_plan,
+    startingPrice: conciseStartingPrice(step.tool?.starting_price),
+  }));
+  const paid = lines.filter((line) => !line.freePlan);
+  const summary =
+    paid.length === 0
+      ? "Every step works on a free plan."
+      : `${paid.length === 1 ? "One step needs" : `${paid.length} steps need`} a paid plan: ${paid
+          .map((line) => (line.startingPrice ? `${line.name} (${line.startingPrice})` : line.name))
+          .join(", ")}.`;
+  return { freePath: paid.length === 0, lines, summary };
 }

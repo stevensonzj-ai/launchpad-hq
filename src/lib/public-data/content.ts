@@ -25,6 +25,10 @@ import {
 import { PLATFORM_REDIRECTS, RETIRED_GUIDE_SLUGS } from "@/lib/catalog-redirects";
 import { isHiddenPlatform } from "@/lib/catalog-visibility";
 import type { WorkflowTemplate, WorkflowTier } from "@/data/workflows/types";
+import { RECIPE_GOALS, type RecipeSource, type WorkflowRecipe } from "@/data/workflows/recipe-types";
+import { RECIPES, getRecipeBySlug } from "@/data/workflows/recipes";
+import { WORKFLOWS, getWorkflowBySlug } from "@/data/workflows/workflows";
+import { listWorkflowEntries, type WorkflowEntry } from "@/data/workflows/entries";
 import { formatPriceFact } from "@/lib/model-facts";
 import { QUIZ_MAX_GOALS, QUIZ_QUESTION_COUNT, quizToRecommendationInput, type QuizAnswers } from "@/lib/quiz-map";
 import { QUIZ_QUESTIONS } from "@/lib/quiz-options";
@@ -239,25 +243,124 @@ export function toPublicWorkflow(workflow: WorkflowTemplate, feed: FeedTools): P
     url: absoluteUrl(`/workflows/${workflow.slug}`),
     data_url: dataUrl(`/workflows/${workflow.slug}.json`),
     title: workflow.title,
+    short_title: workflow.title,
     description: prose.text(workflow.description) ?? "",
     tags: [...workflow.tags],
+    format: "tiers",
+    recipe: null,
     tiers,
     ...priced(prose),
     ...footer(feed),
   };
 }
 
-export function toPublicWorkflowIndex(workflows: WorkflowTemplate[], generatedAt: string): PublicWorkflowIndexT {
+const recipeSource = (source: RecipeSource) => ({ label: source.label, url: source.url, checked_at: source.checkedAt });
+
+/** True when every step, as written, works on its tool's free plan. */
+export function recipeIsFreePath(recipe: WorkflowRecipe): boolean {
+  return recipe.steps.every((step) => step.freePlan);
+}
+
+/** A recipe in the PublicWorkflow envelope: `format` is "recipe" and `tiers` is empty. */
+export function toPublicRecipe(recipe: WorkflowRecipe, feed: FeedTools): PublicWorkflowT {
+  const prose = feedProse(feed);
+  const text = (value: string) => prose.text(value) ?? "";
+  const goal = RECIPE_GOALS.find((g) => g.id === recipe.goal);
+  return {
+    schema_version: SCHEMA_VERSION,
+    slug: recipe.slug,
+    url: absoluteUrl(`/workflows/${recipe.slug}`),
+    data_url: dataUrl(`/workflows/${recipe.slug}.json`),
+    title: recipe.title,
+    short_title: recipe.shortTitle,
+    description: text(recipe.description),
+    tags: [...recipe.tags],
+    format: "recipe",
+    recipe: {
+      goal: { slug: recipe.goal, name: goal?.label ?? recipe.goal },
+      audience: text(recipe.audience),
+      time_estimate: recipe.timeEstimate,
+      time_minutes: recipe.minutes,
+      needs: prose.list(recipe.needs),
+      result: text(recipe.result),
+      example: recipe.example ? { input: text(recipe.example.input), output: text(recipe.example.output) } : null,
+      free_path: recipeIsFreePath(recipe),
+      steps: recipe.steps.map((step, index) => ({
+        order: index + 1,
+        role: step.role,
+        label: step.label,
+        name: step.name,
+        works_on_free_plan: step.freePlan,
+        start_with: text(step.startWith),
+        action: text(step.action),
+        prompt: prose.text(step.prompt),
+        you_get: text(step.youGet),
+        check: text(step.check),
+        tool: citedToolSummary(step.toolSlug, feed),
+        swaps: (step.swaps ?? [])
+          .filter((swap) => !(swap.toolSlug && isExcludedSlug(swap.toolSlug, feed)))
+          .map((swap) => ({
+            kind: swap.kind,
+            name: swap.name,
+            why: text(swap.why),
+            tool: citedToolSummary(swap.toolSlug, feed),
+          })),
+        handoff: step.handoff
+          ? {
+              connection: step.handoff.connection,
+              carries: text(step.handoff.carries),
+              how: text(step.handoff.how),
+              source: step.handoff.source ? recipeSource(step.handoff.source) : null,
+            }
+          : null,
+      })),
+      pitfalls: prose.list(recipe.pitfalls),
+      faq: (recipe.faq ?? []).map((item) => ({ question: `${item.question}?`, answer: text(item.answer) })),
+      last_checked_at: recipe.lastCheckedAt,
+      sources: recipe.sources.map(recipeSource),
+      test: {
+        status: recipe.test.status,
+        date: recipe.test.date,
+        summary: text(recipe.test.summary),
+        outputs: (recipe.test.outputs ?? []).map((o) => ({ label: o.label, text: o.text })),
+      },
+    },
+    tiers: [],
+    ...priced(prose),
+    ...footer(feed),
+  };
+}
+
+/** The feed record for a workflow slug, whichever shape it is stored in. */
+export function publicWorkflowForSlug(slug: string, feed: FeedTools): PublicWorkflowT | undefined {
+  const recipe = getRecipeBySlug(slug);
+  if (recipe) return toPublicRecipe(recipe, feed);
+  const workflow = getWorkflowBySlug(slug);
+  return workflow ? toPublicWorkflow(workflow, feed) : undefined;
+}
+
+/** Every workflow's feed record: recipes first, then the older templates. */
+export function allPublicWorkflows(feed: FeedTools): PublicWorkflowT[] {
+  return [...RECIPES.map((r) => toPublicRecipe(r, feed)), ...WORKFLOWS.map((w) => toPublicWorkflow(w, feed))];
+}
+
+export function toPublicWorkflowIndex(
+  generatedAt: string,
+  entries: WorkflowEntry[] = listWorkflowEntries(),
+): PublicWorkflowIndexT {
   return {
     schema_version: SCHEMA_VERSION,
     generated_at: generatedAt,
     url: absoluteUrl("/workflows"),
-    count: workflows.length,
-    workflows: workflows.map((w) => ({
+    count: entries.length,
+    workflows: entries.map((w) => ({
       slug: w.slug,
       title: w.title,
+      short_title: w.shortTitle,
       description: proseCleaner().text(w.description) ?? "",
       tags: [...w.tags],
+      format: w.format,
+      last_checked_at: w.lastCheckedAt,
       url: absoluteUrl(`/workflows/${w.slug}`),
       data_url: dataUrl(`/workflows/${w.slug}.json`),
     })),

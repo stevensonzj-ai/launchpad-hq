@@ -9,7 +9,7 @@ import { getToolFacts } from "@/data/facts";
 import { CLAUDE_VS_GPT } from "@/data/models/claude-vs-gpt";
 import { getModelFamilyBySlug } from "@/data/models";
 import { getStaticTutorialForPlatform } from "@/data/tutorials";
-import { WORKFLOWS, getWorkflowBySlug } from "@/data/workflows";
+import { getWorkflowEntry, listWorkflowEntries } from "@/data/workflows";
 import { feedComparePages, toPublicCompareIndex, toPublicComparePage } from "@/lib/public-data/compare";
 import {
   feedGuides,
@@ -19,7 +19,7 @@ import {
   toPublicGuideIndex,
   toPublicModelFamily,
   toPublicModelsIndex,
-  toPublicWorkflow,
+  publicWorkflowForSlug,
   toPublicWorkflowIndex,
 } from "@/lib/public-data/content";
 import { loadFeed } from "@/lib/public-data/load";
@@ -74,9 +74,9 @@ export async function markdownForPath(
         toolCount: catalog.count,
         categories: catalog.categories,
         guideCount: feedGuides(feed.tools).length,
-        workflowCount: WORKFLOWS.length,
+        workflowCount: listWorkflowEntries().length,
         comparePageCount: feedComparePages(feed.tools).length,
-        featuredWorkflows: toPublicWorkflowIndex(WORKFLOWS, feed.ctx.generatedAt).workflows.filter((w) =>
+        featuredWorkflows: toPublicWorkflowIndex(feed.ctx.generatedAt).workflows.filter((w) =>
           HOME_FEATURED_WORKFLOWS.includes(w.slug),
         ),
       }),
@@ -88,7 +88,7 @@ export async function markdownForPath(
     if (top === "about") return ok(renderAboutMarkdown(), path);
     if (top === "contact") return ok(renderContactMarkdown(), path);
     if (top === "developers") return ok(renderDevelopersMarkdown(), path);
-    if (top === "workflows") return ok(renderWorkflowIndexMarkdown(toPublicWorkflowIndex(WORKFLOWS, new Date().toISOString())), path);
+    if (top === "workflows") return ok(renderWorkflowIndexMarkdown(toPublicWorkflowIndex(new Date().toISOString())), path);
     if (top === "models") return ok(renderModelsIndexMarkdown(toPublicModelsIndex(new Date().toISOString())), path);
     if (top === "discover") {
       const feed = await load();
@@ -118,9 +118,9 @@ export async function markdownForPath(
   }
 
   if (top === "workflows" && n === 2) {
-    const workflow = getWorkflowBySlug(a);
-    if (!workflow) return notFound();
-    return ok(renderWorkflowMarkdown(toPublicWorkflow(workflow, (await load()).tools)), path);
+    if (!getWorkflowEntry(a)) return notFound();
+    const workflow = publicWorkflowForSlug(a, (await load()).tools);
+    return workflow ? ok(renderWorkflowMarkdown(workflow), path) : notFound();
   }
 
   if (top === "compare" && n === 2) {

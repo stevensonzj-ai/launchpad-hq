@@ -43,7 +43,7 @@ import { listRegisteredToolFacts } from "../src/data/facts";
 import type { ToolFacts } from "../src/data/facts/types";
 import { listRegisteredTutorials } from "../src/data/tutorials";
 import { COMPARE_PAGES } from "../src/data/compare/pages";
-import { getAllWorkflows } from "../src/data/workflows";
+import { listWorkflowEntries } from "../src/data/workflows";
 import { hiddenPlatformSlugs } from "../src/lib/catalog-visibility";
 import {
   AMBER_DAYS,
@@ -409,7 +409,7 @@ async function main() {
     facts: new Map<string, ToolFacts>(listRegisteredToolFacts().map((f) => [f.slug, f])),
     tutorials: listRegisteredTutorials(),
     comparePages: COMPARE_PAGES,
-    workflows: getAllWorkflows(),
+    workflows: listWorkflowEntries(),
     hiddenSlugs: new Set(hiddenPlatformSlugs()),
     sitemapPaths,
     audit,

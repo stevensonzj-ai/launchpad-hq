@@ -12,7 +12,7 @@ import { comparePageLoadSlugs } from "@/data/compare/view";
 import { listModelFamilies } from "@/data/models";
 import { CLAUDE_VS_GPT } from "@/data/models/claude-vs-gpt";
 import { getStaticTutorialForPlatform, listRegisteredTutorials } from "@/data/tutorials";
-import { WORKFLOWS } from "@/data/workflows";
+import { RECIPES, WORKFLOWS, recipeAllSlugs, templateSlugs } from "@/data/workflows";
 import { PLATFORM_REDIRECTS, RETIRED_GUIDE_SLUGS } from "@/lib/catalog-redirects";
 import { discontinuedPlatformSlugs, hiddenPlatformSlugs } from "@/lib/catalog-visibility";
 import { row } from "@/lib/mcp/fixtures";
@@ -33,6 +33,7 @@ import {
   toPublicModelsIndex,
   toPublicQuiz,
   toPublicWorkflow,
+  allPublicWorkflows,
   toPublicWorkflowIndex,
 } from "./content";
 import { FEED_ROWS, GENERATED_AT, HIDDEN_NAME, feedFacts } from "./fixtures";
@@ -74,12 +75,8 @@ function contentRows(): CatalogRow[] {
   const cited = new Set<string>([
     ...COMPARE_PAGES.flatMap(comparePageLoadSlugs),
     ...listRegisteredTutorials().map((t) => t.platformSlug),
-    ...WORKFLOWS.flatMap((w) =>
-      Object.values(w.tiers).flatMap((tier) => [
-        ...tier.tools.flatMap((t) => (t.slug ? [t.slug] : [])),
-        ...(tier.steps ?? []).flatMap((s) => (s.toolSlug ? [s.toolSlug] : [])),
-      ]),
-    ),
+    ...WORKFLOWS.flatMap(templateSlugs),
+    ...RECIPES.flatMap(recipeAllSlugs),
     ...listModelFamilies().flatMap((f) => f.platformSlugs),
   ]);
   const extra = [...cited]
@@ -112,7 +109,7 @@ const EXCLUDED = new Set([...hiddenPlatformSlugs(), ...discontinuedPlatformSlugs
 
 const comparePages = () => COMPARE_PAGES.map((page) => toPublicComparePage(page, feed)!);
 const guides = () => feedGuides(feed).map((t) => toPublicGuide(t, feed)!);
-const workflows = () => WORKFLOWS.map((w) => toPublicWorkflow(w, feed));
+const workflows = () => allPublicWorkflows(feed);
 const families = () => listModelFamilies().map((f) => toPublicModelFamily(f, feed));
 
 /** Every object in a JSON value that is a tool record or summary. */
@@ -319,7 +316,7 @@ describe("workflows JSON", () => {
         assert.deepEqual(tool, toPublicToolSummary(toolRecord(tool.slug)), `${workflow.slug}: ${tool.slug}`);
       }
     }
-    PublicWorkflowIndex.parse(toPublicWorkflowIndex(WORKFLOWS, GENERATED_AT));
+    PublicWorkflowIndex.parse(toPublicWorkflowIndex(GENERATED_AT));
   });
 
   it("leaves out hand-typed cost fields and every sentence that typed a price", () => {
@@ -506,7 +503,7 @@ describe("no private data in any output", () => {
       ...comparePages().map((p): [string, unknown] => [`compare ${p.slug}`, p]),
       ["guide index", toPublicGuideIndex(feed)],
       ...guides().map((g): [string, unknown] => [`guide ${g.slug}`, g]),
-      ["workflow index", toPublicWorkflowIndex(WORKFLOWS, GENERATED_AT)],
+      ["workflow index", toPublicWorkflowIndex(GENERATED_AT)],
       ...workflows().map((w): [string, unknown] => [`workflow ${w.slug}`, w]),
       ["models index", toPublicModelsIndex(GENERATED_AT)],
       ...families().map((f): [string, unknown] => [`model ${f.slug}`, f]),

@@ -9,7 +9,13 @@ import {
   workflowPlatformSlugs,
   workflowsMentioningPlatform,
 } from "@/lib/related-links";
-import { getWorkflowBySlug } from "@/data/workflows";
+import {
+  getAllRecipes,
+  getAllWorkflows,
+  getRecipeBySlug,
+  recipeStepSlugs,
+  recipeSwapSlugs,
+} from "@/data/workflows";
 
 const candidates = [
   { slug: "chatgpt", name: "ChatGPT", categorySlug: "text" },
@@ -77,10 +83,26 @@ describe("related platform helper", () => {
   });
 
   it("finds workflows that already mention a platform slug", () => {
-    const blog = getWorkflowBySlug("blog-post-generator");
-    assert.ok(blog);
-    assert.ok(workflowPlatformSlugs(blog).includes("chatgpt"));
+    const legacy = getAllWorkflows()[0];
+    assert.ok(legacy);
+    const legacySlug = workflowPlatformSlugs(legacy)[0];
+    assert.ok(legacySlug);
+    assert.ok(workflowsMentioningPlatform(legacySlug).some((item) => item.slug === legacy.slug));
+  });
+
+  it("links a recipe from the tools its steps use, not from swaps", () => {
+    const recipe = getRecipeBySlug("blog-post-generator");
+    assert.ok(recipe);
+    assert.ok(recipeStepSlugs(recipe).includes("chatgpt"));
     const hits = workflowsMentioningPlatform("chatgpt");
     assert.ok(hits.some((item) => item.slug === "blog-post-generator"));
+    const swapOnly = recipeSwapSlugs(recipe).filter((slug) => !recipeStepSlugs(recipe).includes(slug));
+    assert.ok(swapOnly.length > 0);
+    for (const slug of swapOnly) {
+      const stepUse = getAllRecipes().some((item) => recipeStepSlugs(item).includes(slug));
+      const legacyUse = getAllWorkflows().some((item) => workflowPlatformSlugs(item).includes(slug));
+      if (stepUse || legacyUse) continue;
+      assert.equal(workflowsMentioningPlatform(slug).length, 0, slug);
+    }
   });
 });

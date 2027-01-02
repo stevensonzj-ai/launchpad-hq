@@ -1,5 +1,5 @@
 import { getStaticTutorialForPlatform, tutorialGuidePath } from "@/data/tutorials";
-import { WORKFLOWS, getWorkflowBySlug } from "@/data/workflows";
+import { getWorkflowEntry, listWorkflowEntries } from "@/data/workflows";
 
 /** First matching workflow template for a quiz goal. */
 const GOAL_WORKFLOW_SLUG: Record<string, string> = {
@@ -21,24 +21,15 @@ export function matchingWorkflowForGoals(goals: string[]): QuizLink | null {
   for (const goal of goals) {
     const slug = GOAL_WORKFLOW_SLUG[goal];
     if (!slug) continue;
-    const wf = getWorkflowBySlug(slug);
-    if (wf) return { href: `/workflows/${wf.slug}`, label: wf.title };
+    const wf = getWorkflowEntry(slug);
+    if (wf) return { href: `/workflows/${wf.slug}`, label: wf.shortTitle };
   }
   return null;
 }
 
 export function workflowFeaturingPlatform(platformSlug: string): QuizLink | null {
-  for (const wf of WORKFLOWS) {
-    const tools = [
-      ...wf.tiers.optimal.tools,
-      ...wf.tiers.hybrid.tools,
-      ...wf.tiers.budget.tools,
-    ];
-    if (tools.some((t) => t.slug === platformSlug)) {
-      return { href: `/workflows/${wf.slug}`, label: wf.title };
-    }
-  }
-  return null;
+  const wf = listWorkflowEntries().find((entry) => entry.toolSlugs.includes(platformSlug));
+  return wf ? { href: `/workflows/${wf.slug}`, label: wf.shortTitle } : null;
 }
 
 /** Tutorials have their own page at /platform/[slug]/guide. */
